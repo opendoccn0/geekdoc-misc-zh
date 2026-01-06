@@ -1,18 +1,24 @@
 - en: Quantum Systems
+  id: totrans-0
   prefs:
   - PREF_H1
   type: TYPE_NORMAL
+  zh: 量子系统
 - en: 原文：[https://www.algorithm-archive.org/contents/quantum_systems/quantum_systems.html](https://www.algorithm-archive.org/contents/quantum_systems/quantum_systems.html)
+  id: totrans-1
   prefs:
   - PREF_BQ
   type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/quantum_systems/quantum_systems.html](https://www.algorithm-archive.org/contents/quantum_systems/quantum_systems.html)
 - en: As I am sure you have heard, the quantum world is weird. As you deal with progressively
     smaller and smaller systems, at some point, it becomes less accurate to describe
     objects as particles. Instead, it is better to describe objects as probability
     densities. These densities are easiest to understand in terms of *wavefunctions*,
     which are complex functions characterizing a quantum system's behavior.
+  id: totrans-2
   prefs: []
   type: TYPE_NORMAL
+  zh: 正如我确信你们已经听说过的，量子世界是奇怪的。当你处理越来越小的系统时，在某个点上，将对象描述为粒子就变得不准确了。相反，最好将对象描述为概率密度。这些密度最容易通过*波函数*来理解，波函数是描述量子系统行为的复函数。
 - en: Again, this is pretty common knowledge; however, there is a distinct lack of
     readable literature on how to simulate quantum systems, even though there are
     numerous methods for exactly that! This section will deal with the computation
@@ -20,8 +26,10 @@
     "Wait. Why are we simulating quantum systems on classical computers? Why not simulate
     it with some sort of experiment or with quantum computers?" Well, here's where
     the notation gets really sticky.
+  id: totrans-3
   prefs: []
   type: TYPE_NORMAL
+  zh: 再次强调，这几乎是常识；然而，关于如何模拟量子系统的可读文献却明显不足，尽管有众多方法可以做到这一点！本节将处理使用经典机器计算量子状态的问题。现在，我知道你们在想什么，“等等。为什么我们要在经典计算机上模拟量子系统？为什么不通过某种实验或量子计算机来模拟呢？”好吧，这正是符号变得非常棘手的地方。
 - en: There is a clear difference between quantum computers and quantum simulators.
     A *quantum computer* is the quantum analog to a classical computer, replacing
     bits with qubits by using quantum information theory. Quantum computers are usually
@@ -29,8 +37,10 @@
     with new quantum algorithms. Both Grover's and Shor's algorithms are good examples
     of cases where quantum computation could greatly change the landscape of modern
     computation as we know it!
+  id: totrans-4
   prefs: []
   type: TYPE_NORMAL
+  zh: 量子计算机和量子模拟器之间有一个明显的区别。*量子计算机*是经典计算机的量子对应物，通过量子信息理论用量子位替换比特。量子计算机通常被认为是利用量子力学通过新的量子算法最终解决现实世界问题的方法。Grover算法和Shor算法都是量子计算可以极大地改变我们所知的现代计算格局的例子！
 - en: '*Quantum simulators* on the other hand are quantum systems used to better understand
     quantum mechanics. These will often come in the form of experimental quantum systems
     that express quantum behavior and allow us to better understand other areas of
@@ -40,22 +50,28 @@
     supercomputers are not great at performing quantum computations, certain quantum
     simulators exist as a building block for quantum computation. A *universal quantum
     simulator* is often called a quantum computer for this reason.'
+  id: totrans-5
   prefs: []
   type: TYPE_NORMAL
+  zh: 另一方面，*量子模拟器*是用于更好地理解量子力学的量子系统。这些通常以实验量子系统的形式出现，表现出量子行为，并使我们能够更好地理解量子系统的其他领域。换句话说，量子模拟器是研究量子系统在量子硬件上的通用技术；然而，量子计算机是用于量子计算的量子硬件，其目的是使用量子位进行量子计算。由于超级计算机在执行量子计算方面并不出色，某些量子模拟器作为量子计算的基础块而存在。一个*通用量子模拟器*通常被称为量子计算机，就是这个原因。
 - en: 'The truth is that quantum simulators are hard to make in laboratories, so simulating
     quantum systems on classical hardware is as good as we can do in most cases. This
     section is devoted to all the different methods currently used to solve complex
     quantum systems, so let''s start with the Schrödinger Equation, which has many
     different formulations. Here is the easiest one to explain:'
+  id: totrans-6
   prefs: []
   type: TYPE_NORMAL
+  zh: 事实上，量子模拟器在实验室中很难制造，所以在大多数情况下，在经典硬件上模拟量子系统是我们的最佳选择。本节致力于目前用于解决复杂量子系统的所有不同方法，因此让我们从薛定谔方程开始，它有许多不同的形式。这里是最容易解释的一个：
 - en: 'Where  is a quantum wavefunction,  is a *trapping potential*,  is a *Laplacian*,  is
     some sort of spatial component, and  is time. There is a lot to take in here;
     however, it''s ultimately just some time derivative on the left-hand side and
     a spatial derivative (with some extra steps) on the right-hand side. In this way,
     it isn''t too different from the diffusion (heat) equation:'
+  id: totrans-7
   prefs: []
   type: TYPE_NORMAL
+  zh: 其中，是量子波函数，是*陷阱势*，是*拉普拉斯算子*，是某种空间分量，而 是时间。这里有很多东西需要消化；然而，这最终只是在左侧的一些时间导数和右侧的一些空间导数（和一些额外的步骤）。以这种方式，它与扩散（热）方程并没有太大的不同：
 - en: where  is some positive definite matrix and  is the density (or temperature)
     of the system. In fact, this is why one of the most common types of quantum simulation
     is sometimes called *diffusion Monte Carlo*. There really isn't that much of a
@@ -63,56 +79,77 @@
     hardware... but we are getting ahead of ourselves. For now, let's talk about how
     quantum mechanics differs from classical mechanics and how we can use this to
     our advantage.
+  id: totrans-8
   prefs: []
   type: TYPE_NORMAL
+  zh: 其中，是某个正定矩阵，是系统的密度（或温度）。事实上，这就是为什么最常见的量子模拟类型有时被称为*扩散蒙特卡洛*。在用经典硬件模拟这两个系统的方式上，两者之间并没有太大的区别...但我们跑题了。现在，让我们谈谈量子力学与经典力学如何不同，以及我们如何利用这一点来获得优势。
 - en: Probability Density
+  id: totrans-9
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 概率密度
 - en: 'Quantum mechanics works fundamentally differently than classical mechanics
     in physics. The wavefunction can be thought of as a set of all possible states
     for an object to be in, where there is some probability for the particle to be
     found in each state. This means that it is not possible to say that a particle
     is at a particular location, and instead we often say that it could be at any
     location with probability, as shown in the *probability density*:'
+  id: totrans-10
   prefs: []
   type: TYPE_NORMAL
+  zh: 量子力学在物理学中与经典力学的基本工作方式不同。波函数可以被视为一个对象可能处于的所有可能状态的集合，其中粒子在每个状态下被找到的概率是某种概率。这意味着我们无法说一个粒子位于特定的位置，而通常我们会说它可能位于任何位置，具有概率，如*概率密度*所示：
 - en: 'Here, there are 2 things to note:'
+  id: totrans-11
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这里，有两点需要注意：
 - en: The absolute value squared of a complex parameter  is a dot product (inner product)
     between a complex function and it's Hermitian conjugate. This means the value
     will always be real, while the wavefunction, itself, might not be.
+  id: totrans-12
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: 一个复数参数的绝对值平方是一个复函数与其厄米共轭之间的点积（内积）。这意味着这个值总是实数，而波函数本身可能不是。
 - en: As you have probably heard, once a wavefunction is observed it collapses onto
     a single state. This can be simply interpreted as absolute knowledge of the particle's
     location. A probability density doesn't make sense if we know where the particle
     is!
+  id: totrans-13
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: 如你所知，一旦波函数被观察，它就会坍缩到一个单一的状态。这可以简单地解释为对粒子位置的绝对知识。如果我们知道粒子的位置，概率密度就没有意义了！
 - en: 'Now, to be clear: the probabilities must all sum to 1, or (more formally):'
+  id: totrans-14
   prefs: []
   type: TYPE_NORMAL
+  zh: 现在，为了清楚起见：所有概率的总和必须为1，或者（更正式地）：
 - en: This simply means that the probability of finding our quantum particle *somewhere
     in real space* is 1. In other words, our particle must exist somewhere in the
     known universe.
+  id: totrans-15
   prefs: []
   type: TYPE_NORMAL
+  zh: 这仅仅意味着在真实空间中找到我们的量子粒子的概率是1。换句话说，我们的粒子必须存在于已知的宇宙中的某个地方。
 - en: 'As another note: Just like position space can be parameterized by a position
     vector , wavefunctions can also be parameterized by a *wave* vector  in frequency
     space. Any wavevector  has the same units as reciprocal space and is thus analogous
     to angular frequency . Often times, the wavevector space is called *momentum*
     space, which makes sense when considering the de Broglie formula:'
+  id: totrans-16
   prefs: []
   type: TYPE_NORMAL
+  zh: 另外一点：就像位置空间可以用位置向量 来参数化一样，波函数也可以用频率空间中的*波*向量 在频率空间中参数化。任何波矢量 都具有与倒空间相同的单位，因此类似于角频率
+    。通常，波矢量空间被称为*动量*空间，这在考虑德布罗意公式时是有意义的：
 - en: where  is Planck's constant and  is the wavelength. This means that we can ultimately
     move between position and momentum space by using [Fourier Transforms](../../algorithms/cooley_tukey/cooley_tukey.md),
     which is incredibly useful in a number of cases!
+  id: totrans-17
   prefs: []
   type: TYPE_NORMAL
+  zh: 其中，是普朗克常数，是波长。这意味着我们可以通过使用[傅里叶变换](../../algorithms/cooley_tukey/cooley_tukey.md)在位置空间和动量空间之间进行转换，这在许多情况下非常有用！
 - en: Even though the relation between position and momentum space is an essential
     cornerstone of understanding modern quantum mechanics, it is difficult to understand
     at a fundamental level. Position space and momentum space are related by a Fourier
@@ -121,69 +158,95 @@
     comes into this discussion at all. The easiest way to understand this might be
     to look at the *Heisenberg uncertainty principle*, which is a fundamental relation
     between position and momentum space.
+  id: totrans-18
   prefs: []
   type: TYPE_NORMAL
+  zh: 尽管位置空间和动量空间之间的关系是理解现代量子力学的一个基本基石，但在根本层面上它是难以理解的。位置空间和动量空间通过傅里叶变换相关联；然而，上面提到的相当随意的论证可能不足以令人信服，并且它并没有提供任何关于为什么傅里叶变换会出现在这个讨论中的直观描述。理解这一点可能最简单的方法是查看**海森堡不确定性原理**，这是位置空间和动量空间之间的一项基本关系。
 - en: Heisenberg Uncertainty Principle
+  id: totrans-19
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 海森堡不确定性原理
 - en: 'Simply put, the Heisenberg uncertainty principle states that we cannot definitely
     know both the position and momentum of a quantum particle. In particular, it says:'
+  id: totrans-20
   prefs: []
   type: TYPE_NORMAL
+  zh: 简而言之，海森堡不确定性原理表明，我们无法确切地知道量子粒子的位置和动量。特别是，它说：
 - en: 'where  is Planck''s constant and . In this case,  is the standard deviation,  is
     the statistical mean of your distribution,  is the number of points sampled,  is
     the value for each point , and  stands for  or . Ultimately, this means that if
     we have a higher precision in position space, we will have a lower precision in
     momentum space. The converse is also true: a higher precision in momentum space
     will lead to a lower precision in position space.'
+  id: totrans-21
   prefs: []
   type: TYPE_NORMAL
+  zh: 其中  是普朗克常数，  是标准差，  是分布的统计平均值，  是采样点的数量，  是每个点的值，而  代表  或 。最终，这意味着如果我们对位置空间的精度更高，那么在动量空间中的精度就会更低。反之亦然：动量空间中的更高精度将导致位置空间中的精度更低。
 - en: 'This makes the most sense if we imagine having a Gaussian-like probability
     density () in position space, which will provide a Gaussian-like density when
     in momentum space. Here, we see that if we have a broader distribution in one
     space, we must have a thinner distribution in the opposite space, as shown here:'
+  id: totrans-22
   prefs: []
   type: TYPE_NORMAL
+  zh: 如果我们想象在位置空间中有一个类似于高斯分布的概率密度函数（），那么在动量空间中也会得到一个类似高斯分布的密度。在这里，我们可以看到，如果我们在一个空间中有一个更宽的分布，那么在相反的空间中我们必须有一个更薄的分布，正如这里所示：
 - en: '![](../Images/f151240fc6cd76a63c58ea84c054584c.png)'
+  id: totrans-23
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/f151240fc6cd76a63c58ea84c054584c.png)'
 - en: 'Because the density can be interpreted as "the probability of finding a quantum
     particle at any provided location in position () or momentum () space, the interpretation
     is clear: the more we understand about a particle''s position, the less we understand
     about it''s momentum. This is a powerful statement and should be given some thought.'
+  id: totrans-24
   prefs: []
   type: TYPE_NORMAL
+  zh: 因为密度可以解释为“在位置空间（或动量空间）的任何给定位置找到量子粒子的概率”，所以解释是清晰的：我们对粒子位置的了解越多，对其动量的了解就越少。这是一个强有力的陈述，应该给予一些思考。
 - en: To me, the most interesting part of this description is not the physical interpretation,
     but the fact that this act of transforming between larger and smaller Gaussians
     is precisely what Fourier transforms do! This further strengthens our argument
     from before. Position and momentum space are related by the Fourier transform!
+  id: totrans-25
   prefs: []
   type: TYPE_NORMAL
+  zh: 对我来说，这个描述中最有趣的部分不是物理解释，而是这个在较大和较小的高斯分布之间转换的行为正是傅里叶变换所做的事情！这进一步强化了我们之前的论点。位置空间和动量空间通过傅里叶变换相关联！
 - en: This is the heart of several algorithms for simulating quantum systems, including
     the [Split-operator method](../../algorithms/split-operator_method/split-operator_method).
+  id: totrans-26
   prefs: []
   type: TYPE_NORMAL
+  zh: 这是模拟量子系统算法的核心，包括[分裂算子方法](../../algorithms/split-operator_method/split-operator_method)。
 - en: At least for me, I found this description to be intuitive, but not complete.
     There is still something missing from the picture that should be described in
     more depth, and to do that, we need to dive deeper into the heart of quantum mechanics
     and into *Hamiltonians*.
+  id: totrans-27
   prefs: []
   type: TYPE_NORMAL
+  zh: 至少对我来说，我发现这个描述是直观的，但并不完整。图像中仍然缺少一些应该更深入描述的内容，为了做到这一点，我们需要深入量子力学的核心和**哈密顿量**。
 - en: Hamiltonian
+  id: totrans-28
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 哈密顿量
 - en: 'Here is the Schrödinger equation again:'
+  id: totrans-29
   prefs: []
   type: TYPE_NORMAL
+  zh: 下面再次给出薛定谔方程：
 - en: We described it in the initial section of this chapter. For the most part, when
     we are trying to solve this equation the left-hand side does not change. It's
     always . On the other hand, the right-hand side can change a lot depending on
     the situation. That is to say that we can easily simplify the Schrödinger equation
     by using a mathematical formalism known as the *Hamiltonian*.
+  id: totrans-30
   prefs: []
   type: TYPE_NORMAL
+  zh: 我们在章节的初始部分描述了它。在大多数情况下，当我们试图解这个方程时，左边是不变的。它总是。另一方面，右边会根据情况有很大的变化。也就是说，我们可以通过使用一种称为*哈密顿量*的数学形式来简化薛定谔方程。
 - en: To be clear, Hamiltonian mechanics is not a quantum-specific idea. It's everywhere
     in statistical physics and is often taught in classical physics courses as an
     analogue to another notational form known as Lagrangian mechanics. For simplicity,
@@ -191,12 +254,16 @@
     We can basically say that the Hamiltonian is a measure of the energy of our quantum
     system. More specifically, we can say that the Hamiltonian is a set of energy
     *operators* that act on our wavefunction.
+  id: totrans-31
   prefs: []
   type: TYPE_NORMAL
+  zh: 为了清楚起见，哈密顿力学不是一个量子特有的概念。它在统计物理学中无处不在，通常在经典物理课程中作为另一种称为拉格朗日力学的符号形式的类比来教授。为了简单起见，我们将在这里限制于解释哈密顿量的物理意义。我们基本上可以说，哈密顿量是我们量子系统能量的度量。更具体地说，我们可以说，哈密顿量是一组作用于我们的波函数的能量算子。
 - en: 'In the case of a 1D particle in a harmonic trap, we might use the following
     definitions:'
+  id: totrans-32
   prefs: []
   type: TYPE_NORMAL
+  zh: 在一维谐振子粒子的情形下，我们可能会使用以下定义：
 - en: where  is the *momentum operator* and  is the *trapping frequency* indicating
     how confined our quantum system will be. In this case,  is an operator that works
     on our wavefunction in momentum space, while  acts in position space. Both of
@@ -204,50 +271,70 @@
     by transforming it in some way. Ultimately, this means that the operators are
     not meant to be interpreted on their own without acting on some other object,
     in this case, the wavefunction .
+  id: totrans-33
   prefs: []
   type: TYPE_NORMAL
+  zh: 其中，是*动量算子*，是*捕获频率*，表示我们的量子系统将被限制到何种程度。在这种情况下，是一个在动量空间中作用于我们的波函数的算子，而作用于位置空间。这两个都是算子。也就是说，它们通过某种方式*操作*我们的量子系统。最终，这意味着算子不是为了独立于其他对象（在这种情况下，是波函数）而被解释的。
 - en: In the end, we can update our Schrödinger equation to be
+  id: totrans-34
   prefs: []
   type: TYPE_NORMAL
+  zh: 最后，我们可以将我们的薛定谔方程更新为
 - en: Which is a lot cleaner and more general. Now, the Schrödinger equation can solve
     any quantum system so long as it can be written in terms of Hamiltonian mechanics!
+  id: totrans-35
   prefs: []
   type: TYPE_NORMAL
+  zh: 这要干净得多，也更通用。现在，只要可以用哈密顿力学来表示，薛定谔方程就可以解决任何量子系统！
 - en: When looking at the operators, it is clear that the  operator is in position
     space. We can clearly see that it operates as a function of . That said, it is
     not immediately obvious why the  is in momentum space. This is not an easy question
     to answer, but it is definitely important and will be covered in more depth when
     we discuss spectral methods.
+  id: totrans-36
   prefs: []
   type: TYPE_NORMAL
+  zh: 当观察算子时，很明显，算子是在位置空间中的。我们可以清楚地看到它作为一个函数来操作。然而，为什么算子是在动量空间中并不是立即显而易见的。这是一个不容易回答的问题，但它在讨论谱方法时确实非常重要，并将被更深入地探讨。
 - en: For now, we will blanketly say
+  id: totrans-37
   prefs: []
   type: TYPE_NORMAL
+  zh: 现在，我们将笼统地说
 - en: In other words, we can derive a function by performing a Fourier transform on
     the function, multiplying by some momentum-space grid, and then inverse-transforming
     it back. Because this operation inherently involves a transform into momentum
     space before transformation, it is a momentum-space operator.
+  id: totrans-38
   prefs: []
   type: TYPE_NORMAL
+  zh: 换句话说，我们可以通过对函数进行傅里叶变换，乘以一些动量空间网格，然后对其进行逆变换来导出一个函数。因为这个操作本质上在变换之前涉及到动量空间的转换，所以它是一个动量空间算子。
 - en: This is the most intuitive reasoning I can find; however, I am sure there are
     more intuitive explanations of why the derivatives are always momentum-space operations.
     This section will be updated further when we discuss spectral methods, but if
     you have better descriptions, please let me know!
+  id: totrans-39
   prefs: []
   type: TYPE_NORMAL
+  zh: 这是我能找到的最直观的推理；然而，我确信还有更多直观的解释来说明为什么导数总是动量空间操作。当我们在讨论谱方法时，这一节将会进一步更新，但如果你有更好的描述，请告诉我！
 - en: Bra Ket Notation
+  id: totrans-40
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 括号矢量符号
 - en: 'Unfortunately, the interpretation of quantum simulation is rather tricky and
     is sometimes easier to understand with slightly different notation. This notation
     is called *braket* notation, where a *ket* looks like this:'
+  id: totrans-41
   prefs: []
   type: TYPE_NORMAL
+  zh: 不幸的是，量子模拟的解释相当棘手，有时用稍微不同的符号来理解会更容易一些。这种符号被称为*括号*符号，其中*矢量*看起来是这样的：
 - en: 'and basically describes  as a column vector. The *bra* represents the Hermitian
     conjugate of the ket and looks like this:'
+  id: totrans-42
   prefs: []
   type: TYPE_NORMAL
+  zh: 并且基本上将描述为列向量。**内积**表示**矢量**的厄米共轭，看起来是这样的：
 - en: 'The ket is often represented as a row vector for . Because of this,  represents
     the inner product of the two vectors and  represents the outer product. Now, to
     this point, the braket notation does not have any particularly quantum-like features;
@@ -255,65 +342,95 @@
     if we want to indicate the probability of a wavefunction  collapsing onto state
     , we might write: , which is precisely the same as the probability density defined
     above.'
+  id: totrans-43
   prefs: []
   type: TYPE_NORMAL
+  zh: 矢量通常表示为行向量。因此，表示两个向量的内积，表示外积。现在，到目前为止，括号符号没有特别量子化的特征；然而，当描述实际的量子现象时，它变得很有用。例如，如果我们想表示波函数坍缩到状态的概率，我们可能会写：，这正好与上面定义的概率密度相同。
 - en: Now that we have a basic understanding of the notation, we should go through
     several other important quantum mechanical ideas and properties.
+  id: totrans-44
   prefs: []
   type: TYPE_NORMAL
+  zh: 现在我们对符号有了基本理解，我们应该通过几个其他重要的量子力学思想和属性。
 - en: Eigenstates
+  id: totrans-45
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 本征态
 - en: As mentioned, the wavefunction  is complex and has both real and imaginary parts;
     however, there are certain states that are exclusively real. These states are
     *eigenstates* of the system, and are often described as the constituent states
     that make up all other possible wavefunctions. In other words,
+  id: totrans-46
   prefs: []
   type: TYPE_NORMAL
+  zh: 正如之前提到的，波函数是复数，既有实部也有虚部；然而，有一些状态是纯粹实数的。这些状态是系统的**本征态**，通常被描述为构成所有其他可能波函数的组成部分。换句话说，
 - en: Where  is some constant describing *how much* of a given eigenstate  is in the
     full wavefunction. As you might expect, all of the 's should sum to 1.
+  id: totrans-47
   prefs: []
   type: TYPE_NORMAL
+  zh: 其中，是一个描述给定本征态在完整波函数中**有多少**的常数。正如你所预期的那样，所有的“”都应该加起来等于1。
 - en: Energy Calculations
+  id: totrans-48
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 能量计算
 - en: 'When it comes to quantum systems, there is no quantity more important than
     energy. Basically, every eigenstate of the system has a different energy associated
     with it, and you can find this energy with a simple calculation:'
+  id: totrans-49
   prefs: []
   type: TYPE_NORMAL
+  zh: 当涉及到量子系统时，没有比能量更重要的量了。基本上，系统的每个本征态都与一个不同的能量相关联，你可以通过简单的计算找到这个能量：
 - en: 'Which can be done rather trivially in code by finding the conjugate of the
     wavefunction and multiplying it with another wavefunction after operation in position
     and momentum space. This ultimately looks like this:'
+  id: totrans-50
   prefs: []
   type: TYPE_NORMAL
+  zh: 这可以通过在位置和动量空间中操作后找到波函数的共轭，并将其与另一个波函数相乘来相当简单地用代码实现。最终看起来是这样的：
 - en: '[PRE0]'
+  id: totrans-51
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE0]'
 - en: '[PRE1]'
+  id: totrans-52
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE1]'
 - en: '[PRE2]'
+  id: totrans-53
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE2]'
 - en: '[PRE3]'
+  id: totrans-54
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE3]'
 - en: '[PRE4]'
+  id: totrans-55
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE4]'
 - en: This calculation will be used in many different simulations of quantum systems
     to check our results. In the end, many quantum simulations are focused on the
     *ground* state, which is the lowest energy state (); however, sometimes higher
     energy states are desired.
+  id: totrans-56
   prefs: []
   type: TYPE_NORMAL
+  zh: 这个计算将在许多量子系统的不同模拟中使用，以检查我们的结果。最终，许多量子模拟都集中在**基态**上，这是最低能量状态（）；然而，有时也希望能得到更高能量状态。
 - en: The Future
+  id: totrans-57
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 未来
 - en: 'As we proceed to add new algorithms to simulate quantum systems, I will add
     more and more notation to this section; however, there are already huge textbooks
     out there related to understanding and studying quantum systems. We don''t want
@@ -321,66 +438,98 @@
     not considered with too much detail: algorithms and methods researchers use to
     ascertain new knowledge about quantum mechanics, like the split-operator method,
     DMRG, quantum Monte Carlo, exact diagonalization, and many more.'
+  id: totrans-58
   prefs: []
   type: TYPE_NORMAL
+  zh: 随着我们继续添加新的算法来模拟量子系统，我将在本节中添加越来越多的符号；然而，已经有大量关于理解和研究量子系统的教科书。我们不想在这里重新发明轮子。相反，我们想专注于一个通常没有过多详细考虑的领域：研究人员用来确定量子力学新知识的算法和方法，如分裂算子法、DMRG、量子蒙特卡洛、精确对角化以及许多更多。
 - en: Quantum mechanics is one of those areas of physics that really does push the
     boundary of human knowledge in a number of different areas and computing is one
     of those areas. In fact, [quantum information theory](../quantum_information/quantum_information.html)
     is currently set to be the next innovation to radically change the landscape of
     modern computation as we know it! Of course, because of the large-scale effects
     that this will likely have on the industry, it deserved it's own section.
+  id: totrans-59
   prefs: []
   type: TYPE_NORMAL
+  zh: 量子力学是物理学中那些真正推动人类知识边界在多个不同领域发展的领域之一，计算就是其中之一。实际上，[量子信息理论](../quantum_information/quantum_information.html)目前正被设定为下一个将彻底改变我们已知现代计算格局的创新！当然，由于它将对行业产生大规模的影响，它理应拥有自己的章节。
 - en: As always, if there is something that you feel is missing from this section,
     please feel free to contact me or create an issue on GitHub and we'll get to it
     as soon as we can!
+  id: totrans-60
   prefs: []
   type: TYPE_NORMAL
+  zh: 如往常一样，如果您觉得本节缺少某些内容，请随时联系我或在GitHub上创建一个问题，我们会尽快处理！
 - en: License
+  id: totrans-61
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 许可协议
 - en: Code Examples
+  id: totrans-62
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 代码示例
 - en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-63
   prefs: []
   type: TYPE_NORMAL
+  zh: 代码示例遵循MIT许可协议（可在[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)中找到）。
 - en: Text
+  id: totrans-64
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 文本
 - en: The text of this chapter was written by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-65
   prefs: []
   type: TYPE_NORMAL
+  zh: 本章的文本由[James Schloss](https://github.com/leios)编写，并遵循[Creative Commons Attribution-ShareAlike
+    4.0国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-66
   prefs: []
   type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-67
   prefs: []
   type: TYPE_NORMAL
+  zh: '![Creative Commons License](../Images/c7782818305d7cc32e33f74558a972b7.png)(https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: Images/Graphics
+  id: totrans-68
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 图片/图形
 - en: The animation "[FTgaussian](res/gaussian.gif)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-69
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 动画"[FTgaussian](res/gaussian.gif)"由[James Schloss](https://github.com/leios)创建，并遵循[Creative
+    Commons Attribution-ShareAlike 4.0国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: Pull Requests
+  id: totrans-70
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 提交请求
 - en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
     the following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-71
   prefs: []
   type: TYPE_NORMAL
+  zh: 在初始许可([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560))之后，以下提交请求已修改了本章的文本或图形：
 - en: none
+  id: totrans-72
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: none

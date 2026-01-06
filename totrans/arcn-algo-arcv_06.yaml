@@ -1,11 +1,15 @@
 - en: Domain coloring
+  id: totrans-0
   prefs:
   - PREF_H1
   type: TYPE_NORMAL
+  zh: 领域着色
 - en: 原文：[https://www.algorithm-archive.org/contents/domain_coloring/domain_coloring.html](https://www.algorithm-archive.org/contents/domain_coloring/domain_coloring.html)
+  id: totrans-1
   prefs:
   - PREF_BQ
   type: TYPE_NORMAL
+  zh: '[原文链接](https://www.algorithm-archive.org/contents/domain_coloring/domain_coloring.html)'
 - en: Domain coloring is a much more complicated plotting technique than those outlined
     in the [plotting chapter](../plotting/plotting.html) and is used to plot complex
     functions where both the input and output have imaginary and real components.
@@ -14,47 +18,68 @@
     That is to say that this chapter will certainly have a code implementation in
     gnuplot, but it will not likely have an implementation in C, Fortran, or Java
     because these languages do not have plotting capabilities in-built.
+  id: totrans-2
   prefs: []
   type: TYPE_NORMAL
+  zh: 领域着色是一种比[绘图章节](../plotting/plotting.html)中概述的绘图技术更复杂的绘图技术，用于绘制输入和输出都具有虚部和实部的复数函数。在本章的代码中，我们将专注于那些能够轻松绘制二维图像或热图的编程语言，而不是用于数值计算的编程语言。也就是说，本章肯定会有gnuplot的代码实现，但不太可能在内置绘图功能的C、Fortran或Java中实现。
 - en: 'To start, imagine the following function: . In this case, we could create a
     plot that looks like this:'
+  id: totrans-3
   prefs: []
   type: TYPE_NORMAL
+  zh: 首先，想象以下函数：。在这种情况下，我们可以创建一个看起来像这样的图表：
 - en: '![](../Images/d203490ce4c28dbb549d5d9d1b5fd84b.png)'
+  id: totrans-4
   prefs: []
   type: TYPE_IMG
+  zh: '![图片](../Images/d203490ce4c28dbb549d5d9d1b5fd84b.png)'
 - en: 'This indicates that for various input values along , we have different function
     outputs from . For this function,  is purely in real space and because of this,
     the output is also in real space. Now let''s imagine another function with complex
     input , but a purely real output :'
+  id: totrans-5
   prefs: []
   type: TYPE_NORMAL
+  zh: 这表明，对于沿 的各种输入值，我们有来自 的不同函数输出。对于这个函数， 是纯实空间，因此输出也在实空间。现在让我们想象另一个具有复数输入 ，但纯实数输出的函数：
 - en: 'In this case, this can be plotted as a two-dimensional dataset like so:'
+  id: totrans-6
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这种情况下，这可以绘制成如下二维数据集：
 - en: '![](../Images/8d94ac4e67e1a2bf3dee09100ecb86d2.png)'
+  id: totrans-7
   prefs: []
   type: TYPE_IMG
+  zh: '![图片](../Images/8d94ac4e67e1a2bf3dee09100ecb86d2.png)'
 - en: Here, the -axis and -axis represent the imaginary and real components of the
     input variable, respectively. The color bar represents the output of .
+  id: totrans-8
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这里，-轴和-轴分别代表输入变量的虚部和实部。颜色条表示 .
 - en: At this point, we can start to see the problem. If the output of  also requires
     plotting of real and imaginary components, then we would need four dimensions
     to appropriately represent the full function space, one axis for the real component
     and another for the imaginary component of both the input () and the output of
     ! Unfortunately, feeble human minds are incapable of understanding four spatial
     dimensions without projecting onto lower dimensionality, so we need to improvise.
+  id: totrans-9
   prefs: []
   type: TYPE_NORMAL
+  zh: 到目前为止，我们可以开始看到问题。如果 的输出也需要绘制实部和虚部，那么我们需要四个维度来适当地表示整个函数空间，一个轴用于输入的实部，另一个轴用于输入的虚部以及
+    的输出。不幸的是，脆弱的人类心智无法在没有投影到低维空间的情况下理解四个空间维度，因此我们需要进行改进。
 - en: 'We do this by assuming the complex output can be represented in the following
     form:'
+  id: totrans-10
   prefs: []
   type: TYPE_NORMAL
+  zh: 我们通过假设复数输出可以以下形式表示来做到这一点：
 - en: 'where,  is a complex magnitude and  is a complex phase. This is the formula
     for a circle in the complex plane and we can easily find  and  like so:'
+  id: totrans-11
   prefs: []
   type: TYPE_NORMAL
+  zh: 其中， 是复数幅度， 是复数相位。这是复平面上圆的公式，我们可以很容易地找到 和 如下：
 - en: Once we have our complex function output in this form, we then color the output
     domain according to a color space with at least 2 independent dimensions, like
     RGB (Red, Green, Blue), or HSV (Hue, Saturation, Value) [[1]](#cite-1). The choice
@@ -65,28 +90,40 @@
     real and imaginary inputs to these functions. That is to say, we plug every value
     in the 2D complex plane into the function and then color each pixel based on the
     function output.
+  id: totrans-12
   prefs: []
   type: TYPE_NORMAL
+  zh: 一旦我们以这种形式得到复数函数输出，然后我们根据至少有2个独立维度的颜色空间对输出域进行着色，如RGB（红色、绿色、蓝色），或HSV（色调、饱和度、亮度）[[1]](#cite-1）。颜色空间的选择完全取决于用户认为最直观的视觉感受。在任何情况下，颜色系统的一个维度将用于表示复数幅度，另一个维度将用于表示输出复数相位。网格将表示这些函数的实部和虚部输入。也就是说，我们将2D复平面上的每个值都代入函数，然后根据函数输出对每个像素进行着色。
 - en: 'As an example, let''s look at the simplest function we can , but in this case
     . If we use an RGB color scheme, where red represents  and blue represents , we
     can generate the following image:'
+  id: totrans-13
   prefs: []
   type: TYPE_NORMAL
+  zh: 以一个例子来说明，让我们看看我们可以使用的最简单的函数，但在这个情况下是 。如果我们使用RGB颜色方案，其中红色代表 ，蓝色代表 ，我们可以生成以下图像：
 - en: '![](../Images/2b646825aa6b9fad7dad958699bdb527.png)'
+  id: totrans-14
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/2b646825aa6b9fad7dad958699bdb527.png)'
 - en: As a note here, there is a clear phase discontinuity along the horizontal axis,
     which is a consequence of the fact that the complex phase wraps around the origin,
     ranging from 0 (clear) to  (red). In addition, the edges of the plot are blue
     because the function's magnitude increases linearly as we move from the origin.
+  id: totrans-15
   prefs: []
   type: TYPE_NORMAL
+  zh: '作为备注，在水平轴上有一个明显的相不连续性，这是由于复相绕原点旋转的事实，范围从0（清晰）到（红色）。此外，由于函数的幅度随着我们从原点向外移动而线性增加，因此图表的边缘是蓝色的。 '
 - en: 'If we instead look at the function , we can generate a similar plot:'
+  id: totrans-16
   prefs: []
   type: TYPE_NORMAL
+  zh: 如果我们观察函数 ，我们可以生成一个类似的图表：
 - en: '![](../Images/7b47b8ee53ebc701be84e0ac0888258e.png)'
+  id: totrans-17
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/7b47b8ee53ebc701be84e0ac0888258e.png)'
 - en: 'Here, it is clear that the complex phase wraps around the origin twice, creating
     two separate phase discontinuities on top of each other. This indicates a  phase
     winding. For some purposes, such as vortex tracking for inviscid fluids, this
@@ -96,11 +133,17 @@
     HSV scheme for plotting complex functions [[4]](#cite-4) [[5]](#cite-5) [[6]](#cite-6).
     So here is the same function , but using hue to represent the complex phase and
     saturation to represent the magnitude:'
+  id: totrans-18
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这里，很明显，复相绕原点旋转了两次，从而在上方叠加形成了两个独立的相不连续性。这表明存在相绕。对于某些目的，例如对无粘性流体的涡旋追踪，这种可视化是理想的，因为涡旋正好位于相不连续性的中心
+    [[2]](#cite-2) [[3]](#cite-3)。对于其他目的，不连续性在视觉上会分散注意力，因此许多人使用HSV方案来绘制复函数 [[4]](#cite-4)
+    [[5]](#cite-5) [[6]](#cite-6)。因此，这里展示的是相同的函数，但使用色调来表示复相，饱和度来表示幅度：
 - en: '![](../Images/ade2681c38f8ac099250921cf611445a.png)'
+  id: totrans-19
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/ade2681c38f8ac099250921cf611445a.png)'
 - en: In this plot, the Value for HSV was always set to 1. When looking at the edges
     of the plot, the hue changes rapidly, but each color is mirrored on the opposite
     edge. This indicates the  phase winding we saw in the RGB plot. Also, because
@@ -108,119 +151,172 @@
     the saturation also increases. Thus the center of the plot is completely washed
     out! We need to fix this in subsequent plots to make them more representative
     of the actual data.
+  id: totrans-20
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这个图表中，HSV的值始终设置为1。当观察图表的边缘时，色调会迅速变化，但每种颜色在相对边缘都有镜像。这表明我们在RGB图表中看到的相绕。此外，由于复幅度随着我们远离图表中心而增加，饱和度也增加。因此，图表的中心完全被冲淡！我们需要在后续的图表中修复这个问题，以便它们更能代表实际数据。
 - en: 'One easy way to show the increasing complex magnitude without sacrificing phase
     information is by using contours. Essentially, at ever integer value of the magnitude,
     we want to draw some kind of line. There are a number of ways to generate these
     lines, and one simple way is by using an alternative shading function like so:'
+  id: totrans-21
   prefs: []
   type: TYPE_NORMAL
+  zh: 一种简单的方法来显示复幅度增加而不牺牲相信息，是使用等高线。基本上，在幅度的每个整数值，我们想要绘制某种类型的线。有几种生成这些线的方法，一种简单的方法是使用替代的阴影函数，如下所示：
 - en: 'This will create the following image:'
+  id: totrans-22
   prefs: []
   type: TYPE_NORMAL
+  zh: 这将生成以下图像：
 - en: '![](../Images/adaf3a95a950ce7834249edc62469bcb.png)'
+  id: totrans-23
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/adaf3a95a950ce7834249edc62469bcb.png)'
 - en: This function will essentially create a smooth gradient, but because of the
     floor operation , the saturation will go from 0 to 1 between each integer value
     of the magnitude. Here, it is clear that the magnitude is increasing as  from
     the origin; however, because the saturation is fluctuating so much, it is difficult
     to see the phase pattern next to each contour. This can be fixed simply by adding
     an offset to the shading function such that,
+  id: totrans-24
   prefs: []
   type: TYPE_NORMAL
+  zh: 这个函数将基本上创建一个平滑的渐变，但由于取整操作，饱和度将在幅度每个整数值之间从0到1变化。在这里，很明显，幅度随着从原点向外的增加而增加；然而，由于饱和度波动很大，很难看到每个等高线旁边的相模式。这可以通过简单地给阴影函数添加一个偏移量来修复，如下所示，
 - en: 'Which will produce the following image:'
+  id: totrans-25
   prefs: []
   type: TYPE_NORMAL
+  zh: 这将生成以下图像：
 - en: '![](../Images/44155e36269eceb98f50e64f2941ae47.png)'
+  id: totrans-26
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/44155e36269eceb98f50e64f2941ae47.png)'
 - en: This means that the saturation will fluctuate from  to 1 instead of from 0 to
     1, which makes it way easier to see phase information next to contours. Again,
     there are a lot of different ways to play with these equations, so feel free to
     use whatever function you want! As long as some sort of rounding operation is
     used to establish some form of integer value for the magnitude, it should be possible
     to create contours of various types.
+  id: totrans-27
   prefs: []
   type: TYPE_NORMAL
+  zh: 这意味着饱和度将从  到 1 而不是从 0 到 1 波动，这使得在轮廓旁边看到相位信息变得容易得多。再次强调，有无数种不同的方式可以玩转这些方程，所以请随意使用您想要的任何函数！只要使用某种形式的舍入操作来为幅度确定某种整数值，就应能够创建各种类型的轮廓。
 - en: At this point, changing the saturation shows changes in the complex magnitude,
     and changing the hue shows changes in the complex phase. Unfortunately, neither
     the magnitude nor the phase directly show what is happening in real or imaginary
     space with the output. To show this, we might want to draw grid lines that color
     our pixels black whenever the imaginary or real components of the output function
     are integer values.
+  id: totrans-28
   prefs: []
   type: TYPE_NORMAL
+  zh: 到目前为止，改变饱和度会显示复数幅度的变化，改变色调会显示复数相位的变化。不幸的是，幅度和相位都不能直接显示输出在实数或虚数空间中的情况。为了显示这一点，我们可能想要绘制网格线，当输出函数的虚部或实部为整数值时，将这些像素着色为黑色。
 - en: For example, let's go back to a simpler function . If we draw lines on this
     plot, corresponding to integer values in the output, we get a simple grid
+  id: totrans-29
   prefs: []
   type: TYPE_NORMAL
+  zh: 例如，让我们回到一个更简单的函数 。如果我们在这个图上绘制对应于输出中整数值的线，我们得到一个简单的网格
 - en: '![](../Images/7f324d28b344a4374ef6d34efdd32646.png)'
+  id: totrans-30
   prefs: []
   type: TYPE_IMG
+  zh: '![图片](../Images/7f324d28b344a4374ef6d34efdd32646.png)'
 - en: Like before, the choice of which function to use in order to create the grid
     lines is somewhat arbitrary. It is important to choose a function that sharply
     drops to 0 or peaks at 1 for all integer values, and then we simply plug values
     of  into this function. For the purposes of this chapter, we chose the following
     function
+  id: totrans-31
   prefs: []
   type: TYPE_NORMAL
+  zh: 如前所述，选择用于创建网格线的函数是相当任意的。选择一个对于所有整数值急剧下降到 0 或在 1 处达到峰值的功能很重要，然后我们只需将  的值代入此函数。为了本章的目的，我们选择了以下函数
 - en: 'where  is some threshold value, and was set to be 0.1 in our plot. A plot of  for  where  is
     shown below:'
+  id: totrans-32
   prefs: []
   type: TYPE_NORMAL
+  zh: 其中  是某个阈值值，在我们的图中  被设置为 0.1。以下是在  为  时的  的图像：
 - en: '![](../Images/66eaa42b616e35f69e007bfb1f3c0e34.png)'
+  id: totrans-33
   prefs: []
   type: TYPE_IMG
+  zh: '![图片](../Images/66eaa42b616e35f69e007bfb1f3c0e34.png)'
 - en: So, putting it all together and returning to the function of , we find the following
     image.
+  id: totrans-34
   prefs: []
   type: TYPE_NORMAL
+  zh: 因此，将所有这些放在一起并回到函数  的作用上，我们发现以下图像。
 - en: '![](../Images/af9fbe00ad37c3b209a06518534105f5.png)'
+  id: totrans-35
   prefs: []
   type: TYPE_IMG
+  zh: '![图片](../Images/af9fbe00ad37c3b209a06518534105f5.png)'
 - en: Here, the diagonal lines through the center represent integer values along the
     imaginary axis for  and the vertical and horizontal lines represent integer values
     of the real axis for . An easy way to determine which lines correspond to which
     integer values is by plugging in certain values for  into . For example, there
     is a black line at  where , this means that all values along that contour correspond
     to values that are constrained to having an imaginary component of precisely 2.
+  id: totrans-36
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这里，穿过中心的斜线代表复数轴上  的整数值，而垂直和水平线代表实数轴上  的整数值。确定哪些线对应哪些整数值的一个简单方法是将某些值代入  中。例如，在  处有一条黑色线，其中
+    ，这意味着该轮廓线上的所有值都受到一个精确为 2 的虚部值的约束。
 - en: Overall, there are plenty of interesting ways to plot complex functions and
     make really compelling and beautiful images! We will be using domain coloring
     in other contexts throughout this text when describing methods that heavily use
     complex space.
+  id: totrans-37
   prefs: []
   type: TYPE_NORMAL
+  zh: 总体来说，有大量的有趣方式来绘制复数函数并制作出非常吸引人和美丽的图像！在本文的其余部分，当描述大量使用复数空间的方法时，我们将使用域着色。
 - en: Video Explanation
+  id: totrans-38
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 视频解释
 - en: 'Here is a video describing domain coloring:'
+  id: totrans-39
   prefs: []
   type: TYPE_NORMAL
+  zh: 这里是一个描述域着色的视频：
 - en: '[https://www.youtube-nocookie.com/embed/EbanExb75mc](https://www.youtube-nocookie.com/embed/EbanExb75mc)'
+  id: totrans-40
   prefs: []
   type: TYPE_NORMAL
+  zh: '[视频链接](https://www.youtube-nocookie.com/embed/EbanExb75mc)'
 - en: Example Code
+  id: totrans-41
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 示例代码
 - en: Here is the full script to generate a domain colored output of .
+  id: totrans-42
   prefs: []
   type: TYPE_NORMAL
+  zh: 这里是生成  的域着色输出的完整脚本。
 - en: '[PRE0]'
+  id: totrans-43
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE0]'
 - en: '[PRE1]'
+  id: totrans-44
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE1]'
 - en: Bibliography
+  id: totrans-45
   prefs:
   - PREF_H3
   type: TYPE_NORMAL
+  zh: 参考文献列表
 - en: '1.[Wikipedia: HSL and HSV](https://en.wikipedia.org/wiki/HSL_and_HSV), 2020.2.Schloss,
     James, Massively parallel split-step Fourier techniques for simulating quantum
     systems on graphics processing units, 2019.3.Pethick, Christopher J and Smith,
@@ -229,106 +325,164 @@
     *Springer Science \& Business Media*, 2012.5.Poelke, Konstantin and Polthier,
     Konrad, Domain Coloring of Complex Functions.6.Lundmark, Hans, Visualizing complex
     analytic functions using domain coloring, 2004.'
+  id: totrans-46
   prefs: []
   type: TYPE_NORMAL
+  zh: 1.[维基百科：HSL和HSV](https://en.wikipedia.org/wiki/HSL_and_HSV)，2020。2.Schloss,
+    James，在图形处理单元上模拟量子系统的并行分裂傅里叶技术，2019。3.Pethick, Christopher J 和 Smith, Henrik，稀薄气体的玻色-爱因斯坦凝聚，*剑桥大学出版社*，2008。4.Wegert,
+    Elias，视觉复变函数：使用相空间图引入，*斯普林格科学和商业媒体*，2012。5.Poelke, Konstantin 和 Polthier, Konrad，复变函数的域着色。6.Lundmark,
+    Hans，使用域着色可视化复变解析函数，2004。
 - en: License
+  id: totrans-47
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 许可证
 - en: Code Examples
+  id: totrans-48
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 代码示例
 - en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-49
   prefs: []
   type: TYPE_NORMAL
+  zh: 代码示例授权于MIT许可协议（可在[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)中找到）。
 - en: Text
+  id: totrans-50
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 文本
 - en: The text of this chapter was written by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-51
   prefs: []
   type: TYPE_NORMAL
+  zh: 本章的文本由[James Schloss](https://github.com/leios)编写，并授权于[Creative Commons Attribution-ShareAlike
+    4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-52
   prefs: []
   type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-53
   prefs: []
   type: TYPE_NORMAL
+  zh: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: Images/Graphics
+  id: totrans-54
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 图片/图形
 - en: The image "[z2](res/z2.png)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-55
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[z2](res/z2.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[absz](res/absz.png)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-56
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[absz](res/absz.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[rgb1](res/rgb1.png)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-57
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[rgb1](res/rgb1.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[rgb2](res/rgb2.png)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-58
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[rgb2](res/rgb2.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[hsv1](res/hsv.png)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-59
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[hsv1](res/hsv.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[hsv2](res/hsv2.png)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-60
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[hsv2](res/hsv2.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[hsv3](res/hsv3.png)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-61
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[hsv3](res/hsv3.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[hsv4](res/hsv4.png)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-62
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片 "[hsv4](res/hsv4.png)" 由 [James Schloss](https://github.com/leios) 创建，并授权于
+    [Creative Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[shade](res/shade.png)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-63
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片 "[shade](res/shade.png)" 由 [James Schloss](https://github.com/leios) 创建，并授权于
+    [Creative Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[hsv5](res/hsv5.png)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-64
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片 "[hsv5](res/hsv5.png)" 由 [James Schloss](https://github.com/leios) 创建，并授权于
+    [Creative Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: Pull Requests
+  id: totrans-65
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 提交请求
 - en: 'The following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-66
   prefs: []
   type: TYPE_NORMAL
+  zh: 以下提交请求已修改了本章的文本或图形：
 - en: none
+  id: totrans-67
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 无

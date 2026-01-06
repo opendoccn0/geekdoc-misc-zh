@@ -1,37 +1,53 @@
 - en: The Barnsley Fern
+  id: totrans-0
   prefs:
   - PREF_H1
   type: TYPE_NORMAL
+  zh: Barnsley蕨类植物
 - en: 原文：[https://www.algorithm-archive.org/contents/barnsley/barnsley.html](https://www.algorithm-archive.org/contents/barnsley/barnsley.html)
+  id: totrans-1
   prefs:
   - PREF_BQ
   type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/barnsley/barnsley.html](https://www.algorithm-archive.org/contents/barnsley/barnsley.html)
 - en: 'At the end of the chapter on [Iterated Function Systems](../IFS/IFS.html),
     we introduced two separate attractors: the Sierpinski triangle, and a uniform
     two-dimensional square, shown below with their corresponding Hutchinson operator.'
+  id: totrans-2
   prefs: []
   type: TYPE_NORMAL
+  zh: 在[迭代函数系统](../IFS/IFS.html)章节的结尾，我们介绍了两个不同的吸引子：Sierpinski三角形，以及一个均匀的二维正方形，下面展示了它们对应的Hutchinson算子。
 - en: '| Hutchinson Operator | Attractor |'
+  id: totrans-3
   prefs: []
   type: TYPE_TB
+  zh: '| Hutchinson算子 | 吸引子 |'
 - en: '| --- | --- |'
+  id: totrans-4
   prefs: []
   type: TYPE_TB
+  zh: '| --- | --- |'
 - en: '|  | ![Sierpinsky Triangle Chaos Game](../Images/2213f2091a7ca32cfbf5affaa0b4eea9.png)
     |'
+  id: totrans-5
   prefs: []
   type: TYPE_TB
+  zh: '|  | ![Sierpinski三角形混沌游戏](../Images/2213f2091a7ca32cfbf5affaa0b4eea9.png) |'
 - en: '|  | ![Square Chaos Game](../Images/6388e9ae1ac2c81fcffef436bbccb490.png) |'
+  id: totrans-6
   prefs: []
   type: TYPE_TB
+  zh: '|  | ![正方形混沌游戏](../Images/6388e9ae1ac2c81fcffef436bbccb490.png) |'
 - en: As a reminder, the Hutchinson operator is a set of functions that act on a point
     in space, , and return another another point at a new location. These functions
     are meant to be used over and over again in some fashion, and as you continually
     iterate through them, some shape will eventually be drawn. This shape is known
     as an attractor, and the entire system is called an *iterated function system*
     due to the iterative nature of drawing the attractor.
+  id: totrans-7
   prefs: []
   type: TYPE_NORMAL
+  zh: 作为提醒，Hutchinson算子是一组作用于空间中的点，，并返回另一个新位置的点的函数。这些函数旨在以某种方式反复使用，随着你不断地遍历它们，最终会绘制出某种形状。这个形状被称为吸引子，整个系统由于绘制吸引子的迭代性质而被称为*迭代函数系统*。
 - en: 'In these cases, each function will move the point to be halfway between its
     original position and the position of , , , and  for , , , and , respectively.
     Even though , , and  are the same for both attractors, the addition of  drastically
@@ -39,228 +55,351 @@
     functions can look so different in the end, and this leads us to a somewhat challenging
     question: given a set of functions, is there any way to predict what the attractor
     will be without iterating through the functions?'
+  id: totrans-8
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这些情况下，每个函数将点移动到其原始位置和位置之间的一半，对于，，和，分别对应于，，和。尽管，和对于两个吸引子都是相同的，但的添加极大地改变了最终结果！令人惊讶的是，两组看似相同的函数最终可以看起来如此不同，这让我们面临一个有些挑战性的问题：给定一组函数，是否有任何方法在不遍历函数的情况下预测吸引子？
 - en: In general, the answer is no. You *must* sample the function set in some fashion
     to get find the resulting attractor.
+  id: totrans-9
   prefs: []
   type: TYPE_NORMAL
+  zh: 通常情况下，答案是肯定的。你*必须*以某种方式采样函数集以找到结果吸引子。
 - en: 'This feels somewhat unsettling to me. After all, each individual function is
     simple, so why is the result so difficult to predict? In this chapter, I hope
     to provide a slightly more satisfying answer by introducing another iterated function
     system with beautiful attractor, known as the Barnsley fern [[1]](#cite-1):'
+  id: totrans-10
   prefs: []
   type: TYPE_NORMAL
+  zh: 这让我感到有些不安。毕竟，每个单独的函数都很简单，那么为什么结果如此难以预测呢？在本章中，我希望通过介绍另一个具有美丽吸引子的迭代函数系统，即Barnsley蕨类植物[1](#cite-1)，来提供稍微令人满意的答案：
 - en: '| Hutchinson Operator | Attractor |'
+  id: totrans-11
   prefs: []
   type: TYPE_TB
+  zh: '| Hutchinson算子 | 吸引子 |'
 - en: '| --- | --- |'
+  id: totrans-12
   prefs: []
   type: TYPE_TB
+  zh: '| --- | --- |'
 - en: '|  | ![Barnsley Chaos Game](../Images/513438273ee8c21549528cbba3b7af8e.png)
     |'
+  id: totrans-13
   prefs: []
   type: TYPE_TB
+  zh: '|  | ![Barnsley混沌游戏](../Images/513438273ee8c21549528cbba3b7af8e.png) |'
 - en: At first glance, this set of functions looks like an incomprehensible mess of
     magic numbers to create a specific result, and in a sense, that is precisely correct.
     That said, we will go through each function and explain how it works, while also
     providing a simple chaos game implementation in code. By the end of this chapter,
     we do not hope to provide a general strategy for understanding all iterated function
     systems, but we hope to at least make this one set of functions a bit more understandable.
+  id: totrans-14
   prefs: []
   type: TYPE_NORMAL
+  zh: 初看，这组函数看起来像是一团难以理解的魔法数字的混乱，用以产生特定的结果，从某种意义上说，这正是正确的。话虽如此，我们将逐一解释每个函数的工作原理，同时提供简单的混沌游戏代码实现。到本章结束时，我们并不希望提供理解所有迭代函数系统的一般策略，但我们希望至少使这一组函数更加易于理解。
 - en: Individual affine transforms
+  id: totrans-15
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 单个仿射变换
 - en: 'The first thing to note about the Barnsley set of functions is that each one
     is an [affine transformation](../affine_transformations/affine_transformations.html).
     Though it is not a hard rule, most iterated function systems use affine transforms,
     so this notation is common. In fact, the Sierpinski operators can also be written
     in an affine form:'
+  id: totrans-16
   prefs: []
   type: TYPE_NORMAL
+  zh: 关于Barnsley函数集的第一件事要注意的是，每个函数都是一个[仿射变换](../affine_transformations/affine_transformations.html)。虽然这不是一条硬性规则，但大多数迭代函数系统都使用仿射变换，因此这种表示法很常见。实际上，Sierpinski算子也可以写成仿射形式：
 - en: '| Non-affine | Affine |'
+  id: totrans-17
   prefs: []
   type: TYPE_TB
+  zh: '| 非仿射 | 仿射 |'
 - en: '| --- | --- |'
+  id: totrans-18
   prefs: []
   type: TYPE_TB
+  zh: '| --- | --- |'
 - en: '|  |  |'
+  id: totrans-19
   prefs: []
   type: TYPE_TB
+  zh: '|  |  |'
 - en: The affine variant performs the same operation by scaling the  and  component
     of  by  and then adding half of either , , or  for , , or , respectively. Each
     of these transforms involves some linear component (scaling or shearing) with
     an additional translation.
+  id: totrans-20
   prefs: []
   type: TYPE_NORMAL
+  zh: 仿射变体通过缩放 \(x\) 和 \(y\) 分量乘以 \(\alpha\)，然后分别对 \(x\)、\(y\) 或 \(z\) 添加 \(\frac{1}{2}\)
+    的 \(a\)、\(b\) 或 \(c\) 来执行相同的操作。每个这些变换都涉及一些线性成分（缩放或剪切）以及额外的平移。
 - en: 'As an important side-note: in both the Barnsley and Sierpinski function systems,
     the coefficients of the transformation matrix are all less than 1. This property
     is known as *contractivity*, and an iterated function system can only have an
     attractor if the system is contractive. Upon reflection, this makes sense. If
     the matrix elements were greater than 1, the point could tend towards infinity
     after successive iterations of the function.'
+  id: totrans-21
   prefs: []
   type: TYPE_NORMAL
+  zh: 作为一个重要的补充说明：在Barnsley和Sierpinski函数系统中，变换矩阵的系数都小于1。这个属性被称为*收缩性*，迭代函数系统只有当系统是收缩的时才能有吸引子。反思一下，这很有道理。如果矩阵元素大于1，点在函数的连续迭代后可能会趋向于无穷大。
 - en: 'Now let''s hop into disecting the Barnsley fern by seeing how each transform
     affects a random distribution of points:'
+  id: totrans-22
   prefs: []
   type: TYPE_NORMAL
+  zh: 现在，让我们通过查看每个变换如何影响随机点分布来剖析Barnsley蕨类植物：
 - en: '| Function | Operation |'
+  id: totrans-23
   prefs: []
   type: TYPE_TB
+  zh: '| 函数 | 操作 |'
 - en: '| --- | --- |'
+  id: totrans-24
   prefs: []
   type: TYPE_TB
+  zh: '| --- | --- |'
 - en: '| This operation moves every point to a single line. |  <res/affine_rnd_0.mp4>'
+  id: totrans-25
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 此操作将每个点移动到一条直线上。 |  <res/affine_rnd_0.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-26
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。  |
 - en: '| This operation moves every point up and to the right. |  <res/affine_rnd_1.mp4>'
+  id: totrans-27
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 此操作将每个点向上和向右移动。 |  <res/affine_rnd_1.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-28
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。  |
 - en: '| This operation rotates every point to the left. |  <res/affine_rnd_2.mp4>'
+  id: totrans-29
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 此操作将每个点旋转到左侧。 |  <res/affine_rnd_2.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-30
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。  |
 - en: '| This operation flips every point and rotates to the right. |  <res/affine_rnd_3.mp4>'
+  id: totrans-31
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 此操作将每个点翻转并旋转到右侧。 |  <res/affine_rnd_3.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-32
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。  |
 - en: 'At this stage, it *might* be clear what is going on, but it''s not exactly
     obvious. Essentially, each operation corresponds to another part of the fern:'
+  id: totrans-33
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这个阶段，*可能*可以清楚地了解正在发生的事情，但并不完全明显。本质上，每个操作对应于蕨类植物的另一部分：
 - en: creates the stem.
+  id: totrans-34
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 创建茎。
 - en: creates successively smaller ferns moving up and to the right.
+  id: totrans-35
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 依次创建越来越小的蕨类植物，向右上方移动。
 - en: creates the leaves on the right.
+  id: totrans-36
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 创建右侧的叶子。
 - en: creates the leaves on the left.
+  id: totrans-37
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 创建左侧的叶子。
 - en: The easiest way to make sense of this is to show the operations on the Barnsley
     fern, itself, instead of a random distribution of points.
+  id: totrans-38
   prefs: []
   type: TYPE_NORMAL
+  zh: 要理解这一点，最简单的方法是展示在Barnsley蕨类植物本身上进行的操作，而不是点的随机分布。
 - en: '| Function | Operation |'
+  id: totrans-39
   prefs: []
   type: TYPE_TB
+  zh: '| 函数 | 操作 |'
 - en: '| --- | --- |'
+  id: totrans-40
   prefs: []
   type: TYPE_TB
+  zh: '| --- | --- |'
 - en: '|  |  <res/affine_fern_0.mp4>'
+  id: totrans-41
   prefs: []
   type: TYPE_NORMAL
+  zh: '|  |  <res/affine_fern_0.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-42
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。  |
 - en: '|  |  <res/affine_fern_1.mp4>'
+  id: totrans-43
   prefs: []
   type: TYPE_NORMAL
+  zh: '|  |  <res/affine_fern_1.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-44
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。  |
 - en: '|  |  <res/affine_fern_2.mp4>'
+  id: totrans-45
   prefs: []
   type: TYPE_NORMAL
+  zh: '|  |  <res/affine_fern_2.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-46
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。  |
 - en: '|  |  <res/affine_fern_3.mp4>'
+  id: totrans-47
   prefs: []
   type: TYPE_NORMAL
+  zh: '|  |  <res/affine_fern_3.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-48
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。  |
 - en: Here, the self-similar nature of the fern becomes apparent. Each operation is
     effectively moving a point on one part of the fern to a point on another part
     of the fern.
+  id: totrans-49
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这里，蕨类植物的相似性变得明显。每个操作实际上是将蕨类植物的一部分上的一个点移动到蕨类植物另一部分上的一个点。
 - en: 'In the final construction, it is clear that fewer points are necessary on some
     parts than others. The stem, for example, does not need many points at all. Meanwhile,
     the bulk of the fern seems to be generated by , so we probably want the majority
     of the points to choose that function when iterating through he set. To account
     for this, each function is also given a probability of being chosen:'
+  id: totrans-50
   prefs: []
   type: TYPE_NORMAL
+  zh: 在最终构建中，很明显，在某些部分上所需点数比其他部分少。例如，茎几乎不需要很多点。同时，蕨的大部分似乎是由生成的，因此我们可能希望在迭代集合时选择大多数点使用该函数。为了解决这个问题，每个函数也被赋予了一个被选中的概率：
 - en: '| Function | Probability |'
+  id: totrans-51
   prefs: []
   type: TYPE_TB
+  zh: '| 函数 | 概率 |'
 - en: '| --- | --- |'
+  id: totrans-52
   prefs: []
   type: TYPE_TB
+  zh: '| --- | --- |'
 - en: '|  | 0.01 |'
+  id: totrans-53
   prefs: []
   type: TYPE_TB
+  zh: '|  | 0.01 |'
 - en: '|  | 0.85 |'
+  id: totrans-54
   prefs: []
   type: TYPE_TB
+  zh: '|  | 0.85 |'
 - en: '|  | 0.07 |'
+  id: totrans-55
   prefs: []
   type: TYPE_TB
+  zh: '|  | 0.07 |'
 - en: '|  | 0.07 |'
+  id: totrans-56
   prefs: []
   type: TYPE_TB
+  zh: '|  | 0.07 |'
 - en: Playing around a bit...
+  id: totrans-57
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 玩耍一会儿...
 - en: 'One big advantage of using affine transformations to construct an attractor
     is that mathematicians and programmers can leverage their knowledge of how these
     transformations work to also modify the resulting image. Here are a few examples
     of ferns that can be generated by modifying constituent functions:'
+  id: totrans-58
   prefs: []
   type: TYPE_NORMAL
+  zh: 使用仿射变换构建吸引子的一个重大优势是，数学家和程序员可以利用他们对这些变换如何工作的了解来修改最终图像。以下是一些可以通过修改组成函数生成的蕨类示例：
 - en: '| Function | Operation |'
+  id: totrans-59
   prefs: []
   type: TYPE_TB
+  zh: '| 函数 | 操作 |'
 - en: '| --- | --- |'
+  id: totrans-60
   prefs: []
   type: TYPE_TB
+  zh: '| --- | --- |'
 - en: '| where Turning stems to leaves |  <res/fern_twiddle_0.mp4>'
+  id: totrans-61
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 将扭转变为叶子 |  <res/fern_twiddle_0.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-62
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。  |
 - en: '| where Changing fern tilt |  <res/fern_twiddle_1.mp4>'
+  id: totrans-63
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 将蕨倾斜改变 |  <res/fern_twiddle_1.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-64
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。  |
 - en: '| where Plucking left leaves |  <res/fern_twiddle_2.mp4>'
+  id: totrans-65
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 将扭转变为叶子 |  <res/fern_twiddle_2.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-66
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。  |
 - en: '| where Plucking right leaves |  <res/fern_twiddle_3.mp4>'
+  id: totrans-67
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 将扭转变为叶子 |  <res/fern_twiddle_3.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-68
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。  |
 - en: 'As an important note: the idea of modifying a resulting image by twiddling
     the knobs of an affine transform is the heart of many interesting methods, including
     fractal image compression where a low resolution version of an image is stored
@@ -268,22 +407,33 @@
     [[2]](#cite-2)[[3]](#cite-3). If this seems mystifying, don''t worry! We''ll definitely
     come back to this soon, I just wanted to briefly mention it now so it''s on everyone''s
     mind as we move forward.'
+  id: totrans-69
   prefs: []
   type: TYPE_NORMAL
+  zh: 作为一条重要提示：通过旋转仿射变换的旋钮来修改最终图像的想法是许多有趣方法的核心，包括分形图像压缩，其中存储了图像的低分辨率版本以及一个重建函数集，用于实时生成高质量图像
+    [[2]](#cite-2)[[3]](#cite-3)。如果这看起来很神秘，别担心！我们肯定会很快回到这个话题，我只是想现在简要提一下，这样在我们继续前进时，每个人都会记住这一点。
 - en: Video Explanation
+  id: totrans-70
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 视频解释
 - en: 'Here is a video describing the Barnsley fern:'
+  id: totrans-71
   prefs: []
   type: TYPE_NORMAL
+  zh: 这里有一个描述巴恩斯利蕨的视频：
 - en: '[https://www.youtube-nocookie.com/embed/xoXe0AljUMA](https://www.youtube-nocookie.com/embed/xoXe0AljUMA)'
+  id: totrans-72
   prefs: []
   type: TYPE_NORMAL
+  zh: '[https://www.youtube-nocookie.com/embed/xoXe0AljUMA](https://www.youtube-nocookie.com/embed/xoXe0AljUMA)'
 - en: Example Code
+  id: totrans-73
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 示例代码
 - en: Similar to the chapter on [iterated function systems](../IFS/IFS.html), the
     example code here will show a chaos game for the construction of an attractor;
     however, in this case the attractor will be the Barnsley fern instead of the Sierpinski
@@ -291,156 +441,240 @@
     the Barnsley implementation must take into account the varying probabilities for
     choosing each function path and that we will be choosing an initial point that
     is *on* the attractor this time (namely ).
+  id: totrans-74
   prefs: []
   type: TYPE_NORMAL
+  zh: '与关于迭代函数系统（IFS）的章节类似，这里的示例代码将展示一个混沌游戏，用于构建一个吸引子；然而，在这种情况下，吸引子将是巴恩斯利蕨而不是谢尔宾斯基三角形。这两种代码实现之间最大的区别是，巴恩斯利实现必须考虑选择每个函数路径时的不同概率，而且这次我们将选择一个位于吸引子上的初始点（即）。 '
 - en: '[PRE0]'
+  id: totrans-75
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE0]'
 - en: '[PRE1]'
+  id: totrans-76
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE1]'
 - en: '[PRE2]'
+  id: totrans-77
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE2]'
 - en: '[PRE3]'
+  id: totrans-78
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE3]'
 - en: '[PRE4]'
+  id: totrans-79
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE4]'
 - en: '[PRE5]'
+  id: totrans-80
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE5]'
 - en: '[PRE6]'
+  id: totrans-81
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE6]'
 - en: Bibliography
+  id: totrans-82
   prefs:
   - PREF_H3
   type: TYPE_NORMAL
+  zh: 参考文献
 - en: '1.Barnsley, Michael F, Fractals everywhere, *Academic press*, 2014.2.[Wikipedia:
     Fractal Compression](https://en.wikipedia.org/wiki/Fractal_compression), 2019.3.Saupe,
     Dietmar and Hamzaoui, Raouf, A review of the fractal image compression literature,
     *ACM*, 1994.'
+  id: totrans-83
   prefs: []
   type: TYPE_NORMAL
+  zh: 1.Barnsley, Michael F, Fractals everywhere, *Academic press*, 2014.2.[维基百科：分形压缩](https://en.wikipedia.org/wiki/Fractal_compression),
+    2019.3.Saupe, Dietmar and Hamzaoui, Raouf, A review of the fractal image compression
+    literature, *ACM*, 1994.
 - en: License
+  id: totrans-84
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 许可证
 - en: Code Examples
+  id: totrans-85
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 代码示例
 - en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-86
   prefs: []
   type: TYPE_NORMAL
+  zh: 代码示例受MIT许可协议（在[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)中找到）许可。
 - en: Text
+  id: totrans-87
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 文本
 - en: The text of this chapter was written by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-88
   prefs: []
   type: TYPE_NORMAL
+  zh: 本章的文本由[James Schloss](https://github.com/leios)编写，并授权于[Creative Commons Attribution-ShareAlike
+    4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-89
   prefs: []
   type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-90
   prefs: []
   type: TYPE_NORMAL
+  zh: '![图片](../Images/c7782818305d7cc32e33f74558a972b7.png)(https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: Images/Graphics
+  id: totrans-91
   prefs:
   - PREF_H4
   type: TYPE_NORMAL
+  zh: 图片/图形
 - en: The image "[IFS triangle 1](../IFS/res/IFS_triangle_1.png)" was created by [James
     Schloss](https://github.com/leios) and is licensed under the [Creative Commons
     Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-92
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[IFS 三角形 1](../IFS/res/IFS_triangle_1.png)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[IFS square 3](../IFS/res/IFS_square_3.png)" was created by [James
     Schloss](https://github.com/leios) and is licensed under the [Creative Commons
     Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-93
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[IFS 正方形 3](../IFS/res/IFS_square_3.png)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[Simple Barnsley fern](res/full_fern.png)" was created by [James
     Schloss](https://github.com/leios) and is licensed under the [Creative Commons
     Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-94
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[简单的巴恩斯利蕨](res/full_fern.png)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[Affine random transform 0](res/affine_rnd_0.mp4)" was created by
     [James Schloss](https://github.com/leios) and is licensed under the [Creative
     Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-95
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[仿射随机变换 0](res/affine_rnd_0.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[Affine random transform 1](res/affine_rnd_1.mp4)" was created by
     [James Schloss](https://github.com/leios) and is licensed under the [Creative
     Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-96
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[仿射随机变换 1](res/affine_rnd_1.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[Affine random transform 2](res/affine_rnd_2.mp4)" was created by
     [James Schloss](https://github.com/leios) and is licensed under the [Creative
     Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-97
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[仿射随机变换 2](res/affine_rnd_2.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[Affine random transform 3](res/affine_rnd_3.mp4)" was created by
     [James Schloss](https://github.com/leios) and is licensed under the [Creative
     Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-98
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[仿射随机变换 3](res/affine_rnd_3.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[Affine fern transform 0](res/affine_fern_0.mp4)" was created by
     [James Schloss](https://github.com/leios) and is licensed under the [Creative
     Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-99
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[仿射蕨变换 0](res/affine_fern_0.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[Affine fern transform 1](res/affine_fern_1.mp4)" was created by
     [James Schloss](https://github.com/leios) and is licensed under the [Creative
     Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-100
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[仿射蕨变换 1](res/affine_fern_1.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[Affine fern transform 2](res/affine_fern_2.mp4)" was created by
     [James Schloss](https://github.com/leios) and is licensed under the [Creative
     Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-101
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[仿射蕨变换 2](res/affine_fern_2.mp4)"由[詹姆斯·施洛斯](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[Affine fern transform 3](res/affine_fern_3.mp4)" was created by
     [James Schloss](https://github.com/leios) and is licensed under the [Creative
     Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-102
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[仿射蕨变换 3](res/affine_fern_3.mp4)"由[詹姆斯·施洛斯](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[Fern twiddle 0](res/fern_twiddle_0.mp4)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-103
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[蕨摆动 0](res/fern_twiddle_0.mp4)"由[詹姆斯·施洛斯](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[Fern twiddle 1](res/fern_twiddle_1.mp4)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-104
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[蕨摆动 1](res/fern_twiddle_1.mp4)"由[詹姆斯·施洛斯](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[Fern twiddle 2](res/fern_twiddle_2.mp4)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-105
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[蕨摆动 2](res/fern_twiddle_2.mp4)"由[詹姆斯·施洛斯](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[Fern twiddle 3](res/fern_twiddle_3.mp4)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-106
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[蕨摆动 3](res/fern_twiddle_3.mp4)"由[詹姆斯·施洛斯](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。

@@ -1,11 +1,15 @@
 - en: Matrix Methods
+  id: totrans-0
   prefs:
   - PREF_H1
   type: TYPE_NORMAL
+  zh: 矩阵方法
 - en: 原文：[https://www.algorithm-archive.org/contents/matrix_methods/matrix_methods.html](https://www.algorithm-archive.org/contents/matrix_methods/matrix_methods.html)
+  id: totrans-1
   prefs:
   - PREF_BQ
   type: TYPE_NORMAL
+  zh: '[https://www.algorithm-archive.org/contents/matrix_methods/matrix_methods.html](https://www.algorithm-archive.org/contents/matrix_methods/matrix_methods.html)'
 - en: 'Mathematics is the foundation for many areas of science and engineering, and
     it is not uncommon for these applications to require the manipulation of large
     matrices. Though these applications are not mathematics, they use mathematics
@@ -13,60 +17,91 @@
     For this reason, I feel we should tour many methods used to manipulate matrices
     into any usable form. For the most part, we can divide the mathematical matrix
     methods into the following categories:'
+  id: totrans-2
   prefs: []
   type: TYPE_NORMAL
+  zh: 数学是许多科学和工程领域的基石，这些应用通常需要操作大型矩阵。尽管这些应用本身不是数学，但它们在所有操作中都使用数学，而操作矩阵的方法当然也是数学性的。因此，我认为我们应该探讨将矩阵转换为任何可用形式所使用的方法。大部分情况下，我们可以将数学矩阵方法分为以下几类：
 - en: Diagonalization / Finding the Eigenvalues
+  id: totrans-3
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: 对角化/求特征值
 - en: Creating upper and lower diagonal matrices
+  id: totrans-4
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: 创建上三角和下三角矩阵
 - en: Solving systems of Equations
+  id: totrans-5
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: 解方程组
 - en: There are certainly more methods out there, so don't be offended if I have failed
     to list one of your favorite types of algorithms. We'll be filling more in as
     we go along!
+  id: totrans-6
   prefs: []
   type: TYPE_NORMAL
+  zh: 当然还有更多方法，如果我没有列出您最喜欢的算法类型之一，请不要介意。随着我们的进行，我们将继续补充！
 - en: License
+  id: totrans-7
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 许可证
 - en: Code Examples
+  id: totrans-8
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 代码示例
 - en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-9
   prefs: []
   type: TYPE_NORMAL
+  zh: 代码示例受MIT许可证（位于[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)）许可。
 - en: Text
+  id: totrans-10
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 文本
 - en: The text of this chapter was written by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-11
   prefs: []
   type: TYPE_NORMAL
+  zh: 本章文本由[James Schloss](https://github.com/leios)编写，并受[Creative Commons Attribution-ShareAlike
+    4.0国际许可证](https://creativecommons.org/licenses/by-sa/4.0/legalcode)许可。
 - en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-12
   prefs: []
   type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-13
   prefs: []
   type: TYPE_NORMAL
+  zh: '![图片](../Images/c7782818305d7cc32e33f74558a972b7.png)(https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: Pull Requests
+  id: totrans-14
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 提交请求
 - en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
     the following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-15
   prefs: []
   type: TYPE_NORMAL
+  zh: 在初始许可([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560))之后，以下提交请求已修改本章的文本或图形：
 - en: none
+  id: totrans-16
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 无

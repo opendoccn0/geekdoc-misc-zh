@@ -1,64 +1,95 @@
 - en: Mathematical Background
+  id: totrans-0
   prefs:
   - PREF_H1
   type: TYPE_NORMAL
+  zh: 数学背景
 - en: 原文：[https://www.algorithm-archive.org/contents/mathematical_background/mathematical_background.html](https://www.algorithm-archive.org/contents/mathematical_background/mathematical_background.html)
+  id: totrans-1
   prefs:
   - PREF_BQ
   type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/mathematical_background/mathematical_background.html](https://www.algorithm-archive.org/contents/mathematical_background/mathematical_background.html)
 - en: No matter who you ask, programming requires at least a little math. That said,
     for most programmers, it doesn't require *too* much. For the most part, depending
     on your specialty, you will probably not see too much calculus or differential
     equations. Honestly, you could probably get away with what you learned in high
     school.
+  id: totrans-2
   prefs: []
   type: TYPE_NORMAL
+  zh: 无论你问谁，编程至少需要一点数学。话虽如此，对于大多数程序员来说，这并不需要*太多*。在很大程度上，根据你的专业，你可能不会看到太多的微积分或微分方程。说实话，你可能可以用你在高中学到的知识应付过去。
 - en: However, this is a book about algorithms, and algorithms sometimes require a
     deeper understanding of mathematics. This section attempts to provide the mathematical
     foundations that you will need to understand certain algorithms. As we add new
     algorithms and need new mathematical tools, we will add them to this section.
+  id: totrans-3
   prefs: []
   type: TYPE_NORMAL
+  zh: 然而，这是一本关于算法的书，算法有时需要更深入地理解数学。本节试图提供您理解某些算法所需的数学基础。随着我们添加新的算法并需要新的数学工具，我们将把它们添加到这一节中。
 - en: A notable exception to this rule will be in the case of classes of algorithms
     that require domain-specific knowledge, like quantum simulations or bioinformatics.
     In those cases, we will place the mathematical methods in more relevant sections.
+  id: totrans-4
   prefs: []
   type: TYPE_NORMAL
+  zh: 对于需要特定领域知识的算法类别，如量子模拟或生物信息学，这一规则将有一个显著的例外。在这些情况下，我们将把数学方法放在更相关的部分。
 - en: License
+  id: totrans-5
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 许可证
 - en: Code Examples
+  id: totrans-6
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 代码示例
 - en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-7
   prefs: []
   type: TYPE_NORMAL
+  zh: 代码示例授权于MIT许可（可在[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)中找到）。
 - en: Text
+  id: totrans-8
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 文本
 - en: The text of this chapter was written by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-9
   prefs: []
   type: TYPE_NORMAL
+  zh: 本章的文本由[James Schloss](https://github.com/leios)编写，并授权于[Creative Commons Attribution-ShareAlike
+    4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-10
   prefs: []
   type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-11
   prefs: []
   type: TYPE_NORMAL
+  zh: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: Pull Requests
+  id: totrans-12
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 拉取请求
 - en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
     the following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-13
   prefs: []
   type: TYPE_NORMAL
+  zh: 在初始授权([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560))之后，以下拉取请求已修改本章的文本或图形：
 - en: none
+  id: totrans-14
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 无

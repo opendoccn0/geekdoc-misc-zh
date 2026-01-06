@@ -1,225 +1,355 @@
 - en: Verlet Integration
+  id: totrans-0
   prefs:
   - PREF_H1
   type: TYPE_NORMAL
+  zh: Verlet积分
 - en: 原文：[https://www.algorithm-archive.org/contents/verlet_integration/verlet_integration.html](https://www.algorithm-archive.org/contents/verlet_integration/verlet_integration.html)
+  id: totrans-1
   prefs:
   - PREF_BQ
   type: TYPE_NORMAL
+  zh: '[https://www.algorithm-archive.org/contents/verlet_integration/verlet_integration.html](https://www.algorithm-archive.org/contents/verlet_integration/verlet_integration.html)'
 - en: Verlet integration is essentially a solution to the kinematic equation for the
     motion of any object,
+  id: totrans-2
   prefs: []
   type: TYPE_NORMAL
+  zh: Verlet积分实际上是解决任何物体运动运动学方程的解决方案，
 - en: where  is the position,  is the velocity,  is the acceleration,  is the often
     forgotten jerk term, and  is time. This equation is a central equation to almost
     every Newtonian physics solver and brings up a class of algorithms known as *force
     integrators*. One of the first force integrators to work with is *Verlet Integration*.
+  id: totrans-3
   prefs: []
   type: TYPE_NORMAL
+  zh: 其中是位置，是速度，是加速度，是经常被遗忘的加速度项，是时间。这个方程是几乎每个牛顿物理求解器的核心方程，并引发了一类被称为*力积分器*的算法。第一个与之合作的力积分器是*Verlet积分*。
 - en: 'So, let''s say we want to solve for the next timestep in . To a close approximation
     (actually performing a Taylor Series Expansion about ), that might look like this:'
+  id: totrans-4
   prefs: []
   type: TYPE_NORMAL
+  zh: 所以，假设我们想要求解在中的下一个时间步。为了近似（实际上是在关于进行泰勒级数展开），这可能看起来像这样：
 - en: 'This means that if we need to find the next , we need the current , , , etc.
     However, because few people calculate the jerk term, our error is typically .
     That said, we can calculate  with less knowledge and higher accuracy if we play
     a trick! Let''s say we want to calculate  of the *previous* timestep. Again, to
     a close approximation, that might look like this:'
+  id: totrans-5
   prefs: []
   type: TYPE_NORMAL
+  zh: 这意味着如果我们需要找到下一个，我们需要当前的，，等。然而，由于很少有人计算加速度项，我们的误差通常为。话虽如此，如果我们玩点小技巧，我们可以用更少的知识和更高的精度来计算！假设我们想要计算*上一个*时间步的。再次，为了近似，这可能看起来像这样：
 - en: Now, we have two equations to solve for two different timesteps in x, one of
     which we already have. If we add the two equations together and solve for , we
     find that
+  id: totrans-6
   prefs: []
   type: TYPE_NORMAL
+  zh: 现在，我们有两个方程要解，分别对应x轴上的两个不同时间步，其中一个我们已经有了。如果我们把这两个方程加起来并解出，我们发现
 - en: 'So, this means we can find our next  simply by knowing our current , the  before
     that, and the acceleration! No velocity necessary! In addition, this drops the
     error to , which is great! Here is what it looks like in code:'
+  id: totrans-7
   prefs: []
   type: TYPE_NORMAL
+  zh: 因此，这意味着我们可以通过知道当前的，之前的时间步的，以及加速度来简单地找到我们的下一个！不需要速度！此外，这还将误差降低到，这真是太好了！以下是代码中的样子：
 - en: '[PRE0]'
+  id: totrans-8
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE0]'
 - en: '[PRE1]'
+  id: totrans-9
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE1]'
 - en: '[PRE2]'
+  id: totrans-10
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE2]'
 - en: '[PRE3]'
+  id: totrans-11
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE3]'
 - en: '[PRE4]'
+  id: totrans-12
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE4]'
 - en: '[PRE5]'
+  id: totrans-13
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE5]'
 - en: '[PRE6]'
+  id: totrans-14
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE6]'
 - en: '[PRE7]'
+  id: totrans-15
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE7]'
 - en: '[PRE8]'
+  id: totrans-16
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE8]'
 - en: '[PRE9]'
+  id: totrans-17
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE9]'
 - en: '[PRE10]'
+  id: totrans-18
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE10]'
 - en: '[PRE11]'
+  id: totrans-19
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE11]'
 - en: '[PRE12]'
+  id: totrans-20
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE12]'
 - en: '[PRE13]'
+  id: totrans-21
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE13]'
 - en: '[PRE14]'
+  id: totrans-22
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE14]'
 - en: '[PRE15]'
+  id: totrans-23
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE15]'
 - en: 'Now, obviously this poses a problem; what if we want to calculate a term that
     requires velocity, like the kinetic energy, ? In this case, we certainly cannot
     get rid of the velocity! Well, we can find the velocity to  accuracy by using
     the Stormer-Verlet method. We have the equations for  and  above, so let''s start
     there. If we subtract the latter from the former, we get the following:'
+  id: totrans-24
   prefs: []
   type: TYPE_NORMAL
+  zh: 显然，这提出了一个问题；如果我们想要计算一个需要速度的项，比如动能，怎么办？在这种情况下，我们当然不能去掉速度！我们可以通过使用Stormer-Verlet方法找到速度到精度。我们上面有关于和的方程，所以让我们从这里开始。如果我们从后者减去前者，我们得到以下方程：
 - en: When we solve for , we get
+  id: totrans-25
   prefs: []
   type: TYPE_NORMAL
+  zh: 当我们求解时，我们得到
 - en: Note that the 2 in the denominator makes sense because we are going over 2 timesteps.
     It's essentially solving . In addition, we can calculate the velocity of the next
     timestep like so
+  id: totrans-26
   prefs: []
   type: TYPE_NORMAL
+  zh: 注意，分母中的2是有意义的，因为我们正在跨越两个时间步。这本质上是在解。此外，我们可以这样计算下一个时间步的速度
 - en: 'However, the error for this is , which is quite poor, but it gets the job done
     in a pinch. Here''s what it looks like in code:'
+  id: totrans-27
   prefs: []
   type: TYPE_NORMAL
+  zh: 然而，这个误差为，这相当糟糕，但在紧急情况下可以完成任务。以下是代码中的样子：
 - en: '[PRE16]'
+  id: totrans-28
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE16]'
 - en: '[PRE17]'
+  id: totrans-29
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE17]'
 - en: '[PRE18]'
+  id: totrans-30
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE18]'
 - en: '[PRE19]'
+  id: totrans-31
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE19]'
 - en: '[PRE20]'
+  id: totrans-32
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE20]'
 - en: '[PRE21]'
+  id: totrans-33
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE21]'
 - en: '[PRE22]'
+  id: totrans-34
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE22]'
 - en: '[PRE23]'
+  id: totrans-35
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE23]'
 - en: '[PRE24]'
+  id: totrans-36
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE24]'
 - en: '[PRE25]'
+  id: totrans-37
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE25]'
 - en: '[PRE26]'
+  id: totrans-38
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE26]'
 - en: '[PRE27]'
+  id: totrans-39
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE27]'
 - en: '[PRE28]'
+  id: totrans-40
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE28]'
 - en: '[PRE29]'
+  id: totrans-41
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE29]'
 - en: '[PRE30]'
+  id: totrans-42
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE30]'
 - en: '[PRE31]'
+  id: totrans-43
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE31]'
 - en: Now, let's say we actually need the velocity to calculate out next timestep.
     Well, in this case, we simply cannot use the above approximation and instead need
     to use the *Velocity Verlet* algorithm.
+  id: totrans-44
   prefs: []
   type: TYPE_NORMAL
+  zh: 现在，假设我们实际上需要速度来计算下一个时间步。在这种情况下，我们简单地不能使用上面的近似，而需要使用*速度Verlet*算法。
 - en: Velocity Verlet
+  id: totrans-45
   prefs:
   - PREF_H1
   type: TYPE_NORMAL
+  zh: 速度Verlet
 - en: In some ways, this algorithm is even simpler than above. We can calculate everything
     like
+  id: totrans-46
   prefs: []
   type: TYPE_NORMAL
+  zh: 在某些方面，这个算法甚至比上面的更简单。我们可以这样计算一切
 - en: which is literally the kinematic equation above, solving for , , and  every
     timestep. You can also split up the equations like so
+  id: totrans-47
   prefs: []
   type: TYPE_NORMAL
+  zh: 这实际上是上面的运动学方程，每个时间步都在求解，，和。你也可以这样拆分方程
 - en: 'Here is the velocity Verlet method in code:'
+  id: totrans-48
   prefs: []
   type: TYPE_NORMAL
+  zh: 这里是速度Verlet方法的代码：
 - en: '[PRE32]'
+  id: totrans-49
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE32]'
 - en: '[PRE33]'
+  id: totrans-50
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE33]'
 - en: '[PRE34]'
+  id: totrans-51
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE34]'
 - en: '[PRE35]'
+  id: totrans-52
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE35]'
 - en: '[PRE36]'
+  id: totrans-53
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE36]'
 - en: '[PRE37]'
+  id: totrans-54
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE37]'
 - en: '[PRE38]'
+  id: totrans-55
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE38]'
 - en: '[PRE39]'
+  id: totrans-56
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE39]'
 - en: '[PRE40]'
+  id: totrans-57
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE40]'
 - en: '[PRE41]'
+  id: totrans-58
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE41]'
 - en: '[PRE42]'
+  id: totrans-59
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE42]'
 - en: '[PRE43]'
+  id: totrans-60
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE43]'
 - en: '[PRE44]'
+  id: totrans-61
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE44]'
 - en: '[PRE45]'
+  id: totrans-62
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE45]'
 - en: '[PRE46]'
+  id: totrans-63
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE46]'
 - en: '[PRE47]'
+  id: totrans-64
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE47]'
 - en: Even though this method is more widely used than the simple Verlet method mentioned
     above, it unfortunately has an error term of , which is two orders of magnitude
     worse. That said, if you want to have a simulation with many objects that depend
@@ -228,111 +358,176 @@
     to scale appropriately. These types of simulations are sometimes called *n-body*
     simulations and one such trick is the Barnes-Hut algorithm, which cuts the complexity
     of n-body simulations from  to .
+  id: totrans-65
   prefs: []
   type: TYPE_NORMAL
+  zh: 尽管这种方法比上面提到的简单Verlet方法更广泛使用，但它不幸地有一个误差项，其大小是前者的两个数量级。话虽如此，如果你想要一个有许多相互依赖对象的模拟——比如重力模拟——速度Verlet算法是一个方便的选择；然而，你可能需要进一步玩弄技巧以使所有内容适当地缩放。这类模拟有时被称为*n-body*模拟，其中一种技巧是Barnes-Hut算法，它将n-body模拟的复杂度从降低到。
 - en: Video Explanation
+  id: totrans-66
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 视频解释
 - en: 'Here is a video describing Verlet integration:'
+  id: totrans-67
   prefs: []
   type: TYPE_NORMAL
+  zh: 这里有一个描述Verlet积分的视频：
 - en: '[https://www.youtube-nocookie.com/embed/g55QvpAev0I](https://www.youtube-nocookie.com/embed/g55QvpAev0I)'
+  id: totrans-68
   prefs: []
   type: TYPE_NORMAL
+  zh: '[https://www.youtube-nocookie.com/embed/g55QvpAev0I](https://www.youtube-nocookie.com/embed/g55QvpAev0I)'
 - en: Example Code
+  id: totrans-69
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 示例代码
 - en: Both of these methods work simply by iterating timestep-by-timestep and can
     be written straightforwardly in any language. For reference, here are snippets
     of code that use both the classic and velocity Verlet methods to find the time
     it takes for a ball to hit the ground after being dropped from a given height.
+  id: totrans-70
   prefs: []
   type: TYPE_NORMAL
+  zh: 这两种方法都是通过逐时间步迭代来工作的，并且可以用任何语言直接编写。为了参考，这里有一些代码片段，它们使用了经典和速度Verlet方法来找到从给定高度掉落的小球击中地面所需的时间。
 - en: '[PRE48]'
+  id: totrans-71
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE48]'
 - en: '[PRE49]'
+  id: totrans-72
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE49]'
 - en: '[PRE50]'
+  id: totrans-73
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE50]'
 - en: '[PRE51]'
+  id: totrans-74
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE51]'
 - en: '[PRE52]'
+  id: totrans-75
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE52]'
 - en: '[PRE53]'
+  id: totrans-76
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE53]'
 - en: '[PRE54]'
+  id: totrans-77
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE54]'
 - en: '[PRE55]'
+  id: totrans-78
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE55]'
 - en: '[PRE56]'
+  id: totrans-79
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE56]'
 - en: '[PRE57]'
+  id: totrans-80
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE57]'
 - en: '[PRE58]'
+  id: totrans-81
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE58]'
 - en: '[PRE59]'
+  id: totrans-82
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE59]'
 - en: '[PRE60]'
+  id: totrans-83
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE60]'
 - en: '[PRE61]'
+  id: totrans-84
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE61]'
 - en: '[PRE62]'
+  id: totrans-85
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE62]'
 - en: '[PRE63]'
+  id: totrans-86
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE63]'
 - en: License
+  id: totrans-87
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 许可证
 - en: Code Examples
+  id: totrans-88
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 代码示例
 - en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-89
   prefs: []
   type: TYPE_NORMAL
+  zh: 代码示例受MIT许可协议保护（可在[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)中找到）。
 - en: Text
+  id: totrans-90
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 文本
 - en: The text of this chapter was written by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-91
   prefs: []
   type: TYPE_NORMAL
+  zh: 本章的文本由[James Schloss](https://github.com/leios)编写，并受[Creative Commons Attribution-ShareAlike
+    4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)许可。
 - en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-92
   prefs: []
   type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-93
   prefs: []
   type: TYPE_NORMAL
+  zh: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: Pull Requests
+  id: totrans-94
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 提交请求
 - en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
     the following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-95
   prefs: []
   type: TYPE_NORMAL
+  zh: 在初始许可([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560))之后，以下提交请求已修改本章的文本或图形：
 - en: none
+  id: totrans-96
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 无

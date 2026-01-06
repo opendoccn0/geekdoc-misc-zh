@@ -1,55 +1,75 @@
 - en: The Approximate Counting Algorithm
+  id: totrans-0
   prefs:
   - PREF_H1
   type: TYPE_NORMAL
+  zh: 近似计数算法
 - en: 原文：[https://www.algorithm-archive.org/contents/approximate_counting/approximate_counting.html](https://www.algorithm-archive.org/contents/approximate_counting/approximate_counting.html)
+  id: totrans-1
   prefs:
   - PREF_BQ
   type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/approximate_counting/approximate_counting.html](https://www.algorithm-archive.org/contents/approximate_counting/approximate_counting.html)
 - en: This might seem like a straightforward question, but how high can you count
     on your fingers? This depends on how many fingers you have, but in general the
     answer has to be 10, right?
+  id: totrans-2
   prefs: []
   type: TYPE_NORMAL
+  zh: 这可能看起来是一个简单的问题，但你用手指能数多高？这取决于你有多少手指，但一般来说，答案必须是10，对吧？
 - en: Well, not exactly, it can actually go much, much higher with a few simple abstractions.
+  id: totrans-3
   prefs: []
   type: TYPE_NORMAL
+  zh: 嗯，实际上，通过一些简单的抽象，它可以数得更高，更高。
 - en: 'The first strategy is to think of your fingers as binary registers, like so
     [[1]](#cite-1):'
+  id: totrans-4
   prefs: []
   type: TYPE_NORMAL
+  zh: 第一种策略是将你的手指视为二进制寄存器，如下所示 [[1]](#cite-1)：
 - en: '![](../Images/6f7ff25b06c6b94ac053e964013cddf0.png)'
+  id: totrans-5
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/6f7ff25b06c6b94ac053e964013cddf0.png)'
 - en: 'If your fingers are out, they count as a 1 for that register. If they are not,
     they count as a 0. This means that after you have decided on the appropriate finger
     configuration, you have created a bitstring that can be read from left to right,
     where each number represents a power of 2. For this example, we would have a bitstring
     of 1110010101, which reads to 917:'
+  id: totrans-6
   prefs: []
   type: TYPE_NORMAL
+  zh: 如果你把手伸出来，它们在这个寄存器中计为1。如果没有伸出来，它们计为0。这意味着在你决定适当的指配置后，你就创建了一个可以从左到右读取的比特串，其中每个数字代表2的幂。在这个例子中，我们会有一个比特串1110010101，它读作917：
 - en: Because you have 10 fingers and each one represents a power of 2, you can count
     up to a maximum of  or 1023, which is about 100 times higher than simple finger
     counting! For those who might be wondering why you can count to  instead of  exactly,
     remember that each finger represents a power of 2. The right thumb counts as  and
     the left thumb is . With all fingers out, we have counted to .
+  id: totrans-7
   prefs: []
   type: TYPE_NORMAL
+  zh: 因为你有10个手指，每个手指代表2的幂，所以你可以数到最大值或1023，这大约是简单手指计数的100倍！对于那些可能想知道为什么你能数到而不是精确的，记住每个手指代表2的幂。右拇指计为2的3次幂，左拇指是2的2次幂。当所有手指都伸出来时，我们已经数到了2的10次幂。
 - en: 'So what if we wanted to go beyond 1023? Well, we could start counting with
     our fingers as trits where 0 is closed, 1 is half-up, and 2 is fully up. There
     are actually a huge variety of different ways we could move our hands about to
     count in odd ways, but we are interested in a more concrete problem: how high
     can we count with only 10 bits?'
+  id: totrans-8
   prefs: []
   type: TYPE_NORMAL
+  zh: 那么，如果我们想超越1023呢？嗯，我们可以从三进制（trits）开始用手指计数，其中0是闭合的，1是半立起的，2是完全立起的。实际上，我们有很多不同的方式可以移动我们的手来以奇数方式计数，但我们感兴趣的是一个更具体的问题：我们只用10个比特能数多高？
 - en: This is almost exactly the problem that Morris encountered in Bell Labs around
     1977 [[2]](#cite-2). There, he was given an 8-bit register and asked to count
     much higher than . His solution was to invent a new method known as the approximate
     counting algorithm. With this method, he could count to about  with a relatively
     low error (standard deviation, ). Using 10 registers (fingers), he could count
     to about  with similar parameters, which is undoubtedly impressive!
+  id: totrans-9
   prefs: []
   type: TYPE_NORMAL
+  zh: 这几乎正是莫里斯在1977年左右在贝尔实验室遇到的问题 [[2]](#cite-2)。在那里，他被给了一个8位寄存器，并要求计数远高于。他的解决方案是发明一种新的方法，称为近似计数算法。使用这种方法，他可以以相对较低的错误率（标准差）数到大约。使用10个寄存器（手指），他可以用类似的参数数到大约，这无疑是令人印象深刻的！
 - en: The approximate counting algorithm is an early predecessor to streaming algorithms
     where information must be roughly processed in real-time. As we dive into those
     methods later, this chapter will certainly be updated. For now, we will not be
@@ -57,16 +77,24 @@
     description of this method can be found in a follow-up paper by Philippe Flajolet
     [[3]](#cite-3). In addition, there are several blogs and resources online that
     cover the method to varying degrees of accessibility [[4]](#cite-4) [[5]](#cite-5).
+  id: totrans-10
   prefs: []
   type: TYPE_NORMAL
+  zh: 近似计数算法是流式算法的早期前身，在这种算法中，信息必须在大约实时处理。当我们稍后深入研究这些方法时，这一章肯定会更新。目前，我们不会展示任何证明（尽管这些证明也可能稍后出现），但这种方法的一个严格的数学描述可以在菲利普·弗洛热特（Philippe
+    Flajolet）的后续论文中找到 [[3]](#cite-3)。此外，还有几个博客和在线资源，以不同的可访问程度涵盖了这种方法 [[4]](#cite-4)
+    [[5]](#cite-5)。
 - en: Here, we hope to provide a basic understanding of the method, along with code
     implementations for anyone who might want to try something similar in the future.
+  id: totrans-11
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这里，我们希望提供一个对方法的基本理解，并为那些可能希望在将来尝试类似事情的人提供代码实现。
 - en: A Simple Example
+  id: totrans-12
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 一个简单的例子
 - en: 'If we need to count more than 255 items with 8 bits, there is one somewhat
     simple strategy: count every other item. This means that we will increment our
     counter with 2, 4, 6, 8... items, effectively doubling the number of items we
@@ -76,8 +104,10 @@
     every other item, there is no way to represent odd numbers. Similarly, if we count
     every 3rd or 4th item, we would miss out on any numbers that are not multiples
     of our increment number.'
+  id: totrans-13
   prefs: []
   type: TYPE_NORMAL
+  zh: 如果我们需要用8位计数超过255个项目，有一个相对简单的策略：每数一个项目。这意味着我们将计数器增加2、4、6、8...个项目，实际上将可计数的项目数量加倍到511！（注意：感叹号是出于兴奋，并不是阶乘。）同样，如果我们需要计数超过511，我们可以每3或4个项目增加一次计数器；然而，这种方法的一个明显缺点是，如果我们只数每个项目，就无法表示奇数。同样，如果我们每数第3或第4个项目，就会错过任何不是增量数倍数的数字。
 - en: 'The most important thing to take away from this line of reasoning is that counting
     can be done somewhat approximately by splitting the process into two distinct
     actions: incrementing the counter and storing the count, itself. For example,
@@ -86,36 +116,48 @@
     your hand. As mentioned, you could also lift a finger every time 2 or 3 sheep
     go by to count higher on your hand. In code, bits are obviously preferred to hands
     for long-term storage.'
+  id: totrans-14
   prefs: []
   type: TYPE_NORMAL
+  zh: 从这一推理过程中提炼出的最重要的东西是，计数可以通过将过程分为两个不同的动作来进行某种程度的近似：增加计数器和存储计数。例如，每次有羊经过时，你可以举起手指。在这种情况下，看到羊的动作是增加你的计数器的触发器，这个计数器存储在你的手上。正如提到的，你也可以每次有2或3只羊经过时举起手指，以在你的手上进行更高位的计数。在代码中，位显然比手更适合长期存储。
 - en: 'Taking this example a bit further, imagine counting 1,000,000 sheep. If we
     wanted to save all of them on 8 bits (maximum size of 255), we could increment
     our counter every  sheep. By counting in this way, we would first need to count
     around 4000 sheep before incrementing the main counter by 1. After all the sheep
     have gone by, we would have counted up to 250 on our counter, and also counted
     up to  on a separate counter 250 times. This has a few important consequences:'
+  id: totrans-15
   prefs: []
   type: TYPE_NORMAL
+  zh: 将这个例子进一步扩展，想象一下计数1,000,000只羊。如果我们想在8位（最大值为255）上保存所有这些羊，我们可以每只羊增加一次计数器。通过这种方式计数，我们首先需要数大约4000只羊，然后才能将主计数器增加1。当所有羊都经过后，我们的计数器会数到250，并且在一个单独的计数器上数到250次。这有几个重要的后果：
 - en: If the final number of sheep is not a multiple of 4000, then we will have an
     error associated with the total count of up to 4000 (0.4%).
+  id: totrans-16
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: 如果最终的羊数不是4000的倍数，那么我们将有一个与总计数最多4000（0.4%）相关的误差。
 - en: There is no way to determine the final number of sheep if it is not a multiple
     of 4000.
+  id: totrans-17
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: 如果羊的数量不是4000的倍数，那么就无法确定最终的羊数。
 - en: We now need some way to count up to 4000 before incrementing the main counter.
     This means we need a second counter!
+  id: totrans-18
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: 现在，我们需要一种方法在增加主计数器之前数到4000。这意味着我们需要第二个计数器！
 - en: In a sense, 4000 would be a type of "counting resolution" for our system. Overall,
     a 0.4% error is not bad, but it is possible to ensure that the approximate count
     is more accurate (but potentially less precise) by using randomness to our advantage.
+  id: totrans-19
   prefs: []
   type: TYPE_NORMAL
+  zh: 在某种意义上，4000将是我们的系统的一种“计数分辨率”。总的来说，0.4%的误差并不坏，但我们可以通过利用随机性来确保近似计数更加准确（但可能不太精确）。
 - en: That is to say, instead of incrementing out counter every 4000th sheep, we could
     instead give each item a  chance of incrementing our main counter. This averages
     out to be roughly 1 count every 4000 sheep, but the expectation value of a large
@@ -123,17 +165,23 @@
     though we need to count all the sheep multiple times to get the right expectation
     value, we no longer need to keep a separate counter for the counting resolution
     of 4000.
+  id: totrans-20
   prefs: []
   type: TYPE_NORMAL
+  zh: 也就是说，我们不是每4000只羊增加一次计数器，而是可以给每个项目一个增加主计数器的机会。这平均下来大约是每4000只羊增加一次计数，但大量计数实验的期望值应该是正确的数字。这意味着尽管我们需要多次计数羊以获得正确的期望值，但我们不再需要为4000的计数分辨率保持一个单独的计数器。
 - en: 'Because multiple counting trials are necessary to ensure the correct result,
     each counting experiment will have some associated error (sometimes much higher
     than 0.4%). To quantify this error, let''s actually perform multiple the experiment,
     as shown below:'
+  id: totrans-21
   prefs: []
   type: TYPE_NORMAL
+  zh: 由于需要多次计数试验以确保正确的结果，每次计数实验都会有一些相关的误差（有时误差可能远高于0.4%）。为了量化这个误差，让我们实际进行多次实验，如下所示：
 - en: '![](../Images/0b22ccfc1cb9d2dedeef27864324e10e.png)'
+  id: totrans-22
   prefs: []
   type: TYPE_IMG
+  zh: '![图片](../Images/0b22ccfc1cb9d2dedeef27864324e10e.png)'
 - en: In this image, we have counted 1,000,000 sheep (items) 10,000 different times.
     In each run, we have given each item a 0.025% chance to flip our primary counter
     and have given each increment in our primary counter a weight of 4000 items. We
@@ -144,8 +192,10 @@
     trials in gray, thereby highlighting the range of possible outputs. On top of
     the plot, we have shown the distribution of all 10,000 runs for the approximate
     count at 10,000, 500,000, and 1,000,000 items.
+  id: totrans-23
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这张图像中，我们计数了1,000,000只羊（项目）10,000次。在每次运行中，我们给每个项目0.025%的机会翻转我们的主要计数器，并给我们的主要计数器的每次增加分配了4000个项目的权重。我们绘制了10,000次运行中的10次（随机选择），线条的每次向上跳动代表一个项目赢得一次机会游戏，并将1添加到主要计数器中，从而将4000添加到近似计数中。我们还用灰色阴影表示了10,000次试验中每个真实计数的最大和最小近似计数，从而突出了可能的输出范围。在图表上方，我们显示了在10,000、500,000和1,000,000个项目时近似计数的分布。
 - en: There's a lot to unpack here, so let's start with the upward trending lines.
     Here, it seems like the approximate counts are roughly following the line of  (dotted
     black line), which would indicate simple counting (without any randomness or approximation).
@@ -156,14 +206,20 @@
     in steps of 4000 while the true count increments by 1 with each new item. That
     said, the *average* of all these counts together is a really good approximation
     for the true number of items.
+  id: totrans-24
   prefs: []
   type: TYPE_NORMAL
+  zh: 这里有很多东西需要解释，所以让我们从向上的趋势线开始。在这里，看起来大约的计数大致遵循（虚线黑色线），这表明简单的计数（没有任何随机性或近似）。这在理想世界中是有意义的，因为在大约的计数总是完全等于被计数的真实项目数量。不幸的是，这里显示的任何线条都没有完全遵循。事实上，由于我们总是在4000的步长中增加近似值，而真实计数随着每个新项目的增加而增加1，所以任何近似都不可能做到这一点。尽管如此，所有这些计数值的*平均*对于真实项目数量来说是一个非常好的近似。
 - en: 'This is where the 3 additional plots come in:'
+  id: totrans-25
   prefs: []
   type: TYPE_NORMAL
+  zh: 这就是3个额外图表的作用所在：
 - en: '![](../Images/16c5759009f0fdd726cb8f7f233d4af2.png)'
+  id: totrans-26
   prefs: []
   type: TYPE_IMG
+  zh: '![图片](../Images/16c5759009f0fdd726cb8f7f233d4af2.png)'
 - en: Each of these is a histogram of the approximate count for all 10,000 runs at
     10,000 (left), 500,000 (middle), and 1,000,000 (left) items. All three (especially
     the approximation for 1,000,000) look Gaussian, and the peak of the Gaussian seems
@@ -171,8 +227,10 @@
     scheme will always be correct. In practice, this means that we can approximate
     any count on a small number of bits by doing a large number of counting trials
     and averaging their results.
+  id: totrans-27
   prefs: []
   type: TYPE_NORMAL
+  zh: 这些都是10,000次运行在10,000（左）、500,000（中）和1,000,000（右）个项目时近似计数的直方图。所有三个（尤其是1,000,000的近似）看起来都是高斯分布，高斯曲线的峰值似乎就是正确的计数。事实上，我们近似计数方案的期望值总是正确的。在实践中，这意味着我们可以通过进行大量计数试验并平均其结果来近似任何小数位的计数。
 - en: 'There is still a little catch that becomes more evident as we look at the approximation
     for 10,000 items. In this case, even though the expectation value for the Gaussian
     distribution looks correct, it''s kinda hard to tell exactly because there are
@@ -180,62 +238,92 @@
     are trying to count to 10,000 in steps of 4,000. Clearly the closest we can get
     on any individual run is either 8,000 or 12,000, as these are multiples of 4,000.
     Simply put: we cannot resolve 10,000 items with this method!'
+  id: totrans-28
   prefs: []
   type: TYPE_NORMAL
+  zh: 当我们查看10,000个项目的近似值时，还有一些小问题变得更为明显。在这种情况下，尽管高斯分布的期望值看起来是正确的，但很难确切知道，因为每个单独实验只有8（或如此）个可能值。本质上，我们正在尝试以4,000的步长计数到10,000。显然，在任何单独运行中，我们最接近的值要么是8,000，要么是12,000，因为这些都是4,000的倍数。简单来说：我们无法用这种方法分辨出10,000个物品！
 - en: 'Does this mean that this counting method is less useful for a small number
     of items? In a sense, yes. Here is a table for the true count, approximate count,
     and percent error for 10,000, 500,000, and 1,000,000 for the case where we do
     10,000 counting experiments:'
+  id: totrans-29
   prefs: []
   type: TYPE_NORMAL
+  zh: 这是否意味着这种计数方法对于少量物品来说不太有用？从某种意义上说，是的。以下是10,000、500,000和1,000,000的真实计数、近似计数和百分误差的表格，其中我们进行了10,000次计数实验：
 - en: '| True Count | Approximate Count | Percent Error |'
+  id: totrans-30
   prefs: []
   type: TYPE_TB
+  zh: '| 真实计数 | 近似计数 | 百分误差 |'
 - en: '| --- | --- | --- |'
+  id: totrans-31
   prefs: []
   type: TYPE_TB
+  zh: '| --- | --- | --- |'
 - en: '| 10,000 | 9,958.0 | 0.42 |'
+  id: totrans-32
   prefs: []
   type: TYPE_TB
+  zh: '| 10,000 | 9,958.0 | 0.42 |'
 - en: '| 500,000 | 499,813.2 | 0.037 |'
+  id: totrans-33
   prefs: []
   type: TYPE_TB
+  zh: '| 500,000 | 499,813.2 | 0.037 |'
 - en: '| 1,000,000 | 999,466.0 | 0.053 |'
+  id: totrans-34
   prefs: []
   type: TYPE_TB
+  zh: '| 1,000,000 | 999,466.0 | 0.053 |'
 - en: 'Here, it seems that the percent error is 10 times higher when we count 10,000
     items; however, with these numbers, I could imagine some people reading this are
     thinking that we are splitting hairs. A 0.42% error is still really good, right?
     Right. It''s definitely not bad, but this was with 10,000 counting experiments.
     Here a new table where we only did 10:'
+  id: totrans-35
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这里，当我们计数10,000个项目时，百分比误差似乎高出了10倍；然而，有了这些数字，我想有些人读到这里可能会想，我们是不是在吹毛求疵。0.42%的误差仍然是非常好的，对吧？对。这绝对不算差，但这是在10,000次计数实验中得到的。这里有一个新的表格，我们只做了10次：
 - en: '| True Count | Approximate Count | Percent Error |'
+  id: totrans-36
   prefs: []
   type: TYPE_TB
+  zh: '| 真实计数 | 近似计数 | 百分误差 |'
 - en: '| --- | --- | --- |'
+  id: totrans-37
   prefs: []
   type: TYPE_TB
+  zh: '| --- | --- | --- |'
 - en: '| 10,000 | 8,000.0 | 20.0 |'
+  id: totrans-38
   prefs: []
   type: TYPE_TB
+  zh: '| 10,000 | 8,000.0 | 20.0 |'
 - en: '| 500,000 | 483,200.0 | 3.36 |'
+  id: totrans-39
   prefs: []
   type: TYPE_TB
+  zh: '| 500,000 | 483,200.0 | 3.36 |'
 - en: '| 1,000,000 | 961,600.0 | 3.84 |'
+  id: totrans-40
   prefs: []
   type: TYPE_TB
+  zh: '| 1,000,000 | 961,600.0 | 3.84 |'
 - en: This time, there is a 20% error when counting to 10,000. That's unacceptably
     high!
+  id: totrans-41
   prefs: []
   type: TYPE_NORMAL
+  zh: 这次，在计数到10,000时出现了20%的误差，这实在是太高了！
 - en: 'To solve this problem, we need to find some way to for the value of each increment
     on the actual counter to be more meaningful for lower counts. This is precisely
     the job for a logarithm, which is what we will be looking at in the next section.
     For now, it''s important to look at another anomaly: why are the percent errors
     for the 500,000 and 1,000,000 cases so close?'
+  id: totrans-42
   prefs: []
   type: TYPE_NORMAL
+  zh: 为了解决这个问题，我们需要找到一种方法，让实际计数器上每个增量值对于较低计数更有意义。这正是对数的工作，我们将在下一节中探讨。现在，重要的是要看看另一个异常：为什么500,000和1,000,000案例的百分比误差如此接近？
 - en: I gotta be honest, I don't know the correct answer here, but I would guess that
     it has something to do with the fact that both 500,000 and 1,000,000 are multiples
     of 4000 so our counting scheme can resolve both of them with roughly equal precision.
@@ -243,139 +331,204 @@
     resolution does not have as significant of an impact on the measured count. Simply
     put, 4000 is a big step size when counting to 10,000, but a smaller one when counting
     to 500,000 or 1,000,000.
+  id: totrans-43
   prefs: []
   type: TYPE_NORMAL
+  zh: 我必须说实话，我不知道正确的答案，但我猜测这可能与500,000和1,000,000都是4,000的倍数有关，因此我们的计数方案可以以大致相同的精度解决它们。除此之外，这两个值都显著高于4,000，因此计数分辨率对测量计数的影响并不那么显著。简单来说，4,000是计数到10,000时的一大步，但在计数到500,000或1,000,000时则小得多。
 - en: As an important note, each approximate count shown in the tables above was the
     expectation value for a Gaussian probability distribution of different counting
     experiments all providing a guess at what the count could be. Because we are no
     longer counting with integer increments but instead with probability distributions,
     we now need to quantify our error with the tools of probability, namely standard
     deviations.
+  id: totrans-44
   prefs: []
   type: TYPE_NORMAL
+  zh: 作为一个重要的注意事项，上述表格中显示的每个近似计数都是不同计数实验高斯概率分布的期望值，所有这些实验都提供了一个关于计数可能性的猜测。因为我们不再使用整数增量计数，而是使用概率分布，我们现在需要用概率的工具来量化我们的误差，即标准差。
 - en: 'In the next section, we will tackle both issues brought up here:'
+  id: totrans-45
   prefs: []
   type: TYPE_NORMAL
+  zh: 在下一节中，我们将解决这里提出的两个问题：
 - en: In order to better approximate different scales of counting, it makes sense
     to use a logarithmic scale.
+  id: totrans-46
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: 为了更好地近似不同的计数尺度，使用对数尺度是有意义的。
 - en: Because we are counting by using the expectation value of a Gaussian probability
     distribution from a set of counting experiments, it makes sense to quantify error
     with the tools we learned from probability and statistics.
+  id: totrans-47
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: 由于我们是通过对一组计数实验的高斯概率分布的期望值进行计数，因此使用概率和统计学中学习的工具来量化误差是有意义的。
 - en: So I guess we should hop to it!
+  id: totrans-48
   prefs: []
   type: TYPE_NORMAL
+  zh: 所以我想我们应该赶快行动起来！
 - en: Adding a logarithm
+  id: totrans-49
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 添加对数
 - en: 'At this stage, I feel it''s important to use terminology that more closely
     matches Morris''s original paper [[2]](#cite-2), so we will begin to talk about
     events, which are a general abstraction to the previous item / sheep analogy.
     We will also introduce three different values:'
+  id: totrans-50
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这个阶段，我认为使用与Morris原始论文 [[2]](#cite-2) 更接近的术语很重要，因此我们将开始谈论事件，这是对之前的项目/羊的类比的一般抽象。我们还将介绍三个不同的值：
 - en: ': the number of events that have occurred.'
+  id: totrans-51
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: ': 发生的事件数量。'
 - en: ': the number we have stored in our bitstring.'
+  id: totrans-52
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: ': 我们存储在位串中的数字。'
 - en: ': the approximate number of events that have occurred.'
+  id: totrans-53
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: ': 发生事件的近似数量。'
 - en: It's important to stop here and think about what's actually going on. We have
     a certain number of events () that have occurred and have stored that number on
     a binary register as . Traditionally, the number stored on the binary register
     would be exactly equal to the number of events, but because we do not have enough
     space on the register, we end up settling for an approximation of the number of
     events, . This is precisely what we did in the previous example, where  and .
+  id: totrans-54
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这里停下来思考实际发生的事情是很重要的。我们有一定数量的事件 () 已经发生，并将该数字存储在二进制寄存器上作为 。传统上，存储在二进制寄存器上的数字将正好等于事件数量，但由于寄存器空间不足，我们最终只能满足于事件数量的近似值，
+    。这正是我们在前面的例子中所做的，其中  和 。
 - en: As mentioned, using a constant scaling value (4000) for our approximate counting
     scheme means that the approximation is not ideal for a smaller number of events.
     For this reason, it might be more appropriate to create a new method of storing
     the number of events by using a logarithmic scale, such that
+  id: totrans-55
   prefs: []
   type: TYPE_NORMAL
+  zh: 如前所述，使用常数缩放值（4000）作为我们的近似计数方案意味着对于较少的事件数，这种近似并不理想。因此，可能更合适的是创建一种新的方法来存储事件数量，使用对数尺度，使得
 - en: which would mean that the approximate count would be
+  id: totrans-56
   prefs: []
   type: TYPE_NORMAL
+  zh: 这意味着近似计数将是
 - en: 'In this case, we are adding 1 to the argument of the logarithm for  because  and
     we start counting at 1; therefore, we need some way to represent the value of
     0. Also, for this we can use any base logarithm (like ), but because we are dealing
     with bits, it makes sense to use base 2. We''ll talk about different bases next.
     To be clear, here is a table of several values that could be stored in a bitstring
     along with their corresponding approximate counts:'
+  id: totrans-57
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这种情况下，我们向对数函数的参数添加1，因为  和我们是从1开始计数的；因此，我们需要某种方式来表示0的值。为此，我们可以使用任何底数的对数（如 ），但由于我们处理的是位，使用底数2是有意义的。我们将在下一节讨论不同的底数。为了清楚起见，以下是位串中可以存储的几个值及其相应的近似计数表：
 - en: '|  |  |'
+  id: totrans-58
   prefs: []
   type: TYPE_TB
+  zh: '|  |  |'
 - en: '| --- | --- |'
+  id: totrans-59
   prefs: []
   type: TYPE_TB
+  zh: '| --- | --- |'
 - en: '|  | 0 |'
+  id: totrans-60
   prefs: []
   type: TYPE_TB
+  zh: '|  | 0 |'
 - en: '|  |  |'
+  id: totrans-61
   prefs: []
   type: TYPE_TB
+  zh: '|  |  |'
 - en: '|  |  |'
+  id: totrans-62
   prefs: []
   type: TYPE_TB
+  zh: '|  |  |'
 - en: '|  |  |'
+  id: totrans-63
   prefs: []
   type: TYPE_TB
+  zh: '|  |  |'
 - en: '|  |  |'
+  id: totrans-64
   prefs: []
   type: TYPE_TB
+  zh: '|  |  |'
 - en: '|  |  |'
+  id: totrans-65
   prefs: []
   type: TYPE_TB
+  zh: '|  |  |'
 - en: '|  |  |'
+  id: totrans-66
   prefs: []
   type: TYPE_TB
+  zh: '|  |  |'
 - en: '|  |  |'
+  id: totrans-67
   prefs: []
   type: TYPE_TB
+  zh: '|  |  |'
 - en: This means that we can hold from  to  with 8 bits using this new method.
+  id: totrans-68
   prefs: []
   type: TYPE_NORMAL
+  zh: 这意味着我们可以使用这种方法用8位存储从  到  的值。
 - en: 'So let''s now think about what happens every time a new event occurs. To do
     this, Morris calculated a new value:'
+  id: totrans-69
   prefs: []
   type: TYPE_NORMAL
+  zh: 现在我们来思考每次新事件发生时会发生什么。为此，Morris计算了一个新的值：
 - en: where  is the approximate count for the next possible value  stored in the register.
     In this case,  will always be between 0 and 1, so we can consider it to be the
     probability of whether we should increment our stored count or not. For example,
     if we have a stored value of 2 (), then
+  id: totrans-70
   prefs: []
   type: TYPE_NORMAL
+  zh: 在寄存器中存储的是下一个可能值的近似计数。在这种情况下，将始终介于0和1之间，因此我们可以将其视为是否增加存储计数的概率。例如，如果我们有一个存储值为2（），那么
 - en: This indicates that there will be a 25% chance to increment  from 2 to 3. In
     practice, this means that we need to create another random variable  and set our
     counter such that
+  id: totrans-71
   prefs: []
   type: TYPE_NORMAL
+  zh: 这表明从2增加到3的概率将是25%。在实践中，这意味着我们需要创建另一个随机变量  并设置计数器，使得
 - en: Again,  is essentially the probability that we will increment our counter with
     each object, and as we count higher, the probability decreases exponentially.
+  id: totrans-72
   prefs: []
   type: TYPE_NORMAL
+  zh: 再次，  实质上是我们在每个对象上增加计数器的概率，随着计数的增加，这个概率呈指数下降。
 - en: '![](../Images/af3c0091e24c8acf25f19fc4c7dd899e.png)'
+  id: totrans-73
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/af3c0091e24c8acf25f19fc4c7dd899e.png)'
 - en: 'Note: the -axis to this figure is in logscale, which is why it looks like a
     straight line.'
+  id: totrans-74
   prefs: []
   type: TYPE_NORMAL
+  zh: 注意：此图的-y轴使用对数刻度，这就是为什么它看起来像一条直线。
 - en: Before leaving this section, it's important to note that the highest anyone
     can count with this method in base 2 using an 8-bit register is . That's great!
     Way, way better than 255, but we can still go higher with a different base of
@@ -384,46 +537,64 @@
     for lower values. In practice, we want to select a base that allows us to count
     to a value of the same order (or one order higher) than the number of events we
     are expected to have.
+  id: totrans-75
   prefs: []
   type: TYPE_NORMAL
+  zh: 在离开这一节之前，重要的是要注意，使用8位寄存器，任何人都可以使用这种方法在2的底数下计数到。这太棒了！远远超过255，但我们还可以使用不同的对数底数来提高计数。例如，如果我们使用作为我们的底数，我们可以达到。此外，通过选择较小的底数，我们还可以为较低的值找到更精确的近似计数。在实践中，我们希望选择一个底数，使我们能够计数到与预期事件数量相同（或高一个数量级）的值。
 - en: In the next section, we will consider how to generalize this logarithmic method
     to take arbitrary bases into account.
+  id: totrans-76
   prefs: []
   type: TYPE_NORMAL
+  zh: 在下一节中，我们将考虑如何将这种对数方法推广到考虑任意底数。
 - en: A slightly more general logarithm
+  id: totrans-77
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 一个稍微更一般的对数
 - en: Let's start by considering the differences between base  and base . For base
     ,
+  id: totrans-78
   prefs: []
   type: TYPE_NORMAL
+  zh: 让我们先考虑底数和底数之间的差异。对于底数，
 - en: If we were to update our count and wanted to keep the value in the counter as
     accurate as possible, then the new value in the register with every new event
     would be
+  id: totrans-79
   prefs: []
   type: TYPE_NORMAL
+  zh: 如果我们要更新我们的计数并希望尽可能保持计数器中的值准确，那么每次新事件发生时寄存器中的新值将是
 - en: This is generally not an integer value, but  *must* be an integer value (unless
     we want to try and store floating-point values (which we definitely don't have
     space for)), so what do we do in this situation?
+  id: totrans-80
   prefs: []
   type: TYPE_NORMAL
+  zh: 这通常不是一个整数，但*必须*是一个整数（除非我们想要尝试存储浮点值（我们肯定没有空间）），那么在这种情况下我们该怎么办？
 - en: Well, let's look at the very first event where we need to increment our count
     from 0 to 1. With base , there would only be a 58% chance of counting the first
     event (), and if the event is counted, the value in the register would be . Again,
     the expectation value for a bunch of trials is correct, but we did not have this
     issue with base 2, because
+  id: totrans-81
   prefs: []
   type: TYPE_NORMAL
+  zh: 好吧，让我们看看第一个事件，我们需要将计数从0增加到1。以底数为，只有58%的概率会计数第一个事件（），如果事件被计数，寄存器中的值将是。再次，大量试验的期望值是正确的，但我们没有在底数为2时遇到这个问题，因为
 - en: when . As a reminder, the above formula is a way to convert any logarithm from
     a given base (in this case ) to another base (in this case 2).
+  id: totrans-82
   prefs: []
   type: TYPE_NORMAL
+  zh: 当。作为提醒，上述公式是将任何给定底数（在这种情况下）的对数转换为另一个底数（在这种情况下为2）的方法。
 - en: 'Going one step further, we need to chose a specific base to a logarithm that
     will at least ensure that the first count is correct, and for this reason, Morris
     studied a specific solution:'
+  id: totrans-83
   prefs: []
   type: TYPE_NORMAL
+  zh: 再进一步，我们需要选择一个特定的底数，以确保对数的第一次计数是正确的，因此，Morris研究了特定的解决方案：
 - en: 'Here,  is an effective tuning parameter and sets the maximum count allowed
     by the bitstring and the expected error. The expression  acts as a base for the
     logarithm and exponents and ensures that the first count of  will also set the
@@ -432,18 +603,26 @@
     , which was the number reported in Morris''s paper. If we perform a few counting
     experiments, we find that this formula more closely tracks smaller numbers than
     before (when we were not using the logarithm):'
+  id: totrans-84
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这里，是一个有效的调整参数，它设置了由位串允许的最大计数和预期误差。表达式作为对数和指数的底数，并确保第一次计数将也将设置。例如，如果位串的最大值可以是255（对于8位），我们任意设置，那么使用这种方法可能的最大计数将是，这是Morris论文中报告的数字。如果我们进行一些计数实验，我们会发现这个公式比以前（当我们没有使用对数时）更接近较小的数字：
 - en: '![](../Images/47ed41eda3211681dd07c3a16a4ab60b.png)'
+  id: totrans-85
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/47ed41eda3211681dd07c3a16a4ab60b.png)'
 - en: 'Now, let''s pause for a second and look back at the case where our counting
     resolution was a constant 4000:'
+  id: totrans-86
   prefs: []
   type: TYPE_NORMAL
+  zh: 现在，让我们暂停一下，回顾一下我们的计数分辨率是常数4000的情况：
 - en: '![](../Images/0b22ccfc1cb9d2dedeef27864324e10e.png)'
+  id: totrans-87
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/0b22ccfc1cb9d2dedeef27864324e10e.png)'
 - en: 'It would seem that for higher counts, the previous method (with a constant
     counting resolution) is actually better! Remember that in the case of a constant
     counting resolution, the step size is really small for higher counts, so we get
@@ -452,206 +631,317 @@
     now changes with the count, itself. This is also why all three probability distributions
     for the logarithmic scaling have a similar distance between each bar. In fact,
     it is probably worthwhile to look at each case more specifically:'
+  id: totrans-88
   prefs: []
   type: TYPE_NORMAL
+  zh: 对于更高的计数，似乎之前的方法（具有恒定的计数分辨率）实际上更好！记住，在恒定计数分辨率的情况下，对于更高的计数，步长非常小，因此当我们计数500,000和1,000,000个项目时，我们得到了更高的分辨率概率分布。对于对数刻度，情况并非如此，因为计数分辨率现在随着计数本身而变化。这也是为什么对数缩放的所有三个概率分布之间每个条形之间的距离都相似。实际上，更具体地查看每个案例可能是有益的：
 - en: '| Constant Counting Resolution | Logarithmic Counting Resolution |'
+  id: totrans-89
   prefs: []
   type: TYPE_TB
+  zh: '| 恒定计数分辨率 | 对数计数分辨率 |'
 - en: '| --- | --- |'
+  id: totrans-90
   prefs: []
   type: TYPE_TB
+  zh: '| --- | --- |'
 - en: '| ![](../Images/d90f25e456d2be31f4d0c7b0a04045e0.png) | ![](../Images/ad554ce459d79e748e02f941ee3f258c.png)
     |'
+  id: totrans-91
   prefs: []
   type: TYPE_TB
+  zh: '| ![](../Images/d90f25e456d2be31f4d0c7b0a04045e0.png) | ![](../Images/ad554ce459d79e748e02f941ee3f258c.png)
+    |'
 - en: '| ![](../Images/39d55694c05bf601aff45077ed3d3360.png) | ![](../Images/d7890d67b8ca372f499868fb2035100f.png)
     |'
+  id: totrans-92
   prefs: []
   type: TYPE_TB
+  zh: '| ![](../Images/39d55694c05bf601aff45077ed3d3360.png) | ![](../Images/d7890d67b8ca372f499868fb2035100f.png)
+    |'
 - en: '| ![](../Images/643d60c82fda8f85ecdc2d1bd418b4cb.png) | ![](../Images/2a2929adc6b7b8e8f7cc385c3a49aa47.png)
     |'
+  id: totrans-93
   prefs: []
   type: TYPE_TB
+  zh: '| ![](../Images/643d60c82fda8f85ecdc2d1bd418b4cb.png) | ![](../Images/2a2929adc6b7b8e8f7cc385c3a49aa47.png)
+    |'
 - en: In the case where we count only to 10,000, we see a moderate increase in the
     resolution of the probability distribution, but in the 500,000 and 1,000,000 cases,
     we do not. It's also important to notice that the logarithmic plots are a bit
     skewed to the left and are only Gaussian on logarithmic scales along . On the
     one hand, the logarithmic plots are nice in that they have the same relative error
     for all scales, but on the other hand, the error is relatively high.
+  id: totrans-94
   prefs: []
   type: TYPE_NORMAL
+  zh: 在我们只计数到10,000的情况下，我们看到概率分布的分辨率有所增加，但在500,000和1,000,000的情况下并没有。同样重要的是要注意，对数图略微偏向左侧，并且在
+    . 上沿对数尺度上是高斯分布。一方面，对数图很好，因为它们在所有尺度上都有相同的相对误差，但另一方面，误差相对较高。
 - en: 'How do we fix this? Well, by modifying the base of the logarithm with the variable
     :'
+  id: totrans-95
   prefs: []
   type: TYPE_NORMAL
+  zh: 我们如何解决这个问题？通过修改对数底数：
 - en: '![](../Images/97e38c4d0e60fee4ae79abdf8fc0a9ad.png)'
+  id: totrans-96
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/97e38c4d0e60fee4ae79abdf8fc0a9ad.png)'
 - en: Here, we show the differences in  for  when . It is important to twiddle  based
     on what the maximum count is expected for each experiment. As an important note,
     the expected error estimate (variance) for each count will be
+  id: totrans-97
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这里，我们展示了当 . 时，对于 . 的差异。根据每个实验预期的最大计数来调整是很重要的。作为重要提示，每个计数的预期误差估计（方差）将是
 - en: Finally, before ending the paper, Morris mentioned that it is possible to pre-compute
     all values  for all  where  is the largest value possible integer with that bitstring
     (as an example, 255 for 8 bits). This was probably more useful in 1978 than it
     is now, but it's still nice to keep in mind if you find yourself working on a
     machine with compute constrictions.
+  id: totrans-98
   prefs: []
   type: TYPE_NORMAL
+  zh: 最后，在结束论文之前，Morris提到，对于所有可能的整数，即该位串可能的最大值（例如，8位为255），可以预先计算所有值。这可能比现在更有用，但如果你发现自己正在使用计算受限的机器上工作，这仍然值得记住。
 - en: Video Explanation
+  id: totrans-99
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 视频解释
 - en: 'Here is a video describing the Approximate Counting Algorithm:'
+  id: totrans-100
   prefs: []
   type: TYPE_NORMAL
+  zh: 这里有一个描述近似计数算法的视频：
 - en: '[https://www.youtube-nocookie.com/embed/c4RJhPsc14s](https://www.youtube-nocookie.com/embed/c4RJhPsc14s)'
+  id: totrans-101
   prefs: []
   type: TYPE_NORMAL
+  zh: '[https://www.youtube-nocookie.com/embed/c4RJhPsc14s](https://www.youtube-nocookie.com/embed/c4RJhPsc14s)'
 - en: Example Code
+  id: totrans-102
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 示例代码
 - en: 'For this example, we have returned to the question asked above: how high can
     someone count on their fingers using the approximate counting algorithm? We know
     from the formula that with  and 10 bits, we should be able to count to , but what
     happens when we perform the actual experiment?'
+  id: totrans-103
   prefs: []
   type: TYPE_NORMAL
+  zh: 对于这个例子，我们回到了上面提出的问题：使用近似计数算法，一个人可以用手指计数多高？我们知道，根据公式，使用 和 10位，我们应该能够计数到 ，但当我们实际进行实验时会发生什么呢？
 - en: As we do not have any objects to count, we will instead simulate the counting
     with a `while` loop that keeps going until out bitstring is 1023 ().
+  id: totrans-104
   prefs: []
   type: TYPE_NORMAL
+  zh: 由于我们没有要计数的对象，我们将使用一个`while`循环来模拟计数，直到我们的位串是1023（）。
 - en: '[PRE0]'
+  id: totrans-105
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE0]'
 - en: '[PRE1]'
+  id: totrans-106
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE1]'
 - en: '[PRE2]'
+  id: totrans-107
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE2]'
 - en: '[PRE3]'
+  id: totrans-108
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE3]'
 - en: '[PRE4]'
+  id: totrans-109
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE4]'
 - en: '[PRE5]'
+  id: totrans-110
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE5]'
 - en: Bibliography
+  id: totrans-111
   prefs:
   - PREF_H3
   type: TYPE_NORMAL
+  zh: 参考文献
 - en: '1.Sanderson, G, [How to count to 1000 on two hands](https://youtu.be/1SMmc9gQmHQ),
     2015.2.Morris, R, Counting large numbers of events in small registers, *ACM New
     York, NY, USA*, 1978.3.Flajolet, P, Approximate counting: a detailed analysis,
     *Springer*, 1985.4.Bhayani, A, [Morris''s Algorithm for Approximate Counting](https://arpitbhayani.me/blogs/morris-counter),
     2020.5.Gundersen, G, [Approximate Counting with Morris''s Algorithm](http://gregorygundersen.com/blog/2019/11/11/morris-algorithm/),
     2019.'
+  id: totrans-112
   prefs: []
   type: TYPE_NORMAL
+  zh: 1. Sanderson, G, [如何用两只手数到1000](https://youtu.be/1SMmc9gQmHQ), 2015. 2. Morris,
+    R, 在小寄存器中计数大量事件，*ACM New York, NY, USA*, 1978. 3. Flajolet, P, 近似计数：详细分析，*Springer*,
+    1985. 4. Bhayani, A, [Morris的近似计数算法](https://arpitbhayani.me/blogs/morris-counter),
+    2020. 5. Gundersen, G, [使用Morris算法进行近似计数](http://gregorygundersen.com/blog/2019/11/11/morris-algorithm/),
+    2019.
 - en: License
+  id: totrans-113
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 许可证
 - en: Code Examples
+  id: totrans-114
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 代码示例
 - en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-115
   prefs: []
   type: TYPE_NORMAL
+  zh: 代码示例授权于MIT许可（可在[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)中找到）。
 - en: Text
+  id: totrans-116
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 文本
 - en: The text of this chapter was written by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-117
   prefs: []
   type: TYPE_NORMAL
+  zh: 本章的文本由[James Schloss](https://github.com/leios)编写，并授权于[Creative Commons Attribution-ShareAlike
+    4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-118
   prefs: []
   type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-119
   prefs: []
   type: TYPE_NORMAL
+  zh: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: Images/Graphics
+  id: totrans-120
   prefs:
   - PREF_H4
   type: TYPE_NORMAL
+  zh: 图片/图形
 - en: The image "[Finger Counting](res/hands.png)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-121
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片“[手指计数](res/hands.png)”由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[Approximate trials](res/approximations.png)" was created by [James
     Schloss](https://github.com/leios) and is licensed under the [Creative Commons
     Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-122
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片“[近似试验](res/approximations.png)”由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[Histograms](res/histograms.png)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-123
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片“[直方图](res/histograms.png)”由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[Delta v v](res/deltas.png)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-124
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片“[Δv v](res/deltas.png)”由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[Approximate trials Logarithm](res/approximationsexp.png)" was created
     by [James Schloss](https://github.com/leios) and is licensed under the [Creative
     Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-125
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片“[近似试验对数](res/approximationsexp.png)”由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[Histograms 10,000](res/hist_1.png)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-126
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片“[直方图 10,000](res/hist_1.png)”由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[Histograms exp 10,000](res/histexp_1.png)" was created by [James
     Schloss](https://github.com/leios) and is licensed under the [Creative Commons
     Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-127
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片“[直方图实验 10,000](res/histexp_1.png)”由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[Histograms 500,000](res/hist_2.png)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-128
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片“[直方图 500,000](res/hist_2.png)”由[James Schloss](https://github.com/leios)创作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[Histograms exp 500,000](res/histexp_2.png)" was created by [James
     Schloss](https://github.com/leios) and is licensed under the [Creative Commons
     Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-129
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片“[直方图实验 500,000](res/histexp_2.png)”由[James Schloss](https://github.com/leios)创作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[Histograms 1,000,000](res/hist_3.png)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-130
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片“[直方图 1,000,000](res/hist_3.png)”由[James Schloss](https://github.com/leios)创作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[Histograms exp 1,000,000](res/histexp_3.png)" was created by [James
     Schloss](https://github.com/leios) and is licensed under the [Creative Commons
     Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-131
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片“[直方图实验 1,000,000](res/histexp_3.png)”由[James Schloss](https://github.com/leios)创作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[A from 25 to 35](res/a_change.png)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-132
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片“[从 25 到 35 的 A](res/a_change.png)”由[James Schloss](https://github.com/leios)创作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。

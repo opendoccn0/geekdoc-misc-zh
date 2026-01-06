@@ -1,11 +1,15 @@
 - en: Huffman Encoding
+  id: totrans-0
   prefs:
   - PREF_H1
   type: TYPE_NORMAL
+  zh: 霍夫曼编码
 - en: 原文：[https://www.algorithm-archive.org/contents/huffman_encoding/huffman_encoding.html](https://www.algorithm-archive.org/contents/huffman_encoding/huffman_encoding.html)
+  id: totrans-1
   prefs:
   - PREF_BQ
   type: TYPE_NORMAL
+  zh: '[https://www.algorithm-archive.org/contents/huffman_encoding/huffman_encoding.html](https://www.algorithm-archive.org/contents/huffman_encoding/huffman_encoding.html)'
 - en: 'If there were ever a data compression method to take the world by storm, it
     would be Huffman encoding. In fact, this was the method that got me into computational
     methods to begin with. I distinctly remember sitting in my data compression class
@@ -15,12 +19,16 @@
     and create a data compression method that was easier to understand and implement,
     while also providing more robust results, and apparently this was all done for
     a school project!'
+  id: totrans-2
   prefs: []
   type: TYPE_NORMAL
+  zh: 如果有一种数据压缩方法能风靡全球，那将是霍夫曼编码。事实上，这正是让我开始接触计算方法的方法。我清楚地记得坐在我的数据压缩课上，谈论伟大的信息理论家克劳德·香农和罗伯特·法诺，突然我的教授介绍了一个新面孔：大卫·霍夫曼。他设法从该领域领导者的方法中提取核心，创建了一种更容易理解和实现的数据压缩方法，同时提供了更稳健的结果，而且显然这一切都是为了一个学校项目而做的！
 - en: It was in that moment, I knew I would never amount to anything. I have since
     accepted that fact and moved on.
+  id: totrans-3
   prefs: []
   type: TYPE_NORMAL
+  zh: 就在那个时刻，我知道我永远不会有什么成就。从那时起，我就接受了这个事实，并继续前进。
 - en: Huffman encoding follows from the problem described in the [Data Compression](../data_compression/data_compression.html)
     section. We have a string that we want to encode into bits. Huffman encoding ensures
     that our encoded bitstring is as small as possible without losing any information.
@@ -28,97 +36,145 @@
     outright replaces both Shannon and Shannon-Fano encoding in most cases, which
     is a little weird because the method was devised while Huffman was taking a course
     from Fano, himself!
+  id: totrans-4
   prefs: []
   type: TYPE_NORMAL
+  zh: 霍夫曼编码源于[数据压缩](../data_compression/data_compression.html)部分中描述的问题。我们有一个字符串，想要将其编码成比特。霍夫曼编码确保我们的编码比特串尽可能小，同时不丢失任何信息。因为它既是无损的，又保证了可能的最小比特长度，所以在大多数情况下，它直接取代了香农编码和香农-法诺编码，这有点奇怪，因为这种方法是在霍夫曼从法诺那里上课时发明的！
 - en: The idea is somewhat straightforward in principle, but a little difficult to
     code in practice. By creating a binary tree of the input alphabet, every branch
     can be provided a unique bit representation simply by assigning a binary value
     to each child and reading to a character in a leaf node if starting from the root
     node.
+  id: totrans-5
   prefs: []
   type: TYPE_NORMAL
+  zh: 在原则上，这个想法相当直接，但在实践中编码却有点困难。通过创建输入字母表的二叉树，每个分支都可以通过为每个子节点分配一个二进制值，并从根节点开始读取叶节点中的字符来提供一个唯一的比特表示。
 - en: 'So now the question is: how do we create a binary tree? Well, here we build
     it from the bottom up like so:'
+  id: totrans-6
   prefs: []
   type: TYPE_NORMAL
+  zh: 因此，现在的问题是：我们如何创建一个二叉树？好吧，我们是这样从下往上构建的：
 - en: Order all characters according to the frequency they appear in the input bitstring,
     with the most frequent character at the top of the list. Be sure to keep track
     of the frequencies, too!
+  id: totrans-7
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: 按照字符在输入比特串中出现的频率对所有字符进行排序，频率最高的字符位于列表顶部。务必记录频率！
 - en: Add the smallest two values together to create a new node with a new frequency.
+  id: totrans-8
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: 将最小的两个值相加，创建一个新的节点，并赋予它一个新的频率。
 - en: Keep doing step 2 until the tree is complete.
+  id: totrans-9
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: 重复执行步骤2，直到树完成。
 - en: Read the tree backwards from the root node and concatenate the final bitstring
     codeword. Keep all codewords and put them into your final set of codewords (sometimes
     called a codebook)
+  id: totrans-10
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: 从根节点开始，反向读取树，并将最终的比特串码字连接起来。保留所有码字，并将它们放入最终的码字集中（有时称为码簿）。
 - en: Encode your phrase with the codebook.
+  id: totrans-11
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: 使用码簿对短语进行编码。
 - en: 'And that''s it. Here''s an image of what this might look like for the phrase
     `bibbity_bobbity`:'
+  id: totrans-12
   prefs: []
   type: TYPE_NORMAL
+  zh: 就这样。这是一张短语“bibbity_bobbity”可能看起来像的图片：
 - en: '![](../Images/1d543f3e3faa40409919ce4a5c33c24c.png)'
+  id: totrans-13
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/1d543f3e3faa40409919ce4a5c33c24c.png)'
 - en: 'This will create a codebook that looks like this:'
+  id: totrans-14
   prefs: []
   type: TYPE_NORMAL
+  zh: 这将创建一个看起来像这样的码簿：
 - en: '| Character | Bit Representation |'
+  id: totrans-15
   prefs: []
   type: TYPE_TB
+  zh: '| 字符 | 比特表示 |'
 - en: '| --- | --- |'
+  id: totrans-16
   prefs: []
   type: TYPE_TB
+  zh: '| --- | --- |'
 - en: '| *b* | 0 |'
+  id: totrans-17
   prefs: []
   type: TYPE_TB
+  zh: '| *b* | 0 |'
 - en: '| *i* | 100 |'
+  id: totrans-18
   prefs: []
   type: TYPE_TB
+  zh: '| *i* | 100 |'
 - en: '| *t* | 101 |'
+  id: totrans-19
   prefs: []
   type: TYPE_TB
+  zh: '| *t* | 101 |'
 - en: '| *y* | 110 |'
+  id: totrans-20
   prefs: []
   type: TYPE_TB
+  zh: '| *y* | 110 |'
 - en: '| *o* | 1110 |'
+  id: totrans-21
   prefs: []
   type: TYPE_TB
+  zh: '| *o* | 1110 |'
 - en: '| *_* | 1111 |'
+  id: totrans-22
   prefs: []
   type: TYPE_TB
+  zh: '| *_* | 1111 |'
 - en: and `bibbity_bobbity` becomes `01000010010111011110111000100101110`. As mentioned
     this uses the minimum number of bits possible for encoding. The fact that this
     algorithm is both conceptually simple and provably useful is rather extraordinary
     to me and is why Huffman encoding will always hold a special place in my heart.
+  id: totrans-23
   prefs: []
   type: TYPE_NORMAL
+  zh: '`bibbity_bobbity` 转换为 `01000010010111011110111000100101110`。正如提到的，这使用了编码所需的最少位数。这个算法既概念简单又经得起验证的实用性对我来说相当非凡，这也是为什么霍夫曼编码在我心中始终占据一个特殊位置。'
 - en: Video Explanation
+  id: totrans-24
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 视频解释
 - en: 'Here is a quick video explanation for Huffman encoding:'
+  id: totrans-25
   prefs: []
   type: TYPE_NORMAL
+  zh: 这里有一个关于霍夫曼编码的快速视频解释：
 - en: '[https://www.youtube-nocookie.com/embed/wHyUxTc2Ohk](https://www.youtube-nocookie.com/embed/wHyUxTc2Ohk)'
+  id: totrans-26
   prefs: []
   type: TYPE_NORMAL
+  zh: '[https://www.youtube-nocookie.com/embed/wHyUxTc2Ohk](https://www.youtube-nocookie.com/embed/wHyUxTc2Ohk)'
 - en: Example Code
+  id: totrans-27
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 示例代码
 - en: In code, this can be a little tricky. It requires a method to continually sort
     the nodes as you add more and more nodes to the system. The most straightforward
     way to do this in some languages is with a priority queue, but depending on the
@@ -127,115 +183,183 @@
     needs to be implemented. Whether you use a stack or straight-up recursion also
     depends on the language, but the recursive method is a little easier to understand
     in most cases.
+  id: totrans-28
   prefs: []
   type: TYPE_NORMAL
+  zh: 在代码中，这可能会有些棘手。它需要一个方法来持续地对节点进行排序，因为你向系统中添加越来越多的节点。在某些语言中，使用优先队列来做这件事是最直接的方法，但根据语言的不同，这可能会更合适或不太合适。此外，为了反向读取树，需要实现某种形式的[深度优先搜索](../tree_traversal/tree_traversal.html)。你使用栈还是直接递归也取决于语言，但在大多数情况下，递归方法更容易理解。
 - en: '[PRE0]'
+  id: totrans-29
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE0]'
 - en: '[PRE1]'
+  id: totrans-30
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE1]'
 - en: '[PRE2]'
+  id: totrans-31
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE2]'
 - en: '[PRE3]'
+  id: totrans-32
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE3]'
 - en: HuffmanCoding.cs
+  id: totrans-33
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: HuffmanCoding.cs
 - en: '[PRE4]'
+  id: totrans-34
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE4]'
 - en: Program.cs
+  id: totrans-35
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: Program.cs
 - en: '[PRE5]'
+  id: totrans-36
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE5]'
 - en: '[PRE6]'
+  id: totrans-37
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE6]'
 - en: '[PRE7]'
+  id: totrans-38
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE7]'
 - en: '[PRE8]'
+  id: totrans-39
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE8]'
 - en: '[PRE9]'
+  id: totrans-40
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE9]'
 - en: '[PRE10]'
+  id: totrans-41
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE10]'
 - en: '[PRE11]'
+  id: totrans-42
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE11]'
 - en: '[PRE12]'
+  id: totrans-43
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE12]'
 - en: '[PRE13]'
+  id: totrans-44
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE13]'
 - en: '[PRE14]'
+  id: totrans-45
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE14]'
 - en: The code snippet was taken from this [scratch project](https://scratch.mit.edu/projects/389604255/)
+  id: totrans-46
   prefs: []
   type: TYPE_NORMAL
+  zh: 代码片段取自这个[Scratch项目](https://scratch.mit.edu/projects/389604255/)
 - en: '![](../Images/ab882df9e4ff4e01031c722a69df9a47.png)'
+  id: totrans-47
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/ab882df9e4ff4e01031c722a69df9a47.png)'
 - en: '[PRE15]'
+  id: totrans-48
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE15]'
 - en: License
+  id: totrans-49
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 许可证
 - en: Code Examples
+  id: totrans-50
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 代码示例
 - en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-51
   prefs: []
   type: TYPE_NORMAL
+  zh: 代码示例许可在MIT许可下（可在[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)中找到）。
 - en: Text
+  id: totrans-52
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 文本
 - en: The text of this chapter was written by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-53
   prefs: []
   type: TYPE_NORMAL
+  zh: 本章的文本由[James Schloss](https://github.com/leios)编写，并许可在[Creative Commons Attribution-ShareAlike
+    4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)下。
 - en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-54
   prefs: []
   type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-55
   prefs: []
   type: TYPE_NORMAL
+  zh: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: Images/Graphics
+  id: totrans-56
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 图像/图形
 - en: The image "[huffman_tree](res/huffman_tree.png)" was created by [Julian Schacher](https://github.com/julianschacher)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-57
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[huffman_tree](res/huffman_tree.png)"由[Julian Schacher](https://github.com/julianschacher)创建，并许可在[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)下。
 - en: Pull Requests
+  id: totrans-58
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 拉取请求
 - en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
     the following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-59
   prefs: []
   type: TYPE_NORMAL
+  zh: 在初始许可([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560))之后，以下拉取请求已修改了本章的文本或图形：
 - en: none
+  id: totrans-60
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 无

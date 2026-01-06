@@ -1,108 +1,158 @@
 - en: Affine Transformations
+  id: totrans-0
   prefs:
   - PREF_H1
   type: TYPE_NORMAL
+  zh: 仿射变换
 - en: 原文：[https://www.algorithm-archive.org/contents/affine_transformations/affine_transformations.html](https://www.algorithm-archive.org/contents/affine_transformations/affine_transformations.html)
+  id: totrans-1
   prefs:
   - PREF_BQ
   type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/affine_transformations/affine_transformations.html](https://www.algorithm-archive.org/contents/affine_transformations/affine_transformations.html)
 - en: Affine transformations are a class of mathematical operations that encompass
     rotation, scaling, translation, shearing, and several similar transformations
     that are regularly used for various applications in mathematics and computer graphics.
     To start, we will draw a distinct (yet thin) line between affine and linear transformations
     before discussing the augmented matrix formalism typically used in practice.
+  id: totrans-2
   prefs: []
   type: TYPE_NORMAL
+  zh: 仿射变换是一类数学运算，它包括旋转、缩放、平移、剪切以及一些在数学和计算机图形学中经常使用的类似变换。首先，我们将在仿射变换和线性变换之间画一条明确的（尽管很细）界限，然后再讨论实践中通常使用的扩展矩阵形式。
 - en: A quick intro to affine (and linear) transforms
+  id: totrans-3
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 仿射（和线性）变换的快速介绍
 - en: Let us start with a provided point, , on a two-dimensional plane. If we treat
     this point as a  vector, we can transform it into another  vector by multiplying
     it with a  transformation matrix. Similarly, a three-dimensional point could be
     seen as a  vector and would need a  transformation matrix. These types of operations
     are known as linear transformations and are often notated as,
+  id: totrans-4
   prefs: []
   type: TYPE_NORMAL
+  zh: 让我们从二维平面上的一个给定点，  开始。如果我们把这个点当作一个  向量，我们可以通过乘以一个  变换矩阵来将其转换成另一个  向量。同样，一个三维点可以看作一个  向量，需要使用一个  变换矩阵。这类操作被称为线性变换，通常表示为，
 - en: Here,  is an  transformation matrix, where  is the length of the input and output
     vectors,  and , respectively. Though these transformations are powerful, all of
     them are centered about the origin. Affine transformations extend linear transformations
     beyond this limitation and allow us to also translate our initial vector locations
     such that
+  id: totrans-5
   prefs: []
   type: TYPE_NORMAL
+  zh: 这里，  是一个  变换矩阵，其中  是输入和输出向量的长度，  和  分别。虽然这些变换很强大，但它们都是以原点为中心的。仿射变换扩展了线性变换的这种限制，并允许我们将初始向量的位置平移，使得
 - en: 'Here,  is an  translation vector. To understand the power of these transformations,
     it is important to see them in practice:'
+  id: totrans-6
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这里，  是一个  平移向量。为了理解这些变换的力量，看到它们在实际中的应用是非常重要的：
 - en: '| Description | Transform |'
+  id: totrans-7
   prefs: []
   type: TYPE_TB
+  zh: '| 描述 | 变换 |'
 - en: '| --- | --- |'
+  id: totrans-8
   prefs: []
   type: TYPE_TB
+  zh: '| --- | --- |'
 - en: '| Scaling along  |  <res/a11_square_white.mp4>'
+  id: totrans-9
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 沿着  的缩放 |  <res/a11_square_white.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-10
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。
 - en: '| Scaling along  |  <res/a22_square_white.mp4>'
+  id: totrans-11
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 沿着  的缩放 |  <res/a22_square_white.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-12
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。
 - en: '| Shearing along  |  <res/a12_square_white.mp4>'
+  id: totrans-13
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 沿着  的剪切 |  <res/a12_square_white.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-14
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。
 - en: '| Shearing along  |  <res/a21_square_white.mp4>'
+  id: totrans-15
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 沿着  的剪切 |  <res/a21_square_white.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-16
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。
 - en: '| Translation along  |  <res/a13_square_white.mp4>'
+  id: totrans-17
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 沿着  的平移 |  <res/a13_square_white.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-18
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。
 - en: '| Translation along  |  <res/a23_square_white.mp4>'
+  id: totrans-19
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 沿着  的平移 |  <res/a23_square_white.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-20
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。
 - en: For all of these visualizations, we show a set of 4 points that are assigned
     to the vertices of a square. Initially,  is set to be the identity matrix and
     , such that there is no transformation or translation to the input vectors. From
     there, each element of  and  are modified individually and the resulting transformation
     can be seen on the left. The amount by which each element has been modified is
     shown numerically in the matrix representation and also as small dials underneath.
+  id: totrans-21
   prefs: []
   type: TYPE_NORMAL
+  zh: 对于所有这些可视化，我们展示了一组 4 个点，这些点被分配到正方形的顶点上。最初，  被设置为恒等矩阵，  ，这样输入向量就没有变换或平移。从那里，  和  的每个元素都单独修改，结果变换可以在左侧看到。每个元素修改的量在矩阵表示中以数值形式显示，并在下方的小旋钮上显示。
 - en: 'The hope is that these visualizations show that each element within  and  are
     simply dials that can be manipulated to perform a specified transformation on
     the set of input vectors. Of course, it is entirely possible to move more than
     one dial at a time, which is why it is worth diving into an example that everyone
     loves: rotation.'
+  id: totrans-22
   prefs: []
   type: TYPE_NORMAL
+  zh: 希望这些可视化展示出，集合中的每个元素都是可以操作的旋钮，通过这些旋钮可以对输入向量的集合执行特定的变换。当然，一次移动多个旋钮是完全可能的，这就是为什么深入研究一个大家都喜欢的例子——旋转——是值得的。
 - en: 'Rotation: a special side-note'
+  id: totrans-23
   prefs:
   - PREF_H3
   type: TYPE_NORMAL
+  zh: 旋转：一个特别的旁注
 - en: I will be honest, when I initially learned how to perform rotation with a linear
     transformation, I did not really understand how it worked. For this reason, I
     think it is important to delve a bit deeper into this topic, hopefully providing
     an intuitive explanation for those who are new (and potentially those who already
     use the rotation matrix regularly, but do not fully understand it).
+  id: totrans-24
   prefs: []
   type: TYPE_NORMAL
+  zh: 我必须坦白，当我最初学习如何使用线性变换进行旋转时，我并没有真正理解它是如何工作的。因此，我认为深入探讨这个话题很重要，希望为那些新手（以及可能那些经常使用旋转矩阵但并不完全理解它的人）提供一个直观的解释。
 - en: 'If someone were to take the set of dials shown above and mix them to create
     a rotational effect, they might start by shearing in one direction along  and
     then another direction along  which will create a "pseudo-rotation" effect. This
@@ -110,118 +160,170 @@
     modified while the other components remain 1, the points will also move further
     away from the origin. For this reason, an additional scaling along  and  is necessary.
     This is shown in the following animation:'
+  id: totrans-25
   prefs: []
   type: TYPE_NORMAL
+  zh: 如果有人将上面显示的旋钮组合起来以产生旋转效果，他们可能会先沿着一个方向进行剪切，然后沿着另一个方向进行剪切，这将产生一个“伪旋转”效果。这无疑是朝着正确方向迈出的一步，但如果在修改剪切分量时其他分量保持为1，那么这些点也会进一步远离原点。因此，在x轴和y轴上还需要进行额外的缩放。这将在下面的动画中展示：
 - en: <res/semi_rotate_white.mp4>
+  id: totrans-26
   prefs: []
   type: TYPE_NORMAL
+  zh: <res/semi_rotate_white.mp4>
 - en: Your browser does not support the video tag.
+  id: totrans-27
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。
 - en: Here, we see that (at least for angles less than ), rotation is simply a matter
     of shearing in opposite directions and scaling accordingly. Now the only question
     is, *"How do we know the amount we need to shear and scale?"*
+  id: totrans-28
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这里，我们可以看到（至少对于小于π的角度），旋转仅仅是朝相反方向进行剪切并相应地进行缩放。现在唯一的问题是，“我们如何知道需要剪切和缩放多少？”
 - en: 'Well, the answer is not particularly surprising. If we want to rotate our points,
     we probably are already imagining this rotation along a circle with some angle
     . We know that the identity matrix should correspond to a non-rotated object with
     . For this reason, we know that two elements should start at 1 (note: ) and the
     other two should start at 0 (note: ). We also know that the shearing should happen
     in opposite directions, so we might guess that the rotation matrix would be:'
+  id: totrans-29
   prefs: []
   type: TYPE_NORMAL
+  zh: 好吧，答案并不特别令人惊讶。如果我们想旋转我们的点，我们可能已经在想象沿着某个角度θ的圆周进行旋转。我们知道单位矩阵应该对应于没有旋转的对象，即θ为0。因此，我们知道有两个元素应该从1开始（注意：），而其他两个应该从0开始（注意：）。我们还知道剪切应该朝相反的方向进行，所以我们可以猜测旋转矩阵可能是这样的：
 - en: In this case, the amount we want to shear should start at 0 when  and then go
     to  when . Meanwhile, the scale factor should start at 1 when  and go to  when
     .
+  id: totrans-30
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这种情况下，我们想要剪切的量应该在θ为0时从0开始，然后在θ为π/2时变为π。同时，缩放因子应该在θ为0时从1开始，然后在θ为π/2时变为0。
 - en: This *seems* right, but it is worth dwelling on this a bit more. If the scale
     factor is 0 at , surely this means that all points on the square are also at 0,
     right? After all, anything scaled by 0 should be 0! Well, not exactly. In this
     case,
+  id: totrans-31
   prefs: []
   type: TYPE_NORMAL
+  zh: 这看起来是正确的，但值得深入思考一下。如果缩放因子在θ为0时为0，这当然意味着正方形的所有点也都在0处，对吧？毕竟，任何被缩放因子为0的都应该变成0！但是，并不完全是这样。在这种情况下，
 - en: 'This means that even though the scaling components are 0, the shear components
     are . This might still be a little confusing so let us multiply the vector  with
     both of these matrices:'
+  id: totrans-32
   prefs: []
   type: TYPE_NORMAL
+  zh: 这意味着即使缩放分量是0，剪切分量也是π。这可能会有些令人困惑，所以让我们用向量v乘以这两个矩阵：
 - en: Here, we see that when multiplying by the identity matrix, the vector remains
     the same, but when multiplying by the second matrix, the x and y components flip.
     Essentially, all of the vector magnitude moved into the "shear" component, while
     none of it remains in the "scale" component.
+  id: totrans-33
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这里，我们可以看到，当乘以单位矩阵时，向量保持不变，但当乘以第二个矩阵时，x和y分量会翻转。本质上，所有的向量大小都移动到了“剪切”分量中，而没有任何部分保留在“缩放”分量中。
 - en: My point is that even though it is useful to think of two of our dials as scale
     factors along  and , it does not necessarily paint the whole picture and it is
     important to consider how these different components work together.
+  id: totrans-34
   prefs: []
   type: TYPE_NORMAL
+  zh: 我的观点是，尽管将我们的两个旋钮视为x轴和y轴上的缩放因子是有用的，但这并不一定描绘了整个画面，而且重要的是要考虑这些不同分量是如何共同工作的。
 - en: Before continuing to show what the  matrix does when applied to a square, it
     is worth considering two somewhat related matrices where the identity matrix is
     modified with only the  or  components.
+  id: totrans-35
   prefs: []
   type: TYPE_NORMAL
+  zh: 在继续展示矩阵应用于正方形的效果之前，考虑两个与之一致但仅修改了  或  分量的相关矩阵是值得的。
 - en: '| Description | Transform |'
+  id: totrans-36
   prefs: []
   type: TYPE_TB
+  zh: '| 描述 | 变换 |'
 - en: '| --- | --- |'
+  id: totrans-37
   prefs: []
   type: TYPE_TB
+  zh: '| --- | --- |'
 - en: '| Just sines |  <res/sines_white.mp4>'
+  id: totrans-38
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 正弦波 |  <res/sines_white.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-39
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。
 - en: '| Just cosines |  <res/cosines_white.mp4>'
+  id: totrans-40
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 仅余余弦 |  <res/cosines_white.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-41
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。
 - en: 'Here, we see two completely different behaviors:'
+  id: totrans-42
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这里，我们看到两种完全不同的行为：
 - en: In the sine-only case, we see that as  wraps around from , the square seems
     to grow and rotate like expected, but at , it somewhat abruptly decides to move
     in the other direction.
+  id: totrans-43
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: 在仅余正弦的情况下，我们看到当  从  绕过来时，正方形似乎像预期的那样增长并旋转，但在  时，它突然决定向相反方向移动。
 - en: In cosine-only case, we see the square flip around entirely at .
+  id: totrans-44
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: 在仅余余弦的情况下，我们看到正方形在  完全翻转。
 - en: 'Before watching the next video, it is important to think for a little bit about
     how these two different interactions will work together in practice. When you
     are ready, go ahead and click the play button:'
+  id: totrans-45
   prefs: []
   type: TYPE_NORMAL
+  zh: 在观看下一个视频之前，稍微思考一下这两种不同的交互在实际中如何协同工作是很重要的。当你准备好了，请点击播放按钮：
 - en: <res/rotation_square_white.mp4>
+  id: totrans-46
   prefs: []
   type: TYPE_NORMAL
+  zh: <res/rotation_square_white.mp4>
 - en: Your browser does not support the video tag.
+  id: totrans-47
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。
 - en: At least for me, it took some thinking to figure out why the two animations
     above create rotation when put together. When thinking about it, it makes sense
     that at , the sine component will start to encourage the square to slowly oscillate
     back towards the original position, but will be tugged in the opposite direction
     by the cosine component that has turned negative at the same time. This "coincidence"
     is what creates a rotational effect.
+  id: totrans-48
   prefs: []
   type: TYPE_NORMAL
+  zh: 至少对我来说，思考为什么上面的两个动画组合在一起会产生旋转需要一些思考。在思考时，在  时正弦分量开始鼓励正方形缓慢地振荡回原始位置是有道理的，但同时也被同时变为负值的余弦分量拉向相反方向。这种“巧合”就是产生旋转效果的原因。
 - en: Overall, the rotation matrix is a fun and interesting application to linear
     transformations that really helped me understand how the entire class of operations
     can be used to create more complicated movements.
+  id: totrans-49
   prefs: []
   type: TYPE_NORMAL
+  zh: 总体来说，旋转矩阵是线性变换的一个有趣且实用的应用，它真正帮助我理解了整个操作类如何被用来创建更复杂的运动。
 - en: Guarantees of affine transformations
+  id: totrans-50
   prefs:
   - PREF_H3
   type: TYPE_NORMAL
+  zh: 仿射变换的保证
 - en: 'At this stage, we have discussed what affine transforms are from a functional
     perspective; however, (as always) there is a lot more to discuss. This particular
     chapter is meant to provide an intuitive feel for the transformations for those
@@ -229,337 +331,509 @@
     to dive too deeply into more rigorous definitions; however, it is important to
     talk about certain properties of affine transforms that make them suitable for
     a wide variety of applications. Namely, affine transformations preserve the following:'
+  id: totrans-51
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这个阶段，我们已经从功能的角度讨论了仿射变换；然而，(正如通常一样)还有很多可以讨论的。这个特定的章节旨在为可能需要使用它们来解决各种应用的人提供对变换的直观感受，所以我犹豫着不深入探讨更严格的定义；然而，讨论仿射变换的某些特性，这些特性使它们适用于广泛的用途是很重要的。具体来说，仿射变换保持以下特性：
 - en: '**collinearity between points**. This means that any points that are on the
     same line before an affine transform must be on that same line after the transformation.
     The line can still change in slope or position.'
+  id: totrans-52
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: '**点之间的共线性**。这意味着在仿射变换之前位于同一直线上的任何点在变换后也必须位于同一直线上。直线仍然可以改变斜率或位置。'
 - en: '**parallelism between lines**. Any lines parallel before the transform must
     also be parallel after.'
+  id: totrans-53
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: '**直线之间的平行性**。在变换前平行的任何直线在变换后也必须平行。'
 - en: '**ratios of the lengths of parallel line segments**. This means if you have
     two different line segments, one of which is parameterized by  and , while the
     other is parameterized by  and , then  must be the same before and after transformation.'
+  id: totrans-54
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: '**平行线段长度的比例**。这意味着如果你有两个不同的线段，其中一个由  和  参数化，而另一个由  和  参数化，那么在变换前后  必须相同。'
 - en: '**convexity of any transformed shape**. If a shape does not have any concave
     component (a point that points in towards its center), then it cannot have a concave
     component after the transformation.'
+  id: totrans-55
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: '**任何变换形状的凸性**。如果一个形状在变换前没有凹面部分（即指向其中心的点），那么在变换后也不能有凹面部分。'
 - en: '**barycenters of the collection of points**. The barycenter is the collective
     center of mass of the system, like the balancing point for a plate. Essentially,
     there is an equal amount of "stuff" on either side of the barycenter. This location
     must remain at the same location relative to each point after transformation.'
+  id: totrans-56
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: '**点的集合的重心**。重心是系统的总质心，就像盘子的平衡点。本质上，重心两侧有相等数量的“物质”。这个位置在变换后必须相对于每个点保持在相同的位置。'
 - en: 'Again, there is a lot more we could talk about, but I feel we will leave more
     rigorous discussions for later if we need them for subsequent algorithms. Instead,
     I believe it is useful to move on to a relatively common implementation of affine
     transformations: the augmented matrix formalism.'
+  id: totrans-57
   prefs: []
   type: TYPE_NORMAL
+  zh: 再次强调，我们还有很多可以讨论的，但我感觉如果我们需要它们来讨论后续算法，我们将把更严格的讨论留到以后。相反，我相信继续讨论仿射变换的相对常见实现：增广矩阵形式是有用的。
 - en: Augmented matrix implementation
+  id: totrans-58
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 增广矩阵实现
 - en: As stated before, affine transformations are basically a mix of a transformation
     matrix and translation. For two-dimensional input vectors, the augmented matrix
     formalism combines both of these into a large  transformation matrix. If you are
     like me, this might be a bit confusing. After all, if the two-dimensional vector
     is described by a  array, then how do you do a matrix multiplication with a  array?
+  id: totrans-59
   prefs: []
   type: TYPE_NORMAL
+  zh: 如前所述，仿射变换基本上是变换矩阵和平移的组合。对于二维输入向量，增广矩阵形式将这两个组合成一个大的变换矩阵。如果你像我一样，这可能会有些令人困惑。毕竟，如果二维向量由一个  数组描述，那么你怎么用一个  数组进行矩阵乘法呢？
 - en: 'To be honest, the answer *feels* like a bit of a hack: we simply append a 1
     to the end of the input, output, and translation vectors, such that:'
+  id: totrans-60
   prefs: []
   type: TYPE_NORMAL
+  zh: 坦白说，答案 *感觉* 有点儿蹩脚：我们只是在输入、输出和平移向量的末尾添加一个 1，使得：
 - en: So, using
+  id: totrans-61
   prefs: []
   type: TYPE_NORMAL
+  zh: 所以，使用
 - en: 'we would perform the following computation:'
+  id: totrans-62
   prefs: []
   type: TYPE_NORMAL
+  zh: 我们将执行以下计算：
 - en: Doing this, we find that , just as we found in the previous example. Ok, now
     we need to talk about why this works.
+  id: totrans-63
   prefs: []
   type: TYPE_NORMAL
+  zh: 做这件事，我们发现，正如我们在前面的例子中所发现的那样。好的，现在我们需要讨论为什么这会起作用。
 - en: 'Appending the 1 to the end of the two-dimensional vectors essentially turn
     them into three-dimensional vectors, with the  dimension simply set to be 1. The
     easiest way to visualize this is by thinking of the top plane on a larger cube,
     so here are the same vector operations as before on that cube:'
+  id: totrans-64
   prefs: []
   type: TYPE_NORMAL
+  zh: 将 1 添加到二维向量的末尾实际上将它们转换成三维向量，其中  维简单地设置为 1。最容易可视化的方式是想象一个更大的立方体的顶面，所以这里是在那个立方体上之前相同的向量操作：
 - en: '| Description | Transform |'
+  id: totrans-65
   prefs: []
   type: TYPE_TB
+  zh: '| 描述 | 变换 |'
 - en: '| --- | --- |'
+  id: totrans-66
   prefs: []
   type: TYPE_TB
+  zh: '| --- | --- |'
 - en: '| Scaling along  |  <res/a11_cube_white.mp4>'
+  id: totrans-67
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 沿着缩放 |  <res/a11_cube_white.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-68
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。  |
 - en: '| Scaling along  |  <res/a22_cube_white.mp4>'
+  id: totrans-69
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 沿着缩放 |  <res/a22_cube_white.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-70
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。  |
 - en: '| Shearing along  |  <res/a12_cube_white.mp4>'
+  id: totrans-71
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 沿着剪切 |  <res/a12_cube_white.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-72
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。  |
 - en: '| Shearing along  |  <res/a21_cube_white.mp4>'
+  id: totrans-73
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 沿着剪切 |  <res/a21_cube_white.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-74
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。  |
 - en: '| Translation along  |  <res/a13_cube_white.mp4>'
+  id: totrans-75
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 沿着平移 |  <res/a13_cube_white.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-76
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。  |
 - en: '| Translation along  |  <res/a23_cube_white.mp4>'
+  id: totrans-77
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 沿着平移 |  <res/a23_cube_white.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-78
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。  |
 - en: The shear and scaling operations seem about the same as before; however, the
     translation operations are now clearly a shear along the entire cube! The only
     reason this acts as translation for two dimensions is because we only care about
     the slice through the cube at .
+  id: totrans-79
   prefs: []
   type: TYPE_NORMAL
+  zh: 剪切和缩放操作看起来和之前差不多；然而，现在的平移操作现在明显是沿着整个立方体的剪切！这个操作作为二维平移的唯一原因是因为我们只关心通过立方体的切片在
+    。
 - en: 'Now, the reason I always feel this implementation is a bit hacky is because
     there is a little magic that everyone keeps quiet about: the last row in the matrix.
     With all of the operations shown above, it was simply set to  and never touched
     again... But that is terribly unsatisfying!'
+  id: totrans-80
   prefs: []
   type: TYPE_NORMAL
+  zh: 现在，我之所以总觉得这种实现有点儿蹩脚，是因为有一个小小的魔法，每个人都保持沉默：矩阵的最后一行。在上述所有操作中，它简单地设置为  并且再也没有被触及过...但这非常令人不满意！
 - en: What would happen if we actually moved those dials and modified the bottom row?
     Well...
+  id: totrans-81
   prefs: []
   type: TYPE_NORMAL
+  zh: 如果我们实际上移动那些旋钮并修改最后一行会发生什么？嗯...
 - en: '| Description | Transform |'
+  id: totrans-82
   prefs: []
   type: TYPE_TB
+  zh: '| 描述 | 变换 |'
 - en: '| --- | --- |'
+  id: totrans-83
   prefs: []
   type: TYPE_TB
+  zh: '| --- | --- |'
 - en: '| Shearing along  and  |  <res/a31_cube_white.mp4>'
+  id: totrans-84
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 沿着x和y方向进行剪切 |  <res/a31_cube_white.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-85
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。  |
 - en: '| Shearing along  and  |  <res/a32_cube_white.mp4>'
+  id: totrans-86
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 沿着x和y方向进行剪切 |  <res/a32_cube_white.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-87
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。  |
 - en: '| Scaling along  |  <res/a33_cube_white.mp4>'
+  id: totrans-88
   prefs: []
   type: TYPE_NORMAL
+  zh: '| 沿着z方向进行缩放 |  <res/a33_cube_white.mp4>'
 - en: Your browser does not support the video tag.  |
+  id: totrans-89
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。  |
 - en: In this case, the first two components are shearing along  and  and  and , while
     the last component is a scale along . If someone was taking a picture from above,
     none of these transformations would be visible. Because we are hyper-focused on
     the top-down view for affine transformations, none of these operations are technically
     affine; however, they are still linear, and it is still nice to show all possible
     linear transforms for the cube as well.
+  id: totrans-90
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这种情况下，前两个分量是沿着x和y方向的剪切，以及沿着z和w方向的剪切，而最后一个分量是沿着z方向的缩放。如果有人从上方拍照，这些变换都不会可见。因为我们高度专注于仿射变换的上下视图，所以这些操作在技术上不是仿射的；然而，它们仍然是线性的，并且展示立方体的所有可能的线性变换仍然很有意义。
 - en: 'Finally, let us go back to the rotation example:'
+  id: totrans-91
   prefs: []
   type: TYPE_NORMAL
+  zh: 最后，让我们回到旋转示例：
 - en: <res/rotation_cube_white.mp4>
+  id: totrans-92
   prefs: []
   type: TYPE_NORMAL
+  zh: <res/rotation_cube_white.mp4>
 - en: Your browser does not support the video tag.
+  id: totrans-93
   prefs: []
   type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。
 - en: 'Here, we see that we can embed just about any affine transformation into three
     dimensional space and still see the same results as in the two dimensional case.
     I think that is a nice note to end on: affine transformations are linear transformations
     in an  dimensional space.'
+  id: totrans-94
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这里，我们可以看到我们可以将任何仿射变换嵌入到三维空间中，并且仍然会看到与二维情况相同的结果。我认为这是一个很好的结尾：仿射变换是多维空间中的线性变换。
 - en: Video Explanation
+  id: totrans-95
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 视频说明
 - en: 'Here is a video describing affine transformations:'
+  id: totrans-96
   prefs: []
   type: TYPE_NORMAL
+  zh: 这里有一个描述仿射变换的视频：
 - en: '[https://www.youtube-nocookie.com/embed/E3Phj6J287o](https://www.youtube-nocookie.com/embed/E3Phj6J287o)'
+  id: totrans-97
   prefs: []
   type: TYPE_NORMAL
+  zh: '[https://www.youtube-nocookie.com/embed/E3Phj6J287o](https://www.youtube-nocookie.com/embed/E3Phj6J287o)'
 - en: License
+  id: totrans-98
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 许可证
 - en: Code Examples
+  id: totrans-99
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 代码示例
 - en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-100
   prefs: []
   type: TYPE_NORMAL
+  zh: 代码示例受MIT许可协议保护（可在[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)中找到）。
 - en: Text
+  id: totrans-101
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 文本
 - en: The text of this chapter was written by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-102
   prefs: []
   type: TYPE_NORMAL
+  zh: 本章的文本由[James Schloss](https://github.com/leios)编写，并授权于[Creative Commons Attribution-ShareAlike
+    4.0国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-103
   prefs: []
   type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-104
   prefs: []
   type: TYPE_NORMAL
+  zh: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: Images/Graphics
+  id: totrans-105
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 图像/图形
 - en: The video "[A11 square](res/a11_square_white.mp4)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-106
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[A11正方形](res/a11_square_white.mp4)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[A22 square](res/a22_square_white.mp4)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-107
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[A22正方形](res/a22_square_white.mp4)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[A12 square](res/a12_square_white.mp4)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-108
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[A12正方形](res/a12_square_white.mp4)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[A21 square](res/a21_square_white.mp4)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-109
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[A21正方形](res/a21_square_white.mp4)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[A13 square](res/a13_square_white.mp4)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-110
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[A13正方形](res/a13_square_white.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[A23 square](res/a23_square_white.mp4)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-111
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[A23正方形](res/a23_square_white.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[Semi Rotate](res/semi_rotate_white.mp4)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-112
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[半旋转](res/semi_rotate_white.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[Sines](res/sines_white.mp4)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-113
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[正弦波](res/sines_white.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[Cosines](res/cosines_white.mp4)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-114
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[余弦波](res/cosines_white.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[Rotate Square](res/rotation_square_white.mp4)" was created by [James
     Schloss](https://github.com/leios) and is licensed under the [Creative Commons
     Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-115
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[旋转正方形](res/rotation_square_white.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[A11 cube](res/a11_cube_white.mp4)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-116
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[A11立方体](res/a11_cube_white.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[A22 cube](res/a22_cube_white.mp4)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-117
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[A22立方体](res/a22_cube_white.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[A12 cube](res/a12_cube_white.mp4)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-118
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[A12立方体](res/a12_cube_white.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[A21 cube](res/a21_cube_white.mp4)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-119
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[A21立方体](res/a21_cube_white.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[A13 cube](res/a13_cube_white.mp4)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-120
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[A13立方体](res/a13_cube_white.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[A23 cube](res/a23_cube_white.mp4)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-121
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[A23 立方体](res/a23_cube_white.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[A31 cube](res/a31_cube_white.mp4)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-122
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[A31 立方体](res/a31_cube_white.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[A32 cube](res/a32_cube_white.mp4)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-123
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[A32 立方体](res/a32_cube_white.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[A33 cube](res/a33_cube_white.mp4)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-124
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[A33 立方体](res/a33_cube_white.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The video "[Rotation cube](res/rotation_cube_white.mp4)" was created by [James
     Schloss](https://github.com/leios) and is licensed under the [Creative Commons
     Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-125
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 视频文件"[旋转立方体](res/rotation_cube_white.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。

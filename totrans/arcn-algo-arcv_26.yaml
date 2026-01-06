@@ -1,11 +1,15 @@
 - en: Monte Carlo Integration
+  id: totrans-0
   prefs:
   - PREF_H1
   type: TYPE_NORMAL
+  zh: 蒙特卡洛积分
 - en: 原文：[https://www.algorithm-archive.org/contents/monte_carlo_integration/monte_carlo_integration.html](https://www.algorithm-archive.org/contents/monte_carlo_integration/monte_carlo_integration.html)
+  id: totrans-1
   prefs:
   - PREF_BQ
   type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/monte_carlo_integration/monte_carlo_integration.html](https://www.algorithm-archive.org/contents/monte_carlo_integration/monte_carlo_integration.html)
 - en: 'Monte Carlo methods were some of the first methods I ever used for research,
     and when I learned about them, they seemed like some sort of magic. Their premise
     is simple: random numbers can be used to integrate arbitrary shapes embedded into
@@ -14,135 +18,215 @@
     a straightforward method to integrate objects. No matter how you slice it, the
     idea seems a bit crazy at first. After all, random numbers are random. How could
     they possibly be used to find non-random values?'
+  id: totrans-2
   prefs: []
   type: TYPE_NORMAL
+  zh: 蒙特卡洛方法是我最初用于研究的一些方法之一，当我了解到它们时，它们似乎像某种魔法。它们的原理很简单：随机数可以用来对嵌入在其他物体中的任意形状进行积分。如今，“蒙特卡洛”已经成为一个用于使用随机数产生真实结果的通用术语，但这一切都始于一种简单的方法来积分物体。无论如何切割，这个想法一开始似乎有点疯狂。毕竟，随机数是随机的。它们怎么可能用来找到非随机值呢？
 - en: Well, imagine you have a square. The area of the square is simple, . Since it's
     a square, the  and  are the same, so the formula is technically just . If we embed
     a circle into the square with a radius  (shown below), then its area is . For
     simplicity, we can also say that .
+  id: totrans-3
   prefs: []
   type: TYPE_NORMAL
+  zh: 好吧，想象你有一个正方形。正方形的面积很简单，是。由于它是一个正方形，所以和是相同的，所以公式实际上是。如果我们把一个半径为的正方形嵌入到正方形中（如下所示），那么它的面积就是。为了简单起见，我们也可以说。
 - en: '![](../Images/0288f567669b0b8e6def751e9cc32399.png)'
+  id: totrans-4
   prefs: []
   type: TYPE_IMG
+  zh: '![图片](../Images/0288f567669b0b8e6def751e9cc32399.png)'
 - en: 'Now, let''s say we want to find the area of the circle without an equation.
     As we said before, it''s embedded in the square, so we should be able to find
     some ratio of the area of the square to the area of the circle:'
+  id: totrans-5
   prefs: []
   type: TYPE_NORMAL
+  zh: 现在，假设我们想要找到圆的面积而不使用公式。正如我们之前所说的，它被嵌入在正方形中，因此我们应该能够找到正方形面积与圆面积之间的某个比率：
 - en: This means,
+  id: totrans-6
   prefs: []
   type: TYPE_NORMAL
+  zh: 这意味着，
 - en: 'So, if we can find the  and we know , we should be able to easily find the
     . The question is, "How do we easily find the ?" Well, one way is with *random
     sampling*. We basically just pick a bunch of points randomly in the square, and
     each point is tested to see whether it''s in the circle or not:'
+  id: totrans-7
   prefs: []
   type: TYPE_NORMAL
+  zh: 因此，如果我们能找到，并且我们知道，我们应该能够轻松地找到。问题是，“我们如何轻松地找到？” 好吧，一种方法是通过*随机抽样*。我们基本上只是在正方形中随机选择一些点，然后测试每个点是否在圆内：
 - en: '[PRE0]'
+  id: totrans-8
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE0]'
 - en: '[PRE1]'
+  id: totrans-9
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE1]'
 - en: '[PRE2]'
+  id: totrans-10
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE2]'
 - en: '[PRE3]'
+  id: totrans-11
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE3]'
 - en: '[PRE4]'
+  id: totrans-12
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE4]'
 - en: '[PRE5]'
+  id: totrans-13
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE5]'
 - en: '[PRE6]'
+  id: totrans-14
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE6]'
 - en: '[PRE7]'
+  id: totrans-15
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE7]'
 - en: '[PRE8]'
+  id: totrans-16
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE8]'
 - en: '[PRE9]'
+  id: totrans-17
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE9]'
 - en: '[PRE10]'
+  id: totrans-18
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE10]'
 - en: '[PRE11]'
+  id: totrans-19
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE11]'
 - en: '[PRE12]'
+  id: totrans-20
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE12]'
 - en: '[PRE13]'
+  id: totrans-21
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE13]'
 - en: '[PRE14]'
+  id: totrans-22
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE14]'
 - en: '[PRE15]'
+  id: totrans-23
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE15]'
 - en: '[PRE16]'
+  id: totrans-24
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE16]'
 - en: '[PRE17]'
+  id: totrans-25
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE17]'
 - en: '[PRE18]'
+  id: totrans-26
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE18]'
 - en: '[PRE19]'
+  id: totrans-27
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE19]'
 - en: '[PRE20]'
+  id: totrans-28
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE20]'
 - en: '[PRE21]'
+  id: totrans-29
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE21]'
 - en: '[PRE22]'
+  id: totrans-30
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE22]'
 - en: '[PRE23]'
+  id: totrans-31
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE23]'
 - en: '[PRE24]'
+  id: totrans-32
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE24]'
 - en: '[PRE25]'
+  id: totrans-33
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE25]'
 - en: '[PRE26]'
+  id: totrans-34
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE26]'
 - en: '[PRE27]'
+  id: totrans-35
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE27]'
 - en: '![](../Images/776d97c93ae120e302d4d12e743ac4dd.png)'
+  id: totrans-36
   prefs: []
   type: TYPE_IMG
+  zh: '![图片](../Images/776d97c93ae120e302d4d12e743ac4dd.png)'
 - en: '[PRE28]'
+  id: totrans-37
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE28]'
 - en: '[PRE29]'
+  id: totrans-38
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE29]'
 - en: If it's in the circle, we increase an internal count by one, and in the end,
+  id: totrans-39
   prefs: []
   type: TYPE_NORMAL
+  zh: 如果它在圆内，我们就增加一个内部计数器，最后，
 - en: If we use a small number of points, this will only give us a rough approximation,
     but as we start adding more and more points, the approximation becomes much, much
     better (as shown below)!
+  id: totrans-40
   prefs: []
   type: TYPE_NORMAL
+  zh: 如果我们使用少量点，这将只给出一个粗略的近似值，但随着我们开始添加越来越多的点，近似值变得越来越好（如下所示）！
 - en: '![](../Images/89c9f51f3a2b57a4095e1f959e9c27fb.png)'
+  id: totrans-41
   prefs: []
   type: TYPE_IMG
+  zh: '![图片](../Images/89c9f51f3a2b57a4095e1f959e9c27fb.png)'
 - en: The true power of Monte Carlo comes from the fact that it can be used to integrate
     literally any object that can be embedded into the square. As long as you can
     write some function to tell whether the provided point is inside the shape you
@@ -150,22 +234,32 @@
     is obviously an incredibly powerful tool and has been used time and time again
     for many different areas of physics and engineering. I can guarantee that we will
     see similar methods crop up all over the place in the future!
+  id: totrans-42
   prefs: []
   type: TYPE_NORMAL
+  zh: 蒙特卡洛的真正力量在于它可以用来积分任何可以嵌入正方形中的物体。只要你能编写一个函数来判断提供的点是否在你想形状内（比如本例中的`in_circle()`），你就可以使用蒙特卡洛积分！这显然是一个极其强大的工具，并且已经被多次用于物理和工程的不同领域。我可以保证，我们将在未来看到类似的方法无处不在！
 - en: Video Explanation
+  id: totrans-43
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 视频解释
 - en: 'Here is a video describing Monte Carlo integration:'
+  id: totrans-44
   prefs: []
   type: TYPE_NORMAL
+  zh: 这里有一个描述蒙特卡洛积分的视频：
 - en: '[https://www.youtube-nocookie.com/embed/AyBNnkYrSWY](https://www.youtube-nocookie.com/embed/AyBNnkYrSWY)'
+  id: totrans-45
   prefs: []
   type: TYPE_NORMAL
+  zh: '[https://www.youtube-nocookie.com/embed/AyBNnkYrSWY](https://www.youtube-nocookie.com/embed/AyBNnkYrSWY)'
 - en: Example Code
+  id: totrans-46
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 示例代码
 - en: Monte Carlo methods are famous for their simplicity. It doesn't take too many
     lines to get something simple going. Here, we are just integrating a circle, like
     we described above; however, there is a small twist and trick. Instead of calculating
@@ -173,177 +267,286 @@
     than integrating the entire circle, we are only integrating the upper right quadrant
     of the circle from . This saves a bit of computation time, but also requires us
     to multiply our output by .
+  id: totrans-47
   prefs: []
   type: TYPE_NORMAL
+  zh: 蒙特卡洛方法因其简单性而闻名。不需要太多行代码就能开始实现简单的功能。在这里，我们只是在整合一个圆，就像我们上面描述的那样；然而，这里有一个小转折和技巧。我们不是在计算圆的面积，而是在尝试找到值，而且我们不是在整合整个圆，而是在从到整合圆的右上象限。这节省了一些计算时间，但也要求我们将输出乘以。
 - en: That's all there is to it! Feel free to submit your version via pull request,
     and thanks for reading!
+  id: totrans-48
   prefs: []
   type: TYPE_NORMAL
+  zh: 就这些了！欢迎通过pull request提交你的版本，感谢阅读！
 - en: '[PRE30]'
+  id: totrans-49
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE30]'
 - en: '[PRE31]'
+  id: totrans-50
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE31]'
 - en: '[PRE32]'
+  id: totrans-51
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE32]'
 - en: '[PRE33]'
+  id: totrans-52
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE33]'
 - en: '[PRE34]'
+  id: totrans-53
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE34]'
 - en: '[PRE35]'
+  id: totrans-54
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE35]'
 - en: '[PRE36]'
+  id: totrans-55
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE36]'
 - en: '[PRE37]'
+  id: totrans-56
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE37]'
 - en: '[PRE38]'
+  id: totrans-57
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE38]'
 - en: '[PRE39]'
+  id: totrans-58
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE39]'
 - en: '[PRE40]'
+  id: totrans-59
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE40]'
 - en: '[PRE41]'
+  id: totrans-60
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE41]'
 - en: '[PRE42]'
+  id: totrans-61
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE42]'
 - en: MonteCarlo.cs
+  id: totrans-62
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: MonteCarlo.cs
 - en: '[PRE43]'
+  id: totrans-63
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE43]'
 - en: Circle.cs
+  id: totrans-64
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: Circle.cs
 - en: '[PRE44]'
+  id: totrans-65
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE44]'
 - en: Program.cs
+  id: totrans-66
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: Program.cs
 - en: '[PRE45]'
+  id: totrans-67
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE45]'
 - en: '[PRE46]'
+  id: totrans-68
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE46]'
 - en: '[PRE47]'
+  id: totrans-69
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE47]'
 - en: '[PRE48]'
+  id: totrans-70
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE48]'
 - en: '[PRE49]'
+  id: totrans-71
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE49]'
 - en: '[PRE50]'
+  id: totrans-72
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE50]'
 - en: '[PRE51]'
+  id: totrans-73
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE51]'
 - en: '[PRE52]'
+  id: totrans-74
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE52]'
 - en: '[PRE53]'
+  id: totrans-75
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE53]'
 - en: '[PRE54]'
+  id: totrans-76
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE54]'
 - en: '[PRE55]'
+  id: totrans-77
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE55]'
 - en: '[PRE56]'
+  id: totrans-78
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE56]'
 - en: '[PRE57]'
+  id: totrans-79
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE57]'
 - en: '[PRE58]'
+  id: totrans-80
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE58]'
 - en: '[PRE59]'
+  id: totrans-81
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE59]'
 - en: The code snippets were taken from this [scratch project](https://scratch.mit.edu/projects/319610349)
+  id: totrans-82
   prefs: []
   type: TYPE_NORMAL
+  zh: 代码片段是从这个[Scratch项目](https://scratch.mit.edu/projects/319610349)中提取的
 - en: '![](../Images/6e8b403c0e846379525a4dafcd4ae07b.png)'
+  id: totrans-83
   prefs: []
   type: TYPE_IMG
+  zh: '![图片](../Images/6e8b403c0e846379525a4dafcd4ae07b.png)'
 - en: '[PRE60]'
+  id: totrans-84
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE60]'
 - en: '[PRE61]'
+  id: totrans-85
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE61]'
 - en: License
+  id: totrans-86
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: License
 - en: Code Examples
+  id: totrans-87
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 代码示例
 - en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-88
   prefs: []
   type: TYPE_NORMAL
+  zh: 代码示例受MIT许可协议保护（可在[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)中找到）。
 - en: Text
+  id: totrans-89
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: Text
 - en: The text of this chapter was written by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-90
   prefs: []
   type: TYPE_NORMAL
+  zh: 本章的文本由[James Schloss](https://github.com/leios)编写，并授权于[Creative Commons Attribution-ShareAlike
+    4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-91
   prefs: []
   type: TYPE_NORMAL
+  zh: '[Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-92
   prefs: []
   type: TYPE_NORMAL
+  zh: '![图片](../Images/c7782818305d7cc32e33f74558a972b7.png)(https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: Images/Graphics
+  id: totrans-93
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: Images/Graphics
 - en: The image "[squarecircle](res/square_circle.png)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-94
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[squarecircle](res/square_circle.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The animation "[simplemontecarlo](res/monte_carlo.gif)" was created by [James
     Schloss](https://github.com/leios) and is licensed under the [Creative Commons
     Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-95
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: The animation "[simplemontecarlo](res/monte_carlo.gif)" was created by [James
+    Schloss](https://github.com/leios) and is licensed under the [Creative Commons
+    Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
 - en: Pull Requests
+  id: totrans-96
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: Pull Requests
 - en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
     the following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-97
   prefs: []
   type: TYPE_NORMAL
+  zh: 在初始授权([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560))之后，以下pull
+    requests修改了本章的文本或图形：
 - en: none
+  id: totrans-98
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: none

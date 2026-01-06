@@ -1,18 +1,24 @@
 - en: Thomas Algorithm
+  id: totrans-0
   prefs:
   - PREF_H1
   type: TYPE_NORMAL
+  zh: 托马斯算法
 - en: 原文：[https://www.algorithm-archive.org/contents/thomas_algorithm/thomas_algorithm.html](https://www.algorithm-archive.org/contents/thomas_algorithm/thomas_algorithm.html)
+  id: totrans-1
   prefs:
   - PREF_BQ
   type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/thomas_algorithm/thomas_algorithm.html](https://www.algorithm-archive.org/contents/thomas_algorithm/thomas_algorithm.html)
 - en: 'As alluded to in the [Gaussian Elimination chapter](../gaussian_elimination/gaussian_elimination.html),
     the Thomas Algorithm (or TDMA, Tri-Diagonal Matrix Algorithm) allows for programmers
     to **massively** cut the computational cost of their code from  to  in certain
     cases! This is done by exploiting a particular case of Gaussian Elimination where
     the matrix looks like this:'
+  id: totrans-2
   prefs: []
   type: TYPE_NORMAL
+  zh: 如[高斯消元章节](../gaussian_elimination/gaussian_elimination.html)中所述，托马斯算法（或TDMA，三对角矩阵算法）允许程序员在某些情况下将代码的计算成本从降低到！这是通过利用高斯消元的一个特殊情况来实现的，其中矩阵看起来像这样：
 - en: 'This matrix shape is called *Tri-Diagonal* (excluding the right-hand side of
     our system of equations, of course!). Now, at first, it might not be obvious how
     this helps. Well, firstly, it makes the system easier to encode: we may divide
@@ -20,149 +26,236 @@
     you will see the missing  and  set to zero to get four vectors of the same size).
     Secondly, and most importantly, equations this short and regular are easy to solve
     analytically.'
+  id: totrans-3
   prefs: []
   type: TYPE_NORMAL
+  zh: 这种矩阵形状被称为*三对角矩阵*（当然，不包括我们方程组的右侧！）。现在，起初，可能不明显它如何有帮助。首先，它使得系统更容易编码：我们可以将其分为四个独立的向量，分别对应于，，和（在某些实现中，你会看到缺失的和被设置为零以获得相同大小的四个向量）。其次，最重要的是，这样短且规则的方程容易进行解析求解。
 - en: 'We''ll start by applying mechanisms familiar to those who have read the [Gaussian
     Elimination](../gaussian_elimination/gaussian_elimination.html) chapter. Our first
     goal is to eliminate the  terms and set the diagonal values  to . The  and  terms
     will be transformed into  and . The first row is particularly easy to transform
     since there is no , we simply need to divide the row by :'
+  id: totrans-4
   prefs: []
   type: TYPE_NORMAL
+  zh: 我们将首先应用那些阅读过[高斯消元](../gaussian_elimination/gaussian_elimination.html)章节的人所熟悉的机制。我们的第一个目标是消除项，并将对角线值设为。和项将被转换成和。第一行尤其容易转换，因为没有，我们只需要将行除以：
 - en: Let's assume that we found a way to transform the first  rows. How would we
     transform the next one? We have
+  id: totrans-5
   prefs: []
   type: TYPE_NORMAL
+  zh: 假设我们已经找到了转换前行的方法。我们如何转换下一行？我们有
 - en: Let's transform row  in two steps.
+  id: totrans-6
   prefs: []
   type: TYPE_NORMAL
+  zh: 让我们分两步转换行。
 - en: '**Step one**: eliminate  with the transformation :'
+  id: totrans-7
   prefs: []
   type: TYPE_NORMAL
+  zh: '**第一步**：使用转换消除：'
 - en: '**Step two**: get  with the transformation  :'
+  id: totrans-8
   prefs: []
   type: TYPE_NORMAL
+  zh: '**第二步**：使用转换得到：'
 - en: Brilliant! With the last two formula, we can calculate all the  and  in a single
     pass, starting from row , since we already know the values of  and .
+  id: totrans-9
   prefs: []
   type: TYPE_NORMAL
+  zh: 太棒了！有了最后两个公式，我们可以在单次遍历中计算出所有的和，从行开始，因为我们已经知道了的值。
 - en: Of course, what we really need are the solutions . It's back substitution time!
+  id: totrans-10
   prefs: []
   type: TYPE_NORMAL
+  zh: 当然，我们真正需要的是解。现在是回代的时候了！
 - en: If we express our system in terms of equations instead of a matrix, we get
+  id: totrans-11
   prefs: []
   type: TYPE_NORMAL
+  zh: 如果我们用方程而不是矩阵来表示我们的系统，我们得到
 - en: 'plus the last row that is even simpler: . One solution for free! Maybe we can
     backtrack from the last solution? Let''s (barely) transform the above equation:'
+  id: totrans-12
   prefs: []
   type: TYPE_NORMAL
+  zh: 加上最后一行，这甚至更简单：。一个免费的解决方案！也许我们可以从最后一个解决方案回溯？让我们（几乎）转换上面的方程：
 - en: and that's all there is to it. We can calculate all the  in a single pass starting
     from the end.
+  id: totrans-13
   prefs: []
   type: TYPE_NORMAL
+  zh: 就这样，我们可以在单次遍历中计算出所有的，从末尾开始。
 - en: Overall, we only need two passes, and that's why our algorithm is ! The transformations
     are quite easy too, isn't that neat?
+  id: totrans-14
   prefs: []
   type: TYPE_NORMAL
+  zh: 总体来说，我们只需要两次遍历，这就是为什么我们的算法是！转换也很简单，不是吗？
 - en: Example Code
+  id: totrans-15
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 示例代码
 - en: '[PRE0]'
+  id: totrans-16
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE0]'
 - en: '[PRE1]'
+  id: totrans-17
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE1]'
 - en: '[PRE2]'
+  id: totrans-18
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE2]'
 - en: You will find this algorithm implemented [in this project](https://scratch.mit.edu/projects/169418273/).
+  id: totrans-19
   prefs: []
   type: TYPE_NORMAL
+  zh: 你可以在[这个项目](https://scratch.mit.edu/projects/169418273/)中找到这个算法的实现。
 - en: '![](../Images/d03db70d5015dc976f04bfb124fe8ea4.png)'
+  id: totrans-20
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/d03db70d5015dc976f04bfb124fe8ea4.png)'
 - en: '[PRE3]'
+  id: totrans-21
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE3]'
 - en: '[PRE4]'
+  id: totrans-22
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE4]'
 - en: '[PRE5]'
+  id: totrans-23
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE5]'
 - en: '[PRE6]'
+  id: totrans-24
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE6]'
 - en: '[PRE7]'
+  id: totrans-25
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE7]'
 - en: '[PRE8]'
+  id: totrans-26
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE8]'
 - en: '[PRE9]'
+  id: totrans-27
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE9]'
 - en: '[PRE10]'
+  id: totrans-28
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE10]'
 - en: '[PRE11]'
+  id: totrans-29
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE11]'
 - en: '[PRE12]'
+  id: totrans-30
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE12]'
 - en: '[PRE13]'
+  id: totrans-31
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE13]'
 - en: '[PRE14]'
+  id: totrans-32
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE14]'
 - en: '[PRE15]'
+  id: totrans-33
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE15]'
 - en: '[PRE16]'
+  id: totrans-34
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE16]'
 - en: '[PRE17]'
+  id: totrans-35
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE17]'
 - en: License
+  id: totrans-36
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 许可证
 - en: Code Examples
+  id: totrans-37
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 代码示例
 - en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-38
   prefs: []
   type: TYPE_NORMAL
+  zh: 代码示例许可在MIT许可下（可在[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)中找到）。
 - en: Text
+  id: totrans-39
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 文本
 - en: The text of this chapter was written by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-40
   prefs: []
   type: TYPE_NORMAL
+  zh: 本章的文本由[James Schloss](https://github.com/leios)编写，并许可在[Creative Commons Attribution-ShareAlike
+    4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)下。
 - en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-41
   prefs: []
   type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-42
   prefs: []
   type: TYPE_NORMAL
+  zh: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: Pull Requests
+  id: totrans-43
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 拉取请求
 - en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
     the following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-44
   prefs: []
   type: TYPE_NORMAL
+  zh: 在初始许可([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560))之后，以下拉取请求已修改了本章的文本或图形：
 - en: none
+  id: totrans-45
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 无

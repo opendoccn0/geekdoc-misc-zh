@@ -1,11 +1,15 @@
 - en: How to Contribute to the Algorithm Archive
+  id: totrans-0
   prefs:
   - PREF_H1
   type: TYPE_NORMAL
+  zh: 如何为算法档案做出贡献
 - en: 原文：[https://www.algorithm-archive.org/contents/how_to_contribute/how_to_contribute.html](https://www.algorithm-archive.org/contents/how_to_contribute/how_to_contribute.html)
+  id: totrans-1
   prefs:
   - PREF_BQ
   type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/how_to_contribute/how_to_contribute.html](https://www.algorithm-archive.org/contents/how_to_contribute/how_to_contribute.html)
 - en: The *Algorithm Archive* is an effort to learn about and teach algorithms as
     a community. As such, it requires a certain level of trust between community members.
     For specific details on how to contribute, please consult the [How to Contribute
@@ -13,19 +17,25 @@
     If you are having trouble with git and version control, please also check out
     [this video series](https://www.youtube.com/playlist?list=PL5NSPcN6fRq2vwgdb9noJacF945CeBk8x)
     with more details.
+  id: totrans-2
   prefs: []
   type: TYPE_NORMAL
+  zh: '*算法档案*是一个作为社区学习和教授算法的努力。因此，它需要在社区成员之间建立一定的信任。有关如何贡献的具体细节，请参阅[如何贡献指南](https://github.com/algorithm-archivists/algorithm-archive/wiki/How-to-Contribute)。如果你在git和版本控制方面遇到困难，也请查看[这个视频系列](https://www.youtube.com/playlist?list=PL5NSPcN6fRq2vwgdb9noJacF945CeBk8x)以获取更多详细信息。'
 - en: In addition, we also have an [FAQ](https://github.com/algorithm-archivists/algorithm-archive/wiki/FAQ)
     and a [code style guide](https://github.com/algorithm-archivists/algorithm-archive/wiki/Code-style-guide),
     which is currently being written for all languages submitted to the Algorithm
     Archive so far.
+  id: totrans-3
   prefs: []
   type: TYPE_NORMAL
+  zh: 此外，我们还有一个[常见问题解答](https://github.com/algorithm-archivists/algorithm-archive/wiki/FAQ)和一个[代码风格指南](https://github.com/algorithm-archivists/algorithm-archive/wiki/Code-style-guide)，该指南目前正在为迄今为止提交到算法档案的所有语言编写。
 - en: 'Currently, we are not accepting chapter submissions; however, we will allow
     for this in the near future. For now, here are the basics for submitting code
     to the Algorithm Archive:'
+  id: totrans-4
   prefs: []
   type: TYPE_NORMAL
+  zh: 目前，我们不接受章节提交；然而，我们将在不久的将来允许这样做。现在，以下是向算法档案提交代码的基本步骤：
 - en: '**Style**: We are developing a [code style guide](https://github.com/algorithm-archivists/algorithm-archive/wiki/Code-style-guide)
     for all the languages in the Algorithm Archive. For the most part, follow standard
     style guidelines associated with your language of choice. Your code should be
@@ -33,46 +43,66 @@
     In addition, remember that your code will be displayed in this book, so try to
     keep to around 80 columns, try to remove any visual clutter, and keep variable
     names clean and understandable.'
+  id: totrans-5
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: '**风格**: 我们正在为算法档案中的所有语言开发一个[代码风格指南](https://github.com/algorithm-archivists/algorithm-archive/wiki/Code-style-guide)。大部分情况下，遵循你选择的语言的标准风格指南。你的代码应该对任何人都是可读和可理解的——特别是那些刚开始学习这门语言的人。此外，记住你的代码将在这个书中展示，所以尽量保持大约80列宽，尽量去除任何视觉杂乱，并保持变量名简洁易懂。'
 - en: '**Licensing**: All the code from this project will be under the MIT license
     found in `LICENSE.md`; however, the text will be under a Creative Commons Attribution-NonCommercial
     4.0 International License.'
+  id: totrans-6
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: '**许可**: 此项目的所有代码都将位于`LICENSE.md`中的MIT许可下；然而，文本将位于Creative Commons Attribution-NonCommercial
+    4.0 International许可下。'
 - en: '**CONTRIBUTORS.md**: After contributing code, please echo your name to the
     end of `CONTRIBUTORS.md` with `echo "- name" >> CONTRIBUTORS.md`.'
+  id: totrans-7
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: '**CONTRIBUTORS.md**: 在贡献代码后，请在`CONTRIBUTORS.md`的末尾添加你的名字，使用`echo "- name" >>
+    CONTRIBUTORS.md`。'
 - en: '**Building the Algorithm Archive**: Before every submission, you should build
     the Algorithm Archive on your own machine. To do this, install [Node](https://nodejs.org/)
     and use `npm install` and then `npm run serve` in the main directory (where `README.md`
     is). This will provide a local URL to go to to view the archive in your browser
     of choice. Use this server to make sure your version of the Algorithm Archive
     works cleanly for the chapter you are updating!'
+  id: totrans-8
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: '**构建算法档案**: 在每次提交之前，你应在自己的机器上构建算法档案。为此，安装[Node](https://nodejs.org/)并使用`npm
+    install`然后在主目录（`README.md`所在位置）中运行`npm run serve`。这将提供一个本地URL，你可以通过浏览器查看档案。使用这个服务器确保你的算法档案版本在更新的章节中可以干净地工作！'
 - en: To **submit code**, go to the `code/` directory of whatever chapter you want
     and add another directory for your language of choice.
+  id: totrans-9
   prefs: []
   type: TYPE_NORMAL
+  zh: 要**提交代码**，前往你想要提交的章节的`code/`目录，并为你的选择语言添加另一个目录。
 - en: You can also help out by **reviewing code**, if you have the ability to review
     a language (and want to be asked to do so), please add yourself to [the Code Reviewers
     list](../code_reviews/code_reviewers.html)
+  id: totrans-10
   prefs: []
   type: TYPE_NORMAL
+  zh: 如果你能够**审查代码**，并且有能力审查一种语言（并且希望被要求这样做），请将自己添加到[代码审查者列表](../code_reviews/code_reviewers.html)中。
 - en: 'We use two GitBook plugins to allow users to flip between languages on different
     algorithms. One is the theme-api, and the other is the include-codeblock api.
     We need the following statements in the markdown file for these to work together:'
+  id: totrans-11
   prefs: []
   type: TYPE_NORMAL
+  zh: 我们使用两个 GitBook 插件来允许用户在不同算法之间切换语言。一个是 theme-api，另一个是 include-codeblock api。为了让这两个插件协同工作，Markdown
+    文件中需要以下语句：
 - en: '[PRE0]'
+  id: totrans-12
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE0]'
 - en: For this example, we are starting the theme-api `method` and importing lines
     1-17 from a sample Julia snippet from the code directory. Note that to standardize
     the language capitalization schemes, we ask that each language's `sample lang`
@@ -80,48 +110,75 @@
     keeps the title in the theme-api consistent across different languages. Also note
     that depending on the algorithm, there might be in-text code snippets that also
     need to be written.
+  id: totrans-13
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这个例子中，我们启动了 theme-api 的 `method` 并从代码目录中的一个示例 Julia 片段中导入第 1-17 行。请注意，为了标准化语言的命名方案，我们要求每种语言的
+    `sample lang` 是其代码文件的扩展名，例如 `cpp` 对于 C++，`hs` 对于 Haskell 等。这保持了 theme-api 在不同语言中的标题一致性。另外，请注意，根据算法的不同，可能还需要编写一些文本中的代码片段。
 - en: 'I''ll update this page as the project grows. If you would like to be a part
     of the ongoing discussion, please feel free to join our discord server: [https://discord.gg/pb976sY](https://discord.gg/pb976sY).
     Thanks for all the support and considering contributing to the Algorithm Archive!'
+  id: totrans-14
   prefs: []
   type: TYPE_NORMAL
+  zh: 随着项目的增长，我会更新这个页面。如果您想参与持续的讨论，请随时加入我们的 Discord 服务器：[https://discord.gg/pb976sY](https://discord.gg/pb976sY)。感谢所有支持并考虑为算法档案做出贡献！
 - en: License
+  id: totrans-15
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 许可证
 - en: Code Examples
+  id: totrans-16
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 代码示例
 - en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-17
   prefs: []
   type: TYPE_NORMAL
+  zh: 代码示例许可在 MIT 许可证下（可在 [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)
+    中找到）。
 - en: Text
+  id: totrans-18
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 文本
 - en: The text of this chapter was written by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-19
   prefs: []
   type: TYPE_NORMAL
+  zh: 本章的文本由 [James Schloss](https://github.com/leios) 编写，并许可在 [Creative Commons Attribution-ShareAlike
+    4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode) 下。
 - en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-20
   prefs: []
   type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-21
   prefs: []
   type: TYPE_NORMAL
+  zh: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: Pull Requests
+  id: totrans-22
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 提交请求
 - en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
     the following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-23
   prefs: []
   type: TYPE_NORMAL
+  zh: 在初始许可后 ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560))，以下提交请求已修改了本章的文本或图形：
 - en: none
+  id: totrans-24
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 无

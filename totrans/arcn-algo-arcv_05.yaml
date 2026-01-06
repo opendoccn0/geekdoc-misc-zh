@@ -1,11 +1,15 @@
 - en: Plotting
+  id: totrans-0
   prefs:
   - PREF_H1
   type: TYPE_NORMAL
+  zh: 绘图
 - en: 原文：[https://www.algorithm-archive.org/contents/plotting/plotting.html](https://www.algorithm-archive.org/contents/plotting/plotting.html)
+  id: totrans-1
   prefs:
   - PREF_BQ
   type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/plotting/plotting.html](https://www.algorithm-archive.org/contents/plotting/plotting.html)
 - en: Plotting is an essential tool for visualizing and understanding important details
     of several algorithms and methods and is necessary for studies in various areas
     of computational science. For many languages, such as python, julia, and matlab,
@@ -15,15 +19,20 @@
     we do not want to favor any particular set of languages and have decided instead
     to output all data that needs plotting into a file format that can easily be read
     in by various plotting scripts separate from the algorithm implementations.
+  id: totrans-2
   prefs: []
   type: TYPE_NORMAL
+  zh: 绘图是可视化理解和理解几个算法和重要细节的基本工具，对于计算科学各个领域的研究是必要的。对于许多语言，如 Python、Julia 和 Matlab，创建各种类型数据的简单图表相对简单；然而，对于
+    Fortran、C/C++ 和 Java 等其他几种语言，绘图可能是一项繁琐的工作。因为算法档案力求语言无关性，我们不希望偏袒任何特定的语言集合，因此我们决定将所有需要绘图的所需数据输出为可以由各种绘图脚本轻松读取的文件格式，这些脚本与算法实现分开。
 - en: If you are implementing any algorithm in a language found on this page, you
     should be able to modify your existing code to allow for on-the-fly plotting.
     Otherwise, please use the language of your choice to write the initial implementation
     and output the data to a file before using one of the scripts available here for
     plotting.
+  id: totrans-3
   prefs: []
   type: TYPE_NORMAL
+  zh: 如果您在这个页面上实现任何语言中的算法，您应该能够修改现有的代码以允许即时绘图。否则，请使用您选择的任何语言编写初始实现，并将数据输出到文件，然后再使用这里提供的任何脚本进行绘图。
 - en: This chapter aims to explain how to plot several different types of data and
     will be updated as more algorithms require more complex plotting schemes. Though
     many complex file formats exist, we will be mainly storing data for plotting in
@@ -32,99 +41,149 @@
     In addition, each plotting language used in this chapter will likely have many
     features we are not currently using, so there may be methods to create stunning
     visualizations that we are ignoring here.
+  id: totrans-4
   prefs: []
   type: TYPE_NORMAL
+  zh: 本章旨在解释如何绘制几种不同类型的数据，并将随着更多算法需要更复杂的绘图方案而更新。尽管存在许多复杂的文件格式，但我们主要将存储用于绘图的简单 ASCII
+    文本。如果您希望使用这些绘图脚本处理其他文件格式或与算法档案无关的项目，可能需要进行一些修改。此外，本章中使用的每个绘图语言可能都有我们目前未使用的许多功能，因此可能存在创建令人惊叹的可视化的方法，但我们在这里忽略了。
 - en: Plotting a series of functions
+  id: totrans-5
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 绘制一系列函数
 - en: To begin, let's write a simple script that allows for plotting a sine wave
+  id: totrans-6
   prefs: []
   type: TYPE_NORMAL
+  zh: 首先，让我们编写一个简单的脚本，允许绘制正弦波
 - en: '[PRE0]'
+  id: totrans-7
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE0]'
 - en: 'Where `x` is a range from negative to positive 10. To plot from the terminal,
     you can either:'
+  id: totrans-8
   prefs: []
   type: TYPE_NORMAL
+  zh: 其中 `x` 是从负数到正数的范围。要使用终端绘图，您可以：
 - en: enter the gnuplot REPL (Read, Evaluate, Print, Loop -- the gnuplot shell) by
     using the `gnuplot` command and type the above command manually.
+  id: totrans-9
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 通过使用 `gnuplot` 命令进入 gnuplot REPL（读取、评估、打印、循环 -- gnuplot 的 shell）并手动输入上述命令。
 - en: write the command in an external script (let's call it `script.gp`) and run
     it with `gnuplot script.gp -`. The `-` will keep the terminal open in the background
     so the image stays up. If your plotting script outputs a `.png` file, the `-`
     is unnecessary.
+  id: totrans-10
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 将命令写入外部脚本（让我们称其为 `script.gp`）并使用 `gnuplot script.gp -` 运行它。`-` 将在后台保持终端开启，以便图像保持显示。如果您的绘图脚本输出
+    `.png` 文件，则不需要 `-`。
 - en: 'This command will create a plot that looks like this:'
+  id: totrans-11
   prefs: []
   type: TYPE_NORMAL
+  zh: 这个命令将创建一个看起来像这样的图表：
 - en: '![](../Images/e5e5bc9f4122891cd4118f6e6f67945a.png)'
+  id: totrans-12
   prefs: []
   type: TYPE_IMG
+  zh: '![图片](../Images/e5e5bc9f4122891cd4118f6e6f67945a.png)'
 - en: 'For most gnuplot scripts, this command is written in short-hand. The phrase
     `with lines` is abbreviated to simply `w l` and `plot` is sometimes written as
     simply `p`, so the following command would also work:'
+  id: totrans-13
   prefs: []
   type: TYPE_NORMAL
+  zh: 对于大多数 gnuplot 脚本，这个命令以简写形式书写。短语 `with lines` 简写为 `w l`，而 `plot` 有时简单地写成 `p`，因此以下命令也可以工作：
 - en: '[PRE1]'
+  id: totrans-14
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE1]'
 - en: From here, it is rather straightforward to add more plots. For example, let's
     add in a cosine function.
+  id: totrans-15
   prefs: []
   type: TYPE_NORMAL
+  zh: 从这里开始，添加更多图表相当直接。例如，让我们添加一个余弦函数。
 - en: 'In this case, we need to add the following line to our script:'
+  id: totrans-16
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这种情况下，我们需要在我们的脚本中添加以下行：
 - en: '[PRE2]'
+  id: totrans-17
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE2]'
 - en: 'Which will create an image that looks like this:'
+  id: totrans-18
   prefs: []
   type: TYPE_NORMAL
+  zh: 这将创建一个看起来像这样的图像：
 - en: '![](../Images/52d27e0bbdad2836c5d962edec270036.png)'
+  id: totrans-19
   prefs: []
   type: TYPE_IMG
+  zh: '![图片](../Images/52d27e0bbdad2836c5d962edec270036.png)'
 - en: 'If you would prefer to plot everything on a single line (which will become
     more relevant when plotting directly to an image file), then you can use the following
     command:'
+  id: totrans-20
   prefs: []
   type: TYPE_NORMAL
+  zh: 如果你希望将所有内容绘制在单行上（当直接绘制到图像文件时这一点将变得更加相关），那么你可以使用以下命令：
 - en: '[PRE3]'
+  id: totrans-21
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE3]'
 - en: 'In some sense, this chapter is meant as a guide so users can better understand
     plotting in their language of choice. As such, it is important to first understand
     how to perform a few basic tasks:'
+  id: totrans-22
   prefs: []
   type: TYPE_NORMAL
+  zh: 在某种意义上，本章旨在作为指南，以便用户能更好地理解他们选择的语言的绘图。因此，首先了解如何执行一些基本任务是很重要的：
 - en: 'Changing auxiliary features of the plot such as: title, axis, labels, x/ytic
     values, and plot dimensions'
+  id: totrans-23
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: 更改绘图辅助功能，例如：标题、坐标轴、标签、x/ytic值和绘图尺寸
 - en: Plotting multiple functions at the same time
+  id: totrans-24
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: 同时绘制多个函数
 - en: Outputting the plot to file
+  id: totrans-25
   prefs:
   - PREF_OL
   type: TYPE_NORMAL
+  zh: 将图表输出到文件
 - en: At the end of this chapter, we will discuss the scatter plot; however, additional
     plotting techniques may be covered in the near future for specific algorithms
     and methods.
+  id: totrans-26
   prefs: []
   type: TYPE_NORMAL
+  zh: 在本章结束时，我们将讨论散点图；然而，在不久的将来，针对特定的算法和方法，可能会介绍额外的绘图技术。
 - en: Changing auxiliary features
+  id: totrans-27
   prefs:
   - PREF_H3
   type: TYPE_NORMAL
+  zh: 更改辅助功能
 - en: Beauty is in the eye of the beholder, but it is rare for people to call plots
     "beautiful." That said, there are plenty of things you can do to more clearly
     represent your data, and if your data is beautiful, so be it! In this section,
@@ -133,419 +192,647 @@
     to spruce up your plot that we are not covering here. Be sure to look at the documentation
     [[1]](#cite-1) for plotting in your language of choice if you want to do anything
     more complicated.
+  id: totrans-28
   prefs: []
   type: TYPE_NORMAL
+  zh: 美是主观的，但人们很少称图表为“美丽”。话虽如此，你可以做很多事情来更清楚地表示你的数据，如果你的数据很美，那就更好了！在本节中，我们将向你展示一些可以对我们已经生成的图表进行的小规模修改，使其更加整洁，但还有许多其他方式可以使你的图表更加美观，我们在这里没有涉及。如果你想要进行更复杂的操作，请务必查阅你选择的语言的绘图文档[[1]](#cite-1)。
 - en: x and y range
+  id: totrans-29
   prefs:
   - PREF_H4
   type: TYPE_NORMAL
+  zh: x轴和y轴范围
 - en: 'All data that can be plotted has a scope at which the important features are
     more clear. It is sometimes important to zoom in or zoom out to highlight particular
     facets of the data available. This can be simply done by modifying the  and  ranges
     in your plotter of choice, like so:'
+  id: totrans-30
   prefs: []
   type: TYPE_NORMAL
+  zh: 所有可以绘制的数据都有一个范围，在这个范围内，重要的特征更加清晰。有时，放大或缩小以突出数据中的特定方面是很重要的。这可以通过修改你选择的绘图器的` `和`
+    `范围来简单地完成，如下所示：
 - en: '[PRE4]'
+  id: totrans-31
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE4]'
 - en: 'Here, the keywords `xrange` and `yrange` are known by gnuplot and take a range
     from `[n:m]`, where `n` and `m` are real units in the plot, itself. For this script,
     we generate a plot that looks like this:'
+  id: totrans-32
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这里，关键字`xrange`和`yrange`为gnuplot所知，它们接受一个范围从`[n:m]`，其中`n`和`m`是图中的实际单位。对于这个脚本，我们生成一个看起来像这样的图：
 - en: '![](../Images/e7d72c4035d4d9fcc901997776b14050.png)'
+  id: totrans-33
   prefs: []
   type: TYPE_IMG
+  zh: '![图片](../Images/e7d72c4035d4d9fcc901997776b14050.png)'
 - en: x and y tics
+  id: totrans-34
   prefs:
   - PREF_H4
   type: TYPE_NORMAL
+  zh: x轴和y轴刻度
 - en: In addition to changing the plot scales, it is also important to notify your
     audience of what these scales actually mean. To help guide the reader's eye and
     better understand what the plot represents, plotters provide *tics* (little notches)
     on the  and  axes. As such, it is important to update the  and  tics with appropriate
     scales and labels.
+  id: totrans-35
   prefs: []
   type: TYPE_NORMAL
+  zh: 除了更改绘图比例，通知你的观众这些比例的实际含义也很重要。为了帮助引导读者的视线，更好地理解图表所代表的内容，绘图器在` `和` `轴上提供了*刻度*（小凹口）。因此，更新`
+    `和` `刻度以适当的刻度和标签是很重要的。
 - en: Firstly, to remove x and y tics, use
+  id: totrans-36
   prefs: []
   type: TYPE_NORMAL
+  zh: 首先，为了移除x轴和y轴的刻度，使用
 - en: '[PRE5]'
+  id: totrans-37
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE5]'
 - en: 'This will create a plot that looks like this:'
+  id: totrans-38
   prefs: []
   type: TYPE_NORMAL
+  zh: 这将创建一个看起来像这样的图：
 - en: '![](../Images/ba7f6d51204d1ddbcc7ff8842c7ece5c.png)'
+  id: totrans-39
   prefs: []
   type: TYPE_IMG
+  zh: '![图片](../Images/ba7f6d51204d1ddbcc7ff8842c7ece5c.png)'
 - en: If you want to set particular x or y tic values, use
+  id: totrans-40
   prefs: []
   type: TYPE_NORMAL
+  zh: 如果你想要设置特定的x或y刻度值，使用
 - en: '[PRE6]'
+  id: totrans-41
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE6]'
 - en: 'which creates a plot that looks like this:'
+  id: totrans-42
   prefs: []
   type: TYPE_NORMAL
+  zh: 这将创建一个看起来像这样的图：
 - en: '![](../Images/0939ba7c1d04d1e6e87adf411bcb8ab6.png)'
+  id: totrans-43
   prefs: []
   type: TYPE_IMG
+  zh: '![图片](../Images/0939ba7c1d04d1e6e87adf411bcb8ab6.png)'
 - en: 'Here, we are selecting 3 values to use for the x-axis and using words or phrases
     for the "bottom" and "top" of the y-axis. To be clear: we are not condoning the
     behavior of having mismatched x and y tic values by using words or phrases along
     the y axis and numbers along the x axis. This is simply meant as a showcase for
     using gnuplot in this way.'
+  id: totrans-44
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这里，我们选择了3个用于x轴的值，并使用单词或短语表示y轴的“底部”和“顶部”。为了清楚起见：我们并不是通过在y轴上使用单词或短语，在x轴上使用数字来纵容x和y刻度值不匹配的行为。这只是为了展示如何以这种方式使用gnuplot。
 - en: 'As a note: there is a lot of information here we missed, specifically format
     specifiers, which allow users to modify the format of the numbers in their plots
     (to be in floating point, scientific notation, or something else). This can be
     found in [the documentation](http://gnuplot.sourceforge.net/docs_4.2/node184.html),
     along with anything else that is missed here.'
+  id: totrans-45
   prefs: []
   type: TYPE_NORMAL
+  zh: 作为备注：这里有很多信息我们错过了，特别是格式说明符，它允许用户修改他们图表中数字的格式（浮点数、科学记数法或其他）。这些可以在[文档](http://gnuplot.sourceforge.net/docs_4.2/node184.html)中找到，以及这里遗漏的任何其他内容。
 - en: logscale
+  id: totrans-46
   prefs:
   - PREF_H4
   type: TYPE_NORMAL
+  zh: logscale
 - en: 'In addition to changing the values of the x and y tics, we can also change
     the axes to plot in log-scale by using the following command:'
+  id: totrans-47
   prefs: []
   type: TYPE_NORMAL
+  zh: 除了更改x和y轴的刻度值外，我们还可以使用以下命令将轴设置为对数刻度来绘制：
 - en: '[PRE7]'
+  id: totrans-48
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE7]'
 - en: As a simple example, let's take the `exp(x)` function.
+  id: totrans-49
   prefs: []
   type: TYPE_NORMAL
+  zh: 作为简单的例子，让我们以`exp(x)`函数为例。
 - en: 'In gnuplot, we can plot this by using `p exp(x) w l`, which will create the
     following:'
+  id: totrans-50
   prefs: []
   type: TYPE_NORMAL
+  zh: 在gnuplot中，我们可以通过使用`p exp(x) w l`来绘制这个函数，这将创建以下内容：
 - en: '![](../Images/f86c60734899d2ff4ec06a5a50b9c1d9.png)'
+  id: totrans-51
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/f86c60734899d2ff4ec06a5a50b9c1d9.png)'
 - en: 'Now let''s plot the same function with log-scale along the  axis:'
+  id: totrans-52
   prefs: []
   type: TYPE_NORMAL
+  zh: 现在，让我们绘制沿x轴具有对数刻度的相同函数：
 - en: '![](../Images/baf2b1cd54c15a6fc0e17a0250197a31.png)'
+  id: totrans-53
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/baf2b1cd54c15a6fc0e17a0250197a31.png)'
 - en: 'Here, we see what we expect: `exp(x)` is a straight line when the  axis is
     in log-scale. When we use log-scale on the sine and cosine waves from before,
     we get the following:'
+  id: totrans-54
   prefs: []
   type: TYPE_NORMAL
+  zh: 这里，我们看到我们预期的结果：当x轴在对数刻度时，`exp(x)`是一条直线。当我们对之前正弦和余弦波使用对数刻度时，我们得到以下内容：
 - en: '![](../Images/088eaf00b1073a3435e22124fad33155.png)'
+  id: totrans-55
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/088eaf00b1073a3435e22124fad33155.png)'
 - en: This is an awful plot, so it is only fitting that we use it as out example for
     the a few more plots in this chapter.
+  id: totrans-56
   prefs: []
   type: TYPE_NORMAL
+  zh: 这是一个糟糕的图表，所以用它作为本章中几个更多图表的示例是合适的。
 - en: labels, titles, and legends
+  id: totrans-57
   prefs:
   - PREF_H4
   type: TYPE_NORMAL
+  zh: 标签、标题和图例
 - en: Many researchers are very particular about labels. Labels need to be in the
     right spot, say the right stuff, and be interpreted in the right way. As such,
     most plotters have a lot of options for labels, including LaTeX-like formatting
     for academic journals and such.
+  id: totrans-58
   prefs: []
   type: TYPE_NORMAL
+  zh: 许多研究人员对标签非常挑剔。标签需要放在正确的位置，说出正确的内容，并以正确的方式被解释。因此，大多数绘图工具都有许多标签选项，包括用于学术期刊等的类似LaTeX的格式化。
 - en: There are also multiple labels associated with each plot. Every line has a label,
     often held in a box called a *legend*, and the plot, itself, has a title.
+  id: totrans-59
   prefs: []
   type: TYPE_NORMAL
+  zh: 每个图表也与多个标签相关联。每行都有一个标签，通常在一个称为*图例*的框中，图表本身也有一个标题。
 - en: labels
+  id: totrans-60
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 标签
 - en: First, let's change the labels associated with each data set or function.
+  id: totrans-61
   prefs: []
   type: TYPE_NORMAL
+  zh: 首先，让我们更改与每个数据集或函数相关的标签。
 - en: '[PRE8]'
+  id: totrans-62
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE8]'
 - en: '![](../Images/8af8ccc4c1735983fea89d864045779f.png)'
+  id: totrans-63
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/8af8ccc4c1735983fea89d864045779f.png)'
 - en: Here, we show that we can modify the data labels to be whatever we want. Note
     that for LaTeX-like math in the label, we might need to change the output to TeX,
     which will be shown later.
+  id: totrans-64
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这里，我们展示我们可以修改数据标签为任何我们想要的内容。注意，对于标签中的类似LaTeX的数学公式，我们可能需要将输出更改为TeX，这将在稍后展示。
 - en: For now, let's move on to discuss what we can to with all of the labels in the
     legend
+  id: totrans-65
   prefs: []
   type: TYPE_NORMAL
+  zh: 现在，让我们继续讨论我们可以对图例中的所有标签做些什么。
 - en: legend
+  id: totrans-66
   prefs:
   - PREF_H4
   type: TYPE_NORMAL
+  zh: 图例
 - en: 'First things first, you should probably use a legend, unless you are a legend
     yourself and don''t need one... In which case you can use the following:'
+  id: totrans-67
   prefs: []
   type: TYPE_NORMAL
+  zh: 首先，你可能应该使用图例，除非你自己就是传奇人物，不需要图例...在这种情况下，你可以使用以下内容：
 - en: '[PRE9]'
+  id: totrans-68
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE9]'
 - en: 'which will produce a plot that looks like this:'
+  id: totrans-69
   prefs: []
   type: TYPE_NORMAL
+  zh: 这将产生一个看起来像这样的图表：
 - en: '![](../Images/2f9e95a7947d3e06407aff6bc6197f67.png)'
+  id: totrans-70
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/2f9e95a7947d3e06407aff6bc6197f67.png)'
 - en: Admittedly, you are probably not important enough to remove the legend and doing
     so will prevent readers from understanding the data you are plotting, so this
     should be used sparingly. Instead, you should probably try to move the legend
     out of the way of the data, which can be done in a number of ways.
+  id: totrans-71
   prefs: []
   type: TYPE_NORMAL
+  zh: 虽然你可能并不重要到可以移除图例，这样做会阻止读者理解你所绘制的图形数据，所以应该谨慎使用。相反，你可能应该尝试将图例移出数据之外，这可以通过多种方式实现。
 - en: 'In gnuplot, it is possible to specify where we place the legend by using certain
     keywords, like `top`, `bottom`, `left`, `right`, and `center`, like so:'
+  id: totrans-72
   prefs: []
   type: TYPE_NORMAL
+  zh: 在gnuplot中，我们可以通过使用某些关键字，如`top`、`bottom`、`left`、`right`和`center`来指定放置图例的位置，如下所示：
 - en: '[PRE10]'
+  id: totrans-73
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE10]'
 - en: 'which will produce a plot that looks like this:'
+  id: totrans-74
   prefs: []
   type: TYPE_NORMAL
+  zh: 这将产生一个看起来像这样的图表：
 - en: '![](../Images/44f7e1e38297bc3f2629587654a0355b.png)'
+  id: totrans-75
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/44f7e1e38297bc3f2629587654a0355b.png)'
 - en: 'In addition, we can specify exact coordinates in the plot to place the legend.
     For example, if we wanted the legend to be at the position (1,0.5), then we would
     use the following command:'
+  id: totrans-76
   prefs: []
   type: TYPE_NORMAL
+  zh: 此外，我们还可以在图表中指定精确的坐标来放置图例。例如，如果我们想让图例位于(1,0.5)的位置，那么我们会使用以下命令：
 - en: '[PRE11]'
+  id: totrans-77
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE11]'
 - en: 'which will produce a plot that looks like this:'
+  id: totrans-78
   prefs: []
   type: TYPE_NORMAL
+  zh: 这将生成一个看起来像这样的图表：
 - en: '![](../Images/d2acf5e633fec120c5d216dc4933909c.png)'
+  id: totrans-79
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/d2acf5e633fec120c5d216dc4933909c.png)'
 - en: This is certainly an awful place to put a legend for this plot, but this command
     could be useful for other plots.
+  id: totrans-80
   prefs: []
   type: TYPE_NORMAL
+  zh: 这当然是一个放置这个图表图例的糟糕位置，但这个命令可能对其他图表很有用。
 - en: titles
+  id: totrans-81
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 标题
 - en: 'Obviously, in addition to labels, we can also provide a title for the entire
     plot, like so:'
+  id: totrans-82
   prefs: []
   type: TYPE_NORMAL
+  zh: 显然，除了标签之外，我们还可以为整个图表提供一个标题，如下所示：
 - en: '[PRE12]'
+  id: totrans-83
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE12]'
 - en: '![](../Images/1da1744aa1e74ebc144bee8d4b9a3889.png)'
+  id: totrans-84
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/1da1744aa1e74ebc144bee8d4b9a3889.png)'
 - en: square output
+  id: totrans-85
   prefs:
   - PREF_H4
   type: TYPE_NORMAL
+  zh: 正方形输出
 - en: Many times, plotting data in a 6:9 (or worse, 16:9) aspect ratio can feel like
     a misrepresentation of the data. For whatever reason, I was told time and time
     again as a fledgling researcher that there is no need for widescreen plots and
     that I should set the output to square whenever possible.
+  id: totrans-86
   prefs: []
   type: TYPE_NORMAL
+  zh: 许多时候，在6:9（或者更糟糕的16:9）的宽高比下绘图可能会感觉是对数据的误表示。无论出于什么原因，作为一个初出茅庐的研究人员，我一次又一次被告知没有必要使用宽屏图表，并且只要可能就应该将输出设置为正方形。
 - en: That can be done by using
+  id: totrans-87
   prefs: []
   type: TYPE_NORMAL
+  zh: 这可以通过使用
 - en: '[PRE13]'
+  id: totrans-88
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE13]'
 - en: 'which will output the following plot:'
+  id: totrans-89
   prefs: []
   type: TYPE_NORMAL
+  zh: 这将输出以下图表：
 - en: '![](../Images/e880a2cf28ea866cdcc72f413ac02292.png)'
+  id: totrans-90
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/e880a2cf28ea866cdcc72f413ac02292.png)'
 - en: line and point types
+  id: totrans-91
   prefs:
   - PREF_H4
   type: TYPE_NORMAL
+  zh: 线和点类型
 - en: Finally, it's important to show your individuality by choosing your own point
     and line types.
+  id: totrans-92
   prefs: []
   type: TYPE_NORMAL
+  zh: 最后，通过选择自己的点和线条类型来展示你的个性是很重要的。
 - en: 'To find all the point or line types available in gnuplot, simply open the REPL
     and run the `test` command, which outputs something that looks like this:'
+  id: totrans-93
   prefs: []
   type: TYPE_NORMAL
+  zh: 要找到gnuplot中所有可用的点或线条类型，只需打开REPL并运行`test`命令，它输出的内容看起来像这样：
 - en: '![](../Images/73d62c23ceefadeca3339e757a870d77.png)'
+  id: totrans-94
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/73d62c23ceefadeca3339e757a870d77.png)'
 - en: As a note, changing the line color is not mentioned in the test image above,
     this can be done with the `linecolor` command, which takes an argument in a color
     space like `rgb`.
+  id: totrans-95
   prefs: []
   type: TYPE_NORMAL
+  zh: 作为备注，改变线条颜色在上面的测试图像中没有提及，这可以通过`linecolor`命令来完成，它接受类似`rgb`的颜色空间中的参数。
 - en: 'If we would like to use a dashed black line for the sine function and purple
     crosses for cosine, we would use something like this:'
+  id: totrans-96
   prefs: []
   type: TYPE_NORMAL
+  zh: 如果我们想使用虚线黑色线条表示正弦函数，紫色十字表示余弦函数，我们会使用类似以下的内容：
 - en: '[PRE14]'
+  id: totrans-97
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE14]'
 - en: 'This will create a plot that looks like this:'
+  id: totrans-98
   prefs: []
   type: TYPE_NORMAL
+  zh: 这将创建一个看起来像这样的图表：
 - en: '![](../Images/f90c236663e627ab64673f6cf7040ca1.png)'
+  id: totrans-99
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/f90c236663e627ab64673f6cf7040ca1.png)'
 - en: With this script, we are using a bunch of aliases, which can be found in the
     following section. For now, it is clear that you can make your plot look however
     you like without too much trouble. There are also a bunch of cool features that
     you can learn by looking up examples on the [gnuplot site](http://gnuplot.sourceforge.net/).
+  id: totrans-100
   prefs: []
   type: TYPE_NORMAL
+  zh: 使用这个脚本，我们使用了一堆别名，这些别名可以在以下部分找到。现在很明显，你可以轻松地使你的图表看起来你想要的样子。还有许多酷炫的功能，你可以通过查看[gnuplot网站](http://gnuplot.sourceforge.net/)上的示例来学习。
 - en: gnuplot aliases
+  id: totrans-101
   prefs:
   - PREF_H4
   type: TYPE_NORMAL
+  zh: gnuplot别名
 - en: 'As we have seen in this chapter, it is common to use several aliases with gnuplot,
     and I have tried to introduce these slowly in the above text. Here are all the
     aliases stated explicitly:'
+  id: totrans-102
   prefs: []
   type: TYPE_NORMAL
+  zh: 正如我们在本章中看到的，使用多个别名与gnuplot一起是很常见的，我试图在上面的文本中缓慢地介绍这些别名。以下是所有明确声明的别名：
 - en: '| command | alias |'
+  id: totrans-103
   prefs: []
   type: TYPE_TB
+  zh: '| 命令 | 别名 |'
 - en: '| --- | --- |'
+  id: totrans-104
   prefs: []
   type: TYPE_TB
+  zh: '| --- | --- |'
 - en: '| `plot` | `p` |'
+  id: totrans-105
   prefs: []
   type: TYPE_TB
+  zh: '| `plot` | `p` |'
 - en: '| `replot` | `rep` |'
+  id: totrans-106
   prefs: []
   type: TYPE_TB
+  zh: '| `replot` | `rep` |'
 - en: '| `with lines` | `w l` |'
+  id: totrans-107
   prefs: []
   type: TYPE_TB
+  zh: '| `with lines` | `w l` |'
 - en: '| `with points` | `w p` |'
+  id: totrans-108
   prefs: []
   type: TYPE_TB
+  zh: '| `with points` | `w p` |'
 - en: '| `linecolor` | `lc` |'
+  id: totrans-109
   prefs: []
   type: TYPE_TB
+  zh: '| `linecolor` | `lc` |'
 - en: '| `pointtype` | `pt` |'
+  id: totrans-110
   prefs: []
   type: TYPE_TB
+  zh: '| `pointtype` | `pt` |'
 - en: '| `title` | `t` |'
+  id: totrans-111
   prefs: []
   type: TYPE_TB
+  zh: '| `title` | `t` |'
 - en: We will add more aliases to this table as they are used in the Algorithm Archive.
+  id: totrans-112
   prefs: []
   type: TYPE_NORMAL
+  zh: 我们将在算法存档中使用时，向这个表格中添加更多别名。
 - en: Outputting the plot to file
+  id: totrans-113
   prefs:
   - PREF_H3
   type: TYPE_NORMAL
+  zh: 输出图表到文件
 - en: At this point, all the scripts have shown so far will output an image directly
     to your computer screen; however, it is important to note that you can use any
     of the above methods when outputting to a file as well.
+  id: totrans-114
   prefs: []
   type: TYPE_NORMAL
+  zh: 到目前为止，所有已经展示的脚本都会直接输出到你的电脑屏幕；然而，重要的是要注意，在输出到文件时，你也可以使用上述任何方法。
 - en: 'For the most part, if you want to output any of the above scripts to a file,
     you simply need to run the following commands:'
+  id: totrans-115
   prefs: []
   type: TYPE_NORMAL
+  zh: 大部分情况下，如果你想将上述任何脚本输出到文件，你只需要运行以下命令：
 - en: '[PRE15]'
+  id: totrans-116
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE15]'
 - en: In this case, we are changing the REPL type to work with png images with the
     Cairo back-end, which is a vector drawing library in C. We are also setting the
     output to "check.png".
+  id: totrans-117
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这个例子中，我们正在将 REPL 类型更改为与 Cairo 后端一起使用 png 图像，Cairo 是一个 C 语言的矢量绘图库。我们还将输出设置为
+    "check.png"。
 - en: 'If we would like to set the resolution of the output image, we could do the
     following:'
+  id: totrans-118
   prefs: []
   type: TYPE_NORMAL
+  zh: 如果我们想要设置输出图像的分辨率，我们可以这样做：
 - en: '[PRE16]'
+  id: totrans-119
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE16]'
 - en: 'As an example, here is the script for the image we generated above:'
+  id: totrans-120
   prefs: []
   type: TYPE_NORMAL
+  zh: 例如，以下是生成上述图像的脚本：
 - en: '[PRE17]'
+  id: totrans-121
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE17]'
 - en: As mentioned above, for a lot of scientific papers and articles, it is worth
     outputting images into a format that is used commonly for typesetting, such as
     LaTeX. There are multiple ways to create TeX output with gnuplot by using different
     REPL modes like `epslatex`.
+  id: totrans-122
   prefs: []
   type: TYPE_NORMAL
+  zh: 如上所述，对于许多科学论文和文章，将图像输出到常用的排版格式中是值得的，例如 LaTeX。通过使用不同的 REPL 模式如 `epslatex`，有多种方法可以在
+    gnuplot 中创建 TeX 输出。
 - en: The easiest method to generate a pdf output with gnuplot that uses LaTeX would
     be to create a `standalone` TeX file, like so
+  id: totrans-123
   prefs: []
   type: TYPE_NORMAL
+  zh: 使用 LaTeX 生成 gnuplot 的 pdf 输出的最简单方法可能是创建一个 `standalone` TeX 文件，如下所示
 - en: '[PRE18]'
+  id: totrans-124
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE18]'
 - en: This can be quickly turned into a pdf with the `pdflatex check.tex` command.
+  id: totrans-125
   prefs: []
   type: TYPE_NORMAL
+  zh: 这可以通过 `pdflatex check.tex` 命令快速转换为 pdf。
 - en: 'For example, if we run the following script:'
+  id: totrans-126
   prefs: []
   type: TYPE_NORMAL
+  zh: 例如，如果我们运行以下脚本：
 - en: '[PRE19]'
+  id: totrans-127
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE19]'
 - en: and then run
+  id: totrans-128
   prefs: []
   type: TYPE_NORMAL
+  zh: 然后运行
 - en: '[PRE20]'
+  id: totrans-129
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE20]'
 - en: 'We will have a standalone pdf that uses LaTeX features in the file `out.pdf`.
     This file should look like this:'
+  id: totrans-130
   prefs: []
   type: TYPE_NORMAL
+  zh: 我们将在 `out.pdf` 文件中使用 LaTeX 功能生成一个独立的 pdf 文件。此文件应如下所示：
 - en: '![](../Images/2c69ef6214ab4f2b0b5454764ad8e711.png)'
+  id: totrans-131
   prefs: []
   type: TYPE_IMG
+  zh: '![](../Images/2c69ef6214ab4f2b0b5454764ad8e711.png)'
 - en: Note that in this process, we create auxiliary files like `*.eps` and `*.aux`,
     which are expected with LaTeX.
+  id: totrans-132
   prefs: []
   type: TYPE_NORMAL
+  zh: 注意，在这个过程中，我们创建了辅助文件如 `*.eps` 和 `*.aux`，这是 LaTeX 预期的。
 - en: 'If you would like to directly read the output `.tex` file from gnuplot into
     another LaTeX document, you can use the same command as above without the `standalone`
     option, like so:'
+  id: totrans-133
   prefs: []
   type: TYPE_NORMAL
+  zh: 如果你想要直接从 gnuplot 读取输出 `.tex` 文件到另一个 LaTeX 文档中，你可以使用与上面相同的命令，但不带 `standalone`
+    选项，如下所示：
 - en: '[PRE21]'
+  id: totrans-134
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE21]'
 - en: 'This will output another "check.tex" file that can be used by other LaTeX documents,
     and here is an example tex file to do that:'
+  id: totrans-135
   prefs: []
   type: TYPE_NORMAL
+  zh: 这将输出另一个 "check.tex" 文件，该文件可以被其他 LaTeX 文档使用，以下是一个示例 tex 文件：
 - en: '[PRE22]'
+  id: totrans-136
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE22]'
 - en: As a note, the units for the `epslatex` terminal are real units in terms of
     cm, inches, or whatever other measurement LaTeX takes. As such, you will probably
     want to make sure the size of the output image from gnuplot actually fits in the
     document you want to create.
+  id: totrans-137
   prefs: []
   type: TYPE_NORMAL
+  zh: 作为备注，`epslatex` 终端的单位是 cm、英寸或其他 LaTeX 所采用的任何其他测量单位中的实际单位。因此，你可能想要确保 gnuplot
+    生成的输出图像的实际大小适合你想要创建的文档。
 - en: Plotting data from a file
+  id: totrans-138
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 从文件中绘制数据
 - en: Each algorithm in the Algorithm Archive that requires plotting will also output
     a data file to use for this purpose. Even though there are plenty of complex data
     formats to write to and read from, for the purposes of this text, we will focus
@@ -554,153 +841,228 @@
     from for your specific purposes; however, the Algorithm Archive intends to provide
     the simplest explanation of algorithms and methods and we do not want to over-complicate
     the process with file input and output.
+  id: totrans-139
   prefs: []
   type: TYPE_NORMAL
+  zh: 算法存档中的每个需要绘制的算法也会输出一个数据文件用于此目的。尽管有大量的复杂数据格式可以写入和读取，但出于本文的目的，我们将专注于简单的 ASCII
+    数据。这并不适合任何数据密集型任务，并且有大量不同的存储格式和文件类型可供选择以适应您的特定目的；然而，算法存档旨在提供算法和方法的简单解释，我们不希望因为文件输入和输出而使过程过于复杂。
 - en: If multiple data sets are required to be plotted, they will also be provided
     a new file, usually with a zero-padded name such as `file_0000.dat`, `file_0001.dat`,
     `file_0002.dat`, and so on. We will assume that your plotter of choice has limited
     three dimensional capabilities and will instead focus on the data format for one
     and two-dimensional data here
+  id: totrans-140
   prefs: []
   type: TYPE_NORMAL
+  zh: 如果需要绘制多个数据集，它们也将被提供一个新文件，通常具有零填充的名称，如 `file_0000.dat`、`file_0001.dat`、`file_0002.dat`
+    等。我们将假设你选择的绘图器具有有限的三个维度功能，因此我们将专注于一维和二维数据的数据格式。
 - en: One-dimensional output
+  id: totrans-141
   prefs:
   - PREF_H3
   type: TYPE_NORMAL
+  zh: 一维输出
 - en: 'In the case of one-dimensional output, the data file will have all numbers
     separated by a newline, such as in this case:'
+  id: totrans-142
   prefs: []
   type: TYPE_NORMAL
+  zh: 在一维输出的情况下，数据文件将包含所有数字通过换行符分隔，如下所示：
 - en: '[PRE23]'
+  id: totrans-143
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE23]'
 - en: For the purposes of the Algorithm Archive, we will call these data files `.dat`
     files; however, the file extension does not matter and you can just as well name
     the files `.tsv` or `.csv` depending on your tastes.
+  id: totrans-144
   prefs: []
   type: TYPE_NORMAL
+  zh: 对于算法存档的目的，我们将称这些数据文件为`.dat`文件；然而，文件扩展名并不重要，你可以根据你的喜好将其命名为`.tsv`或`.csv`。
 - en: 'Gnuplot can read in this file in the same way it can plot functions above.
     So we can use the following command:'
+  id: totrans-145
   prefs: []
   type: TYPE_NORMAL
+  zh: Gnuplot可以以与绘制上述函数相同的方式读取此文件。因此，我们可以使用以下命令：
 - en: '[PRE24]'
+  id: totrans-146
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE24]'
 - en: 'Which will provide the following output:'
+  id: totrans-147
   prefs: []
   type: TYPE_NORMAL
+  zh: 这将提供以下输出：
 - en: '![](../Images/76ed8c6ed9ada8be30c944d9ea41101f.png)'
+  id: totrans-148
   prefs: []
   type: TYPE_IMG
+  zh: '![图像](../Images/76ed8c6ed9ada8be30c944d9ea41101f.png)'
 - en: Two-dimensional image output
+  id: totrans-149
   prefs:
   - PREF_H3
   type: TYPE_NORMAL
+  zh: 二维图像输出
 - en: 'In the case of two-dimensional image output, the data file be similar, but
     this time, each number will be separated by a tab for different column entries
     and a newline for rows, as shown here:'
+  id: totrans-150
   prefs: []
   type: TYPE_NORMAL
+  zh: 在二维图像输出的情况下，数据文件可能类似，但这次，每个数字将由制表符分隔以表示不同的列条目，并由换行符表示行，如下所示：
 - en: '[PRE25]'
+  id: totrans-151
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE25]'
 - en: It is expected that the number of columns does not vary in each row and that
     we are working with an  matrix which can be simply plotted as a series of pixels
     that scale in color according to some defined color bar.
+  id: totrans-152
   prefs: []
   type: TYPE_NORMAL
+  zh: 预期每行的列数不会变化，并且我们正在处理一个矩阵，该矩阵可以简单地作为一系列像素绘制，这些像素根据定义的颜色条按颜色缩放。
 - en: 'To create 2 dimensional plots in Gnuplot, we need to set the view to 2 dimensional
     and then do a 3 dimensional plot with the `splot` function that we set to a matrix
     image, like so:'
+  id: totrans-153
   prefs: []
   type: TYPE_NORMAL
+  zh: 要在Gnuplot中创建二维图表，我们需要将视图设置为二维，然后使用我们设置为矩阵图像的`splot`函数进行三维绘图，如下所示：
 - en: '[PRE26]'
+  id: totrans-154
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE26]'
 - en: '![](../Images/4ec10afde1be71c7ca5e4c4fe7a9c252.png)'
+  id: totrans-155
   prefs: []
   type: TYPE_IMG
+  zh: '![图像](../Images/4ec10afde1be71c7ca5e4c4fe7a9c252.png)'
 - en: changing the color bar
+  id: totrans-156
   prefs:
   - PREF_H4
   type: TYPE_NORMAL
+  zh: 改变颜色条
 - en: For plotting images from data files, we will often need to specify how we color
     the image by setting a custom color bar
+  id: totrans-157
   prefs: []
   type: TYPE_NORMAL
+  zh: 对于从数据文件中绘制图像，我们通常需要指定如何通过设置自定义颜色条来着色图像
 - en: 'In Gnuplot, there are not many predefined themes, but it is fairly easy to
     set your own theme for coloring a 2 dimensional image. This is done by setting
     a `palette` and there are [repositories online](https://github.com/Gnuplotting/gnuplot-palettes)
     that have a number of palettes to choose from. Simply put, a palette is a number
     line where you can set a color to be associated with whatever value you like,
     like in this example:'
+  id: totrans-158
   prefs: []
   type: TYPE_NORMAL
+  zh: 在Gnuplot中，预定义的主题并不多，但为着色二维图像设置自己的主题相当容易。这是通过设置`调色板`来完成的，并且有一些在线[仓库](https://github.com/Gnuplotting/gnuplot-palettes)提供了许多调色板可供选择。简单来说，调色板是一个数值线，你可以设置一个颜色与任何你喜欢的值相关联，就像这个例子中一样：
 - en: '[PRE27]'
+  id: totrans-159
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE27]'
 - en: 'The integer value corresponds to the location of the color on the color bar
     and the color can be set as either a recognized word (`blue`, `red`, `green`,
     etc.), HTML notation (`''#FF0000''`, `''#00FF00''`, `''#0000FF''`, etc.), or RGB
     colors (`1 0 0`, `0 1 0`, `0 0 1`, etc.). This example will output the following
     plot:'
+  id: totrans-160
   prefs: []
   type: TYPE_NORMAL
+  zh: 整数值对应于颜色条上颜色的位置，颜色可以设置为已识别的单词（`blue`，`red`，`green`等），HTML表示法（`'#FF0000'`，`'#00FF00'`，`'#0000FF'`等），或RGB颜色（`1
+    0 0`，`0 1 0`，`0 0 1`等）。此示例将输出以下图表：
 - en: '![](../Images/95612a25f8994a0288cf58a337c9d7fd.png)'
+  id: totrans-161
   prefs: []
   type: TYPE_IMG
+  zh: '![图像](../Images/95612a25f8994a0288cf58a337c9d7fd.png)'
 - en: Scatter Plots
+  id: totrans-162
   prefs:
   - PREF_H3
   type: TYPE_NORMAL
+  zh: 散点图
 - en: The scatter plot is another useful method for visualizing data that plots each
     point in an  -dimensional space. For the purposes of the Algorithm Archive, this
     space is mainly two-dimensional; however, scatter plots in three-dimensions may
     also be used for visualizing three-dimensional datasets. We will update this section
     if three-dimensional scatter plots are required.
+  id: totrans-163
   prefs: []
   type: TYPE_NORMAL
+  zh: 散点图是另一种用于可视化数据的有效方法，它在一个多维空间中绘制每个点。对于算法存档的目的，这个空间主要是二维的；然而，三维散点图也可以用于可视化三维数据集。如果需要三维散点图，我们将更新本节。
 - en: 'For the purposes of the Algorithm Archive, scatter plot data will be output
     as a series of  and  pairs, where each row has an  and a  value, separated by
     a tab character. For example, a data file might look like this:'
+  id: totrans-164
   prefs: []
   type: TYPE_NORMAL
+  zh: 对于算法存档的目的，散点图数据将以一系列`x`和`y`对的形式输出，其中每一行都有一个`x`和`y`值，由制表符分隔。例如，一个数据文件可能看起来像这样：
 - en: '[PRE28]'
+  id: totrans-165
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE28]'
 - en: For three-dimensional scatter plots, there might be a third,  dimension.
+  id: totrans-166
   prefs: []
   type: TYPE_NORMAL
+  zh: 对于三维散点图，可能还有一个第三维。
 - en: 'In gnuplot, scatter plots are easy to generate with the provided data format,
     for example, you could use the following command:'
+  id: totrans-167
   prefs: []
   type: TYPE_NORMAL
+  zh: 在gnuplot中，使用提供的数据格式生成散点图很容易，例如，你可以使用以下命令：
 - en: '[PRE29]'
+  id: totrans-168
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE29]'
 - en: Which will create the following image
+  id: totrans-169
   prefs: []
   type: TYPE_NORMAL
+  zh: 这将创建以下图像
 - en: '![](../Images/9a8d3ce52d7c6eee59d2006d1806399d.png)'
+  id: totrans-170
   prefs: []
   type: TYPE_IMG
+  zh: '![图像](../Images/9a8d3ce52d7c6eee59d2006d1806399d.png)'
 - en: Here, we have chosen `pointtype 7`, simply because it is easier to see when
     compared to the default crosses.
+  id: totrans-171
   prefs: []
   type: TYPE_NORMAL
+  zh: 在这里，我们选择了`pointtype 7`，仅仅因为它与默认的十字相比更容易看到。
 - en: Histograms
+  id: totrans-172
   prefs:
   - PREF_H1
   type: TYPE_NORMAL
+  zh: 直方图
 - en: 'Many different algorithms will output data as a series of points that must
     be organized into separate bins before anyone can make sense of the data. For
     example, here are 10 values from a set of 100 randomly generated integers between
     1 and 9:'
+  id: totrans-173
   prefs: []
   type: TYPE_NORMAL
+  zh: 许多不同的算法会将数据输出为一系列点，在任何人能够理解数据之前，必须将这些点组织到单独的箱中。例如，这里是从1到9之间随机生成的100个整数的10个值：
 - en: '[PRE30]'
+  id: totrans-174
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE30]'
 - en: Someone might ask, "How many 1s show up in this string of numbers?" Similarly,
     someone might want to know how many 1s we have *in comparison* to the number of
     2s (or 3s or 4s, etc). To do this, we would create a set of bins and then iterate
@@ -708,217 +1070,327 @@
     Note that the bins do not necessarily need to be sequential integer values and
     that for floating point numbers, the input might need to be rounded. You can even
     histograms objects or anything that else that can be categorized.
+  id: totrans-175
   prefs: []
   type: TYPE_NORMAL
+  zh: 可能有人会问，“在这个数字序列中有多少个1？”同样，有人可能想知道有多少个1与2（或3、4等）的数量相比。为此，我们会创建一系列箱，然后遍历数据，每次找到相应的数字时，就在一个箱中加一。请注意，箱不一定是连续的整数值，并且对于浮点数，输入可能需要四舍五入。你甚至可以对直方图对象或任何可以分类的东西进行分类。
 - en: 'For the data that we have shown above, we might create a histogram that looks
     like this:'
+  id: totrans-176
   prefs: []
   type: TYPE_NORMAL
+  zh: 对于我们上面显示的数据，我们可能会创建一个看起来像这样的直方图：
 - en: '![](../Images/8b26105bda750c2ad144437e7b0d0039.png)'
+  id: totrans-177
   prefs: []
   type: TYPE_IMG
+  zh: '![图片](../Images/8b26105bda750c2ad144437e7b0d0039.png)'
 - en: 'And here is a plotting script to generate it:'
+  id: totrans-178
   prefs: []
   type: TYPE_NORMAL
+  zh: 下面是一个生成它的绘图脚本：
 - en: '[PRE31]'
+  id: totrans-179
   prefs: []
   type: TYPE_PRE
+  zh: '[PRE31]'
 - en: For this, we are using a fill style to use with `fillsteps` so the histogram
     is colored, but if you just want a line, you could remove the fill style and use
     `histeps` instead. As another note, we are using `t 'data' smooth frequency`,
     which essentially turns the input numbers into a small, binned array to plot.
+  id: totrans-180
   prefs: []
   type: TYPE_NORMAL
+  zh: 对于此，我们使用填充样式与`fillsteps`一起使用，以便直方图着色，但如果你只想显示线条，你可以移除填充样式并使用`histeps`代替。另一个需要注意的是，我们使用`t
+    'data' smooth frequency`，这实际上是将输入数字转换为一个小的、分箱的数组以进行绘图。
 - en: Note that this code rounds the input in the case of floating point numbers.
+  id: totrans-181
   prefs: []
   type: TYPE_NORMAL
+  zh: 注意，此代码在浮点数输入的情况下会对输入进行四舍五入。
 - en: If you are interested in seeing this type of plot generate fractal patterns,
     please look at the chapter on [iterated function systems](../IFS/IFS.html).
+  id: totrans-182
   prefs: []
   type: TYPE_NORMAL
+  zh: 如果你想看到这种绘图生成分形图案，请参阅关于[迭代函数系统](../IFS/IFS.html)的章节。
 - en: Conclusions
+  id: totrans-183
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 结论
 - en: Plotting is a powerful tool that is essential for most of computational science.
     Here, we have provided all of the essential skills to plot any data that comes
     from the Algorithm Archive, and we will strive to provide the plotting scripts
     we used whenever possible.
+  id: totrans-184
   prefs: []
   type: TYPE_NORMAL
+  zh: 绘图是计算科学中必不可少的强大工具。在这里，我们提供了绘制来自算法存档的任何数据的所有基本技能，并且我们将尽可能提供我们使用的绘图脚本。
 - en: Bibliography
+  id: totrans-185
   prefs:
   - PREF_H3
   type: TYPE_NORMAL
+  zh: 参考文献列表
 - en: '1.Williams, T and Kelley, C, Gnuplot 5.0: An Interactive Plotting Program,
     Official Gnuplot Documentation, 2015.'
+  id: totrans-186
   prefs: []
   type: TYPE_NORMAL
+  zh: 1.威廉姆斯，T 和凯利，C，《Gnuplot 5.0：交互式绘图程序》，官方Gnuplot文档，2015。
 - en: Code Examples
+  id: totrans-187
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 代码示例
 - en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-188
   prefs: []
   type: TYPE_NORMAL
+  zh: 代码示例受MIT许可协议（在[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)中找到）许可。
 - en: Text
+  id: totrans-189
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 文本
 - en: The text of this chapter was written by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-190
   prefs: []
   type: TYPE_NORMAL
+  zh: 本章的文本由[詹姆斯·施洛斯](https://github.com/leios)编写，并受[创意共享署名-相同方式共享4.0国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)许可。
 - en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-191
   prefs: []
   type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-192
   prefs: []
   type: TYPE_NORMAL
+  zh: '![图片](../Images/c7782818305d7cc32e33f74558a972b7.png)(https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: Images/Graphics
+  id: totrans-193
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 图片/图形
 - en: The image "[gnuplot_sine_wave](res/gnuplot/sine.png)" was created by [James
     Schloss](https://github.com/leios) and is licensed under the [Creative Commons
     Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-194
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[gnuplot_sine_wave](res/gnuplot/sine.png)"由[詹姆斯·施洛斯](https://github.com/leios)创建，并受[创意共享署名-相同方式共享4.0国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)许可。
 - en: The image "[gnuplot_sine_cosine_wave](res/gnuplot/sincos.png)" was created by
     [James Schloss](https://github.com/leios) and is licensed under the [Creative
     Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-195
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[gnuplot_sine_cosine_wave](res/gnuplot/sincos.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[gnuplot_sine_cosine_wave_range](res/gnuplot/sincos_range.png)" was
     created by [James Schloss](https://github.com/leios) and is licensed under the
     [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-196
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[gnuplot_sine_cosine_wave_range](res/gnuplot/sincos_range.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[gnuplot_sine_cosine_notics](res/gnuplot/sincos_notics.png)" was
     created by [James Schloss](https://github.com/leios) and is licensed under the
     [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-197
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[gnuplot_sine_cosine_notics](res/gnuplot/sincos_notics.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[gnuplot_sine_cosine_customtics](res/gnuplot/sincos_customtics.png)"
     was created by [James Schloss](https://github.com/leios) and is licensed under
     the [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-198
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[gnuplot_sine_cosine_customtics](res/gnuplot/sincos_customtics.png)"由[James
+    Schloss](https://github.com/leios)创建，并授权于[Creative Commons Attribution-ShareAlike
+    4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[exp_fn](res/gnuplot/exp.png)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-199
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[exp_fn](res/gnuplot/exp.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[exp_fn_log](res/gnuplot/explog.png)" was created by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-200
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[exp_fn_log](res/gnuplot/explog.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[gnuplot_sine_cosine_log](res/gnuplot/sincos_log.png)" was created
     by [James Schloss](https://github.com/leios) and is licensed under the [Creative
     Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-201
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[gnuplot_sine_cosine_log](res/gnuplot/sincos_log.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[gnuplot_sine_cosine_label](res/gnuplot/sincos_label.png)" was created
     by [James Schloss](https://github.com/leios) and is licensed under the [Creative
     Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-202
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[gnuplot_sine_cosine_label](res/gnuplot/sincos_label.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[gnuplot_sine_cosine_nokey](res/gnuplot/sincos_nokey.png)" was created
     by [James Schloss](https://github.com/leios) and is licensed under the [Creative
     Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-203
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[gnuplot_sine_cosine_nokey](res/gnuplot/sincos_nokey.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[gnuplot_sine_cosine_movekey](res/gnuplot/sincos_movekey.png)" was
     created by [James Schloss](https://github.com/leios) and is licensed under the
     [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-204
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[gnuplot_sine_cosine_movekey](res/gnuplot/sincos_movekey.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[gnuplot_sine_cosine_movekey2](res/gnuplot/sincos_movekey2.png)"
     was created by [James Schloss](https://github.com/leios) and is licensed under
     the [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-205
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[gnuplot_sine_cosine_movekey2](res/gnuplot/sincos_movekey2.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[gnuplot_sine_cosine_title](res/gnuplot/sincos_title.png)" was created
     by [James Schloss](https://github.com/leios) and is licensed under the [Creative
     Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-206
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[gnuplot_sine_cosine_title](res/gnuplot/sincos_title.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[gnuplot_sine_cosine_square](res/gnuplot/sincos_square.png)" was
     created by [James Schloss](https://github.com/leios) and is licensed under the
     [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-207
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[gnuplot_sine_cosine_square](res/gnuplot/sincos_square.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[gnuplot_test](res/gnuplot/test.png)" was created by the `gnuplot
     test` command, and gnuplot has [this copyright](https://sourceforge.net/p/gnuplot/gnuplot-main/ci/master/tree/Copyright).
+  id: totrans-208
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[gnuplot_test](res/gnuplot/test.png)"由`gnuplot test`命令创建，gnuplot的版权信息见[这里](https://sourceforge.net/p/gnuplot/gnuplot-main/ci/master/tree/Copyright)。
 - en: The image "[gnuplot_sine_cosine_linetype](res/gnuplot/sincos_lt.png)" was created
     by [James Schloss](https://github.com/leios) and is licensed under the [Creative
     Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-209
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[gnuplot_sine_cosine_linetype](res/gnuplot/sincos_lt.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[gnuplot_exp_tex](res/gnuplot/exponential_tex.png)" was created by
     [James Schloss](https://github.com/leios) and is licensed under the [Creative
     Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-210
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[gnuplot_exp_tex](res/gnuplot/exponential_tex.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[gnuplot_1d_sample](res/gnuplot/1d_sample.png)" was created by [James
     Schloss](https://github.com/leios) and is licensed under the [Creative Commons
     Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-211
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[gnuplot_1d_sample](res/gnuplot/1d_sample.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[gnuplot_2d_sample](res/gnuplot/2d_sample.png)" was created by [James
     Schloss](https://github.com/leios) and is licensed under the [Creative Commons
     Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-212
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[gnuplot_2d_sample](res/gnuplot/2d_sample.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[gnuplot_2d_sample_colorbar](res/gnuplot/2d_sample_cb.png)" was created
     by [James Schloss](https://github.com/leios) and is licensed under the [Creative
     Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-213
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[gnuplot_2d_sample_colorbar](res/gnuplot/2d_sample_cb.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[gnuplot_scatterplot](res/gnuplot/scatterplot.png)" was created by
     [James Schloss](https://github.com/leios) and is licensed under the [Creative
     Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-214
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[gnuplot_scatterplot](res/gnuplot/scatterplot.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: The image "[gnuplot_histogram](res/gnuplot/histogram.png)" was created by [James
     Schloss](https://github.com/leios) and is licensed under the [Creative Commons
     Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-215
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 图片"[gnuplot_histogram](res/gnuplot/histogram.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
 - en: Pull Requests
+  id: totrans-216
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 提交拉取请求
 - en: 'The following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-217
   prefs: []
   type: TYPE_NORMAL
+  zh: 以下拉取请求已修改本章的文本或图形：
 - en: '622: Initial PR for chapter'
+  id: totrans-218
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 622：本章的初始PR

@@ -1,11 +1,15 @@
 - en: Computational Geometry
+  id: totrans-0
   prefs:
   - PREF_H1
   type: TYPE_NORMAL
+  zh: 计算几何
 - en: 原文：[https://www.algorithm-archive.org/contents/computational_geometry/computational_geometry.html](https://www.algorithm-archive.org/contents/computational_geometry/computational_geometry.html)
+  id: totrans-1
   prefs:
   - PREF_BQ
   type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/computational_geometry/computational_geometry.html](https://www.algorithm-archive.org/contents/computational_geometry/computational_geometry.html)
 - en: When it comes to the different sectors of computational mathematics, there are
     none that bring me more joy than computational geometry. In some sense, it is
     the foundation for almost every area of automatically generated two and three
@@ -14,43 +18,66 @@
     geometry](https://arxiv.org/list/cs.CG/recent). We will add more to this section
     as the Archive evolves, so let me know of any algorithms that you would like to
     cover in the future!
+  id: totrans-2
   prefs: []
   type: TYPE_NORMAL
+  zh: 当谈到计算数学的不同领域时，没有哪一个比计算几何给我带来更多的快乐。在某种程度上，它是几乎所有自动生成二维和三维图形的基础。如果你有时间去深入研究一些有趣的研究，我肯定会推荐你访问[arXiv.org的计算几何部分](https://arxiv.org/list/cs.CG/recent)。随着档案的发展，我们将在这个部分添加更多内容，所以如果你想要在未来涵盖任何算法，请告诉我！
 - en: License
+  id: totrans-3
   prefs:
   - PREF_H2
   type: TYPE_NORMAL
+  zh: 许可证
 - en: Code Examples
+  id: totrans-4
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 代码示例
 - en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-5
   prefs: []
   type: TYPE_NORMAL
+  zh: 代码示例许可在MIT许可下（可在[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)中找到）。
 - en: Text
+  id: totrans-6
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 文本
 - en: The text of this chapter was written by [James Schloss](https://github.com/leios)
     and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
     License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-7
   prefs: []
   type: TYPE_NORMAL
+  zh: 本章的文本由[James Schloss](https://github.com/leios)编写，并许可在[Creative Commons Attribution-ShareAlike
+    4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)下。
 - en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-8
   prefs: []
   type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-9
   prefs: []
   type: TYPE_NORMAL
+  zh: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
 - en: Pull Requests
+  id: totrans-10
   prefs:
   - PREF_H5
   type: TYPE_NORMAL
+  zh: 拉取请求
 - en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
     the following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-11
   prefs: []
   type: TYPE_NORMAL
+  zh: 在初始许可([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560))之后，以下拉取请求已修改本章的文本或图形：
 - en: none
+  id: totrans-12
   prefs:
   - PREF_UL
   type: TYPE_NORMAL
+  zh: 无
