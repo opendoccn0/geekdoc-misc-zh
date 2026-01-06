@@ -1,0 +1,190 @@
+- en: Graham Scan
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+- en: 原文：[https://www.algorithm-archive.org/contents/graham_scan/graham_scan.html](https://www.algorithm-archive.org/contents/graham_scan/graham_scan.html)
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: At around the same time of the [Jarvis March](../jarvis_march/jarvis_march.html),
+    R. L. Graham was also developing an algorithm to find the convex hull of a random
+    set of points [[1]](#cite-1). Unlike the Jarvis March, which is an  operation,
+    the Graham Scan is , where  is the number of points and  is the size for the hull.
+    This means that the complexity of the Graham Scan is not output-sensitive; moreover,
+    there are some cases where the Jarvis March is more optimal, depending on the
+    size of the hull and the number of points to wrap.
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'Rather than starting at the leftmost point like the Jarvis March, the Graham
+    scan starts at the bottom. We then sort the distribution of points based on the
+    angle between the bottom-most point, the origin, and each other point. After sorting,
+    we go through point-by-point, searching for points that are on the convex hull
+    and throwing out any other points. We do this by looking for counter-clockwise
+    rotations. If an angle between three points turns inward, the shape is obviously
+    not convex, so we can throw that result out. We can find whether a rotation is
+    counter-clockwise with trigonometric functions or by using a cross-product, like
+    so:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE0]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE1]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE2]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE3]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE4]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE5]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE6]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE7]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE8]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE9]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE10]'
+  prefs: []
+  type: TYPE_PRE
+- en: If the output of this function is 0, the points are collinear. If the output
+    is positive, then the points form a counter-clockwise "left" turn. If the output
+    is negative, then the points form a clockwise "right" turn. We basically do not
+    want clockwise rotations, because this means we are at an interior angle.
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'To save memory and expensive `append()` operations, we ultimately look for
+    points that should be on the hull and swap them with the first elements in the
+    array. If there are  elements on the hull, then the first  elements in our output
+    random distribution of points will be the hull. In the end, the code should look
+    something like this:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE11]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE12]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE13]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE14]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE15]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE16]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE17]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE18]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE19]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE20]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE21]'
+  prefs: []
+  type: TYPE_PRE
+- en: Bibliography
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+- en: 1.Graham, Ronald L, An efficient algorithm for determining the convex hull of
+    a finite planar set, *Elsevier*, 1972.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Example Code
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: '[PRE22]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE23]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE24]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE25]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE26]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE27]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE28]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE29]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE30]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE31]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE32]'
+  prefs: []
+  type: TYPE_PRE
+- en: License
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Code Examples
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  prefs: []
+  type: TYPE_NORMAL
+- en: Text
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Pull Requests
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: none
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL

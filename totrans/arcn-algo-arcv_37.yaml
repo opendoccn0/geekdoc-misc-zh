@@ -1,0 +1,156 @@
+- en: The Stable Marriage Problem
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+- en: 原文：[https://www.algorithm-archive.org/contents/stable_marriage_problem/stable_marriage_problem.html](https://www.algorithm-archive.org/contents/stable_marriage_problem/stable_marriage_problem.html)
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: Imagine you have two groups, each of size . Each individual within a group has
+    an internal ranking associated with all members of the opposing group. The *Stable
+    Matching Problem* attempts to unite both groups into stable pairs. In this case,
+    a set of pairs is considered stable if there are no pairs that like each other
+    more than their current partners. This doesn't mean that everyone gets their top
+    choices, but if an individual prefers someone else who also prefers them back,
+    the set of pairs is not stable.
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'Now, this is often told as a story. One group is male, the other is female,
+    and everyone gets married, hence the name the *Stable Marriage Problem*. This
+    problem is solved by the Gale-Shapley algorithm, which can be simply described
+    as follows:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: All the men propose to their top choice of women.
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: The women become tentatively engaged to their top choice of the men who have
+    proposed to them.
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: All rejected men propose to their next choice, and the women again select whichever
+    man they prefer, possibly rejecting the one they were already engaged to.
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: This process continues until all individuals are paired, which means that this
+    algorithm guarantees stable matching and also has a  runtime. To be clear, even
+    though this algorithm seems conceptually simple, it is rather tricky to implement
+    correctly. I do not at all claim that the code provided here is efficient and
+    we will definitely be coming back to this problem in the future when we have more
+    tools under our belt. I am incredibly interested to see what you guys do and how
+    you implement the algorithm.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Video Explanation
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: 'Here is a video describing the stable marriage problem:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[https://www.youtube-nocookie.com/embed/A7xRZQAQU8s](https://www.youtube-nocookie.com/embed/A7xRZQAQU8s)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Example Code
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: '[PRE0]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE1]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE2]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE3]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE4]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE5]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE6]'
+  prefs: []
+  type: TYPE_PRE
+- en: GaleShapleyAlgorithm.cs
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: '[PRE7]'
+  prefs: []
+  type: TYPE_PRE
+- en: Person.cs
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: '[PRE8]'
+  prefs: []
+  type: TYPE_PRE
+- en: Program.cs
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: '[PRE9]'
+  prefs: []
+  type: TYPE_PRE
+- en: ListExtensions.cs
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: '[PRE10]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE11]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE12]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE13]'
+  prefs: []
+  type: TYPE_PRE
+- en: License
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Code Examples
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  prefs: []
+  type: TYPE_NORMAL
+- en: Text
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Pull Requests
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: none
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL

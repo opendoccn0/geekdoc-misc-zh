@@ -1,0 +1,338 @@
+- en: Verlet Integration
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+- en: 原文：[https://www.algorithm-archive.org/contents/verlet_integration/verlet_integration.html](https://www.algorithm-archive.org/contents/verlet_integration/verlet_integration.html)
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: Verlet integration is essentially a solution to the kinematic equation for the
+    motion of any object,
+  prefs: []
+  type: TYPE_NORMAL
+- en: where  is the position,  is the velocity,  is the acceleration,  is the often
+    forgotten jerk term, and  is time. This equation is a central equation to almost
+    every Newtonian physics solver and brings up a class of algorithms known as *force
+    integrators*. One of the first force integrators to work with is *Verlet Integration*.
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'So, let''s say we want to solve for the next timestep in . To a close approximation
+    (actually performing a Taylor Series Expansion about ), that might look like this:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'This means that if we need to find the next , we need the current , , , etc.
+    However, because few people calculate the jerk term, our error is typically .
+    That said, we can calculate  with less knowledge and higher accuracy if we play
+    a trick! Let''s say we want to calculate  of the *previous* timestep. Again, to
+    a close approximation, that might look like this:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Now, we have two equations to solve for two different timesteps in x, one of
+    which we already have. If we add the two equations together and solve for , we
+    find that
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'So, this means we can find our next  simply by knowing our current , the  before
+    that, and the acceleration! No velocity necessary! In addition, this drops the
+    error to , which is great! Here is what it looks like in code:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE0]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE1]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE2]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE3]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE4]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE5]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE6]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE7]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE8]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE9]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE10]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE11]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE12]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE13]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE14]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE15]'
+  prefs: []
+  type: TYPE_PRE
+- en: 'Now, obviously this poses a problem; what if we want to calculate a term that
+    requires velocity, like the kinetic energy, ? In this case, we certainly cannot
+    get rid of the velocity! Well, we can find the velocity to  accuracy by using
+    the Stormer-Verlet method. We have the equations for  and  above, so let''s start
+    there. If we subtract the latter from the former, we get the following:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: When we solve for , we get
+  prefs: []
+  type: TYPE_NORMAL
+- en: Note that the 2 in the denominator makes sense because we are going over 2 timesteps.
+    It's essentially solving . In addition, we can calculate the velocity of the next
+    timestep like so
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'However, the error for this is , which is quite poor, but it gets the job done
+    in a pinch. Here''s what it looks like in code:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE16]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE17]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE18]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE19]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE20]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE21]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE22]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE23]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE24]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE25]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE26]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE27]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE28]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE29]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE30]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE31]'
+  prefs: []
+  type: TYPE_PRE
+- en: Now, let's say we actually need the velocity to calculate out next timestep.
+    Well, in this case, we simply cannot use the above approximation and instead need
+    to use the *Velocity Verlet* algorithm.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Velocity Verlet
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+- en: In some ways, this algorithm is even simpler than above. We can calculate everything
+    like
+  prefs: []
+  type: TYPE_NORMAL
+- en: which is literally the kinematic equation above, solving for , , and  every
+    timestep. You can also split up the equations like so
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'Here is the velocity Verlet method in code:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE32]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE33]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE34]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE35]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE36]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE37]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE38]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE39]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE40]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE41]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE42]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE43]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE44]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE45]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE46]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE47]'
+  prefs: []
+  type: TYPE_PRE
+- en: Even though this method is more widely used than the simple Verlet method mentioned
+    above, it unfortunately has an error term of , which is two orders of magnitude
+    worse. That said, if you want to have a simulation with many objects that depend
+    on one another --- like a gravity simulation --- the Velocity Verlet algorithm
+    is a handy choice; however, you may have to play further tricks to allow everything
+    to scale appropriately. These types of simulations are sometimes called *n-body*
+    simulations and one such trick is the Barnes-Hut algorithm, which cuts the complexity
+    of n-body simulations from  to .
+  prefs: []
+  type: TYPE_NORMAL
+- en: Video Explanation
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: 'Here is a video describing Verlet integration:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[https://www.youtube-nocookie.com/embed/g55QvpAev0I](https://www.youtube-nocookie.com/embed/g55QvpAev0I)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Example Code
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Both of these methods work simply by iterating timestep-by-timestep and can
+    be written straightforwardly in any language. For reference, here are snippets
+    of code that use both the classic and velocity Verlet methods to find the time
+    it takes for a ball to hit the ground after being dropped from a given height.
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE48]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE49]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE50]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE51]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE52]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE53]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE54]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE55]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE56]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE57]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE58]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE59]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE60]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE61]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE62]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE63]'
+  prefs: []
+  type: TYPE_PRE
+- en: License
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Code Examples
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  prefs: []
+  type: TYPE_NORMAL
+- en: Text
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Pull Requests
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: none
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL

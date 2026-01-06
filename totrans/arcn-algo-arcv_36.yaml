@@ -1,0 +1,60 @@
+- en: Decision Problems
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+- en: 原文：[https://www.algorithm-archive.org/contents/decision_problems/decision_problems.html](https://www.algorithm-archive.org/contents/decision_problems/decision_problems.html)
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: 'I''ll be honest here: I am not sure what section to put these problems in,
+    so for now, they are in *Computational Mathematics*, but that may change in the
+    near future. I''m also not sure whether we can classify these problems as *decision
+    problems* at all; however, everything in this section is related to making informed
+    decisions when assigning inputs to appropriate outputs. For example, the Hungarian
+    algorithm reads in a bunch of inputs (candidates for certain jobs or positions)
+    and assigns each input to an output task while minimizing the cost associated
+    with all inputs performing their designated task.'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Overall, these problems come up all over the place and are certainly worth studying
+    in their own right!
+  prefs: []
+  type: TYPE_NORMAL
+- en: License
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Code Examples
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  prefs: []
+  type: TYPE_NORMAL
+- en: Text
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Pull Requests
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: none
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL

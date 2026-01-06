@@ -1,0 +1,410 @@
+- en: The Metropolis Algorithm
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+- en: 原文：[https://www.algorithm-archive.org/contents/metropolis/metropolis.html](https://www.algorithm-archive.org/contents/metropolis/metropolis.html)
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: 'The [Monte Carlo Integration](../monte_carlo_integration/monte_carlo_integration.html)
+    method uses random numbers to approximate the area of pretty much any shape we
+    choose. The Metropolis algorithm [[1]](#cite-1) is a slightly more advanced Monte
+    Carlo method which uses random numbers to approximate a [probability distribution](../probability_distributions/distributions.html):'
+  prefs: []
+  type: TYPE_NORMAL
+- en: where  is the domain of , i.e., all possible values of the  for which  is defined.  is
+    a function that is proportional to , such as a statistical frequency distribution
+    which counts the number of occurrences of each . The integral in the denominator
+    is the **normalization factor** which ensures that the sum of all probabilities
+    is unity, i.e.,  A one-dimensional example is the **normal distribution**, or
+    **Gaussian distribution**, given by
+  prefs: []
+  type: TYPE_NORMAL
+- en: In practice, it's often easy for us to know , but the integral in the denominator
+    can be quite difficult to calculate, even numerically. This is especially true
+    when the coordinates () are multidimensional, and  is an expensive calculation,
+    as we shall see in the examples below.
+  prefs: []
+  type: TYPE_NORMAL
+- en: An example application
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: One example of a complicated probability function arises when considering a
+    physical system of  particles. These could be atoms, molecules, or even star systems!
+    For such systems, we can usually describe the **potential energy** [[2]](#cite-2)
+    of the system as a function of the coordinates of all particles, ,
+  prefs: []
+  type: TYPE_NORMAL
+- en: where  are the spatial coordinates of particle . So altogether there are  coordinates
+    – making  a  dimensional function, which can be a computationally intensive calculation
+    on it's own. But it doesn't end there!
+  prefs: []
+  type: TYPE_NORMAL
+- en: The physicist Ludwig Boltzmann [[3]](#cite-3) discovered that when such a system
+    is in equilibrium at some temperature , you can describe the probability density
+    of the system for any set of coordinates  using, [[4]](#cite-4)
+  prefs: []
+  type: TYPE_NORMAL
+- en: where the numerator is called the **Boltzmann factor**, and  is the [normalization
+    constant](../probability_distributions/distributions.html),
+  prefs: []
+  type: TYPE_NORMAL
+- en: We can see now that the probability density function is a difficult calculation,
+    particularly because of . Almost always, no analytical solution exists to the
+    integral in , and the numerical integration is unfeasible.
+  prefs: []
+  type: TYPE_NORMAL
+- en: To see that  is unfeasible to calculate, imagine there are just  particles which
+    all exist in a D world, restricted to a line segment.
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![<FIG> 1D particles](../Images/4f4beddccb2d58a31fcb3592c0ce7ebf.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: Let's assume that the particles *interact*, meaning that the position of one
+    particle affects that of another. This could be the case, for example, if all
+    the particles were charged, and so they would be repelling or attracting each
+    other. This means that the energy  of the system is a D function, and it would
+    not be possible to simplify it any further due to the interactions. Thus, the
+    Boltzmann factor, , is also a D function. To calculate , we would have to integrate
+    the Boltzmann factor  times, one for each coordinate,
+  prefs: []
+  type: TYPE_NORMAL
+- en: In most cases, there is no known analytical expression for the above integral,
+    so it has to be done numerically. To do so, imagine that we divide the D line
+    segment into only  different intervals, allowing each particle to take on  different
+    positions. This is equivalent to dividing the length of a football field into
+    intervals of about  meters – not a resolution you'd wanna watch a game in! Even
+    with such poor resolution, the number of different combinations of positions is  –
+    a colossal number indeed. To see how large this number is, imagine that a single
+    computation of  took only  nanosecond on a single processor, which is much faster
+    than most energy calculations for physical systems in practice. With that speed,
+    it would require  seconds on a single processor to calculate  – which means that
+    *even* with all the processors in the world running in parallel (there could be
+    billions or trillions of them), calculating  would still take longer than the
+    age of the universe – by many orders of magnitude!
+  prefs: []
+  type: TYPE_NORMAL
+- en: What's really powerful about the Metropolis approach is that you don't need
+    to know the probability function itself. Instead, you just need a function which
+    is *proportional* to it. What this means for the Boltzmann distribution is that
+    you only need to know the term,
+  prefs: []
+  type: TYPE_NORMAL
+- en: The Metropolis algorithm can bypass the calculation of  altogether and use  to
+    generate a distribution of  which follows the probability density . In other words,
+    it can sample values of  in such away that the probability of sampling  will follow
+    the actual distribution . Thus, if Metropolis was used to sample from , the number
+    of occurrences of  would be proportional to . Numerical normalization can then
+    be done by using the total number of samples instead of performing an integration.
+    This fact dramatically reduces the number of calculations needed to approximate
+    the probability distribution.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Finally, the Metropolis algorithm can be modified or implemented in other methods,
+    and forms the basis of many advanced sampling algorithms. The most popular is
+    probably the Metropolis-Hastings algorithm [[5]](#cite-5) which is fundamentally
+    the same. Some other algorithms that use this method are Metropolis-adjusted Langevin
+    algorithm [[6]](#cite-6), and Hamiltonian Monte Carlo [[7]](#cite-7), to name
+    a few. They are often used for physical systems that follow a Boltzmann distribution.
+  prefs: []
+  type: TYPE_NORMAL
+- en: A Random Walk in One Dimension
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: In the rest of this chapter, we will look at D examples to understand the Metropolis
+    algorithm. Although the algorithm is not particularly efficient in just one dimension,
+    it is much easier to understand in one dimension than in multiple dimensions.
+    The Metropolis algorithm is very similar to a random walk, so let's first see
+    how we can get a distribution from a random walk.
+  prefs: []
+  type: TYPE_NORMAL
+- en: <res/animated_random_walk.mp4>
+  prefs: []
+  type: TYPE_NORMAL
+- en: Your browser does not support the video tag.
+  prefs: []
+  type: TYPE_NORMAL
+- en: The dot in the figure above is a "walker", whose initial position is . The step
+    size, , is a random number in the interval . To get the next position of the walker,
+    we simply generate  and add it to the current position. To get a distribution
+    of  from this walk, we can divide the domain into discrete locations or "bins"
+    and count how often the walker visits each bin. Each time it visits a bin, the
+    frequency for that bin goes up by one. Over many iterations, we get a frequency
+    distribution of .
+  prefs: []
+  type: TYPE_NORMAL
+- en: A Random Walk With an Acceptance Criterion
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: The Metropolis algorithm works in a similar way to the random walk, but differs
+    crucially in one way – after choosing a random step for the walker, a decision
+    is made about whether to **accept** or **reject** the step based on the function
+    . To understand how this works, let's call  the position before the step, and  the
+    position after it. We then define the probability of **accepting the step** to
+    be
+  prefs: []
+  type: TYPE_NORMAL
+- en: The  function above implies that  if , which means that the move will **always**
+    be accepted if it is toward a higher probability position. Otherwise, it will
+    be accepted with a probability of . If we create a histogram of this walk for
+    some arbitrary target function , we can see from the figure below that the frequency
+    starts to look very much like it after many iterations!
+  prefs: []
+  type: TYPE_NORMAL
+- en: <res/animated_metropolis.mp4>
+  prefs: []
+  type: TYPE_NORMAL
+- en: Your browser does not support the video tag.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Although convergence occurs eventually, not all parts of the distribution achieve
+    convergence quickly. Note from the animation above, that the walker very quickly
+    replicates the distribution of the two peaks on the left, but takes quite a while
+    to even reach the third peak to the right. This is because there is a long low
+    probability region between the third peak and second peak that acts as a "barrier."
+    This may not necessarily be a bad thing – sometimes one might want to estimate
+    how long something takes to transition from one state to another, and often these
+    peaks represent such 'states'. So averaging over many metropolis runs may give
+    some estimate of these transition times. If global sampling is the goal, the process
+    of exploration could be sped up by choosing larger step sizes for the walker,
+    for example by choosing step size  from an interval like  instead of .
+  prefs: []
+  type: TYPE_NORMAL
+- en: The Algorithm for a One Dimensional Example
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Now let's dive into the actual algorithm with some example code!
+  prefs: []
+  type: TYPE_NORMAL
+- en: The Initial Setup
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+- en: Let our target distribution be
+  prefs: []
+  type: TYPE_NORMAL
+- en: where  is the same function we have shown above and is given by
+  prefs: []
+  type: TYPE_NORMAL
+- en: The code for defining this function is given below.
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE0]'
+  prefs: []
+  type: TYPE_PRE
+- en: Since this is an easy function to integrate, and hence get our target distribution  directly,
+    we can use it to verify the Metropolis algorithm. The plot of  in the figure below
+    shows three different peaks of varying width and height, with some overlap as
+    well.
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![<FIG> Plot of P(x)](../Images/00c6d79c4109aa22de765fe7f672a8af.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: Next, we define our walker's symmetric step generating function. As in the random
+    walk example, we will use a random real number between  and  as the step size.
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE1]'
+  prefs: []
+  type: TYPE_PRE
+- en: 'However,  can be any function symmetric about  for the above algorithm to work.
+    For example, it can be a number chosen randomly from a discrete list, such as
+    . It can also be a number chosen from a symmetric continuous distribution, like
+    the Gaussian, . In higher dimensions, the function should be spherically symmetric,
+    such as a multidimensional Gaussian function, . Whatever function you choose,
+    there are at least a couple of things to note:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: If the function  is discrete, you will only sample discrete values. For example,
+    if  returns only  or , and nothing in between, you will sample only integer steps
+    away from the initial .
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: The average step size really matters! A small step-size means the walker will
+    carefully sample nearby regions more, but will walk more slowly, so might not
+    be good at exploring far and wide. On the other hand, a walker with a large step
+    size may not sample nearby regions accurately – and actually has a higher chance
+    of being rejected if the walker is already in a high probability region, since
+    the acceptance ratio is more drastic for large steps. The effect of step-size
+    on the walker's efficiency is far from obvious!
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: The question of how to choose an optimal  is a research area on its own, and
+    depends largely on what the goal of the sampling is. Some techniques even use
+    an "adaptive" method where  is "trained" on-the-fly using a learning algorithm!
+    Some of these methods and others are discussed in Ref. [[8]](#cite-8) and Ref.
+    [[9]](#cite-9). In a lot of cases, people just use trial and error, as the algorithm
+    is not too difficult to implement.
+  prefs: []
+  type: TYPE_NORMAL
+- en: After choosing , we are almost ready to iterate. We just need to choose the
+    domain of , and an initial point for  ( at ) chosen randomly from the domain of
+    .
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE2]'
+  prefs: []
+  type: TYPE_PRE
+- en: How to Iterate
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+- en: Generate new proposed position .
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: Calculate the acceptance probability,
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: Accept proposal,  with probability . If your programming language doesn't have
+    a built-in method for this,
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: Generate a random number  between  and .
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: If  , then **accept** move, and set new position,  .
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: Otherwise, **reject** move, and set new position to current position,  .
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: Increment  and repeat from step 1.
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: 'The code for steps 1 to 3 is:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE3]'
+  prefs: []
+  type: TYPE_PRE
+- en: The following plot shows the result of running the algorithm for different numbers
+    of iterations (), with the same initial position. The histograms are normalized
+    so that they integrate to . We can see the convergence toward  as we increase
+    .
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![<FIG> multiple histograms](../Images/36084119ded2d0e65adeb72667a25831.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: Example Code
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: The following code puts everything together, and runs the Metropolis algorithm
+    for a number of steps given by `num_steps`. All the positions visited by the algorithm
+    are then written to a file, which can be later read and fed into a histogram or
+    other density calculating scheme. The code also incorporates a few tests of the
+    algorithm using the `test_metropolis_iterate` method. This test will create a
+    normalized density histogram from the generated data, and compare it to  using
+    the Root Mean Square Deviations metric [[10]](#cite-10).
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE4]'
+  prefs: []
+  type: TYPE_PRE
+- en: Bibliography
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+- en: 1.Metropolis,Nicholas *et al.*, [Equation of State Calculations by Fast Computing
+    Machines](https://doi.org/10.1063/1.1699114
+  prefs: []
+  type: TYPE_NORMAL
+- en: '), 1953.2.[Wikipedia: Potential Energy](https://en.wikipedia.org/wiki/Potential_energy),
+    2021.3.[Wikipedia: Ludwig Boltzmann](https://en.wikipedia.org/wiki/Ludwig_Boltzmann),
+    2021.4.[Wikipedia: Boltzmann distribution](https://en.wikipedia.org/wiki/Boltzmann_distribution),
+    2021.5.Hastings, W. K., [Monte Carlo sampling methods using Markov chains and
+    their applications](https://doi.org/10.1093/biomet/57.1.97), 1970.6.[Wikipedia:
+    Metropolis-adjusted Langevin Algorithm](https://en.wikipedia.org/wiki/Metropolis-adjusted_Langevin_algorithm),
+    2021.7.[Wikipedia: Hamiltonian Monte Carlo](https://en.wikipedia.org/wiki/Hamiltonian_Monte_Carlo),
+    2021.8.Rosenthal, Jeffrey S and others, Optimal proposal distributions and adaptive
+    MCMC, *Chapman & Hall/CRC Boca Raton, FL*, 2011.9.Gareth O. Roberts and Jeffrey
+    S. Rosenthal, [Optimal scaling for various Metropolis-Hastings algorithms](https://doi.org/10.1214/ss/1015346320),
+    *Institute of Mathematical Statistics*, 2001.10.[Wikipedia: Root Mean Square Deviation](https://en.wikipedia.org/wiki/Root-mean-square_deviation),
+    2021.'
+  prefs: []
+  type: TYPE_NORMAL
+- en: License
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Code Examples
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/master/LICENSE.md)).
+  prefs: []
+  type: TYPE_NORMAL
+- en: Images/Graphics
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The animation "[Animated Random Walk](res/animated_random_walk.gif)" was created
+    by [K. Shudipto Amin](https://github.com/shudipto-amin) and is licensed under
+    the [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The animation "[Animated Metropolis](res/animated_metropolis.gif)" was created
+    by [K. Shudipto Amin](https://github.com/shudipto-amin) and is licensed under
+    the [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The image "[Plot of P(x)](res/plot_of_P.png)" was created by [K. Shudipto Amin](https://github.com/shudipto-amin)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The image "[Multiple Histograms](res/multiple_histograms.png)" was created by
+    [K. Shudipto Amin](https://github.com/shudipto-amin) and is licensed under the
+    [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: Text
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The text of this chapter was written by [K. Shudipto Amin](https://github.com/shudipto-amin)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Pull Requests
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: none
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL

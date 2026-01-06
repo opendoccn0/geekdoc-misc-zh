@@ -1,0 +1,343 @@
+- en: The Split-Operator Method
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+- en: 原文：[https://www.algorithm-archive.org/contents/split-operator_method/split-operator_method.html](https://www.algorithm-archive.org/contents/split-operator_method/split-operator_method.html)
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: 'The Split-Operator Method (also called the Split-Step Method), was actually
+    the primary method I used to solve the Schrödinger equation during my PhD. It
+    is one of the simplest and fastest methods for this purpose and is widely used
+    throughout modern quantum research in the area, in particular when dealing with
+    the Non-linear Schrödinger Equation (NLSE):'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'which follows from the notation provided in the [quantum systems](../quantum_systems/quantum_systems.html)
+    chapter:  is a quantum wave-function with spatial () and time () dependence,  is
+    a Laplacian, and  is a potential of some sort (like  or something). In this case,
+    we also add an interaction term  next to a nonlinear  term. This is the system
+    I studied for most of my PhD (granted, we played a few tricks with parallelization
+    and such, so it was *slightly* more complicated).'
+  prefs: []
+  type: TYPE_NORMAL
+- en: At its heart, the split-op method is nothing more than a pseudo-spectral differential
+    equation solver... That is to say, it solves the Schrödinger equation with [FFTs](../cooley_tukey/cooley_tukey.html).
+    In fact, there is a large class of spectral and pseudo-spectral methods used to
+    solve a number of different physical systems, and we'll definitely be covering
+    those in the future. As mentioned in the [quantum systems](../quantum_systems/quantum_systems.html)
+    section, we can represent a quantum wavefunction in momentum space, which is parameterized
+    with the wavevector . In the Hamiltonian shown above, we can split our system
+    into position space components, , and momentum space components, . I'll be honest,
+    I didn't know what notation to use for  because  is used to describe momentum.
+    I settled on  for *real space*, but that is somewhat notationally ambiguous. In
+    addition,  will indicate momentum space because it is a sum of all wavevectors,
+    typically notated as . Bad notation aside, let's continue.
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'If we assume a somewhat general solution to our quantum system:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'and assume we are simulating our system by a series of small timesteps (),
+    we can perform similar splitting by using the Baker-Campbell-Housdorff formula:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'This accrues a small amount of error () related to the commutation of the real
+    and momentum-space components of the Hamiltonian. This is a relatively large error
+    and that''s not okay. In order to change the  error to , we can split the system
+    by performing a half-step in position space before doing a full-step in momentum
+    space, through a process called *Strang Splitting* like so:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'We can then address each part of this solution in chunks, first in position
+    space, then in momentum space, then in position space again by using [Fourier
+    Transforms](../cooley_tukey/cooley_tukey.html). Which looks something like this:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'where , , and  and  indicate forward and inverse Fourier Transforms. Here''s
+    a flowchart of what we are looking for every timestep:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![](../Images/787cab6ed14385940554d842bc8bef64.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: 'For the most part, that''s it:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Multiply the wavefunction in real space with the real-space operator.
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: Flip to momentum space with a Fourier transform.
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: Multiply the momentum-space wavefunction by the momentum-space operator.
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: Flip to position space with an inverse Fourier transform.
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: Repeat 1-4 until satisfied.
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: 'If we guess that our initial wavefunction is Gaussian-like and is slightly
+    offset from the center or the trap, this should allow us to see our wavefunction
+    "sloshing" back and forth in our trap, like so:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![](../Images/38624b487f33fb67b76b24b67efb3035.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: As a small concession, using this method enforces periodic boundary conditions,
+    where the wavefunction will simply slide from one side of your simulation box
+    to the other, but that's fine for most cases. In fact, for many cases (such as
+    large-scale turbulence models) it's ideal.
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'That said, there is more to the story. As we mentioned in the [quantum systems](../quantum_systems/quantum_systems.html)
+    section, many simulations of quantum systems desire to find the ground state of
+    our system. The split-operator method can be used for that too! If we run this
+    simulation in *imaginary time*, by simply setting  and stepping through  instead
+    of , we will no longer see an "real-world" example of how the atoms should behave,
+    but will instead see an exponential decay of higher-energy states. If we run the
+    simulation for long enough with a small enough timestep, all higher energy states
+    will vanish. This means that we can find the ground state of our system by running
+    the simulation in imaginary time, which is an incredibly useful feature! If we
+    run the same simulation as above in imaginary time, we should see our wavefunction
+    smoothly move to the center of our trap (the lowest energy position), like so:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![](../Images/0b2e1a00ca67a274eb997d07d4e785dc.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: The Algorithm
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Luckily, the code in this case is pretty straightforward. As a note before starting,
+    we will be using normalized units in this simulation where . These units are often
+    called *natural* units. Many of you (*cough* experimentalists *cough*) will probably
+    think that these units are completely unphysical, and they are; however, they
+    allow us to output fractions and whole numbers. For example, if we are trying
+    to find the energy of the ground state of atoms in a simple harmonic oscillator,
+    we know it should be , where  is the coefficient in front of the  term known as
+    the *frequency* of the trap. If we were to calculate the energy in real units,
+    our simulation would output , which is hard to interpret. By instead using natural
+    units, we get precisely  and we know that those are in units of . There is no
+    doubt that it makes the simulation easier to understand (albeit a little misleading
+    in the end).
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'Regardless, we first need to set all the initial parameters, including the
+    initial grids in real and momentum space:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE0]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE1]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE2]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE3]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE4]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE5]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE6]'
+  prefs: []
+  type: TYPE_PRE
+- en: 'As a note, when we generate our grid in momentum space `k`, we need to split
+    the grid into two lines, one that is going from `0` to `-kmax` and is then discontinuous
+    and goes from `kmax` to `0`. This is simply because the FFT will naturally assume
+    that the `0` in our grid is at the left side of the simulation, so we shift k-space
+    to match this expectation. Also, for this code we will be using notation to what
+    we used above: `opr.R` will be the real space operators and `opr.K` will be the
+    momentum space operators. There is another Boolean value here called `im_time`,
+    which is for imaginary time evolution.'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'Afterwards, we turn them into operators:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE7]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE8]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE9]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE10]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE11]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE12]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE13]'
+  prefs: []
+  type: TYPE_PRE
+- en: Here, we use a standard harmonic potential for the atoms to sit in and a Gaussian
+    distribution for an initial guess for the probability distribution. If we give
+    either the trap or the atoms a slight offset (so the Gaussian distribution of
+    atoms does not *quite* rest at the bottom of the  potential, we can see the atoms
+    moving back and forth in the potential as we move the simulation forward in time.
+    This means that we can easily see the dynamics of our quantum system! If we run
+    the simulation in imaginary time, we will see the Gaussian distribution of atoms
+    move towards the center of the potential, which is the location with the lowest
+    energy. Both of these have been shown in the figures above.
+  prefs: []
+  type: TYPE_NORMAL
+- en: The final step is to do the iteration, itself.
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE14]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE15]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE16]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE17]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE18]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE19]'
+  prefs: []
+  type: TYPE_PRE
+- en: And that's it.
+  prefs: []
+  type: TYPE_NORMAL
+- en: There is something a bit odd about the simulation in imaginary time, though.
+    Basically, in imaginary time, we see an exponential decay of all the higher energy
+    states, which means we are technically losing a large amount of our wavefunction
+    density every timestep! To solve this issue, we *renormalize* by enforcing that
+    . As you can see from the code, this involves summing the density, multiplying
+    that sum by `dx`, and then dividing each element in the wavefunction by the `sqrt()`
+    of that value.
+  prefs: []
+  type: TYPE_NORMAL
+- en: The Split-Operator method is one of the most commonly used quantum simulation
+    algorithms because of how straightforward it is to code and how quickly you can
+    start really digging into the physics of the simulation results!
+  prefs: []
+  type: TYPE_NORMAL
+- en: Video Explanation
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: 'Here is a video describing the split-operator method:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[https://www.youtube-nocookie.com/embed/BBt8EugN03Q](https://www.youtube-nocookie.com/embed/BBt8EugN03Q)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Example Code
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: This example code is a simulation of a Gaussian distribution of atoms slightly
+    offset in a harmonic trap in imaginary time. So long as the code is written appropriately,
+    this means that the atoms should move towards the center of the trap and the energy
+    should decay to , which will be simply  in this simulation. Checking to make sure
+    your code can output the correct energy for a harmonic trap is a good test to
+    make sure it is all working under-the-hood before simulating systems with more
+    complicated Hamiltonians.
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE20]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE21]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE22]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE23]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE24]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE25]'
+  prefs: []
+  type: TYPE_PRE
+- en: License
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Code Examples
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  prefs: []
+  type: TYPE_NORMAL
+- en: Text
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Images/Graphics
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The image "[split_op_method](res/split_op_method.svg)" was created by [Julian
+    Schacher](https://github.com/julianschacher) and is licensed under the [Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The animation "[realsplitop](res/real_time.gif)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The animation "[imaginarysplitop](res/imaginary_time.gif)" was created by [James
+    Schloss](https://github.com/leios) and is licensed under the [Creative Commons
+    Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: Pull Requests
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: none
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL

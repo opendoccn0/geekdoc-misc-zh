@@ -1,0 +1,484 @@
+- en: Iterated Function Systems
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+- en: 原文：[https://www.algorithm-archive.org/contents/IFS/IFS.html](https://www.algorithm-archive.org/contents/IFS/IFS.html)
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: 'A few quick notes before we start:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: For this chapter, we will be following the methodology set by the [plotting
+    chapter](../plotting/plotting.html). That is to say that the code presented in
+    this chapter will output another file that can be easily plotted by an external
+    plotter. If you like to use a plotter provided by your language of choice, please
+    modify the code provided to do so.
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: This chapter is currently a subsection to the plotting chapter, but we may extend
+    the algorithm archive in the future with other fractal generation methods, which
+    would require creating a new section on fractals, in particular. This would include
+    a chapter with more rigorous definitions on fractals, which is largely missing
+    from the following discussion. Please let us know if you are interested!
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: In this chapter, we will show you how to make one of the most famous fractals,
+    the Sierpinski triangle, via Iterated Function Systems (IFSs). We will also introduce
+    a number of interesting concepts for further exploration, such as chaos games,
+    Hutchinson operators, and attractors.
+  prefs: []
+  type: TYPE_NORMAL
+- en: The Sierpinski Triangle
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: 'To begin the discussion of Iterated Function Systems (IFSs), we will first
+    discuss what might be one of the most famous fractals currently known: the Sierpinski
+    triangle (shown below):'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![Sierpinsky Triangle Chaos Game](../Images/2213f2091a7ca32cfbf5affaa0b4eea9.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: This image is clearly a set of triangles embedded in a larger triangle in such
+    a way that it can be continually cut into three identical pieces and still retain
+    its internal structure. This idea is known as self-similarity [[1]](#cite-1),
+    and it is usually the first aspect of fractals to catch an audience's attention.
+    In fact, there are plenty of uses of fractals and their mathematical underpinnings,
+    such as estimating the coastline of Britain [[2]](#cite-2), identifying fingerprints
+    [[3]](#cite-3), and image compression [[4]](#cite-4)[[5]](#cite-5). In many more
+    rigorous definitions, a fractal can be described as any system that has a non-integer
+    Hausdorff dimension [[6]](#cite-6)[[7]](#cite-7)[[8]](#cite-8). Though this is
+    an incredibly interesting concept, the discussion of this chapter will instead
+    focus on methods to generate fractal patterns through iterated function systems.
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'To start, imagine creating a triangle from three points, , , and . These points
+    can be arbitrarily chosen, but for this conversation, we will constrict them to
+    the vertices of an equilateral triangle, as shown below:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![Triangle Vertices](../Images/631427436337baff3758b44a2d593701.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: 'Now let''s create three separate functions that can act on a 2-dimensional
+    space:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'Each function will read in a particular location in space (here, ) and output
+    a new location that is the midpoint between the input location and , , or  for
+    , , and  respectively. The union of all of these functions (the set of all possible
+    functions available for use) is often notated as the *Hutchinson operator* [[9]](#cite-9)[[10]](#cite-10),
+    and for this case it would look like this:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'By iteratively using this operator, we can traverse through all possible movements
+    in the set. For example, let''s generate 3 new points that are halfway between  and
+    ,  and , and  and , which will be called , , and  respectively. This is shown
+    below:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![Triangle Midpoints](../Images/fb70e926ed03e4fa20095fdb93a6d88d.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: 'From here, each new point (, , and ) will spawn 3 children, and each child
+    will move according to one of the three possible functions in the Hutchinson operator,
+    as shown below:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: <res/IFS_triangle_vid_1.mp4>
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![First Children](../Images/861543eb2326f2306c48ad2d447779d8.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: 'Here, all red children come from , green children come from  and blue children
+    come from . At this stage, the children will then spawn 3 more children, each
+    of which will move according to a different function. Those children will then
+    spawn more children, who act accordingly. As this process continues on and on,
+    we begin to see an interesting pattern form:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: <res/IFS_triangle_vid_2.mp4>
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![Last children](../Images/879df4148508d113c6c472c0ea472cfb.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: This is the Sierpinski triangle. At first, it might seem like mathematical magic
+    that a simple set of 3 functions can create such a pattern. After all, why aren't
+    any of the children migrating to the empty spaces in the structure? This will
+    require some thought, but the simplest answer is that no function within the Hutchinson
+    operator allows for children to enter those spaces; therefore, none of the children
+    can enter them.
+  prefs: []
+  type: TYPE_NORMAL
+- en: What about a square?
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: When I learned about how the Sierpinski triangle could be generated from 3 simple
+    functions, I began to wonder about other shapes. Could we create fractal squares?
+    Hexagons? Circles? Such shapes *seem* like natural extensions to the triangular
+    Hutchinson operator provided above, but there's a bit of a hitch...
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'First, let''s take 4 points, , , , and , this time located at the four vertices
+    of a square, like so:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![Sierpinsky Triangle Chaos Game](../Images/3a7023480715fa18a32d00b9a6992c0d.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: 'In a similar fashion, we''ll create 4 functions with , and  such that:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'If we then create 5 initial points located between all the vertices and allow
+    these points to continually spawn children like before, something peculiar happens:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: <res/IFS_square_vid_1.mp4>
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![Hutchinson square](../Images/7cfa60fc540bef4680672116d7b06832.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: We essentially see a square of squares. What happened to the self-similar structure
+    we were getting before? Why isn't this more interesting?
+  prefs: []
+  type: TYPE_NORMAL
+- en: The best answer I have for now is that some Hutchinson operators are interesting
+    and some are not. Still, this square is a bit more interesting than it first appears,
+    but to see why, we need to use the Hutchinson operator in a slightly different
+    way.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Chaos games and attractors
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Until now, our visualizations for both the Sierpinski triangle and the square
+    have been computationally costly. Every iteration, we generate 3 or 4 new children
+    per child per step of the simulation. This scales exponentially and means that
+    we will quickly have millions of children to keep track of! In fact, to deal with
+    this, we developed our own method of counting through the tree to more efficiently
+    keep track of everything, but that is a story for another day.
+  prefs: []
+  type: TYPE_NORMAL
+- en: The question for now is whether there is a more computationally feasible way
+    of iterating through our Hutchinson operator.
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'As it turns out, there is! Rather than keeping track of every possible movement
+    within the Hutchinson operator to draw out a shape, it''s actually possible to
+    randomly sample the function set instead through a process known as a *chaos game*
+    [[11]](#cite-11)[[12]](#cite-12).. Here, instead of tracking children of children,
+    we track a single individual that chooses randomly between the Hutchinson functions,
+    as shown here:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE0]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE1]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE2]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE3]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE4]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE5]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE6]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE7]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE8]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE9]'
+  prefs: []
+  type: TYPE_PRE
+- en: 'If we set the initial point to the on the equilateral triangle we saw before,
+    we can see the Sierpinski triangle again after a few thousand iterations, as shown
+    below:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: <res/chaos_vid_1.mp4>
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![Chaos game](../Images/b0e14f372f09f1b326371e38dd862561.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: Here, we are plotting 200,000 point locations in sets of 1000, and every set
+    becomes successively more blue as the visualization continues. At first glance,
+    this visualization seems bewildering. After all, it appears as if the entire triangle
+    just magically comes into view in a few seconds. The important thing to remember
+    here is that each of these 200,000 dots is another location that our initial point
+    decided to visit.
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'That said, there is something peculiar about the way the chaos game starts.
+    We are actually allowed to start the simulation *off* of the Sierpinski triangle.
+    As we mentioned earlier, none of the functions for the Sierpinski visualization
+    allow children to enter the empty spaces of the triangle, so let''s see what happens
+    if we start the point off at the center of the triangle:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: <res/chaos_vid_2.mp4>
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![Chaos game with initial points](../Images/fd89951e5426ac197f7a1d3abb3ca16c.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: Here, I have plotted the first 20 steps of the chaos game, and it is clear that
+    the point gets closer and closer to the triangle each iteration. Once it lands
+    on the triangle, it can no longer escape and every movement from then on will
+    be on the triangle.
+  prefs: []
+  type: TYPE_NORMAL
+- en: In a sense, the wanderin point is *attracted* to the Sierpinski triangle with
+    this set of functions, and that is actually the case! The truth is that the word
+    *attractor* is a very loaded term in the literature, but for the purposes of our
+    discussion here, an *attractor* is any shape defined by the iteration through
+    Hutchinson operator functions.
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'So let''s go back to the example with the 4 points along the square and generate
+    the attractor via a chaos game instead of going through every branch of the Hutchinson
+    operator. If we do this, we get what seems to be a random distribution of points:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![Hutchinson square](../Images/6388e9ae1ac2c81fcffef436bbccb490.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: This kinda boggled my mind a bit when I looked at it for the first time. What
+    does a random distribution of points mean in this context?
+  prefs: []
+  type: TYPE_NORMAL
+- en: Well, firstly, it's only a random distribution between the square vertices of
+    , , , and , but nothing exists outside of these points. This means that it's not
+    actually a random distribution of points, but instead an attractive plane that
+    our lone wandering point can exist happily within.
+  prefs: []
+  type: TYPE_NORMAL
+- en: This really helped me understand how attractors present themselves in different
+    dimensions. The Sierpinski triangle seems like a series of lines (one-dimensional
+    objects) in two-dimensional space, but the square is a truly two-dimensional object.
+    In general, this means that an attractor embedded within  can be any shape of
+    dimension N or lower.
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'The next obvious question is whether a square can create any more interesting
+    fractally patterns, and the answer is "yes, but only if we restrict the movement
+    a bit." Which brings us to another topic entirely: restricted chaos games. Discussing
+    restricted chaos games in more detail is a chapter in its own right, so I will
+    forego the discussion here. If you are interested, please let me know and I will
+    be more than willing to add the chapter in the future!'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Video Explanation
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: 'Here is a video describing iterated function systems:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[https://www.youtube-nocookie.com/embed/nIIp-vo8rHg](https://www.youtube-nocookie.com/embed/nIIp-vo8rHg)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Example Code
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: For the code in this chapter, we have decided to write it specifically for the
+    Chaos game, not the hutchinson animations shown at the start of the chapter. This
+    is because that animation is slightly tricky to create and distracts from the
+    overall purpose of this chapter. In addition, we have written the chaos game code
+    to take in a set of points so that it is not hard-coded for the Sierpinski triangle
+    and can be easily extended to other shapes like the square or restricted chaos
+    games, as we mentioned before!
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE10]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE11]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE12]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE13]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE14]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE15]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE16]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE17]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE18]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE19]'
+  prefs: []
+  type: TYPE_PRE
+- en: Bibliography
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+- en: '1.[Wikipedia: Self-similarity](https://en.wikipedia.org/wiki/Self-similarity),
+    2019.2.Mandelbrot, Benoit, How long is the coast of Britain? Statistical self-similarity
+    and fractional dimension, *American Association for the Advancement of Science*,
+    1967.3.Jampour, Mahdi *et al.*, A new fast technique for fingerprint identification
+    with fractal and chaos game theory, *World Scientific*, 2010.4.[Wikipedia: Fractal
+    Compression](https://en.wikipedia.org/wiki/Fractal_compression), 2019.5.Saupe,
+    Dietmar and Hamzaoui, Raouf, A review of the fractal image compression literature,
+    *ACM*, 1994.6.Sanderson, G, [3blue1brown: Fractals are typically not self-similar](https://www.youtube.com/watch?v=gB9n2gHsHN4),
+    2017.7.[Wikipedia: Hausdorff dimension](https://en.wikipedia.org/wiki/Hausdorff_dimension),
+    2019.8.Gneiting, Tilmann and Ševčíková, Hana and Percival, Donald B, Estimators
+    of fractal dimension: Assessing the roughness of time series and spatial data,
+    *JSTOR*, 2012.9.[Wikipedia: Hutchinson Operator](https://en.wikipedia.org/wiki/Hutchinson_operator),
+    2019.10.Hutchinson, John E, Fractals and self similarity, *JSTOR*, 1981.11.[Wikipedia:
+    Chaos Game](https://en.wikipedia.org/wiki/Chaos_game), 2019.12.[Wolfram: Chaos
+    Game](http://mathworld.wolfram.com/ChaosGame.html), 2019.'
+  prefs: []
+  type: TYPE_NORMAL
+- en: License
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Code Examples
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  prefs: []
+  type: TYPE_NORMAL
+- en: Text
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Images/Graphics
+  prefs:
+  - PREF_H4
+  type: TYPE_NORMAL
+- en: The image "[IFS triangle 1](res/IFS_triangle_1.png)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The image "[IFS triangle 2](res/IFS_triangle_2.png)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The image "[IFS triangle 3](res/IFS_triangle_3.png)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The image "[IFS triangle 4](res/IFS_triangle_4.png)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The image "[IFS triangle 5](res/IFS_triangle_5.png)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The image "[IFS square 1](res/IFS_square_1.png)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The image "[IFS square 2](res/IFS_square_2.png)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The image "[IFS square 3](res/IFS_square_3.png)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The image "[Chaos 1](res/chaos_1.png)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The image "[Chaos 2](res/chaos_2.png)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[IFS triangle video 1](res/IFS_triangle_vid_1.mp4)" was created by
+    [James Schloss](https://github.com/leios) and is licensed under the [Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[IFS triangle video 2](res/IFS_triangle_vid_2.mp4)" was created by
+    [James Schloss](https://github.com/leios) and is licensed under the [Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[IFS square video 1](res/IFS_square_vid_1.mp4)" was created by [James
+    Schloss](https://github.com/leios) and is licensed under the [Creative Commons
+    Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[Chaos video 1](res/chaos_vid_1.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[Chaos video 2](res/chaos_vid_2.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL

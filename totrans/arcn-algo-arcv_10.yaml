@@ -1,0 +1,128 @@
+- en: Stacks and Queues
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+- en: 原文：[https://www.algorithm-archive.org/contents/stacks_and_queues/stacks_and_queues.html](https://www.algorithm-archive.org/contents/stacks_and_queues/stacks_and_queues.html)
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: Stacks and Queues are two sides of the same coin in computer science. They are
+    both simple data structures that hold multiple elements, but allow you to use
+    a single element at a time. The biggest difference between the two structures
+    is the order in which you can access the elements in the data structure.
+  prefs: []
+  type: TYPE_NORMAL
+- en: In *stacks*, data follows *Last In, First Out* (LIFO), which basically means
+    that whichever element you put in last will be the first element you take out.
+    It acts exactly like a stack in real life. If you put a book on a stack of other
+    books, the first book you will look at when sifting through the stack will be
+    the book you just put on the stack.
+  prefs: []
+  type: TYPE_NORMAL
+- en: In *Queues*, data follows *First In, First Out* (FIFO), which means that whichever
+    element you put in first will be the first element you take out. Imagine a queue
+    of people. It would be unfair if the first person in line for groceries were not
+    the first person to receive attention once the attendant finally shows up.
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'For the most part, though, queues and stacks are treated the same way. There
+    must be a way to:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: look at the first element (`top()`)
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: to remove the first element (`pop()`)
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: to push elements onto the data structure (`push()`)
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: The notation for this depends on the language you are using. Queues, for example,
+    will often use `dequeue()` instead of `pop()` and `front()` instead of `top()`.
+    You will see the language-specific details in the source code under the algorithms
+    in this book, so for now it's simply important to know what stacks and queues
+    are and how to access elements held within them.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Example Code
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: 'Here is a simple implementation of a stack:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE0]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE1]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE2]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE3]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE4]'
+  prefs: []
+  type: TYPE_PRE
+- en: 'Here is a simple implementation of a queue:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE5]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE6]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE7]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE8]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE9]'
+  prefs: []
+  type: TYPE_PRE
+- en: License
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Code Examples
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  prefs: []
+  type: TYPE_NORMAL
+- en: Text
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Pull Requests
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: none
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL

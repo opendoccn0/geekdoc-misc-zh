@@ -1,0 +1,72 @@
+- en: Matrix Methods
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+- en: 原文：[https://www.algorithm-archive.org/contents/matrix_methods/matrix_methods.html](https://www.algorithm-archive.org/contents/matrix_methods/matrix_methods.html)
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: 'Mathematics is the foundation for many areas of science and engineering, and
+    it is not uncommon for these applications to require the manipulation of large
+    matrices. Though these applications are not mathematics, they use mathematics
+    in everything they do and the methods to manipulate matrices are certainly mathematical.
+    For this reason, I feel we should tour many methods used to manipulate matrices
+    into any usable form. For the most part, we can divide the mathematical matrix
+    methods into the following categories:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Diagonalization / Finding the Eigenvalues
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: Creating upper and lower diagonal matrices
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: Solving systems of Equations
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: There are certainly more methods out there, so don't be offended if I have failed
+    to list one of your favorite types of algorithms. We'll be filling more in as
+    we go along!
+  prefs: []
+  type: TYPE_NORMAL
+- en: License
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Code Examples
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  prefs: []
+  type: TYPE_NORMAL
+- en: Text
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Pull Requests
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: none
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL

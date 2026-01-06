@@ -1,0 +1,135 @@
+- en: Convolutional Theorem
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+- en: 原文：[https://www.algorithm-archive.org/contents/convolutions/convolutional_theorem/convolutional_theorem.html](https://www.algorithm-archive.org/contents/convolutions/convolutional_theorem/convolutional_theorem.html)
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: 'Important note: this particular section will be expanded upon after the Fourier
+    transform and Fast Fourier Transform (FFT) chapters have been revised.'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'Now, let me tell you about a bit of computational magic:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '**Convolutions can be performed with Fourier Transforms!**'
+  prefs: []
+  type: TYPE_NORMAL
+- en: This is crazy, but it is also incredibly hard to explain, so let me do my best.
+    As described in the chapter on [Fourier Transforms](../cooley_tukey/cooley_tukey.md),
+    Fourier Transforms allow programmers to move from real space to frequency space.
+    When we transform a wave into frequency space, we can see a single peak in frequency
+    space related to the frequency of that wave. No matter what function we send into
+    a Fourier Transform, the frequency-space image can be interpreted as a series
+    of different waves with a specified frequency. Each of these waves is parameterized
+    by another  term, where  is the element's value in the frequency domain,  is its
+    value in the time domain, and  is the overall length of the signal. In this way,
+    each wave can be seen as a complex exponential.
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'So here''s the idea: if we take two functions  and  and move them to frequency
+    space to be  and , we can then multiply those two functions and transform them
+    back into to blend the signals together. In this way, we will have a third function
+    that relates the frequency-space images of the two input functions. This is known
+    as the *convolution theorem* which looks something like this:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Where  denotes the Fourier Transform.
+  prefs: []
+  type: TYPE_NORMAL
+- en: At first, this might not seem particularly intuitive, but remember that frequency
+    space is essentially composed of a set of exponentials. As mentioned in the section
+    about [Multiplication as a Convolution](../multiplication/multiplication.html),
+    multiplication in base 10 space is also a convolution. The convolutional theorem
+    extends this concept into multiplication with *any* set of exponentials, not just
+    base 10. Obviously, this description is still lacking a bit of explanation, but
+    I promise we will add more when revising the Fourier transform sections!
+  prefs: []
+  type: TYPE_NORMAL
+- en: By using a Fast Fourier Transform (FFT) in code, this can take a standard convolution
+    on two arrays of length , which is an  process, to . This means that the convolution
+    theorem is fundamental to creating fast convolutional methods for certain large
+    inputs.
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE0]'
+  prefs: []
+  type: TYPE_PRE
+- en: This method also has the added advantage that it will *always output an array
+    of the size of your signal*; however, if your signals are not of equal size, we
+    need to pad the smaller signal with zeros. Also note that the Fourier Transform
+    is a periodic or cyclic operation, so there are no real edges in this method,
+    instead the arrays "wrap around" to the other side, creating a cyclic convolution
+    like we showed in the periodic boundary condition case for the [one-dimensional
+    convolution](../1d/1d.html).
+  prefs: []
+  type: TYPE_NORMAL
+- en: Example Code
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: 'For this example code, we will be using two sawtooth functions as we did in
+    the chapter on [one-dimensional convolutions](../1d/1d.html):'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE1]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE2]'
+  prefs: []
+  type: TYPE_PRE
+- en: 'This should produce the following output:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![](../Images/0e5df4fc813d4fa6da84a546ad5b2a9f.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: License
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Code Examples
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  prefs: []
+  type: TYPE_NORMAL
+- en: Images/Graphics
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The image "[Cyclic](../res/cyclic.png)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: Text
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Pull Requests
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: none
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL

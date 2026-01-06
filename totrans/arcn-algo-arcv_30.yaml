@@ -1,0 +1,168 @@
+- en: Thomas Algorithm
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+- en: 原文：[https://www.algorithm-archive.org/contents/thomas_algorithm/thomas_algorithm.html](https://www.algorithm-archive.org/contents/thomas_algorithm/thomas_algorithm.html)
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: 'As alluded to in the [Gaussian Elimination chapter](../gaussian_elimination/gaussian_elimination.html),
+    the Thomas Algorithm (or TDMA, Tri-Diagonal Matrix Algorithm) allows for programmers
+    to **massively** cut the computational cost of their code from  to  in certain
+    cases! This is done by exploiting a particular case of Gaussian Elimination where
+    the matrix looks like this:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'This matrix shape is called *Tri-Diagonal* (excluding the right-hand side of
+    our system of equations, of course!). Now, at first, it might not be obvious how
+    this helps. Well, firstly, it makes the system easier to encode: we may divide
+    it into four separate vectors corresponding to , , , and  (in some implementations,
+    you will see the missing  and  set to zero to get four vectors of the same size).
+    Secondly, and most importantly, equations this short and regular are easy to solve
+    analytically.'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'We''ll start by applying mechanisms familiar to those who have read the [Gaussian
+    Elimination](../gaussian_elimination/gaussian_elimination.html) chapter. Our first
+    goal is to eliminate the  terms and set the diagonal values  to . The  and  terms
+    will be transformed into  and . The first row is particularly easy to transform
+    since there is no , we simply need to divide the row by :'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Let's assume that we found a way to transform the first  rows. How would we
+    transform the next one? We have
+  prefs: []
+  type: TYPE_NORMAL
+- en: Let's transform row  in two steps.
+  prefs: []
+  type: TYPE_NORMAL
+- en: '**Step one**: eliminate  with the transformation :'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '**Step two**: get  with the transformation  :'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Brilliant! With the last two formula, we can calculate all the  and  in a single
+    pass, starting from row , since we already know the values of  and .
+  prefs: []
+  type: TYPE_NORMAL
+- en: Of course, what we really need are the solutions . It's back substitution time!
+  prefs: []
+  type: TYPE_NORMAL
+- en: If we express our system in terms of equations instead of a matrix, we get
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'plus the last row that is even simpler: . One solution for free! Maybe we can
+    backtrack from the last solution? Let''s (barely) transform the above equation:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: and that's all there is to it. We can calculate all the  in a single pass starting
+    from the end.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Overall, we only need two passes, and that's why our algorithm is ! The transformations
+    are quite easy too, isn't that neat?
+  prefs: []
+  type: TYPE_NORMAL
+- en: Example Code
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: '[PRE0]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE1]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE2]'
+  prefs: []
+  type: TYPE_PRE
+- en: You will find this algorithm implemented [in this project](https://scratch.mit.edu/projects/169418273/).
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![](../Images/d03db70d5015dc976f04bfb124fe8ea4.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: '[PRE3]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE4]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE5]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE6]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE7]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE8]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE9]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE10]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE11]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE12]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE13]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE14]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE15]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE16]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE17]'
+  prefs: []
+  type: TYPE_PRE
+- en: License
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Code Examples
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  prefs: []
+  type: TYPE_NORMAL
+- en: Text
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Pull Requests
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: none
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL

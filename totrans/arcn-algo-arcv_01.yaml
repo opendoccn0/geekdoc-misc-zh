@@ -1,0 +1,90 @@
+- en: The Arcane Algorithm Archive
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+- en: 原文：[https://www.algorithm-archive.org/](https://www.algorithm-archive.org/)
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: The Arcane Algorithm Archive is a collaborative effort to create a guide for
+    all important algorithms in all languages. This goal is obviously too ambitious
+    for a book of any size, but it is a great project to learn from and work on and
+    will hopefully become an incredible resource for programmers in the future.
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'To change the language, please use the UI at the top of the site:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![](../Images/0f4ad2670ff6040dfc7d782b5a6e8fd6.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: 'Here are some essential links:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'Book / website: [https://www.algorithm-archive.org/](https://www.algorithm-archive.org/)'
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: 'GitHub repository: [https://github.com/algorithm-archivists/algorithm-archive](https://github.com/algorithm-archivists/algorithm-archive)'
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: 'YouTube channel (LeiosOS): [https://www.youtube.com/user/LeiosOS](https://www.youtube.com/user/LeiosOS)'
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: 'Twitch livestream: [https://www.twitch.tv/leioslabs](https://www.twitch.tv/leioslabs)'
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: 'Discord server: [https://discord.gg/Pr2E9S6](https://discord.gg/Pr2E9S6)'
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: Note that this project is essentially a book about algorithms collaboratively
+    written by an online community. Fortunately, there are a lot of algorithms out
+    there, which means that there is a lot of content material available. Unfortunately,
+    this means that we will probably never cover every algorithm ever created and
+    instead need to focus on what the community sees as useful and necessary. That
+    said, we'll still cover a few algorithms for fun that have very little, if any
+    practical purpose.
+  prefs: []
+  type: TYPE_NORMAL
+- en: If you would like to contribute, feel free to go to any chapter with code associated
+    with it and implement that algorithm in your favorite language, and then submit
+    the code via pull request. You can find help and instructions regarding the contribution
+    process in our [How to Contribute](https://github.com/algorithm-archivists/algorithm-archive/wiki/How-to-Contribute)
+    wiki entry.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Hopefully, this project will grow and allow individuals to learn about and try
+    their hand at implementing different algorithms for fun and (potentially) useful
+    projects. If nothing else, it will be an enjoyable adventure for our community.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Thanks for reading and let me know if there's anything wrong or if you want
+    to see something implemented in the future!
+  prefs: []
+  type: TYPE_NORMAL
+- en: '* * *'
+  prefs: []
+  type: TYPE_NORMAL
+- en: License
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: The code examples for this project are licensed under the MIT license (found
+    in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/master/LICENSE.md)).
+    All text content is licensed under the [Creative Commons Attribution-ShareAlike
+    4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)
+    with attribution specified at the end of every chapter. All graphics are licensed
+    under the license stated at the end of every chapter. If no attribution is specified,
+    please attribute James Schloss.
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL

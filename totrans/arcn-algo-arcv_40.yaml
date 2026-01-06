@@ -1,0 +1,386 @@
+- en: Quantum Systems
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+- en: 原文：[https://www.algorithm-archive.org/contents/quantum_systems/quantum_systems.html](https://www.algorithm-archive.org/contents/quantum_systems/quantum_systems.html)
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: As I am sure you have heard, the quantum world is weird. As you deal with progressively
+    smaller and smaller systems, at some point, it becomes less accurate to describe
+    objects as particles. Instead, it is better to describe objects as probability
+    densities. These densities are easiest to understand in terms of *wavefunctions*,
+    which are complex functions characterizing a quantum system's behavior.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Again, this is pretty common knowledge; however, there is a distinct lack of
+    readable literature on how to simulate quantum systems, even though there are
+    numerous methods for exactly that! This section will deal with the computation
+    of quantum states with classical machines. Now, I know what you are thinking,
+    "Wait. Why are we simulating quantum systems on classical computers? Why not simulate
+    it with some sort of experiment or with quantum computers?" Well, here's where
+    the notation gets really sticky.
+  prefs: []
+  type: TYPE_NORMAL
+- en: There is a clear difference between quantum computers and quantum simulators.
+    A *quantum computer* is the quantum analog to a classical computer, replacing
+    bits with qubits by using quantum information theory. Quantum computers are usually
+    thought of as a way to use quantum mechanics to eventually solve real-world problems
+    with new quantum algorithms. Both Grover's and Shor's algorithms are good examples
+    of cases where quantum computation could greatly change the landscape of modern
+    computation as we know it!
+  prefs: []
+  type: TYPE_NORMAL
+- en: '*Quantum simulators* on the other hand are quantum systems used to better understand
+    quantum mechanics. These will often come in the form of experimental quantum systems
+    that express quantum behavior and allow us to better understand other areas of
+    quantum systems. In other words, quantum simulators are general techniques to
+    study quantum systems on quantum hardware; however, quantum computers are quantum
+    hardware used for the explicit purpose of quantum computation with qubits. Because
+    supercomputers are not great at performing quantum computations, certain quantum
+    simulators exist as a building block for quantum computation. A *universal quantum
+    simulator* is often called a quantum computer for this reason.'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'The truth is that quantum simulators are hard to make in laboratories, so simulating
+    quantum systems on classical hardware is as good as we can do in most cases. This
+    section is devoted to all the different methods currently used to solve complex
+    quantum systems, so let''s start with the Schrödinger Equation, which has many
+    different formulations. Here is the easiest one to explain:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'Where  is a quantum wavefunction,  is a *trapping potential*,  is a *Laplacian*,  is
+    some sort of spatial component, and  is time. There is a lot to take in here;
+    however, it''s ultimately just some time derivative on the left-hand side and
+    a spatial derivative (with some extra steps) on the right-hand side. In this way,
+    it isn''t too different from the diffusion (heat) equation:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: where  is some positive definite matrix and  is the density (or temperature)
+    of the system. In fact, this is why one of the most common types of quantum simulation
+    is sometimes called *diffusion Monte Carlo*. There really isn't that much of a
+    difference between the two systems in terms of how they are simulated on classical
+    hardware... but we are getting ahead of ourselves. For now, let's talk about how
+    quantum mechanics differs from classical mechanics and how we can use this to
+    our advantage.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Probability Density
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: 'Quantum mechanics works fundamentally differently than classical mechanics
+    in physics. The wavefunction can be thought of as a set of all possible states
+    for an object to be in, where there is some probability for the particle to be
+    found in each state. This means that it is not possible to say that a particle
+    is at a particular location, and instead we often say that it could be at any
+    location with probability, as shown in the *probability density*:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'Here, there are 2 things to note:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: The absolute value squared of a complex parameter  is a dot product (inner product)
+    between a complex function and it's Hermitian conjugate. This means the value
+    will always be real, while the wavefunction, itself, might not be.
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: As you have probably heard, once a wavefunction is observed it collapses onto
+    a single state. This can be simply interpreted as absolute knowledge of the particle's
+    location. A probability density doesn't make sense if we know where the particle
+    is!
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: 'Now, to be clear: the probabilities must all sum to 1, or (more formally):'
+  prefs: []
+  type: TYPE_NORMAL
+- en: This simply means that the probability of finding our quantum particle *somewhere
+    in real space* is 1. In other words, our particle must exist somewhere in the
+    known universe.
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'As another note: Just like position space can be parameterized by a position
+    vector , wavefunctions can also be parameterized by a *wave* vector  in frequency
+    space. Any wavevector  has the same units as reciprocal space and is thus analogous
+    to angular frequency . Often times, the wavevector space is called *momentum*
+    space, which makes sense when considering the de Broglie formula:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: where  is Planck's constant and  is the wavelength. This means that we can ultimately
+    move between position and momentum space by using [Fourier Transforms](../../algorithms/cooley_tukey/cooley_tukey.md),
+    which is incredibly useful in a number of cases!
+  prefs: []
+  type: TYPE_NORMAL
+- en: Even though the relation between position and momentum space is an essential
+    cornerstone of understanding modern quantum mechanics, it is difficult to understand
+    at a fundamental level. Position space and momentum space are related by a Fourier
+    transform; however, the rather hand-wavey argument above might not have been convincing
+    enough and it does not offer any intuitive description of *why* the Fourier transform
+    comes into this discussion at all. The easiest way to understand this might be
+    to look at the *Heisenberg uncertainty principle*, which is a fundamental relation
+    between position and momentum space.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Heisenberg Uncertainty Principle
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: 'Simply put, the Heisenberg uncertainty principle states that we cannot definitely
+    know both the position and momentum of a quantum particle. In particular, it says:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'where  is Planck''s constant and . In this case,  is the standard deviation,  is
+    the statistical mean of your distribution,  is the number of points sampled,  is
+    the value for each point , and  stands for  or . Ultimately, this means that if
+    we have a higher precision in position space, we will have a lower precision in
+    momentum space. The converse is also true: a higher precision in momentum space
+    will lead to a lower precision in position space.'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'This makes the most sense if we imagine having a Gaussian-like probability
+    density () in position space, which will provide a Gaussian-like density when
+    in momentum space. Here, we see that if we have a broader distribution in one
+    space, we must have a thinner distribution in the opposite space, as shown here:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![](../Images/f151240fc6cd76a63c58ea84c054584c.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: 'Because the density can be interpreted as "the probability of finding a quantum
+    particle at any provided location in position () or momentum () space, the interpretation
+    is clear: the more we understand about a particle''s position, the less we understand
+    about it''s momentum. This is a powerful statement and should be given some thought.'
+  prefs: []
+  type: TYPE_NORMAL
+- en: To me, the most interesting part of this description is not the physical interpretation,
+    but the fact that this act of transforming between larger and smaller Gaussians
+    is precisely what Fourier transforms do! This further strengthens our argument
+    from before. Position and momentum space are related by the Fourier transform!
+  prefs: []
+  type: TYPE_NORMAL
+- en: This is the heart of several algorithms for simulating quantum systems, including
+    the [Split-operator method](../../algorithms/split-operator_method/split-operator_method).
+  prefs: []
+  type: TYPE_NORMAL
+- en: At least for me, I found this description to be intuitive, but not complete.
+    There is still something missing from the picture that should be described in
+    more depth, and to do that, we need to dive deeper into the heart of quantum mechanics
+    and into *Hamiltonians*.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Hamiltonian
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: 'Here is the Schrödinger equation again:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: We described it in the initial section of this chapter. For the most part, when
+    we are trying to solve this equation the left-hand side does not change. It's
+    always . On the other hand, the right-hand side can change a lot depending on
+    the situation. That is to say that we can easily simplify the Schrödinger equation
+    by using a mathematical formalism known as the *Hamiltonian*.
+  prefs: []
+  type: TYPE_NORMAL
+- en: To be clear, Hamiltonian mechanics is not a quantum-specific idea. It's everywhere
+    in statistical physics and is often taught in classical physics courses as an
+    analogue to another notational form known as Lagrangian mechanics. For simplicity,
+    we will restrict our discussion here to interpreting Hamiltonians physically.
+    We can basically say that the Hamiltonian is a measure of the energy of our quantum
+    system. More specifically, we can say that the Hamiltonian is a set of energy
+    *operators* that act on our wavefunction.
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'In the case of a 1D particle in a harmonic trap, we might use the following
+    definitions:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: where  is the *momentum operator* and  is the *trapping frequency* indicating
+    how confined our quantum system will be. In this case,  is an operator that works
+    on our wavefunction in momentum space, while  acts in position space. Both of
+    these are operators. That is to say that they *operate* on our quantum system
+    by transforming it in some way. Ultimately, this means that the operators are
+    not meant to be interpreted on their own without acting on some other object,
+    in this case, the wavefunction .
+  prefs: []
+  type: TYPE_NORMAL
+- en: In the end, we can update our Schrödinger equation to be
+  prefs: []
+  type: TYPE_NORMAL
+- en: Which is a lot cleaner and more general. Now, the Schrödinger equation can solve
+    any quantum system so long as it can be written in terms of Hamiltonian mechanics!
+  prefs: []
+  type: TYPE_NORMAL
+- en: When looking at the operators, it is clear that the  operator is in position
+    space. We can clearly see that it operates as a function of . That said, it is
+    not immediately obvious why the  is in momentum space. This is not an easy question
+    to answer, but it is definitely important and will be covered in more depth when
+    we discuss spectral methods.
+  prefs: []
+  type: TYPE_NORMAL
+- en: For now, we will blanketly say
+  prefs: []
+  type: TYPE_NORMAL
+- en: In other words, we can derive a function by performing a Fourier transform on
+    the function, multiplying by some momentum-space grid, and then inverse-transforming
+    it back. Because this operation inherently involves a transform into momentum
+    space before transformation, it is a momentum-space operator.
+  prefs: []
+  type: TYPE_NORMAL
+- en: This is the most intuitive reasoning I can find; however, I am sure there are
+    more intuitive explanations of why the derivatives are always momentum-space operations.
+    This section will be updated further when we discuss spectral methods, but if
+    you have better descriptions, please let me know!
+  prefs: []
+  type: TYPE_NORMAL
+- en: Bra Ket Notation
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: 'Unfortunately, the interpretation of quantum simulation is rather tricky and
+    is sometimes easier to understand with slightly different notation. This notation
+    is called *braket* notation, where a *ket* looks like this:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'and basically describes  as a column vector. The *bra* represents the Hermitian
+    conjugate of the ket and looks like this:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'The ket is often represented as a row vector for . Because of this,  represents
+    the inner product of the two vectors and  represents the outer product. Now, to
+    this point, the braket notation does not have any particularly quantum-like features;
+    however, it becomes useful when describing actual quantum phenomenon. For example,
+    if we want to indicate the probability of a wavefunction  collapsing onto state
+    , we might write: , which is precisely the same as the probability density defined
+    above.'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Now that we have a basic understanding of the notation, we should go through
+    several other important quantum mechanical ideas and properties.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Eigenstates
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: As mentioned, the wavefunction  is complex and has both real and imaginary parts;
+    however, there are certain states that are exclusively real. These states are
+    *eigenstates* of the system, and are often described as the constituent states
+    that make up all other possible wavefunctions. In other words,
+  prefs: []
+  type: TYPE_NORMAL
+- en: Where  is some constant describing *how much* of a given eigenstate  is in the
+    full wavefunction. As you might expect, all of the 's should sum to 1.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Energy Calculations
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: 'When it comes to quantum systems, there is no quantity more important than
+    energy. Basically, every eigenstate of the system has a different energy associated
+    with it, and you can find this energy with a simple calculation:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'Which can be done rather trivially in code by finding the conjugate of the
+    wavefunction and multiplying it with another wavefunction after operation in position
+    and momentum space. This ultimately looks like this:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE0]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE1]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE2]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE3]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE4]'
+  prefs: []
+  type: TYPE_PRE
+- en: This calculation will be used in many different simulations of quantum systems
+    to check our results. In the end, many quantum simulations are focused on the
+    *ground* state, which is the lowest energy state (); however, sometimes higher
+    energy states are desired.
+  prefs: []
+  type: TYPE_NORMAL
+- en: The Future
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: 'As we proceed to add new algorithms to simulate quantum systems, I will add
+    more and more notation to this section; however, there are already huge textbooks
+    out there related to understanding and studying quantum systems. We don''t want
+    to re-invent the wheel here. Instead, we want to focus on an area that is often
+    not considered with too much detail: algorithms and methods researchers use to
+    ascertain new knowledge about quantum mechanics, like the split-operator method,
+    DMRG, quantum Monte Carlo, exact diagonalization, and many more.'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Quantum mechanics is one of those areas of physics that really does push the
+    boundary of human knowledge in a number of different areas and computing is one
+    of those areas. In fact, [quantum information theory](../quantum_information/quantum_information.html)
+    is currently set to be the next innovation to radically change the landscape of
+    modern computation as we know it! Of course, because of the large-scale effects
+    that this will likely have on the industry, it deserved it's own section.
+  prefs: []
+  type: TYPE_NORMAL
+- en: As always, if there is something that you feel is missing from this section,
+    please feel free to contact me or create an issue on GitHub and we'll get to it
+    as soon as we can!
+  prefs: []
+  type: TYPE_NORMAL
+- en: License
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Code Examples
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  prefs: []
+  type: TYPE_NORMAL
+- en: Text
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Images/Graphics
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The animation "[FTgaussian](res/gaussian.gif)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: Pull Requests
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: none
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL

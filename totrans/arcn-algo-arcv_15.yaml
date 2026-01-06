@@ -1,0 +1,103 @@
+- en: Taylor Series Expansion
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+- en: 原文：[https://www.algorithm-archive.org/contents/taylor_series_expansion/taylor_series_expansion.html](https://www.algorithm-archive.org/contents/taylor_series_expansion/taylor_series_expansion.html)
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: 'NOTE: Incomplete!'
+  prefs: []
+  type: TYPE_NORMAL
+- en: I have been formally trained as a physicist. In my mind, there are several mathematical
+    topics that blur the boundary between mathematics and physics. Taylor Series Expansions
+    are one of those topics.
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'On the one hand, I can see how the expansion could be considered purely mathematical.
+    I mean, here is the definition:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'where  is some function along real or complex space,  is the point that we
+    are expanding from, and  denotes the  derivative of . From this perspective, the
+    expansion just looks like a bunch of derivatives strung together! Where''s the
+    physics? Well, let''s expand this series for the first few derivatives:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: If we substitute the derivatives for their physical quantities with , expanding
+    from 0, and set
+  prefs: []
+  type: TYPE_NORMAL
+- en: The Taylor series expansion turns into one of the most common formulas in classical
+    physics, the *kinematic equation*!
+  prefs: []
+  type: TYPE_NORMAL
+- en: Note that here, we assume the acceleration to be constant, but it could technically
+    have higher order terms.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Truth be told, the Taylor Series Expansion can be found in the most unusual
+    places and is used as the foundation of many different algorithms throughout this
+    book. At first, it might not seem obvious why, but we can approximate almost any
+    smooth function with a Taylor Series Expansion, and the more terms we include,
+    the better our approximation becomes! For example, take Figure 1\. Any function
+    can be approximated as a sum of all the derivatives for that function. If we evaluate
+    these derivatives at any point, we closely approximate the actual function.
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![](../Images/d2acf5f3234277f2aa5c3b5a67e05988.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: This shows the true power of the Taylor Series Expansion. It allows us to more
+    easily tackle complicated functions by approximating them as functions we can
+    actually use and imagine!
+  prefs: []
+  type: TYPE_NORMAL
+- en: License
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Code Examples
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  prefs: []
+  type: TYPE_NORMAL
+- en: Text
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Images/Graphics
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The image "[Taylor Approximation](res/function_sum.png)" was created by [James
+    Schloss](https://github.com/leios) and is licensed under the [Creative Commons
+    Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: Pull Requests
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: none
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL

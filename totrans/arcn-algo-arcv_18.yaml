@@ -1,0 +1,73 @@
+- en: Multiplication as a convolution
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+- en: 原文：[https://www.algorithm-archive.org/contents/convolutions/multiplication/multiplication.html](https://www.algorithm-archive.org/contents/convolutions/multiplication/multiplication.html)
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: 'As a brief aside, we will touch on a rather interesting side topic: the relation
+    between integer multiplication and convolutions As an example, let us consider
+    the following multiplication: .'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'In this case, we might line up the numbers, like so:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'Here, each column represents another power of 10, such that in the number 123,
+    there is 1 100, 2 10s, and 3 1s. So let us use a similar notation to perform the
+    convolution, by reversing the second set of numbers and moving it to the right,
+    performing an element-wise multiplication at each step:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'For these operations, any blank space should be considered a . In the end,
+    we will have a new set of numbers:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Now all that is left is to perform the *carrying* operation by moving any number
+    in the 10s digit to its left-bound neighbor. For example, the numbers  or 58.
+    For these numbers,
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'Which give us , the correct answer for integer multiplication. I am not suggesting
+    that we teach elementary school students to learn convolutions, but I do feel
+    this is an interesting fact that most people do not know: integer multiplication
+    can be performed with a convolution.'
+  prefs: []
+  type: TYPE_NORMAL
+- en: This will be discussed in further detail when we talk about the Schonhage-Strassen
+    algorithm, which uses this fact to perform multiplications for incredibly large
+    integers.
+  prefs: []
+  type: TYPE_NORMAL
+- en: License
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Text
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Pull Requests
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: none
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL

@@ -1,0 +1,349 @@
+- en: Monte Carlo Integration
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+- en: 原文：[https://www.algorithm-archive.org/contents/monte_carlo_integration/monte_carlo_integration.html](https://www.algorithm-archive.org/contents/monte_carlo_integration/monte_carlo_integration.html)
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: 'Monte Carlo methods were some of the first methods I ever used for research,
+    and when I learned about them, they seemed like some sort of magic. Their premise
+    is simple: random numbers can be used to integrate arbitrary shapes embedded into
+    other objects. Nowadays, "Monte Carlo" has become a bit of a catch-all term for
+    methods that use random numbers to produce real results, but it all started as
+    a straightforward method to integrate objects. No matter how you slice it, the
+    idea seems a bit crazy at first. After all, random numbers are random. How could
+    they possibly be used to find non-random values?'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Well, imagine you have a square. The area of the square is simple, . Since it's
+    a square, the  and  are the same, so the formula is technically just . If we embed
+    a circle into the square with a radius  (shown below), then its area is . For
+    simplicity, we can also say that .
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![](../Images/0288f567669b0b8e6def751e9cc32399.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: 'Now, let''s say we want to find the area of the circle without an equation.
+    As we said before, it''s embedded in the square, so we should be able to find
+    some ratio of the area of the square to the area of the circle:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: This means,
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'So, if we can find the  and we know , we should be able to easily find the
+    . The question is, "How do we easily find the ?" Well, one way is with *random
+    sampling*. We basically just pick a bunch of points randomly in the square, and
+    each point is tested to see whether it''s in the circle or not:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE0]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE1]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE2]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE3]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE4]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE5]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE6]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE7]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE8]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE9]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE10]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE11]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE12]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE13]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE14]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE15]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE16]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE17]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE18]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE19]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE20]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE21]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE22]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE23]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE24]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE25]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE26]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE27]'
+  prefs: []
+  type: TYPE_PRE
+- en: '![](../Images/776d97c93ae120e302d4d12e743ac4dd.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: '[PRE28]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE29]'
+  prefs: []
+  type: TYPE_PRE
+- en: If it's in the circle, we increase an internal count by one, and in the end,
+  prefs: []
+  type: TYPE_NORMAL
+- en: If we use a small number of points, this will only give us a rough approximation,
+    but as we start adding more and more points, the approximation becomes much, much
+    better (as shown below)!
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![](../Images/89c9f51f3a2b57a4095e1f959e9c27fb.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: The true power of Monte Carlo comes from the fact that it can be used to integrate
+    literally any object that can be embedded into the square. As long as you can
+    write some function to tell whether the provided point is inside the shape you
+    want (like `in_circle()` in this case), you can use Monte Carlo integration! This
+    is obviously an incredibly powerful tool and has been used time and time again
+    for many different areas of physics and engineering. I can guarantee that we will
+    see similar methods crop up all over the place in the future!
+  prefs: []
+  type: TYPE_NORMAL
+- en: Video Explanation
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: 'Here is a video describing Monte Carlo integration:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[https://www.youtube-nocookie.com/embed/AyBNnkYrSWY](https://www.youtube-nocookie.com/embed/AyBNnkYrSWY)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Example Code
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Monte Carlo methods are famous for their simplicity. It doesn't take too many
+    lines to get something simple going. Here, we are just integrating a circle, like
+    we described above; however, there is a small twist and trick. Instead of calculating
+    the area of the circle, we are instead trying to find the value of , and rather
+    than integrating the entire circle, we are only integrating the upper right quadrant
+    of the circle from . This saves a bit of computation time, but also requires us
+    to multiply our output by .
+  prefs: []
+  type: TYPE_NORMAL
+- en: That's all there is to it! Feel free to submit your version via pull request,
+    and thanks for reading!
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE30]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE31]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE32]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE33]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE34]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE35]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE36]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE37]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE38]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE39]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE40]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE41]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE42]'
+  prefs: []
+  type: TYPE_PRE
+- en: MonteCarlo.cs
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: '[PRE43]'
+  prefs: []
+  type: TYPE_PRE
+- en: Circle.cs
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: '[PRE44]'
+  prefs: []
+  type: TYPE_PRE
+- en: Program.cs
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: '[PRE45]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE46]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE47]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE48]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE49]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE50]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE51]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE52]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE53]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE54]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE55]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE56]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE57]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE58]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE59]'
+  prefs: []
+  type: TYPE_PRE
+- en: The code snippets were taken from this [scratch project](https://scratch.mit.edu/projects/319610349)
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![](../Images/6e8b403c0e846379525a4dafcd4ae07b.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: '[PRE60]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE61]'
+  prefs: []
+  type: TYPE_PRE
+- en: License
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Code Examples
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  prefs: []
+  type: TYPE_NORMAL
+- en: Text
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Images/Graphics
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The image "[squarecircle](res/square_circle.png)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The animation "[simplemontecarlo](res/monte_carlo.gif)" was created by [James
+    Schloss](https://github.com/leios) and is licensed under the [Creative Commons
+    Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: Pull Requests
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: none
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL

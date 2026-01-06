@@ -1,0 +1,134 @@
+- en: Jarvis March
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+- en: 原文：[https://www.algorithm-archive.org/contents/jarvis_march/jarvis_march.html](https://www.algorithm-archive.org/contents/jarvis_march/jarvis_march.html)
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: The first two-dimensional convex hull algorithm was originally developed by
+    R. A. Jarvis in 1973 [[1]](#cite-1). Though other convex hull algorithms exist,
+    this algorithm is often called *the* gift-wrapping algorithm.
+  prefs: []
+  type: TYPE_NORMAL
+- en: The idea behind this algorithm is simple. If we start with a random distribution
+    of points, we can find the convex hull by first starting with the left-most point
+    and using the origin to calculate an angle between every other point in the simulation.
+    As a note, the "angle" can be roughly approximated with a cross-product or a dot
+    product, which is common for some implementations here. Whichever point has the
+    largest interior angle is chosen as the next point in the convex hull and we draw
+    a line between the two points. From there, we use the two known points to again
+    calculate the angle between all other points in the simulation. We then choose
+    the point with the largest interior angle and move the simulation forward. We
+    keep repeating this process until we have returned to our original point. The
+    set of points chosen in this simulation will be the convex hull.
+  prefs: []
+  type: TYPE_NORMAL
+- en: As we might expect, this algorithm is not incredibly efficient and has a runtime
+    of , where  is the number of points and  is the size of the hull. As a note, the
+    Jarvis March can be generalized to higher dimensions. Since this algorithm, there
+    have been many other algorithms that have advanced the field of two-dimensional
+    gift-wrapping forward, including the Graham Scan and Chan's Algorithm, which will
+    be discussed in due time.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Bibliography
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+- en: 1.Jarvis, Ray A, On the identification of the convex hull of a finite set of
+    points in the plane, *Elsevier*, 1973.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Example Code
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: JarvisMarch.cs
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: '[PRE0]'
+  prefs: []
+  type: TYPE_PRE
+- en: Program.cs
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: '[PRE1]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE2]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE3]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE4]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE5]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE6]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE7]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE8]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE9]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE10]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE11]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE12]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE13]'
+  prefs: []
+  type: TYPE_PRE
+- en: License
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Code Examples
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  prefs: []
+  type: TYPE_NORMAL
+- en: Text
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Pull Requests
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: none
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL

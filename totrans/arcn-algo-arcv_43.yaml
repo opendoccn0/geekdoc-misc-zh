@@ -1,0 +1,241 @@
+- en: Huffman Encoding
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+- en: 原文：[https://www.algorithm-archive.org/contents/huffman_encoding/huffman_encoding.html](https://www.algorithm-archive.org/contents/huffman_encoding/huffman_encoding.html)
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: 'If there were ever a data compression method to take the world by storm, it
+    would be Huffman encoding. In fact, this was the method that got me into computational
+    methods to begin with. I distinctly remember sitting in my data compression class
+    and talking about the great information theorist Claude Shannon and Robert Fano,
+    when suddenly my professor introduced a new kid to the mix: David Huffman. He
+    managed to rip the heart out of the methods described by leaders of the field
+    and create a data compression method that was easier to understand and implement,
+    while also providing more robust results, and apparently this was all done for
+    a school project!'
+  prefs: []
+  type: TYPE_NORMAL
+- en: It was in that moment, I knew I would never amount to anything. I have since
+    accepted that fact and moved on.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Huffman encoding follows from the problem described in the [Data Compression](../data_compression/data_compression.html)
+    section. We have a string that we want to encode into bits. Huffman encoding ensures
+    that our encoded bitstring is as small as possible without losing any information.
+    Because it is both lossless and guarantees the smallest possible bit length, it
+    outright replaces both Shannon and Shannon-Fano encoding in most cases, which
+    is a little weird because the method was devised while Huffman was taking a course
+    from Fano, himself!
+  prefs: []
+  type: TYPE_NORMAL
+- en: The idea is somewhat straightforward in principle, but a little difficult to
+    code in practice. By creating a binary tree of the input alphabet, every branch
+    can be provided a unique bit representation simply by assigning a binary value
+    to each child and reading to a character in a leaf node if starting from the root
+    node.
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'So now the question is: how do we create a binary tree? Well, here we build
+    it from the bottom up like so:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Order all characters according to the frequency they appear in the input bitstring,
+    with the most frequent character at the top of the list. Be sure to keep track
+    of the frequencies, too!
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: Add the smallest two values together to create a new node with a new frequency.
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: Keep doing step 2 until the tree is complete.
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: Read the tree backwards from the root node and concatenate the final bitstring
+    codeword. Keep all codewords and put them into your final set of codewords (sometimes
+    called a codebook)
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: Encode your phrase with the codebook.
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: 'And that''s it. Here''s an image of what this might look like for the phrase
+    `bibbity_bobbity`:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![](../Images/1d543f3e3faa40409919ce4a5c33c24c.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: 'This will create a codebook that looks like this:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '| Character | Bit Representation |'
+  prefs: []
+  type: TYPE_TB
+- en: '| --- | --- |'
+  prefs: []
+  type: TYPE_TB
+- en: '| *b* | 0 |'
+  prefs: []
+  type: TYPE_TB
+- en: '| *i* | 100 |'
+  prefs: []
+  type: TYPE_TB
+- en: '| *t* | 101 |'
+  prefs: []
+  type: TYPE_TB
+- en: '| *y* | 110 |'
+  prefs: []
+  type: TYPE_TB
+- en: '| *o* | 1110 |'
+  prefs: []
+  type: TYPE_TB
+- en: '| *_* | 1111 |'
+  prefs: []
+  type: TYPE_TB
+- en: and `bibbity_bobbity` becomes `01000010010111011110111000100101110`. As mentioned
+    this uses the minimum number of bits possible for encoding. The fact that this
+    algorithm is both conceptually simple and provably useful is rather extraordinary
+    to me and is why Huffman encoding will always hold a special place in my heart.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Video Explanation
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: 'Here is a quick video explanation for Huffman encoding:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[https://www.youtube-nocookie.com/embed/wHyUxTc2Ohk](https://www.youtube-nocookie.com/embed/wHyUxTc2Ohk)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Example Code
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: In code, this can be a little tricky. It requires a method to continually sort
+    the nodes as you add more and more nodes to the system. The most straightforward
+    way to do this in some languages is with a priority queue, but depending on the
+    language, this might be more or less appropriate. In addition, to read the tree
+    backwards, some sort of [Depth First Search](../tree_traversal/tree_traversal.html)
+    needs to be implemented. Whether you use a stack or straight-up recursion also
+    depends on the language, but the recursive method is a little easier to understand
+    in most cases.
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[PRE0]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE1]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE2]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE3]'
+  prefs: []
+  type: TYPE_PRE
+- en: HuffmanCoding.cs
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: '[PRE4]'
+  prefs: []
+  type: TYPE_PRE
+- en: Program.cs
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: '[PRE5]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE6]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE7]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE8]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE9]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE10]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE11]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE12]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE13]'
+  prefs: []
+  type: TYPE_PRE
+- en: '[PRE14]'
+  prefs: []
+  type: TYPE_PRE
+- en: The code snippet was taken from this [scratch project](https://scratch.mit.edu/projects/389604255/)
+  prefs: []
+  type: TYPE_NORMAL
+- en: '![](../Images/ab882df9e4ff4e01031c722a69df9a47.png)'
+  prefs: []
+  type: TYPE_IMG
+- en: '[PRE15]'
+  prefs: []
+  type: TYPE_PRE
+- en: License
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Code Examples
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  prefs: []
+  type: TYPE_NORMAL
+- en: Text
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Images/Graphics
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The image "[huffman_tree](res/huffman_tree.png)" was created by [Julian Schacher](https://github.com/julianschacher)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: Pull Requests
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: none
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL

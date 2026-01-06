@@ -1,0 +1,565 @@
+- en: Affine Transformations
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+- en: 原文：[https://www.algorithm-archive.org/contents/affine_transformations/affine_transformations.html](https://www.algorithm-archive.org/contents/affine_transformations/affine_transformations.html)
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: Affine transformations are a class of mathematical operations that encompass
+    rotation, scaling, translation, shearing, and several similar transformations
+    that are regularly used for various applications in mathematics and computer graphics.
+    To start, we will draw a distinct (yet thin) line between affine and linear transformations
+    before discussing the augmented matrix formalism typically used in practice.
+  prefs: []
+  type: TYPE_NORMAL
+- en: A quick intro to affine (and linear) transforms
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Let us start with a provided point, , on a two-dimensional plane. If we treat
+    this point as a  vector, we can transform it into another  vector by multiplying
+    it with a  transformation matrix. Similarly, a three-dimensional point could be
+    seen as a  vector and would need a  transformation matrix. These types of operations
+    are known as linear transformations and are often notated as,
+  prefs: []
+  type: TYPE_NORMAL
+- en: Here,  is an  transformation matrix, where  is the length of the input and output
+    vectors,  and , respectively. Though these transformations are powerful, all of
+    them are centered about the origin. Affine transformations extend linear transformations
+    beyond this limitation and allow us to also translate our initial vector locations
+    such that
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'Here,  is an  translation vector. To understand the power of these transformations,
+    it is important to see them in practice:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '| Description | Transform |'
+  prefs: []
+  type: TYPE_TB
+- en: '| --- | --- |'
+  prefs: []
+  type: TYPE_TB
+- en: '| Scaling along  |  <res/a11_square_white.mp4>'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Your browser does not support the video tag.  |
+  prefs: []
+  type: TYPE_NORMAL
+- en: '| Scaling along  |  <res/a22_square_white.mp4>'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Your browser does not support the video tag.  |
+  prefs: []
+  type: TYPE_NORMAL
+- en: '| Shearing along  |  <res/a12_square_white.mp4>'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Your browser does not support the video tag.  |
+  prefs: []
+  type: TYPE_NORMAL
+- en: '| Shearing along  |  <res/a21_square_white.mp4>'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Your browser does not support the video tag.  |
+  prefs: []
+  type: TYPE_NORMAL
+- en: '| Translation along  |  <res/a13_square_white.mp4>'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Your browser does not support the video tag.  |
+  prefs: []
+  type: TYPE_NORMAL
+- en: '| Translation along  |  <res/a23_square_white.mp4>'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Your browser does not support the video tag.  |
+  prefs: []
+  type: TYPE_NORMAL
+- en: For all of these visualizations, we show a set of 4 points that are assigned
+    to the vertices of a square. Initially,  is set to be the identity matrix and
+    , such that there is no transformation or translation to the input vectors. From
+    there, each element of  and  are modified individually and the resulting transformation
+    can be seen on the left. The amount by which each element has been modified is
+    shown numerically in the matrix representation and also as small dials underneath.
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'The hope is that these visualizations show that each element within  and  are
+    simply dials that can be manipulated to perform a specified transformation on
+    the set of input vectors. Of course, it is entirely possible to move more than
+    one dial at a time, which is why it is worth diving into an example that everyone
+    loves: rotation.'
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'Rotation: a special side-note'
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+- en: I will be honest, when I initially learned how to perform rotation with a linear
+    transformation, I did not really understand how it worked. For this reason, I
+    think it is important to delve a bit deeper into this topic, hopefully providing
+    an intuitive explanation for those who are new (and potentially those who already
+    use the rotation matrix regularly, but do not fully understand it).
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'If someone were to take the set of dials shown above and mix them to create
+    a rotational effect, they might start by shearing in one direction along  and
+    then another direction along  which will create a "pseudo-rotation" effect. This
+    is definitely a step in the right direction, but if the shearing components are
+    modified while the other components remain 1, the points will also move further
+    away from the origin. For this reason, an additional scaling along  and  is necessary.
+    This is shown in the following animation:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: <res/semi_rotate_white.mp4>
+  prefs: []
+  type: TYPE_NORMAL
+- en: Your browser does not support the video tag.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Here, we see that (at least for angles less than ), rotation is simply a matter
+    of shearing in opposite directions and scaling accordingly. Now the only question
+    is, *"How do we know the amount we need to shear and scale?"*
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'Well, the answer is not particularly surprising. If we want to rotate our points,
+    we probably are already imagining this rotation along a circle with some angle
+    . We know that the identity matrix should correspond to a non-rotated object with
+    . For this reason, we know that two elements should start at 1 (note: ) and the
+    other two should start at 0 (note: ). We also know that the shearing should happen
+    in opposite directions, so we might guess that the rotation matrix would be:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: In this case, the amount we want to shear should start at 0 when  and then go
+    to  when . Meanwhile, the scale factor should start at 1 when  and go to  when
+    .
+  prefs: []
+  type: TYPE_NORMAL
+- en: This *seems* right, but it is worth dwelling on this a bit more. If the scale
+    factor is 0 at , surely this means that all points on the square are also at 0,
+    right? After all, anything scaled by 0 should be 0! Well, not exactly. In this
+    case,
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'This means that even though the scaling components are 0, the shear components
+    are . This might still be a little confusing so let us multiply the vector  with
+    both of these matrices:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Here, we see that when multiplying by the identity matrix, the vector remains
+    the same, but when multiplying by the second matrix, the x and y components flip.
+    Essentially, all of the vector magnitude moved into the "shear" component, while
+    none of it remains in the "scale" component.
+  prefs: []
+  type: TYPE_NORMAL
+- en: My point is that even though it is useful to think of two of our dials as scale
+    factors along  and , it does not necessarily paint the whole picture and it is
+    important to consider how these different components work together.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Before continuing to show what the  matrix does when applied to a square, it
+    is worth considering two somewhat related matrices where the identity matrix is
+    modified with only the  or  components.
+  prefs: []
+  type: TYPE_NORMAL
+- en: '| Description | Transform |'
+  prefs: []
+  type: TYPE_TB
+- en: '| --- | --- |'
+  prefs: []
+  type: TYPE_TB
+- en: '| Just sines |  <res/sines_white.mp4>'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Your browser does not support the video tag.  |
+  prefs: []
+  type: TYPE_NORMAL
+- en: '| Just cosines |  <res/cosines_white.mp4>'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Your browser does not support the video tag.  |
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'Here, we see two completely different behaviors:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: In the sine-only case, we see that as  wraps around from , the square seems
+    to grow and rotate like expected, but at , it somewhat abruptly decides to move
+    in the other direction.
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: In cosine-only case, we see the square flip around entirely at .
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: 'Before watching the next video, it is important to think for a little bit about
+    how these two different interactions will work together in practice. When you
+    are ready, go ahead and click the play button:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: <res/rotation_square_white.mp4>
+  prefs: []
+  type: TYPE_NORMAL
+- en: Your browser does not support the video tag.
+  prefs: []
+  type: TYPE_NORMAL
+- en: At least for me, it took some thinking to figure out why the two animations
+    above create rotation when put together. When thinking about it, it makes sense
+    that at , the sine component will start to encourage the square to slowly oscillate
+    back towards the original position, but will be tugged in the opposite direction
+    by the cosine component that has turned negative at the same time. This "coincidence"
+    is what creates a rotational effect.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Overall, the rotation matrix is a fun and interesting application to linear
+    transformations that really helped me understand how the entire class of operations
+    can be used to create more complicated movements.
+  prefs: []
+  type: TYPE_NORMAL
+- en: Guarantees of affine transformations
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+- en: 'At this stage, we have discussed what affine transforms are from a functional
+    perspective; however, (as always) there is a lot more to discuss. This particular
+    chapter is meant to provide an intuitive feel for the transformations for those
+    who might need to use them for whatever application they need, so I am hesitant
+    to dive too deeply into more rigorous definitions; however, it is important to
+    talk about certain properties of affine transforms that make them suitable for
+    a wide variety of applications. Namely, affine transformations preserve the following:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '**collinearity between points**. This means that any points that are on the
+    same line before an affine transform must be on that same line after the transformation.
+    The line can still change in slope or position.'
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: '**parallelism between lines**. Any lines parallel before the transform must
+    also be parallel after.'
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: '**ratios of the lengths of parallel line segments**. This means if you have
+    two different line segments, one of which is parameterized by  and , while the
+    other is parameterized by  and , then  must be the same before and after transformation.'
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: '**convexity of any transformed shape**. If a shape does not have any concave
+    component (a point that points in towards its center), then it cannot have a concave
+    component after the transformation.'
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: '**barycenters of the collection of points**. The barycenter is the collective
+    center of mass of the system, like the balancing point for a plate. Essentially,
+    there is an equal amount of "stuff" on either side of the barycenter. This location
+    must remain at the same location relative to each point after transformation.'
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+- en: 'Again, there is a lot more we could talk about, but I feel we will leave more
+    rigorous discussions for later if we need them for subsequent algorithms. Instead,
+    I believe it is useful to move on to a relatively common implementation of affine
+    transformations: the augmented matrix formalism.'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Augmented matrix implementation
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: As stated before, affine transformations are basically a mix of a transformation
+    matrix and translation. For two-dimensional input vectors, the augmented matrix
+    formalism combines both of these into a large  transformation matrix. If you are
+    like me, this might be a bit confusing. After all, if the two-dimensional vector
+    is described by a  array, then how do you do a matrix multiplication with a  array?
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'To be honest, the answer *feels* like a bit of a hack: we simply append a 1
+    to the end of the input, output, and translation vectors, such that:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: So, using
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'we would perform the following computation:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Doing this, we find that , just as we found in the previous example. Ok, now
+    we need to talk about why this works.
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'Appending the 1 to the end of the two-dimensional vectors essentially turn
+    them into three-dimensional vectors, with the  dimension simply set to be 1. The
+    easiest way to visualize this is by thinking of the top plane on a larger cube,
+    so here are the same vector operations as before on that cube:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '| Description | Transform |'
+  prefs: []
+  type: TYPE_TB
+- en: '| --- | --- |'
+  prefs: []
+  type: TYPE_TB
+- en: '| Scaling along  |  <res/a11_cube_white.mp4>'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Your browser does not support the video tag.  |
+  prefs: []
+  type: TYPE_NORMAL
+- en: '| Scaling along  |  <res/a22_cube_white.mp4>'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Your browser does not support the video tag.  |
+  prefs: []
+  type: TYPE_NORMAL
+- en: '| Shearing along  |  <res/a12_cube_white.mp4>'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Your browser does not support the video tag.  |
+  prefs: []
+  type: TYPE_NORMAL
+- en: '| Shearing along  |  <res/a21_cube_white.mp4>'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Your browser does not support the video tag.  |
+  prefs: []
+  type: TYPE_NORMAL
+- en: '| Translation along  |  <res/a13_cube_white.mp4>'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Your browser does not support the video tag.  |
+  prefs: []
+  type: TYPE_NORMAL
+- en: '| Translation along  |  <res/a23_cube_white.mp4>'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Your browser does not support the video tag.  |
+  prefs: []
+  type: TYPE_NORMAL
+- en: The shear and scaling operations seem about the same as before; however, the
+    translation operations are now clearly a shear along the entire cube! The only
+    reason this acts as translation for two dimensions is because we only care about
+    the slice through the cube at .
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'Now, the reason I always feel this implementation is a bit hacky is because
+    there is a little magic that everyone keeps quiet about: the last row in the matrix.
+    With all of the operations shown above, it was simply set to  and never touched
+    again... But that is terribly unsatisfying!'
+  prefs: []
+  type: TYPE_NORMAL
+- en: What would happen if we actually moved those dials and modified the bottom row?
+    Well...
+  prefs: []
+  type: TYPE_NORMAL
+- en: '| Description | Transform |'
+  prefs: []
+  type: TYPE_TB
+- en: '| --- | --- |'
+  prefs: []
+  type: TYPE_TB
+- en: '| Shearing along  and  |  <res/a31_cube_white.mp4>'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Your browser does not support the video tag.  |
+  prefs: []
+  type: TYPE_NORMAL
+- en: '| Shearing along  and  |  <res/a32_cube_white.mp4>'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Your browser does not support the video tag.  |
+  prefs: []
+  type: TYPE_NORMAL
+- en: '| Scaling along  |  <res/a33_cube_white.mp4>'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Your browser does not support the video tag.  |
+  prefs: []
+  type: TYPE_NORMAL
+- en: In this case, the first two components are shearing along  and  and  and , while
+    the last component is a scale along . If someone was taking a picture from above,
+    none of these transformations would be visible. Because we are hyper-focused on
+    the top-down view for affine transformations, none of these operations are technically
+    affine; however, they are still linear, and it is still nice to show all possible
+    linear transforms for the cube as well.
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'Finally, let us go back to the rotation example:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: <res/rotation_cube_white.mp4>
+  prefs: []
+  type: TYPE_NORMAL
+- en: Your browser does not support the video tag.
+  prefs: []
+  type: TYPE_NORMAL
+- en: 'Here, we see that we can embed just about any affine transformation into three
+    dimensional space and still see the same results as in the two dimensional case.
+    I think that is a nice note to end on: affine transformations are linear transformations
+    in an  dimensional space.'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Video Explanation
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: 'Here is a video describing affine transformations:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[https://www.youtube-nocookie.com/embed/E3Phj6J287o](https://www.youtube-nocookie.com/embed/E3Phj6J287o)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: License
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+- en: Code Examples
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  prefs: []
+  type: TYPE_NORMAL
+- en: Text
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  prefs: []
+  type: TYPE_NORMAL
+- en: Images/Graphics
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+- en: The video "[A11 square](res/a11_square_white.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[A22 square](res/a22_square_white.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[A12 square](res/a12_square_white.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[A21 square](res/a21_square_white.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[A13 square](res/a13_square_white.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[A23 square](res/a23_square_white.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[Semi Rotate](res/semi_rotate_white.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[Sines](res/sines_white.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[Cosines](res/cosines_white.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[Rotate Square](res/rotation_square_white.mp4)" was created by [James
+    Schloss](https://github.com/leios) and is licensed under the [Creative Commons
+    Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[A11 cube](res/a11_cube_white.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[A22 cube](res/a22_cube_white.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[A12 cube](res/a12_cube_white.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[A21 cube](res/a21_cube_white.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[A13 cube](res/a13_cube_white.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[A23 cube](res/a23_cube_white.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[A31 cube](res/a31_cube_white.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[A32 cube](res/a32_cube_white.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[A33 cube](res/a33_cube_white.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+- en: The video "[Rotation cube](res/rotation_cube_white.mp4)" was created by [James
+    Schloss](https://github.com/leios) and is licensed under the [Creative Commons
+    Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL

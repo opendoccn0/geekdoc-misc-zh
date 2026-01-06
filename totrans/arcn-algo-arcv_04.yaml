@@ -1,0 +1,187 @@
+- en: Code Reviewers
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+- en: 原文：[https://www.algorithm-archive.org/contents/code_reviews/code_reviewers.html](https://www.algorithm-archive.org/contents/code_reviews/code_reviewers.html)
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: 'If you are comfortable reviewing a language, please add yourself to the table
+    below:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '| Language | Reviewers |'
+  prefs: []
+  type: TYPE_TB
+- en: '| --- | --- |'
+  prefs: []
+  type: TYPE_TB
+- en: '| asm-x64 |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| bash |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| c | [@amaras](https://github.com/amaras) |'
+  prefs: []
+  type: TYPE_TB
+- en: '| c# |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| clojure |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| coconut | [@amaras](https://github.com/amaras) |'
+  prefs: []
+  type: TYPE_TB
+- en: '| c++ | [@ShadowMitia](https://github.com/ShadowMitia) |'
+  prefs: []
+  type: TYPE_TB
+- en: '| crystal |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| D |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| dart |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| elm |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| emojicode |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| factor |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| fortran | [@leios](https://github.com/leios) |'
+  prefs: []
+  type: TYPE_TB
+- en: '| gnuplot | [@leios](https://github.com/leios) |'
+  prefs: []
+  type: TYPE_TB
+- en: '| go |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| haskell |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| java |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| javascript | [@ntindle](https://github.com/ntindle),[@ShadowMitia](https://github.com/ShadowMitia)
+    |'
+  prefs: []
+  type: TYPE_TB
+- en: '| julia | [@leios](https://github.com/leios) |'
+  prefs: []
+  type: TYPE_TB
+- en: '| kotlin |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| labview |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| lolcode |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| lisp |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| lua |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| matlab |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| nim |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| ocaml | [@ShadowMitia](https://github.com/ShadowMitia) |'
+  prefs: []
+  type: TYPE_TB
+- en: '| php |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| piet |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| powershell |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| python | [@ntindle](https://github.com/ntindle),[@ShadowMitia](https://github.com/ShadowMitia),[@amaras](https://github.com/amaras),[@PeanutbutterWarrior](https://github.com/PeanutbutterWarrior)
+    |'
+  prefs: []
+  type: TYPE_TB
+- en: '| r |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| racket |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| ruby |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| rust | [@ShadowMitia](https://github.com/ShadowMitia),[@PeanutbutterWarrior](https://github.com/PeanutbutterWarrior)
+    |'
+  prefs: []
+  type: TYPE_TB
+- en: '| scala |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| scheme |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| scratch | [@leios](https://github.com/leios) |'
+  prefs: []
+  type: TYPE_TB
+- en: '| smalltask |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| swift |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| typescript | [@ntindle](https://github.com/ntindle) |'
+  prefs: []
+  type: TYPE_TB
+- en: '| v |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| viml |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| whitespace |  |'
+  prefs: []
+  type: TYPE_TB
+- en: 'If you are comfortable reviewing a toolchain change, please add yourself to
+    the list below:'
+  prefs: []
+  type: TYPE_NORMAL
+- en: '| Feature | Reviewers |'
+  prefs: []
+  type: TYPE_TB
+- en: '| --- | --- |'
+  prefs: []
+  type: TYPE_TB
+- en: '| Dev Container | [@ntindle](https://github.com/ntindle), [@ShadowMitia](https://github.com/ShadowMitia)
+    |'
+  prefs: []
+  type: TYPE_TB
+- en: '| Docker | [@ntindle](https://github.com/ntindle), [@ShadowMitia](https://github.com/ShadowMitia)
+    |'
+  prefs: []
+  type: TYPE_TB
+- en: '| Github Actions | [@ntindle](https://github.com/ntindle) |'
+  prefs: []
+  type: TYPE_TB
+- en: '| Honkit |  |'
+  prefs: []
+  type: TYPE_TB
+- en: '| Scons | [@amaras](https://github.com/amaras),[@PeanutbutterWarrior](https://github.com/PeanutbutterWarrior)
+    |'
+  prefs: []
+  type: TYPE_TB
+- en: '| Chapters | [@leios](https://github.com/leios) |'
+  prefs: []
+  type: TYPE_TB
