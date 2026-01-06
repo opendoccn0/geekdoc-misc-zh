@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Just how costly is rejection sampling anyway?</title>
+<link href="../Styles/Style.css" type="text/css" rel="stylesheet"/>
+</head>
+<body>
+<h1>Just how costly is rejection sampling anyway?</h1>
+<blockquote>原文：<a href="https://www.algorithm-archive.org/contents/box_muller/box_muller_rejection.html">https://www.algorithm-archive.org/contents/box_muller/box_muller_rejection.html</a></blockquote>
+                                
+                                
+<p>Let's imagine we want to have a final Gaussian distribution with <script type="math/tex; ">n</script> particles in it.
+With the Cartesian Box—Muller method, this is easy: start the initial distribution(s) with <script type="math/tex; ">n</script> particles and then do the transform.
+Things <em>can</em> be just as easy with the Polar Box—Muller method as well, so long as we start with a uniformly distributed <em>circle</em> instead of a uniformly distributed <em>square</em>.
+That is to say, so long as we do the rejection sampling before-hand, the Polar Box—Muller method will always be more efficient.
+To be fair, there are methods to generate a uniform distribution of points within a circle without rejection sampling, but let's assume that we require rejection sampling for this example</p>
+<p>This means that someone somehow needs to do the rejection sampling for the Polar method, which is sometimes a painful process.
+This also means that the Box—Muller method can be used to teach some of the fundamentals of General-Purpose GPU computing.
+Note that because of the specificity of this problem, all the code in this subsection will be in Julia and using the package KernelAbstractions.jl, which allows us to execute the same kernels on either CPU or GPU hardware depending on how we configure things.</p>
+<p>Let's first consider the case where we do the rejection sampling as a part of the polar Box—Muller kernel instead of as a pre-processing step.
+In this case, we can imagine 2 separate ways of writing our kernel:</p>
+<ol>
+<li>With replacement: In this case, we <em>absolutely require</em> the final number of points in our Gaussian distribution to be <script type="math/tex; ">n</script>, so if we find a point outside of the unit circle while running the kernel, we will "re-roll" again for a new point that <em>is</em> within the circle.</li>
+<li>Without replacement: This means that we will start with a uniform distribution of <script type="math/tex; ">n</script> points, but end with a Gaussian of <script type="math/tex; ">m &amp;lt; n</script> points. In this case, if we find a point outside of the unit circle while running the kernel, we just ignore it by setting the output values to NaNs (or something similar).</li>
+</ol>
+<p>OK, so first with replacement:</p>
+<pre class="language-"><code class="lang-julia">@kernel <span class="token keyword">function</span> polar_muller_replacement<span class="token operator">!</span><span class="token punctuation">(</span>input_pts<span class="token punctuation">,</span> output_pts<span class="token punctuation">,</span> sigma<span class="token punctuation">,</span> mu<span class="token punctuation">)</span>
+    tid <span class="token operator">=</span> @index<span class="token punctuation">(</span>Global<span class="token punctuation">,</span> Linear<span class="token punctuation">)</span>
+    @inbounds r_0 <span class="token operator">=</span> input_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token operator">^</span><span class="token number">2</span> <span class="token operator">+</span> input_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">]</span><span class="token operator">^</span><span class="token number">2</span>
+
+    <span class="token keyword">while</span> r_0 <span class="token operator">&gt;</span> <span class="token number">1</span> <span class="token operator">||</span> r_0 <span class="token operator">==</span> <span class="token number">0</span>
+        p1 <span class="token operator">=</span> rand<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">*</span><span class="token number">2</span><span class="token operator">-</span><span class="token number">1</span>
+        p2 <span class="token operator">=</span> rand<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">*</span><span class="token number">2</span><span class="token operator">-</span><span class="token number">1</span>
+        r_0 <span class="token operator">=</span> p1<span class="token operator">^</span><span class="token number">2</span> <span class="token operator">+</span> p2<span class="token operator">^</span><span class="token number">2</span>
+    <span class="token keyword">end</span>
+
+    @inbounds output_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">=</span> sigma <span class="token operator">*</span> input_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">*</span>
+                                  sqrt<span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">2</span> <span class="token operator">*</span> log<span class="token punctuation">(</span>r_0<span class="token punctuation">)</span> <span class="token operator">/</span> r_0<span class="token punctuation">)</span> <span class="token operator">+</span> mu
+    @inbounds output_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span><span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">=</span> sigma <span class="token operator">*</span> input_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">*</span>
+                                  sqrt<span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">2</span> <span class="token operator">*</span> log<span class="token punctuation">(</span>r_0<span class="token punctuation">)</span> <span class="token operator">/</span> r_0<span class="token punctuation">)</span> <span class="token operator">+</span> mu
+<span class="token keyword">end</span>
+</code></pre>
+<p>This is an awful idea for a number of reasons.
+Here are a few:</p>
+<ol>
+<li>If we find a point outside of the unit circle, we have to continually look for new points until we <em>do</em> find one inside of the circle. Because we are running this program in parallel, where each thread transforms one point at a time, some threads might take literally forever to find a new point (if we are really unlucky).</li>
+<li>To generate new points, we need to re-generate a uniform distribution, but what if our uniform distribution is not random? What if it's a grid (or something similar) instead? In this case, we really shouldn't look for a new point on the inside of the circle as all those points have already been accounted for.</li>
+<li>The <code>rand()</code> function is kinda tricky on some parallel platforms (like GPUs) and might not work out of the box. In fact, the implementation shown above can only be run on the CPU.</li>
+</ol>
+<p>OK, fine.
+I don't think anyone expected a kernel with a <code>while</code> loop inside of it to be fast.
+So what about a method without replacement?
+Surely there is no problem if we just ignore the <code>while</code> loop altogether!
+Well, the problem with this approach is a bit less straightforward, but first, code:</p>
+<pre class="language-"><code class="lang-julia">@kernel <span class="token keyword">function</span> polar_muller_noreplacement<span class="token operator">!</span><span class="token punctuation">(</span>input_pts<span class="token punctuation">,</span> output_pts<span class="token punctuation">,</span> sigma<span class="token punctuation">,</span> mu<span class="token punctuation">)</span>
+    tid <span class="token operator">=</span> @index<span class="token punctuation">(</span>Global<span class="token punctuation">,</span> Linear<span class="token punctuation">)</span>
+    @inbounds r_0 <span class="token operator">=</span> input_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token operator">^</span><span class="token number">2</span> <span class="token operator">+</span> input_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">]</span><span class="token operator">^</span><span class="token number">2</span>
+
+    <span class="token comment"># this method is only valid for points within the unit circle</span>
+    <span class="token keyword">if</span> r_0 <span class="token operator">==</span> <span class="token number">0</span> <span class="token operator">||</span> r_0 <span class="token operator">&gt;</span> <span class="token number">1</span>
+        @inbounds output_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token constant">NaN</span>
+        @inbounds output_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span><span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token constant">NaN</span>
+    <span class="token keyword">else</span>
+        @inbounds output_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">=</span> sigma <span class="token operator">*</span> input_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">*</span>
+                                      sqrt<span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">2</span> <span class="token operator">*</span> log<span class="token punctuation">(</span>r_0<span class="token punctuation">)</span> <span class="token operator">/</span> r_0<span class="token punctuation">)</span> <span class="token operator">+</span> mu
+        @inbounds output_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span><span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">=</span> sigma <span class="token operator">*</span> input_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">*</span>
+                                      sqrt<span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">2</span> <span class="token operator">*</span> log<span class="token punctuation">(</span>r_0<span class="token punctuation">)</span> <span class="token operator">/</span> r_0<span class="token punctuation">)</span> <span class="token operator">+</span> mu
+    <span class="token keyword">end</span>
+
+<span class="token keyword">end</span>
+</code></pre>
+<p>To start discussing why a polar kernel without replacement is <em>also</em> a bad idea, let's go back to the <a href="../monte_carlo/monte_carlo.md">Monte Carlo chapter</a>, where we calculated the value of <script type="math/tex; ">\pi</script> by embedding it into a circle.
+There, we found that the probability of a randomly chosen point falling within the unit circle to be <script type="math/tex; ">\frac{\pi r^2}{(2r)^2} = \frac{pi}{4} \sim 78.54\%</script>, shown in the visual below:</p>
+<p>
+    <img class="center" src="../Images/89c9f51f3a2b57a4095e1f959e9c27fb.png" style="width:60%" data-original-src="https://www.algorithm-archive.org/contents/monte_carlo_integration/res/monte_carlo.gif"/>
+</p>
+
+<p>This means that a uniform distribution of points within a circle will reject <script type="math/tex; ">\sim 21.46\%</script> of points on the square.
+This also means that if we have a specific <script type="math/tex; ">n</script> value we want for the final distribution, we will need <script type="math/tex; ">\frac{1}{0.7853} \sim 1.273 \times</script> more input values on average!</p>
+<p>No problem!
+In this hypothetical case, we don't need <em>exactly</em> <script type="math/tex; ">n</script> points, so we can just start the initial distributions with <script type="math/tex; ">1.273 \times n</script> points, right?</p>
+<p>Right.
+That will work well on parallel CPU hardware, but on the GPU this will still have an issue.</p>
+<p>On the GPU, computation is all done in parallel, but there is a minimum unit of parallelism called a <em>warp</em>.
+The warp is the smallest number of threads that can execute something in parallel and is usually about 32.
+This means that if an operation is queued, all 32 threads will do it at the same time.
+If 16 threads need to execute something and the other 16 threads need to execute something else, this will lead to <em>warp divergence</em> where 2 actions need to be performed instead of 1:</p>
+<p>
+    <img class="center" src="../Images/a9dbaba2342dc4399148e466c87e8c58.png" style="width:100%" data-original-src="https://www.algorithm-archive.org/contents/box_muller/res/warp_divergence.png"/>
+</p>
+
+<p>In this image, every odd thread needs to perform the pink action, while the even threads need to perform the blue action.
+This means that 2 separate parallel tasks will be performed, one for the even threads, another for the odd threads.
+This means that if <script type="math/tex; ">\ell</script> separate operations are queued, it could take <script type="math/tex; ">\ell\times</script> as long for all the threads to do their work!
+This is why <code>if</code> statements in a kernel can be dangerous!
+If used improperly, they can cause certain threads in a warp to do different things!</p>
+<p>So let's imagine that the above image is part of a larger array of values, such that there are a bunch of warps with the same divergence issue.
+In this case, we could sort the array before-hand so that all even elements come before all odd elements.
+This would mean that the warps will almost certainly not diverge because the elements queued will all be of the same type and require the same operations.
+Unfortunately, this comes at the cost of a sorting operation which is prohibitively expensive.</p>
+<p>If we look at the above kernel, we are essentially asking <script type="math/tex; ">21.47\%</script> of our threads to do something different than everyone else, and because we are usually inputting a uniform random distribution, this means that <em>most</em> warps will have to queue up 2 parallel actions instead of 1.</p>
+<p>Essentially, we need to pick our poison:</p>
+<ul>
+<li>Slow <script type="math/tex; ">\sin</script> and <script type="math/tex; ">\cos</script> operations with the Cartesian method</li>
+<li>Warp divergence with the Polar method</li>
+</ul>
+<p>The only way to know which is better is to perform benchmarks, which we will show in a bit, but there is one final scenario we should consider: what about doing the rejection sampling as a pre-processing step?
+This would mean that we pre-initialize the polar kernel with a uniform distribution of points in the unit circle.
+This means no warp divergence, so we can get the best of both worlds, right?</p>
+<p>Well, not exactly.
+The polar Box—Muller method will definitely be faster, but again: someone somewhere needed to do rejection sampling and if we include that step into the process, things become complicated again.
+The truth is that this pre-processing step is difficult to get right, so it might require a chapter in it's own right.</p>
+<p>In many cases, it's worth spending a little time before-hand to make sure subsequent operations are fast, but in this case, we only have a single operation, not a set of operations.
+The Box—Muller method will usually only be used once at the start of the simulation, which means that the pre-processing step of rejection sampling might end up being overkill.</p>
+<p>No matter the case, benchmarks will show the true nature of what we are dealing with here:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>CPU</th>
+<th>GPU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cartesian</td>
+<td><script type="math/tex; ">385.819 \pm 1.9</script>ms</td>
+<td><script type="math/tex; ">19.347 \pm 0.618</script>ms</td>
+</tr>
+<tr>
+<td>Polar without replacement</td>
+<td><script type="math/tex; ">273.308 \pm 2.81</script>ms</td>
+<td><script type="math/tex; ">26.712 \pm 0.592</script>ms</td>
+</tr>
+<tr>
+<td>Polar with replacement</td>
+<td><script type="math/tex; ">433.644 \pm 2.64</script>ms</td>
+<td>NA</td>
+</tr>
+</tbody>
+</table>
+<p>These were run with an Nvidia GTX 970 GPU and a Ryzen 3700X 16 core CPU.
+For those interested, the code can be found below.
+For these benchmarks, we used Julia's inbuilt benchmarking suite from <code>BenchmarkTools</code>, making sure to sync the GPU kernels with <code>CUDA.@sync</code>.
+We also ran with <script type="math/tex; ">4096^2</script> input points.</p>
+<p>Here, we see an interesting divergence in the results.
+On the CPU, the polar method is <em>always</em> faster, but on the GPU, both methods are comparable.
+I believe this is the most important lesson to be learned from the Box—Muller method: sometimes, no matter how hard you try to optimize your code, different hardware can provide radically different results!
+It's incredibly important to benchmark code to make sure it is actually is as performant as you think it is!</p>
+<h2 id="full-script">Full Script</h2>
+<pre class="language-"><code class="lang-julia"><span class="token keyword">using</span> KernelAbstractions
+<span class="token keyword">using</span> CUDA
+
+<span class="token keyword">if</span> has_cuda_gpu<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token keyword">using</span> CUDAKernels
+<span class="token keyword">end</span>
+
+<span class="token keyword">function</span> create_grid<span class="token punctuation">(</span>n<span class="token punctuation">,</span> endpoints<span class="token punctuation">;</span> AT <span class="token operator">=</span> Array<span class="token punctuation">)</span>
+
+    grid_extents <span class="token operator">=</span> endpoints<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">-</span> endpoints<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span>
+
+    <span class="token comment"># number of points along any given axis</span>
+    <span class="token comment"># For 2D, we take the sqrt(n) and then round up</span>
+    axis_num <span class="token operator">=</span> ceil<span class="token punctuation">(</span>Int<span class="token punctuation">,</span> sqrt<span class="token punctuation">(</span>n<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># we are now rounding n up to the nearest square if it was not already one</span>
+    <span class="token keyword">if</span> sqrt<span class="token punctuation">(</span>n<span class="token punctuation">)</span> <span class="token operator">!=</span> axis_num
+       n <span class="token operator">=</span> axis_num<span class="token operator">^</span><span class="token number">2</span>
+    <span class="token keyword">end</span> 
+
+    <span class="token comment"># Distance between each point</span>
+    dx <span class="token operator">=</span> grid_extents <span class="token operator">/</span> <span class="token punctuation">(</span>axis_num<span class="token punctuation">)</span>
+
+    <span class="token comment"># This is warning in the case that we do not have a square number</span>
+    <span class="token keyword">if</span> sqrt<span class="token punctuation">(</span>n<span class="token punctuation">)</span> <span class="token operator">!=</span> axis_num
+        <span class="token keyword">println</span><span class="token punctuation">(</span><span class="token string">"Cannot evenly divide "</span><span class="token punctuation">,</span> n<span class="token punctuation">,</span> <span class="token string">" into 2 dimensions!"</span><span class="token punctuation">)</span>
+    <span class="token keyword">end</span> 
+
+    <span class="token comment"># Initializing the array, particles along the column, dimensions along rows</span>
+    a <span class="token operator">=</span> AT<span class="token punctuation">(</span>zeros<span class="token punctuation">(</span>n<span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># This works by firxt generating an N dimensional tuple with the number</span>
+    <span class="token comment"># of particles to be places along each dimension ((10,10) for 2D and n=100)</span>
+    <span class="token comment"># Then we generate the list of all CartesianIndices and cast that onto a</span>
+    <span class="token comment"># grid by multiplying by dx and subtracting grid_extents/2</span>
+    <span class="token keyword">for</span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">:</span>axis_num
+        <span class="token keyword">for</span> j <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">:</span>axis_num
+            a<span class="token punctuation">[</span><span class="token punctuation">(</span>i <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token operator">*</span> axis_num <span class="token operator">+</span> j<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">=</span> i <span class="token operator">*</span> dx <span class="token operator">+</span> endpoints<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span>
+            a<span class="token punctuation">[</span><span class="token punctuation">(</span>i <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token operator">*</span> axis_num <span class="token operator">+</span> j<span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">=</span> j <span class="token operator">*</span> dx <span class="token operator">+</span> endpoints<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span>
+        <span class="token keyword">end</span>
+    <span class="token keyword">end</span>
+
+    <span class="token keyword">return</span> a
+<span class="token keyword">end</span>
+
+<span class="token keyword">function</span> create_rand_dist<span class="token punctuation">(</span>n<span class="token punctuation">,</span> endpoints<span class="token punctuation">;</span> AT <span class="token operator">=</span> Array<span class="token punctuation">)</span>
+    grid_extents <span class="token operator">=</span> endpoints<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">-</span> endpoints<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span>
+    <span class="token keyword">return</span><span class="token punctuation">(</span>AT<span class="token punctuation">(</span>rand<span class="token punctuation">(</span>n<span class="token punctuation">,</span><span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token operator">*</span> grid_extents <span class="token punctuation">.</span><span class="token operator">+</span> endpoints<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span> 
+<span class="token keyword">end</span>
+
+<span class="token comment"># This function reads in a pair of input points and performs the Cartesian</span>
+<span class="token comment"># Box--Muller transform</span>
+@kernel <span class="token keyword">function</span> polar_muller_noreplacement<span class="token operator">!</span><span class="token punctuation">(</span>input_pts<span class="token punctuation">,</span> output_pts<span class="token punctuation">,</span> sigma<span class="token punctuation">,</span> mu<span class="token punctuation">)</span>
+    tid <span class="token operator">=</span> @index<span class="token punctuation">(</span>Global<span class="token punctuation">,</span> Linear<span class="token punctuation">)</span>
+    @inbounds r_0 <span class="token operator">=</span> input_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token operator">^</span><span class="token number">2</span> <span class="token operator">+</span> input_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">]</span><span class="token operator">^</span><span class="token number">2</span>
+
+    <span class="token comment"># this method is only valid for points within the unit circle</span>
+    <span class="token keyword">if</span> r_0 <span class="token operator">==</span> <span class="token number">0</span> <span class="token operator">||</span> r_0 <span class="token operator">&gt;</span> <span class="token number">1</span>
+        @inbounds output_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token constant">NaN</span>
+        @inbounds output_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span><span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token constant">NaN</span>
+    <span class="token keyword">else</span>
+        @inbounds output_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">=</span> sigma <span class="token operator">*</span> input_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">*</span>
+                                      sqrt<span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">2</span> <span class="token operator">*</span> log<span class="token punctuation">(</span>r_0<span class="token punctuation">)</span> <span class="token operator">/</span> r_0<span class="token punctuation">)</span> <span class="token operator">+</span> mu
+        @inbounds output_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span><span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">=</span> sigma <span class="token operator">*</span> input_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">*</span>
+                                      sqrt<span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">2</span> <span class="token operator">*</span> log<span class="token punctuation">(</span>r_0<span class="token punctuation">)</span> <span class="token operator">/</span> r_0<span class="token punctuation">)</span> <span class="token operator">+</span> mu
+    <span class="token keyword">end</span>
+
+<span class="token keyword">end</span>
+
+@kernel <span class="token keyword">function</span> polar_muller_replacement<span class="token operator">!</span><span class="token punctuation">(</span>input_pts<span class="token punctuation">,</span> output_pts<span class="token punctuation">,</span> sigma<span class="token punctuation">,</span> mu<span class="token punctuation">)</span>
+    tid <span class="token operator">=</span> @index<span class="token punctuation">(</span>Global<span class="token punctuation">,</span> Linear<span class="token punctuation">)</span>
+    @inbounds r_0 <span class="token operator">=</span> input_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token operator">^</span><span class="token number">2</span> <span class="token operator">+</span> input_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">]</span><span class="token operator">^</span><span class="token number">2</span>
+
+    <span class="token keyword">while</span> r_0 <span class="token operator">&gt;</span> <span class="token number">1</span> <span class="token operator">||</span> r_0 <span class="token operator">==</span> <span class="token number">0</span>
+        p1 <span class="token operator">=</span> rand<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">*</span><span class="token number">2</span><span class="token operator">-</span><span class="token number">1</span>
+        p2 <span class="token operator">=</span> rand<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">*</span><span class="token number">2</span><span class="token operator">-</span><span class="token number">1</span>
+        r_0 <span class="token operator">=</span> p1<span class="token operator">^</span><span class="token number">2</span> <span class="token operator">+</span> p2<span class="token operator">^</span><span class="token number">2</span>
+    <span class="token keyword">end</span>
+
+    @inbounds output_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">=</span> sigma <span class="token operator">*</span> input_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">*</span>
+                                  sqrt<span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">2</span> <span class="token operator">*</span> log<span class="token punctuation">(</span>r_0<span class="token punctuation">)</span> <span class="token operator">/</span> r_0<span class="token punctuation">)</span> <span class="token operator">+</span> mu
+    @inbounds output_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span><span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">=</span> sigma <span class="token operator">*</span> input_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">*</span>
+                                  sqrt<span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">2</span> <span class="token operator">*</span> log<span class="token punctuation">(</span>r_0<span class="token punctuation">)</span> <span class="token operator">/</span> r_0<span class="token punctuation">)</span> <span class="token operator">+</span> mu
+<span class="token keyword">end</span>
+
+
+<span class="token keyword">function</span> polar_box_muller<span class="token operator">!</span><span class="token punctuation">(</span>input_pts<span class="token punctuation">,</span> output_pts<span class="token punctuation">,</span> sigma<span class="token punctuation">,</span> mu<span class="token punctuation">;</span>
+                           numthreads <span class="token operator">=</span> <span class="token number">256</span><span class="token punctuation">,</span> numcores <span class="token operator">=</span> <span class="token number">4</span><span class="token punctuation">,</span>
+                           f <span class="token operator">=</span> polar_muller_noreplacement<span class="token operator">!</span><span class="token punctuation">)</span>
+    <span class="token keyword">if</span> isa<span class="token punctuation">(</span>input_pts<span class="token punctuation">,</span> Array<span class="token punctuation">)</span>
+        kernel<span class="token operator">!</span> <span class="token operator">=</span> f<span class="token punctuation">(</span>CPU<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> numcores<span class="token punctuation">)</span>
+    <span class="token keyword">else</span>
+        kernel<span class="token operator">!</span> <span class="token operator">=</span> f<span class="token punctuation">(</span>CUDADevice<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> numthreads<span class="token punctuation">)</span>
+    <span class="token keyword">end</span>
+    kernel<span class="token operator">!</span><span class="token punctuation">(</span>input_pts<span class="token punctuation">,</span> output_pts<span class="token punctuation">,</span> sigma<span class="token punctuation">,</span> mu<span class="token punctuation">,</span> ndrange<span class="token operator">=</span>size<span class="token punctuation">(</span>input_pts<span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+<span class="token keyword">end</span>
+
+
+@kernel <span class="token keyword">function</span> cartesian_kernel<span class="token operator">!</span><span class="token punctuation">(</span>input_pts<span class="token punctuation">,</span> output_pts<span class="token punctuation">,</span> sigma<span class="token punctuation">,</span> mu<span class="token punctuation">)</span>
+    tid <span class="token operator">=</span> @index<span class="token punctuation">(</span>Global<span class="token punctuation">,</span> Linear<span class="token punctuation">)</span>
+
+    @inbounds r <span class="token operator">=</span> sqrt<span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">2</span> <span class="token operator">*</span> log<span class="token punctuation">(</span>input_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    @inbounds theta <span class="token operator">=</span> <span class="token number">2</span> <span class="token operator">*</span> <span class="token constant">pi</span> <span class="token operator">*</span> input_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">]</span>
+
+    @inbounds output_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">=</span> sigma <span class="token operator">*</span> r <span class="token operator">*</span> cos<span class="token punctuation">(</span>theta<span class="token punctuation">)</span> <span class="token operator">+</span> mu
+    @inbounds output_pts<span class="token punctuation">[</span>tid<span class="token punctuation">,</span><span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">=</span> sigma <span class="token operator">*</span> r <span class="token operator">*</span> sin<span class="token punctuation">(</span>theta<span class="token punctuation">)</span> <span class="token operator">+</span> mu
+<span class="token keyword">end</span>
+
+<span class="token keyword">function</span> cartesian_box_muller<span class="token operator">!</span><span class="token punctuation">(</span>input_pts<span class="token punctuation">,</span> output_pts<span class="token punctuation">,</span> sigma<span class="token punctuation">,</span> mu<span class="token punctuation">;</span>
+                               numthreads <span class="token operator">=</span> <span class="token number">256</span><span class="token punctuation">,</span> numcores <span class="token operator">=</span> <span class="token number">4</span><span class="token punctuation">)</span>
+    <span class="token keyword">if</span> isa<span class="token punctuation">(</span>input_pts<span class="token punctuation">,</span> Array<span class="token punctuation">)</span>
+        kernel<span class="token operator">!</span> <span class="token operator">=</span> cartesian_kernel<span class="token operator">!</span><span class="token punctuation">(</span>CPU<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> numcores<span class="token punctuation">)</span>
+    <span class="token keyword">else</span>
+        kernel<span class="token operator">!</span> <span class="token operator">=</span> cartesian_kernel<span class="token operator">!</span><span class="token punctuation">(</span>CUDADevice<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> numthreads<span class="token punctuation">)</span>
+    <span class="token keyword">end</span>
+
+    kernel<span class="token operator">!</span><span class="token punctuation">(</span>input_pts<span class="token punctuation">,</span> output_pts<span class="token punctuation">,</span> sigma<span class="token punctuation">,</span> mu<span class="token punctuation">,</span> ndrange<span class="token operator">=</span>size<span class="token punctuation">(</span>input_pts<span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+<span class="token keyword">end</span>
+
+<span class="token keyword">function</span> main<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+    input_pts <span class="token operator">=</span> create_rand_dist<span class="token punctuation">(</span><span class="token number">4096</span><span class="token operator">^</span><span class="token number">2</span><span class="token punctuation">,</span><span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+    output_pts <span class="token operator">=</span> create_rand_dist<span class="token punctuation">(</span><span class="token number">4096</span><span class="token operator">^</span><span class="token number">2</span><span class="token punctuation">,</span><span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+
+    wait<span class="token punctuation">(</span>cartesian_box_muller<span class="token operator">!</span><span class="token punctuation">(</span>input_pts<span class="token punctuation">,</span> output_pts<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    @time wait<span class="token punctuation">(</span>cartesian_box_muller<span class="token operator">!</span><span class="token punctuation">(</span>input_pts<span class="token punctuation">,</span> output_pts<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    wait<span class="token punctuation">(</span>polar_box_muller<span class="token operator">!</span><span class="token punctuation">(</span>input_pts<span class="token punctuation">,</span> output_pts<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    @time wait<span class="token punctuation">(</span>polar_box_muller<span class="token operator">!</span><span class="token punctuation">(</span>input_pts<span class="token punctuation">,</span> output_pts<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    <span class="token keyword">if</span> has_cuda_gpu<span class="token punctuation">(</span><span class="token punctuation">)</span>
+        input_pts <span class="token operator">=</span> create_rand_dist<span class="token punctuation">(</span><span class="token number">4096</span><span class="token operator">^</span><span class="token number">2</span><span class="token punctuation">,</span><span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> AT <span class="token operator">=</span> CuArray<span class="token punctuation">)</span>
+        output_pts <span class="token operator">=</span> create_rand_dist<span class="token punctuation">(</span><span class="token number">4096</span><span class="token operator">^</span><span class="token number">2</span><span class="token punctuation">,</span><span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> AT <span class="token operator">=</span> CuArray<span class="token punctuation">)</span>
+
+        wait<span class="token punctuation">(</span>cartesian_box_muller<span class="token operator">!</span><span class="token punctuation">(</span>input_pts<span class="token punctuation">,</span> output_pts<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        CUDA<span class="token punctuation">.</span>@time wait<span class="token punctuation">(</span>cartesian_box_muller<span class="token operator">!</span><span class="token punctuation">(</span>input_pts<span class="token punctuation">,</span> output_pts<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        wait<span class="token punctuation">(</span>polar_box_muller<span class="token operator">!</span><span class="token punctuation">(</span>input_pts<span class="token punctuation">,</span> output_pts<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        CUDA<span class="token punctuation">.</span>@time wait<span class="token punctuation">(</span>polar_box_muller<span class="token operator">!</span><span class="token punctuation">(</span>input_pts<span class="token punctuation">,</span> output_pts<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token keyword">end</span>
+
+<span class="token keyword">end</span>
+
+main<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</code></pre>
+<script>
+MathJax.Hub.Queue(["Typeset",MathJax.Hub]);
+</script>
+
+<h2 id="license">License</h2>
+<h5 id="code-examples">Code Examples</h5>
+<p>The code examples are licensed under the MIT license (found in <a href="https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md" target="_blank">LICENSE.md</a>).</p>
+<h5 id="text">Text</h5>
+<p>The text of this chapter was written by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+<p><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank"><p><img class="center" src="../Images/c7782818305d7cc32e33f74558a972b7.png" data-original-src="https://www.algorithm-archive.org/contents/cc/CC-BY-SA_icon.svg"/></p></a></p>
+
+                                
+                                    
+</body>
+</html>

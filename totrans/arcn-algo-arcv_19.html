@@ -1,0 +1,510 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Convolutions on Images</title>
+<link href="../Styles/Style.css" type="text/css" rel="stylesheet"/>
+</head>
+<body>
+<h1>Convolutions on Images</h1>
+<blockquote>原文：<a href="https://www.algorithm-archive.org/contents/convolutions/2d/2d.html">https://www.algorithm-archive.org/contents/convolutions/2d/2d.html</a></blockquote>
+                                
+                                
+<p>For this section, we will no longer be focusing on signals, but instead images (arrays filled with elements of red, green, and blue values).
+That said, for the code examples, greyscale images may be used such that each array element is composed of some floating-point value instead of color.
+In addition, we will not be discussing boundary conditions too much in this chapter and will instead be using the simple boundaries introduced in the section on <a href="../1d/1d.html">one-dimensional convolutions</a>.</p>
+<p>The extension of one-dimensional convolutions to two dimensions requires a little thought about indexing and the like, but is ultimately the same operation.
+Here is an animation of a convolution for a two-dimensional image:</p>
+<div style="text-align:center">
+<video style="width:90%" controls="" loop="">
+  <source src="../res/2d.mp4" type="video/mp4">
+Your browser does not support the video tag.
+</source></video>
+</div>
+
+<p>In this case, we convolved the image with a 3x3 square filter, all filled with values of <script type="math/tex; ">\frac{1}{9}</script>.
+This created a simple blurring effect, which is somewhat expected from the discussion in the previous section.
+In code, a two-dimensional convolution might look like this:</p>
+<div class="code-method"><div class="code-method-definition"/><div class="code-method-code"><div class="code-method-sample" data-lang="jl" data-name="Julia"><pre class="language-"><code class="lang-julia"><span class="token keyword">function</span> convolve_linear<span class="token punctuation">(</span>signal<span class="token punctuation">::</span>Array<span class="token punctuation">{</span>T<span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">}</span><span class="token punctuation">,</span> filter<span class="token punctuation">::</span>Array<span class="token punctuation">{</span>T<span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+                         output_size<span class="token punctuation">)</span> where <span class="token punctuation">{</span>T <span class="token operator">&lt;:</span> Number<span class="token punctuation">}</span>
+
+    <span class="token comment"># convolutional output</span>
+    out <span class="token operator">=</span> Array<span class="token punctuation">{</span>Float64<span class="token punctuation">,</span><span class="token number">2</span><span class="token punctuation">}</span><span class="token punctuation">(</span>undef<span class="token punctuation">,</span> output_size<span class="token punctuation">)</span>
+    sum <span class="token operator">=</span> <span class="token number">0</span>
+
+    <span class="token keyword">for</span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">:</span>output_size<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span>
+        <span class="token keyword">for</span> j <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">:</span>output_size<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span>
+            <span class="token keyword">for</span> k <span class="token operator">=</span> max<span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> i<span class="token operator">-</span>size<span class="token punctuation">(</span>filter<span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">:</span>i
+                <span class="token keyword">for</span> l <span class="token operator">=</span> max<span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> j<span class="token operator">-</span>size<span class="token punctuation">(</span>filter<span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">:</span>j
+                    <span class="token keyword">if</span> k <span class="token operator">&lt;=</span> size<span class="token punctuation">(</span>signal<span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">&amp;&amp;</span> i<span class="token operator">-</span>k<span class="token operator">+</span><span class="token number">1</span> <span class="token operator">&lt;=</span> size<span class="token punctuation">(</span>filter<span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">&amp;&amp;</span>
+                       l <span class="token operator">&lt;=</span> size<span class="token punctuation">(</span>signal<span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">&amp;&amp;</span> j<span class="token operator">-</span>l<span class="token operator">+</span><span class="token number">1</span> <span class="token operator">&lt;=</span> size<span class="token punctuation">(</span>filter<span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span>
+                        sum <span class="token operator">+=</span> signal<span class="token punctuation">[</span>k<span class="token punctuation">,</span>l<span class="token punctuation">]</span> <span class="token operator">*</span> filter<span class="token punctuation">[</span>i<span class="token operator">-</span>k<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">,</span> j<span class="token operator">-</span>l<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span>
+                    <span class="token keyword">end</span>
+                <span class="token keyword">end</span>
+            <span class="token keyword">end</span>
+
+            out<span class="token punctuation">[</span>i<span class="token punctuation">,</span>j<span class="token punctuation">]</span> <span class="token operator">=</span> sum
+            sum <span class="token operator">=</span> <span class="token number">0</span>
+        <span class="token keyword">end</span>
+    <span class="token keyword">end</span>
+
+    <span class="token keyword">return</span> out
+<span class="token keyword">end</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="py" data-name="Python"><pre class="language-"><code class="lang-python"><span class="token keyword">def</span> <span class="token function">convolve_linear</span><span class="token punctuation">(</span>signal<span class="token punctuation">,</span> <span class="token builtin">filter</span><span class="token punctuation">,</span> output_size<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    out <span class="token operator">=</span> np<span class="token punctuation">.</span>zeros<span class="token punctuation">(</span>output_size<span class="token punctuation">)</span>
+    <span class="token builtin">sum</span> <span class="token operator">=</span> <span class="token number">0</span>
+
+    <span class="token keyword">for</span> i <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>output_size<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token keyword">for</span> j <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>output_size<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+            <span class="token keyword">for</span> k <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token builtin">max</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> i<span class="token operator">-</span><span class="token builtin">filter</span><span class="token punctuation">.</span>shape<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span> i<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+                <span class="token keyword">for</span> l <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token builtin">max</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> j<span class="token operator">-</span><span class="token builtin">filter</span><span class="token punctuation">.</span>shape<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span> j<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+                    <span class="token keyword">with</span> suppress<span class="token punctuation">(</span>IndexError<span class="token punctuation">)</span><span class="token punctuation">:</span>
+                        <span class="token builtin">sum</span> <span class="token operator">+=</span> signal<span class="token punctuation">[</span>k<span class="token punctuation">,</span> l<span class="token punctuation">]</span> <span class="token operator">*</span> <span class="token builtin">filter</span><span class="token punctuation">[</span>i<span class="token operator">-</span>k<span class="token punctuation">,</span> j<span class="token operator">-</span>l<span class="token punctuation">]</span>
+            out<span class="token punctuation">[</span>i<span class="token punctuation">,</span> j<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token builtin">sum</span>
+            <span class="token builtin">sum</span> <span class="token operator">=</span> <span class="token number">0</span>
+
+    <span class="token keyword">return</span> out
+</code></pre>
+</div></div></div>
+
+<p>This is very similar to what we have shown in previous sections; however, it essentially requires four iterable dimensions because we need to iterate through each axis of the output domain <em>and</em> the filter.</p>
+<p>At this stage, it is worth highlighting common filters used for convolutions of images.
+In particular, we will further discuss the Gaussian filter introduced in the <a href="../1d/1d.html">previous section</a>, and then introduce another set of kernels known as Sobel operators, which are used for naïve edge detection or image derivatives.</p>
+<h2 id="the-gaussian-kernel">The Gaussian kernel</h2>
+<p>The Gaussian kernel serves as an effective <em>blurring</em> operation for images.
+As a reminder, the formula for any Gaussian distribution is</p>
+<p><script type="math/tex; mode=display">
+g(x,y) = \frac{1}{2\pi\sigma^2}e^{-\frac{x^2+y^2}{2\sigma^2}},
+</script></p>
+<p>where <script type="math/tex; ">\sigma</script> is the standard deviation and is a measure of the width of the Gaussian.
+A larger <script type="math/tex; ">\sigma</script> means a larger Gaussian; however, remember that the Gaussian must fit onto the filter, otherwise it will be cut off!
+For example, if you are using a <script type="math/tex; ">3\times 3</script> filter, you should not be using <script type="math/tex; ">\sigma = 10</script>.
+Some definitions of <script type="math/tex; ">\sigma</script> allow users to have a separate deviation in <script type="math/tex; ">x</script> and <script type="math/tex; ">y</script> to create an ellipsoid Gaussian, but for the purposes of this chapter, we will assume <script type="math/tex; ">\sigma_x = \sigma_y</script>.
+As a general rule of thumb, the larger the filter and standard deviation, the more "smeared" the final convolution will be.</p>
+<p>At this stage, it is important to write some code, so we will generate a simple function that returns a Gaussian kernel with a specified standard deviation and filter size.</p>
+<div class="code-method"><div class="code-method-definition"/><div class="code-method-code"><div class="code-method-sample" data-lang="jl" data-name="Julia"><pre class="language-"><code class="lang-julia"><span class="token keyword">function</span> create_gaussian_kernel<span class="token punctuation">(</span>kernel_size<span class="token punctuation">)</span>
+
+    kernel <span class="token operator">=</span> zeros<span class="token punctuation">(</span>kernel_size<span class="token punctuation">,</span> kernel_size<span class="token punctuation">)</span>
+
+    <span class="token comment"># The center must be offset by 0.5 to find the correct index</span>
+    center <span class="token operator">=</span> kernel_size <span class="token operator">*</span> <span class="token number">0.5</span> <span class="token operator">+</span> <span class="token number">0.5</span>
+
+    sigma <span class="token operator">=</span> sqrt<span class="token punctuation">(</span><span class="token number">0.1</span><span class="token operator">*</span>kernel_size<span class="token punctuation">)</span>
+
+    <span class="token keyword">for</span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">:</span>kernel_size
+        <span class="token keyword">for</span> j <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">:</span>kernel_size
+            kernel<span class="token punctuation">[</span>i<span class="token punctuation">,</span>j<span class="token punctuation">]</span> <span class="token operator">=</span> exp<span class="token punctuation">(</span><span class="token operator">-</span><span class="token punctuation">(</span><span class="token punctuation">(</span>i<span class="token operator">-</span>center<span class="token punctuation">)</span><span class="token operator">^</span><span class="token number">2</span> <span class="token operator">+</span> <span class="token punctuation">(</span>j<span class="token operator">-</span>center<span class="token punctuation">)</span><span class="token operator">^</span><span class="token number">2</span><span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token punctuation">(</span><span class="token number">2</span><span class="token operator">*</span>sigma<span class="token operator">^</span><span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token keyword">end</span>
+    <span class="token keyword">end</span>
+
+    <span class="token keyword">return</span> normalize<span class="token punctuation">(</span>kernel<span class="token punctuation">)</span>
+
+<span class="token keyword">end</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="py" data-name="Python"><pre class="language-"><code class="lang-python"><span class="token keyword">def</span> <span class="token function">create_gaussian_kernel</span><span class="token punctuation">(</span>kernel_size<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    kernel <span class="token operator">=</span> np<span class="token punctuation">.</span>zeros<span class="token punctuation">(</span><span class="token punctuation">(</span>kernel_size<span class="token punctuation">,</span> kernel_size<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># The center must be offset by 0.5 to find the correct index</span>
+    center <span class="token operator">=</span> kernel_size<span class="token operator">*</span><span class="token number">0.5</span> <span class="token operator">+</span> <span class="token number">0.5</span>
+
+    sigma <span class="token operator">=</span> np<span class="token punctuation">.</span>sqrt<span class="token punctuation">(</span><span class="token number">0.1</span><span class="token operator">*</span>kernel_size<span class="token punctuation">)</span>
+
+    <span class="token keyword">def</span> <span class="token function">kernel_function</span><span class="token punctuation">(</span>x<span class="token punctuation">,</span> y<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token keyword">return</span> np<span class="token punctuation">.</span>exp<span class="token punctuation">(</span><span class="token operator">-</span><span class="token punctuation">(</span><span class="token punctuation">(</span>x<span class="token operator">-</span>center<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token operator">**</span><span class="token number">2</span> <span class="token operator">+</span> <span class="token punctuation">(</span>y<span class="token operator">-</span>center<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token operator">**</span><span class="token number">2</span><span class="token punctuation">)</span><span class="token operator">/</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token operator">*</span>sigma<span class="token operator">**</span><span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    kernel <span class="token operator">=</span> np<span class="token punctuation">.</span>fromfunction<span class="token punctuation">(</span>kernel_function<span class="token punctuation">,</span> <span class="token punctuation">(</span>kernel_size<span class="token punctuation">,</span> kernel_size<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token keyword">return</span> kernel <span class="token operator">/</span> np<span class="token punctuation">.</span>linalg<span class="token punctuation">.</span>norm<span class="token punctuation">(</span>kernel<span class="token punctuation">)</span>
+</code></pre>
+</div></div></div>
+
+<p>Though it is entirely possible to create a Gaussian kernel whose standard deviation is independent on the kernel size, we have decided to enforce a relation between the two in this chapter.
+As always, we encourage you to play with the code and create your own Gaussian kernels any way you want!
+As a note, all the kernels will be scaled (normalized) at the end by the sum of all internal elements.
+This ensures that the output of the convolution will not have an obnoxious scale factor associated with it.</p>
+<p>Below are a few images generated by applying a kernel generated with the code above to a black and white image of a circle.</p>
+<p>
+  <img class="center" src="../Images/9acf4ce5205a57030092d41644e3da9d.png" style="width:100%" data-original-src="https://www.algorithm-archive.org/contents/convolutions/res/circle_blur.png"/>
+</p>
+
+
+<p>In (a), we show the original image, which is just a white circle at the center of a <script type="math/tex; ">50\times 50</script> grid.
+In (b), we show the image after convolution with a <script type="math/tex; ">3\times 3</script> kernel.
+In (c), we show the image after convolution with a <script type="math/tex; ">20\times 20</script> kernel.
+Here, we see that (c) is significantly fuzzier than (b), which is a direct consequence of the kernel size.</p>
+<p>There is a lot more that we could talk about, but now is a good time to move on to a slightly more complicated convolutional method: the Sobel operator.</p>
+<h2 id="the-sobel-operator">The Sobel operator</h2>
+<p>The Sobel operator effectively performs a gradient operation on an image by highlighting areas where a large change has been made.
+In essence, this means that this operation can be thought of as a naïve edge detector.
+Essentially, the <script type="math/tex; ">n</script>-dimensional Sobel operator is composed of <script type="math/tex; ">n</script> separate gradient convolutions (one for each dimension) that are then combined together into a final output array.
+Again, for the purposes of this chapter, we will stick to two dimensions, which will be composed of two separate gradients along the <script type="math/tex; ">x</script> and <script type="math/tex; ">y</script> directions.
+Each gradient will be created by convolving our image with their corresponding Sobel operator:</p>
+<p><script type="math/tex; mode=display">
+\begin{align}
+S_x &amp;amp;= \left(\begin{bmatrix}
+1 \\
+2 \\
+1 \\
+\end{bmatrix} \otimes [1~0~-1]
+\right) = \begin{bmatrix}
+1 &amp;amp; 0 &amp;amp; -1 \\
+2 &amp;amp; 0 &amp;amp; -2 \\
+1 &amp;amp; 0 &amp;amp; -1 \\
+\end{bmatrix}\\
+
+S_y &amp;amp;= \left(
+\begin{bmatrix}
+1 \\
+0 \\
+-1 \\
+\end{bmatrix} \otimes [1~2~1]
+\right) = \begin{bmatrix}
+1 &amp;amp; 2 &amp;amp; 1 \\
+0 &amp;amp; 0 &amp;amp; 0 \\
+-1 &amp;amp; -2 &amp;amp; -1 \\
+\end{bmatrix}.
+\end{align}
+</script></p>
+<p>The gradients can then be found with a convolution, such that:</p>
+<p><script type="math/tex; mode=display">
+\begin{align}
+G_x &amp;amp;= S_x*A \\
+G_y &amp;amp;= S_y*A.
+\end{align}
+</script></p>
+<p>Here, <script type="math/tex; ">A</script> is the input array or image.
+Finally, these gradients can be summed in quadrature to find the total Sobel operator or image gradient:</p>
+<p><script type="math/tex; mode=display">
+G_{\text{total}} = \sqrt{G_x^2 + G_y^2}
+</script></p>
+<p>So let us now show what it does in practice:</p>
+<p>
+  <img class="center" src="../Images/08ef44232c5fdf042fc15fd943c566b4.png" style="width:100%" data-original-src="https://www.algorithm-archive.org/contents/convolutions/res/sobel_filters.png"/>
+</p>
+
+<p>In this diagram, we start with the circle image on the right, and then convolve it with the <script type="math/tex; ">S_x</script> and <script type="math/tex; ">S_y</script> operators to find the gradients along <script type="math/tex; ">x</script> and <script type="math/tex; ">y</script> before summing them in quadrature to get the final image gradient.
+Here, we see that the edges of our input image have been highlighted, showing outline of our circle.
+This is why the Sobel operator is also known as naïve edge detection and is an integral component to many more sophisticated edge detection methods like one proposed by Canny <a href="#cite-1">[1]</a>.</p>
+<p>In code, the Sobel operator involves first finding the operators in <script type="math/tex; ">x</script> and <script type="math/tex; ">y</script> and then applying them with a traditional convolution:</p>
+<div class="code-method"><div class="code-method-definition"/><div class="code-method-code"><div class="code-method-sample" data-lang="jl" data-name="Julia"><pre class="language-"><code class="lang-julia"><span class="token keyword">function</span> create_sobel_operators<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    Sx <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">1.0</span><span class="token punctuation">,</span> <span class="token number">2.0</span><span class="token punctuation">,</span> <span class="token number">1.0</span><span class="token punctuation">]</span><span class="token operator">*</span><span class="token punctuation">[</span><span class="token operator">-</span><span class="token number">1.0</span> <span class="token number">0.0</span> <span class="token number">1.0</span><span class="token punctuation">]</span> <span class="token operator">/</span> <span class="token number">9</span>
+    Sy <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token operator">-</span><span class="token number">1.0</span><span class="token punctuation">,</span> <span class="token number">0.0</span><span class="token punctuation">,</span> <span class="token number">1.0</span><span class="token punctuation">]</span><span class="token operator">*</span><span class="token punctuation">[</span><span class="token number">1.0</span> <span class="token number">2.0</span> <span class="token number">1.0</span><span class="token punctuation">]</span> <span class="token operator">/</span> <span class="token number">9</span>
+
+    <span class="token keyword">return</span> Sx<span class="token punctuation">,</span> Sy
+<span class="token keyword">end</span>
+
+<span class="token keyword">function</span> compute_sobel<span class="token punctuation">(</span>signal<span class="token punctuation">)</span>
+    Sx<span class="token punctuation">,</span> Sy <span class="token operator">=</span> create_sobel_operators<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+    Gx <span class="token operator">=</span> convolve_linear<span class="token punctuation">(</span>signal<span class="token punctuation">,</span> Sx<span class="token punctuation">,</span> size<span class="token punctuation">(</span>signal<span class="token punctuation">)</span> <span class="token punctuation">.</span><span class="token operator">+</span> size<span class="token punctuation">(</span>Sx<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    Gy <span class="token operator">=</span> convolve_linear<span class="token punctuation">(</span>signal<span class="token punctuation">,</span> Sy<span class="token punctuation">,</span> size<span class="token punctuation">(</span>signal<span class="token punctuation">)</span> <span class="token punctuation">.</span><span class="token operator">+</span> size<span class="token punctuation">(</span>Sy<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    <span class="token keyword">return</span> sqrt<span class="token punctuation">.</span><span class="token punctuation">(</span>Gx<span class="token punctuation">.</span><span class="token operator">^</span><span class="token number">2</span> <span class="token punctuation">.</span><span class="token operator">+</span> Gy<span class="token punctuation">.</span><span class="token operator">^</span><span class="token number">2</span><span class="token punctuation">)</span>
+<span class="token keyword">end</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="py" data-name="Python"><pre class="language-"><code class="lang-python"><span class="token keyword">def</span> <span class="token function">create_sobel_operators</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    Sx <span class="token operator">=</span> np<span class="token punctuation">.</span>dot<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token punctuation">[</span><span class="token number">1.0</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">2.0</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">1.0</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">[</span><span class="token operator">-</span><span class="token number">1.0</span><span class="token punctuation">,</span> <span class="token number">0.0</span><span class="token punctuation">,</span> <span class="token number">1.0</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token number">9</span>
+    Sy <span class="token operator">=</span> np<span class="token punctuation">.</span>dot<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token punctuation">[</span><span class="token operator">-</span><span class="token number">1.0</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">0.0</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">1.0</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">[</span><span class="token number">1.0</span><span class="token punctuation">,</span> <span class="token number">2.0</span><span class="token punctuation">,</span> <span class="token number">1.0</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token number">9</span>
+
+    <span class="token keyword">return</span> Sx<span class="token punctuation">,</span> Sy
+
+<span class="token keyword">def</span> <span class="token function">sum_matrix_dimensions</span><span class="token punctuation">(</span>mat1<span class="token punctuation">,</span> mat2<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">return</span> <span class="token punctuation">(</span>mat1<span class="token punctuation">.</span>shape<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">+</span> mat2<span class="token punctuation">.</span>shape<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">,</span> 
+            mat1<span class="token punctuation">.</span>shape<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">+</span> mat2<span class="token punctuation">.</span>shape<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+
+<span class="token keyword">def</span> <span class="token function">compute_sobel</span><span class="token punctuation">(</span>signal<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    Sx<span class="token punctuation">,</span> Sy <span class="token operator">=</span> create_sobel_operators<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+    Gx <span class="token operator">=</span> convolve_linear<span class="token punctuation">(</span>signal<span class="token punctuation">,</span> Sx<span class="token punctuation">,</span> sum_matrix_dimensions<span class="token punctuation">(</span>signal<span class="token punctuation">,</span> Sx<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    Gy <span class="token operator">=</span> convolve_linear<span class="token punctuation">(</span>signal<span class="token punctuation">,</span> Sy<span class="token punctuation">,</span> sum_matrix_dimensions<span class="token punctuation">(</span>signal<span class="token punctuation">,</span> Sy<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    <span class="token keyword">return</span> np<span class="token punctuation">.</span>sqrt<span class="token punctuation">(</span>np<span class="token punctuation">.</span>power<span class="token punctuation">(</span>Gx<span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span> <span class="token operator">+</span> np<span class="token punctuation">.</span>power<span class="token punctuation">(</span>Gy<span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre>
+</div></div></div>
+
+<p>With that, I believe we are at a good place to stop discussions on two-dimensional convolutions.
+We will definitely return to this topic in the future as new algorithms require more information.</p>
+<h2 id="example-code">Example Code</h2>
+<p>For the code in this section, we have modified the visualizations from the <a href="../1d/1d.html">one-dimensional convolution chapter</a> to add a two-dimensional variant for blurring an image of random white noise.
+We have also added code to create the Gaussian kernel and Sobel operator and apply it to the circle, as shown in the text.</p>
+<div class="code-method"><div class="code-method-definition"/><div class="code-method-code"><div class="code-method-sample" data-lang="jl" data-name="Julia"><pre class="language-"><code class="lang-julia"><span class="token keyword">using</span> DelimitedFiles
+<span class="token keyword">using</span> LinearAlgebra
+
+<span class="token keyword">function</span> convolve_linear<span class="token punctuation">(</span>signal<span class="token punctuation">::</span>Array<span class="token punctuation">{</span>T<span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">}</span><span class="token punctuation">,</span> filter<span class="token punctuation">::</span>Array<span class="token punctuation">{</span>T<span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+                         output_size<span class="token punctuation">)</span> where <span class="token punctuation">{</span>T <span class="token operator">&lt;:</span> Number<span class="token punctuation">}</span>
+
+    <span class="token comment"># convolutional output</span>
+    out <span class="token operator">=</span> Array<span class="token punctuation">{</span>Float64<span class="token punctuation">,</span><span class="token number">2</span><span class="token punctuation">}</span><span class="token punctuation">(</span>undef<span class="token punctuation">,</span> output_size<span class="token punctuation">)</span>
+    sum <span class="token operator">=</span> <span class="token number">0</span>
+
+    <span class="token keyword">for</span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">:</span>output_size<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span>
+        <span class="token keyword">for</span> j <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">:</span>output_size<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span>
+            <span class="token keyword">for</span> k <span class="token operator">=</span> max<span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> i<span class="token operator">-</span>size<span class="token punctuation">(</span>filter<span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">:</span>i
+                <span class="token keyword">for</span> l <span class="token operator">=</span> max<span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> j<span class="token operator">-</span>size<span class="token punctuation">(</span>filter<span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">:</span>j
+                    <span class="token keyword">if</span> k <span class="token operator">&lt;=</span> size<span class="token punctuation">(</span>signal<span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">&amp;&amp;</span> i<span class="token operator">-</span>k<span class="token operator">+</span><span class="token number">1</span> <span class="token operator">&lt;=</span> size<span class="token punctuation">(</span>filter<span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">&amp;&amp;</span>
+                       l <span class="token operator">&lt;=</span> size<span class="token punctuation">(</span>signal<span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">&amp;&amp;</span> j<span class="token operator">-</span>l<span class="token operator">+</span><span class="token number">1</span> <span class="token operator">&lt;=</span> size<span class="token punctuation">(</span>filter<span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span>
+                        sum <span class="token operator">+=</span> signal<span class="token punctuation">[</span>k<span class="token punctuation">,</span>l<span class="token punctuation">]</span> <span class="token operator">*</span> filter<span class="token punctuation">[</span>i<span class="token operator">-</span>k<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">,</span> j<span class="token operator">-</span>l<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span>
+                    <span class="token keyword">end</span>
+                <span class="token keyword">end</span>
+            <span class="token keyword">end</span>
+
+            out<span class="token punctuation">[</span>i<span class="token punctuation">,</span>j<span class="token punctuation">]</span> <span class="token operator">=</span> sum
+            sum <span class="token operator">=</span> <span class="token number">0</span>
+        <span class="token keyword">end</span>
+    <span class="token keyword">end</span>
+
+    <span class="token keyword">return</span> out
+<span class="token keyword">end</span>
+
+<span class="token keyword">function</span> create_gaussian_kernel<span class="token punctuation">(</span>kernel_size<span class="token punctuation">)</span>
+
+    kernel <span class="token operator">=</span> zeros<span class="token punctuation">(</span>kernel_size<span class="token punctuation">,</span> kernel_size<span class="token punctuation">)</span>
+
+    <span class="token comment"># The center must be offset by 0.5 to find the correct index</span>
+    center <span class="token operator">=</span> kernel_size <span class="token operator">*</span> <span class="token number">0.5</span> <span class="token operator">+</span> <span class="token number">0.5</span>
+
+    sigma <span class="token operator">=</span> sqrt<span class="token punctuation">(</span><span class="token number">0.1</span><span class="token operator">*</span>kernel_size<span class="token punctuation">)</span>
+
+    <span class="token keyword">for</span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">:</span>kernel_size
+        <span class="token keyword">for</span> j <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">:</span>kernel_size
+            kernel<span class="token punctuation">[</span>i<span class="token punctuation">,</span>j<span class="token punctuation">]</span> <span class="token operator">=</span> exp<span class="token punctuation">(</span><span class="token operator">-</span><span class="token punctuation">(</span><span class="token punctuation">(</span>i<span class="token operator">-</span>center<span class="token punctuation">)</span><span class="token operator">^</span><span class="token number">2</span> <span class="token operator">+</span> <span class="token punctuation">(</span>j<span class="token operator">-</span>center<span class="token punctuation">)</span><span class="token operator">^</span><span class="token number">2</span><span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token punctuation">(</span><span class="token number">2</span><span class="token operator">*</span>sigma<span class="token operator">^</span><span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token keyword">end</span>
+    <span class="token keyword">end</span>
+
+    <span class="token keyword">return</span> normalize<span class="token punctuation">(</span>kernel<span class="token punctuation">)</span>
+
+<span class="token keyword">end</span>
+
+<span class="token keyword">function</span> create_sobel_operators<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    Sx <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">1.0</span><span class="token punctuation">,</span> <span class="token number">2.0</span><span class="token punctuation">,</span> <span class="token number">1.0</span><span class="token punctuation">]</span><span class="token operator">*</span><span class="token punctuation">[</span><span class="token operator">-</span><span class="token number">1.0</span> <span class="token number">0.0</span> <span class="token number">1.0</span><span class="token punctuation">]</span> <span class="token operator">/</span> <span class="token number">9</span>
+    Sy <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token operator">-</span><span class="token number">1.0</span><span class="token punctuation">,</span> <span class="token number">0.0</span><span class="token punctuation">,</span> <span class="token number">1.0</span><span class="token punctuation">]</span><span class="token operator">*</span><span class="token punctuation">[</span><span class="token number">1.0</span> <span class="token number">2.0</span> <span class="token number">1.0</span><span class="token punctuation">]</span> <span class="token operator">/</span> <span class="token number">9</span>
+
+    <span class="token keyword">return</span> Sx<span class="token punctuation">,</span> Sy
+<span class="token keyword">end</span>
+
+<span class="token keyword">function</span> compute_sobel<span class="token punctuation">(</span>signal<span class="token punctuation">)</span>
+    Sx<span class="token punctuation">,</span> Sy <span class="token operator">=</span> create_sobel_operators<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+    Gx <span class="token operator">=</span> convolve_linear<span class="token punctuation">(</span>signal<span class="token punctuation">,</span> Sx<span class="token punctuation">,</span> size<span class="token punctuation">(</span>signal<span class="token punctuation">)</span> <span class="token punctuation">.</span><span class="token operator">+</span> size<span class="token punctuation">(</span>Sx<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    Gy <span class="token operator">=</span> convolve_linear<span class="token punctuation">(</span>signal<span class="token punctuation">,</span> Sy<span class="token punctuation">,</span> size<span class="token punctuation">(</span>signal<span class="token punctuation">)</span> <span class="token punctuation">.</span><span class="token operator">+</span> size<span class="token punctuation">(</span>Sy<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    <span class="token keyword">return</span> sqrt<span class="token punctuation">.</span><span class="token punctuation">(</span>Gx<span class="token punctuation">.</span><span class="token operator">^</span><span class="token number">2</span> <span class="token punctuation">.</span><span class="token operator">+</span> Gy<span class="token punctuation">.</span><span class="token operator">^</span><span class="token number">2</span><span class="token punctuation">)</span>
+<span class="token keyword">end</span>
+
+<span class="token comment"># Simple function to create a square grid with a circle embedded inside of it</span>
+<span class="token keyword">function</span> create_circle<span class="token punctuation">(</span>image_resolution<span class="token punctuation">,</span> grid_extents<span class="token punctuation">,</span> radius<span class="token punctuation">)</span>
+    out <span class="token operator">=</span> zeros<span class="token punctuation">(</span>image_resolution<span class="token punctuation">,</span> image_resolution<span class="token punctuation">)</span>
+
+    <span class="token keyword">for</span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">:</span>image_resolution
+        x_position <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>i<span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token operator">*</span>grid_extents<span class="token operator">/</span>image_resolution<span class="token punctuation">)</span><span class="token operator">-</span><span class="token number">0.5</span><span class="token operator">*</span>grid_extents
+        <span class="token keyword">for</span> j <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">:</span>image_resolution
+            y_position <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>j<span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token operator">*</span>grid_extents<span class="token operator">/</span>image_resolution<span class="token punctuation">)</span><span class="token operator">-</span><span class="token number">0.5</span><span class="token operator">*</span>grid_extents
+            <span class="token keyword">if</span> x_position<span class="token operator">^</span><span class="token number">2</span> <span class="token operator">+</span> y_position<span class="token operator">^</span><span class="token number">2</span> <span class="token operator">&lt;=</span> radius<span class="token operator">^</span><span class="token number">2</span>
+                out<span class="token punctuation">[</span>i<span class="token punctuation">,</span>j<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token number">1.0</span>
+            <span class="token keyword">end</span>
+        <span class="token keyword">end</span>
+    <span class="token keyword">end</span> 
+
+    <span class="token keyword">return</span> out
+<span class="token keyword">end</span>
+
+<span class="token keyword">function</span> main<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># Random distribution in x</span>
+    x <span class="token operator">=</span> rand<span class="token punctuation">(</span><span class="token number">100</span><span class="token punctuation">,</span> <span class="token number">100</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># Gaussian signals</span>
+    y <span class="token operator">=</span> <span class="token punctuation">[</span>exp<span class="token punctuation">(</span><span class="token operator">-</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">(</span>i<span class="token operator">-</span><span class="token number">50</span><span class="token punctuation">)</span><span class="token operator">/</span><span class="token number">100</span><span class="token punctuation">)</span><span class="token operator">^</span><span class="token number">2</span> <span class="token operator">+</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>j<span class="token operator">-</span><span class="token number">50</span><span class="token punctuation">)</span><span class="token operator">/</span><span class="token number">100</span><span class="token punctuation">)</span><span class="token operator">^</span><span class="token number">2</span><span class="token punctuation">)</span><span class="token operator">/</span><span class="token number">.01</span><span class="token punctuation">)</span> <span class="token keyword">for</span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">:</span><span class="token number">100</span><span class="token punctuation">,</span> j<span class="token operator">=</span><span class="token number">1</span><span class="token punctuation">:</span><span class="token number">100</span><span class="token punctuation">]</span>
+
+    <span class="token comment"># Normalization is not strictly necessary, but good practice</span>
+    normalize<span class="token operator">!</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span>
+    normalize<span class="token operator">!</span><span class="token punctuation">(</span>y<span class="token punctuation">)</span>
+
+    <span class="token comment"># full convolution, output will be the size of x + y</span>
+    full_linear_output <span class="token operator">=</span> convolve_linear<span class="token punctuation">(</span>x<span class="token punctuation">,</span> y<span class="token punctuation">,</span> size<span class="token punctuation">(</span>x<span class="token punctuation">)</span> <span class="token punctuation">.</span><span class="token operator">+</span> size<span class="token punctuation">(</span>y<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># simple boundaries</span>
+    simple_linear_output <span class="token operator">=</span> convolve_linear<span class="token punctuation">(</span>x<span class="token punctuation">,</span> y<span class="token punctuation">,</span> size<span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># outputting convolutions to different files for plotting in external code</span>
+    writedlm<span class="token punctuation">(</span><span class="token string">"full_linear.dat"</span><span class="token punctuation">,</span> full_linear_output<span class="token punctuation">)</span>
+    writedlm<span class="token punctuation">(</span><span class="token string">"simple_linear.dat"</span><span class="token punctuation">,</span> simple_linear_output<span class="token punctuation">)</span>
+
+    <span class="token comment"># creating simple circle and 2 different Gaussian kernels</span>
+    circle <span class="token operator">=</span> create_circle<span class="token punctuation">(</span><span class="token number">50</span><span class="token punctuation">,</span><span class="token number">2</span><span class="token punctuation">,</span><span class="token number">0.5</span><span class="token punctuation">)</span>
+
+    normalize<span class="token operator">!</span><span class="token punctuation">(</span>circle<span class="token punctuation">)</span>
+
+    small_kernel <span class="token operator">=</span> create_gaussian_kernel<span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">)</span>
+    large_kernel <span class="token operator">=</span> create_gaussian_kernel<span class="token punctuation">(</span><span class="token number">25</span><span class="token punctuation">)</span>
+
+    small_kernel_output <span class="token operator">=</span> convolve_linear<span class="token punctuation">(</span>circle<span class="token punctuation">,</span> small_kernel<span class="token punctuation">,</span>
+                                          size<span class="token punctuation">(</span>circle<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token operator">+</span>size<span class="token punctuation">(</span>small_kernel<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    large_kernel_output <span class="token operator">=</span> convolve_linear<span class="token punctuation">(</span>circle<span class="token punctuation">,</span> large_kernel<span class="token punctuation">,</span>
+                                          size<span class="token punctuation">(</span>circle<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token operator">+</span>size<span class="token punctuation">(</span>large_kernel<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    writedlm<span class="token punctuation">(</span><span class="token string">"small_kernel.dat"</span><span class="token punctuation">,</span> small_kernel_output<span class="token punctuation">)</span>
+    writedlm<span class="token punctuation">(</span><span class="token string">"large_kernel.dat"</span><span class="token punctuation">,</span> large_kernel_output<span class="token punctuation">)</span>
+
+    <span class="token comment"># Using the circle for Sobel operations as well</span>
+    sobel_output <span class="token operator">=</span> compute_sobel<span class="token punctuation">(</span>circle<span class="token punctuation">)</span>
+
+    writedlm<span class="token punctuation">(</span><span class="token string">"sobel_output.dat"</span><span class="token punctuation">,</span> sobel_output<span class="token punctuation">)</span>
+
+<span class="token keyword">end</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="py" data-name="Python"><pre class="language-"><code class="lang-python"><span class="token keyword">import</span> numpy <span class="token keyword">as</span> np
+<span class="token keyword">from</span> contextlib <span class="token keyword">import</span> suppress
+
+
+<span class="token keyword">def</span> <span class="token function">convolve_linear</span><span class="token punctuation">(</span>signal<span class="token punctuation">,</span> <span class="token builtin">filter</span><span class="token punctuation">,</span> output_size<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    out <span class="token operator">=</span> np<span class="token punctuation">.</span>zeros<span class="token punctuation">(</span>output_size<span class="token punctuation">)</span>
+    <span class="token builtin">sum</span> <span class="token operator">=</span> <span class="token number">0</span>
+
+    <span class="token keyword">for</span> i <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>output_size<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token keyword">for</span> j <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>output_size<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+            <span class="token keyword">for</span> k <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token builtin">max</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> i<span class="token operator">-</span><span class="token builtin">filter</span><span class="token punctuation">.</span>shape<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span> i<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+                <span class="token keyword">for</span> l <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token builtin">max</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> j<span class="token operator">-</span><span class="token builtin">filter</span><span class="token punctuation">.</span>shape<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span> j<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+                    <span class="token keyword">with</span> suppress<span class="token punctuation">(</span>IndexError<span class="token punctuation">)</span><span class="token punctuation">:</span>
+                        <span class="token builtin">sum</span> <span class="token operator">+=</span> signal<span class="token punctuation">[</span>k<span class="token punctuation">,</span> l<span class="token punctuation">]</span> <span class="token operator">*</span> <span class="token builtin">filter</span><span class="token punctuation">[</span>i<span class="token operator">-</span>k<span class="token punctuation">,</span> j<span class="token operator">-</span>l<span class="token punctuation">]</span>
+            out<span class="token punctuation">[</span>i<span class="token punctuation">,</span> j<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token builtin">sum</span>
+            <span class="token builtin">sum</span> <span class="token operator">=</span> <span class="token number">0</span>
+
+    <span class="token keyword">return</span> out
+
+
+<span class="token keyword">def</span> <span class="token function">create_gaussian_kernel</span><span class="token punctuation">(</span>kernel_size<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    kernel <span class="token operator">=</span> np<span class="token punctuation">.</span>zeros<span class="token punctuation">(</span><span class="token punctuation">(</span>kernel_size<span class="token punctuation">,</span> kernel_size<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># The center must be offset by 0.5 to find the correct index</span>
+    center <span class="token operator">=</span> kernel_size<span class="token operator">*</span><span class="token number">0.5</span> <span class="token operator">+</span> <span class="token number">0.5</span>
+
+    sigma <span class="token operator">=</span> np<span class="token punctuation">.</span>sqrt<span class="token punctuation">(</span><span class="token number">0.1</span><span class="token operator">*</span>kernel_size<span class="token punctuation">)</span>
+
+    <span class="token keyword">def</span> <span class="token function">kernel_function</span><span class="token punctuation">(</span>x<span class="token punctuation">,</span> y<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token keyword">return</span> np<span class="token punctuation">.</span>exp<span class="token punctuation">(</span><span class="token operator">-</span><span class="token punctuation">(</span><span class="token punctuation">(</span>x<span class="token operator">-</span>center<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token operator">**</span><span class="token number">2</span> <span class="token operator">+</span> <span class="token punctuation">(</span>y<span class="token operator">-</span>center<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token operator">**</span><span class="token number">2</span><span class="token punctuation">)</span><span class="token operator">/</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token operator">*</span>sigma<span class="token operator">**</span><span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    kernel <span class="token operator">=</span> np<span class="token punctuation">.</span>fromfunction<span class="token punctuation">(</span>kernel_function<span class="token punctuation">,</span> <span class="token punctuation">(</span>kernel_size<span class="token punctuation">,</span> kernel_size<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token keyword">return</span> kernel <span class="token operator">/</span> np<span class="token punctuation">.</span>linalg<span class="token punctuation">.</span>norm<span class="token punctuation">(</span>kernel<span class="token punctuation">)</span>
+
+
+<span class="token keyword">def</span> <span class="token function">create_sobel_operators</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    Sx <span class="token operator">=</span> np<span class="token punctuation">.</span>dot<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token punctuation">[</span><span class="token number">1.0</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">2.0</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">1.0</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">[</span><span class="token operator">-</span><span class="token number">1.0</span><span class="token punctuation">,</span> <span class="token number">0.0</span><span class="token punctuation">,</span> <span class="token number">1.0</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token number">9</span>
+    Sy <span class="token operator">=</span> np<span class="token punctuation">.</span>dot<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token punctuation">[</span><span class="token operator">-</span><span class="token number">1.0</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">0.0</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">1.0</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">[</span><span class="token number">1.0</span><span class="token punctuation">,</span> <span class="token number">2.0</span><span class="token punctuation">,</span> <span class="token number">1.0</span><span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token number">9</span>
+
+    <span class="token keyword">return</span> Sx<span class="token punctuation">,</span> Sy
+
+<span class="token keyword">def</span> <span class="token function">sum_matrix_dimensions</span><span class="token punctuation">(</span>mat1<span class="token punctuation">,</span> mat2<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">return</span> <span class="token punctuation">(</span>mat1<span class="token punctuation">.</span>shape<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">+</span> mat2<span class="token punctuation">.</span>shape<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">,</span> 
+            mat1<span class="token punctuation">.</span>shape<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">+</span> mat2<span class="token punctuation">.</span>shape<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+
+<span class="token keyword">def</span> <span class="token function">compute_sobel</span><span class="token punctuation">(</span>signal<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    Sx<span class="token punctuation">,</span> Sy <span class="token operator">=</span> create_sobel_operators<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+    Gx <span class="token operator">=</span> convolve_linear<span class="token punctuation">(</span>signal<span class="token punctuation">,</span> Sx<span class="token punctuation">,</span> sum_matrix_dimensions<span class="token punctuation">(</span>signal<span class="token punctuation">,</span> Sx<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    Gy <span class="token operator">=</span> convolve_linear<span class="token punctuation">(</span>signal<span class="token punctuation">,</span> Sy<span class="token punctuation">,</span> sum_matrix_dimensions<span class="token punctuation">(</span>signal<span class="token punctuation">,</span> Sy<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    <span class="token keyword">return</span> np<span class="token punctuation">.</span>sqrt<span class="token punctuation">(</span>np<span class="token punctuation">.</span>power<span class="token punctuation">(</span>Gx<span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span> <span class="token operator">+</span> np<span class="token punctuation">.</span>power<span class="token punctuation">(</span>Gy<span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+
+<span class="token keyword">def</span> <span class="token function">create_circle</span><span class="token punctuation">(</span>image_resolution<span class="token punctuation">,</span> grid_extents<span class="token punctuation">,</span> radius<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    out <span class="token operator">=</span> np<span class="token punctuation">.</span>zeros<span class="token punctuation">(</span><span class="token punctuation">(</span>image_resolution<span class="token punctuation">,</span> image_resolution<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    <span class="token keyword">for</span> i <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>image_resolution<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        x_position <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>i <span class="token operator">*</span> grid_extents <span class="token operator">/</span> image_resolution<span class="token punctuation">)</span>
+                      <span class="token operator">-</span> <span class="token number">0.5</span> <span class="token operator">*</span> grid_extents<span class="token punctuation">)</span>
+        <span class="token keyword">for</span> j <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>image_resolution<span class="token punctuation">)</span><span class="token punctuation">:</span>
+            y_position <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>j <span class="token operator">*</span> grid_extents <span class="token operator">/</span> image_resolution<span class="token punctuation">)</span>
+                          <span class="token operator">-</span> <span class="token number">0.5</span> <span class="token operator">*</span> grid_extents<span class="token punctuation">)</span>
+            <span class="token keyword">if</span> x_position <span class="token operator">**</span> <span class="token number">2</span> <span class="token operator">+</span> y_position <span class="token operator">**</span> <span class="token number">2</span> <span class="token operator">&lt;=</span> radius <span class="token operator">**</span> <span class="token number">2</span><span class="token punctuation">:</span>
+                out<span class="token punctuation">[</span>i<span class="token punctuation">,</span> j<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token number">1.0</span>
+
+    <span class="token keyword">return</span> out
+
+
+<span class="token keyword">def</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+
+    <span class="token comment"># Random distribution in x</span>
+    x <span class="token operator">=</span> np<span class="token punctuation">.</span>random<span class="token punctuation">.</span>rand<span class="token punctuation">(</span><span class="token number">100</span><span class="token punctuation">,</span> <span class="token number">100</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># Gaussian signals</span>
+    <span class="token keyword">def</span> <span class="token function">create_gaussian_signals</span><span class="token punctuation">(</span>i<span class="token punctuation">,</span> j<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token keyword">return</span> np<span class="token punctuation">.</span>exp<span class="token punctuation">(</span><span class="token operator">-</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">(</span>i<span class="token operator">-</span><span class="token number">50</span><span class="token punctuation">)</span><span class="token operator">/</span><span class="token number">100</span><span class="token punctuation">)</span> <span class="token operator">**</span> <span class="token number">2</span> <span class="token operator">+</span>
+                        <span class="token punctuation">(</span><span class="token punctuation">(</span>j<span class="token operator">-</span><span class="token number">50</span><span class="token punctuation">)</span><span class="token operator">/</span><span class="token number">100</span><span class="token punctuation">)</span> <span class="token operator">**</span> <span class="token number">2</span><span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token number">.01</span><span class="token punctuation">)</span>
+    y <span class="token operator">=</span> np<span class="token punctuation">.</span>fromfunction<span class="token punctuation">(</span>create_gaussian_signals<span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token number">100</span><span class="token punctuation">,</span> <span class="token number">100</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># Normalization is not strictly necessary, but good practice</span>
+    x <span class="token operator">/=</span> np<span class="token punctuation">.</span>linalg<span class="token punctuation">.</span>norm<span class="token punctuation">(</span>x<span class="token punctuation">)</span>
+    y <span class="token operator">/=</span> np<span class="token punctuation">.</span>linalg<span class="token punctuation">.</span>norm<span class="token punctuation">(</span>y<span class="token punctuation">)</span>
+
+    <span class="token comment"># full convolution, output will be the size of x + y</span>
+    full_linear_output <span class="token operator">=</span> convolve_linear<span class="token punctuation">(</span>x<span class="token punctuation">,</span> y<span class="token punctuation">,</span> sum_matrix_dimensions<span class="token punctuation">(</span>x<span class="token punctuation">,</span> y<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># simple boundaries</span>
+    simple_linear_output <span class="token operator">=</span> convolve_linear<span class="token punctuation">(</span>x<span class="token punctuation">,</span> y<span class="token punctuation">,</span> x<span class="token punctuation">.</span>shape<span class="token punctuation">)</span>
+
+    np<span class="token punctuation">.</span>savetxt<span class="token punctuation">(</span><span class="token string">"full_linear.dat"</span><span class="token punctuation">,</span> full_linear_output<span class="token punctuation">)</span>
+    np<span class="token punctuation">.</span>savetxt<span class="token punctuation">(</span><span class="token string">"simple_linear.dat"</span><span class="token punctuation">,</span> simple_linear_output<span class="token punctuation">)</span>
+
+    <span class="token comment"># creating simple circle and 2 different Gaussian kernels</span>
+    circle <span class="token operator">=</span> create_circle<span class="token punctuation">(</span><span class="token number">50</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">0.5</span><span class="token punctuation">)</span>
+
+    circle <span class="token operator">=</span> circle <span class="token operator">/</span> np<span class="token punctuation">.</span>linalg<span class="token punctuation">.</span>norm<span class="token punctuation">(</span>circle<span class="token punctuation">)</span>
+
+    small_kernel <span class="token operator">=</span> create_gaussian_kernel<span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">)</span>
+    large_kernel <span class="token operator">=</span> create_gaussian_kernel<span class="token punctuation">(</span><span class="token number">25</span><span class="token punctuation">)</span>
+
+    small_kernel_output <span class="token operator">=</span> convolve_linear<span class="token punctuation">(</span>circle<span class="token punctuation">,</span> small_kernel<span class="token punctuation">,</span>
+                                          sum_matrix_dimensions<span class="token punctuation">(</span>circle<span class="token punctuation">,</span>
+                                                                small_kernel<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    large_kernel_output <span class="token operator">=</span> convolve_linear<span class="token punctuation">(</span>circle<span class="token punctuation">,</span> large_kernel<span class="token punctuation">,</span>
+                                          sum_matrix_dimensions<span class="token punctuation">(</span>circle<span class="token punctuation">,</span>
+                                                                large_kernel<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    np<span class="token punctuation">.</span>savetxt<span class="token punctuation">(</span><span class="token string">"small_kernel.dat"</span><span class="token punctuation">,</span> small_kernel_output<span class="token punctuation">)</span>
+    np<span class="token punctuation">.</span>savetxt<span class="token punctuation">(</span><span class="token string">"large_kernel.dat"</span><span class="token punctuation">,</span> large_kernel_output<span class="token punctuation">)</span>
+
+    circle <span class="token operator">=</span> create_circle<span class="token punctuation">(</span><span class="token number">50</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">0.5</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># Normalization</span>
+    circle <span class="token operator">=</span> circle <span class="token operator">/</span> np<span class="token punctuation">.</span>linalg<span class="token punctuation">.</span>norm<span class="token punctuation">(</span>circle<span class="token punctuation">)</span>
+
+    <span class="token comment"># using the circle for sobel operations as well</span>
+    sobel_output <span class="token operator">=</span> compute_sobel<span class="token punctuation">(</span>circle<span class="token punctuation">)</span>
+
+    np<span class="token punctuation">.</span>savetxt<span class="token punctuation">(</span><span class="token string">"sobel_output.dat"</span><span class="token punctuation">,</span> sobel_output<span class="token punctuation">)</span>
+</code></pre>
+</div></div></div>
+
+<script>
+MathJax.Hub.Queue(["Typeset",MathJax.Hub]);
+</script>
+
+<h3 id="bibliography">Bibliography</h3>
+<p/><div class="references"><div class="citation"><div class="citation-number" id="cite-1">1.</div><div class="citation-text">Canny, John, A computational approach to edge detection, <i>Ieee</i>, 1986.</div></div></div>
+<h2 id="license">License</h2>
+<h5 id="code-examples">Code Examples</h5>
+<p>The code examples are licensed under the MIT license (found in <a href="https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md" target="_blank">LICENSE.md</a>).</p>
+<h5 id="imagesgraphics">Images/Graphics</h5>
+<ul>
+<li>The image "<a href="../res/heart_8bit.png">8bit Heart</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The image "<a href="../res/circle_blur.png">Circle Blur</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The image "<a href="../res/sobel_filters.png">Sobel Filters</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="../res/2d.mp4">2D Convolution</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and <a href="https://github.com/3b1b" target="_blank">Grant Sanderson</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+</ul>
+<h5 id="text">Text</h5>
+<p>The text of this chapter was written by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+<p><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank"><p><img class="center" src="../Images/c7782818305d7cc32e33f74558a972b7.png" data-original-src="https://www.algorithm-archive.org/contents/cc/CC-BY-SA_icon.svg"/></p></a></p>
+<h5 id="pull-requests">Pull Requests</h5>
+<p>After initial licensing (<a href="https://github.com/algorithm-archivists/algorithm-archive/pull/560" target="_blank">#560</a>), the following pull requests have modified the text or graphics of this chapter:</p>
+<ul>
+<li>none</li>
+</ul>
+
+                                
+                                    
+</body>
+</html>

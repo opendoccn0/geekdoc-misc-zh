@@ -1,0 +1,744 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Iterated Function Systems</title>
+<link href="../Styles/Style.css" type="text/css" rel="stylesheet"/>
+</head>
+<body>
+<h1>Iterated Function Systems</h1>
+<blockquote>原文：<a href="https://www.algorithm-archive.org/contents/IFS/IFS.html">https://www.algorithm-archive.org/contents/IFS/IFS.html</a></blockquote>
+                                
+                                
+<p>A few quick notes before we start:</p>
+<ol>
+<li><p>For this chapter, we will be following the methodology set by the <a href="../plotting/plotting.html">plotting chapter</a>.
+That is to say that the code presented in this chapter will output another file that can be easily plotted by an external plotter.
+If you like to use a plotter provided by your language of choice, please modify the code provided to do so.</p>
+</li>
+<li><p>This chapter is currently a subsection to the plotting chapter, but we may extend the algorithm archive in the future with other fractal generation methods, which would require creating a new section on fractals, in particular.
+This would include a chapter with more rigorous definitions on fractals, which is largely missing from the following discussion.
+Please let us know if you are interested!</p>
+</li>
+</ol>
+<p>In this chapter, we will show you how to make one of the most famous fractals, the Sierpinski triangle, via Iterated Function Systems (IFSs).
+We will also introduce a number of interesting concepts for further exploration, such as chaos games, Hutchinson operators, and attractors.</p>
+<h2 id="the-sierpinski-triangle">The Sierpinski Triangle</h2>
+<p>To begin the discussion of Iterated Function Systems (IFSs), we will first discuss what might be one of the most famous fractals currently known: the Sierpinski triangle (shown below):</p>
+<p><img class="center" src="../Images/2213f2091a7ca32cfbf5affaa0b4eea9.png" alt="Sierpinsky Triangle Chaos Game" style="width:100%" data-original-src="https://www.algorithm-archive.org/contents/IFS/res/IFS_triangle_1.png"/></p>
+<p>This image is clearly a set of triangles embedded in a larger triangle in such a way that it can be continually cut into three identical pieces and still retain its internal structure.
+This idea is known as self-similarity <a href="#cite-1">[1]</a>, and it is usually the first aspect of fractals to catch an audience's attention.
+In fact, there are plenty of uses of fractals and their mathematical underpinnings, such as estimating the coastline of Britain <a href="#cite-2">[2]</a>, identifying fingerprints <a href="#cite-3">[3]</a>, and image compression <a href="#cite-4">[4]</a><a href="#cite-5">[5]</a>.
+In many more rigorous definitions, a fractal can be described as any system that has a non-integer Hausdorff dimension <a href="#cite-6">[6]</a><a href="#cite-7">[7]</a><a href="#cite-8">[8]</a>.
+Though this is an incredibly interesting concept, the discussion of this chapter will instead focus on methods to generate fractal patterns through iterated function systems.</p>
+<p>To start, imagine creating a triangle from three points, <script type="math/tex; ">A</script>, <script type="math/tex; ">B</script>, and <script type="math/tex; ">C</script>.
+These points can be arbitrarily chosen, but for this conversation, we will constrict them to the vertices of an equilateral triangle, as shown below:</p>
+<p><img class="center" src="../Images/631427436337baff3758b44a2d593701.png" alt="Triangle Vertices" style="width:100%" data-original-src="https://www.algorithm-archive.org/contents/IFS/res/IFS_triangle_2.png"/></p>
+<p>Now let's create three separate functions that can act on a 2-dimensional space:</p>
+<p><script type="math/tex; mode=display">
+\begin{align}
+f_1(P) &amp;amp;= \frac{P + A}{2}\\
+f_2(P) &amp;amp;= \frac{P + B}{2}\\
+f_3(P) &amp;amp;= \frac{P + C}{2}\\
+\end{align}
+</script></p>
+<p>Each function will read in a particular location in space (here, <script type="math/tex; ">P \in \mathbb{R}^2</script>) and output a new location that is the midpoint between the input location and <script type="math/tex; ">A</script>, <script type="math/tex; ">B</script>, or <script type="math/tex; ">C</script> for <script type="math/tex; ">f_1</script>, <script type="math/tex; ">f_2</script>, and <script type="math/tex; ">f_3</script> respectively.
+The union of all of these functions (the set of all possible functions available for use) is often notated as the <em>Hutchinson operator</em> <a href="#cite-9">[9]</a><a href="#cite-10">[10]</a>, and for this case it would look like this:</p>
+<p><script type="math/tex; mode=display">
+H(P) = \bigcup_{i=1}^3f_i(P)
+</script></p>
+<p>By iteratively using this operator, we can traverse through all possible movements in the set.
+For example, let's generate 3 new points that are halfway between <script type="math/tex; ">A</script> and <script type="math/tex; ">B</script>, <script type="math/tex; ">B</script> and <script type="math/tex; ">C</script>, and <script type="math/tex; ">A</script> and <script type="math/tex; ">C</script>, which will be called <script type="math/tex; ">D</script>, <script type="math/tex; ">E</script>, and <script type="math/tex; ">F</script> respectively.
+This is shown below:</p>
+<p><img class="center" src="../Images/fb70e926ed03e4fa20095fdb93a6d88d.png" alt="Triangle Midpoints" style="width:100%" data-original-src="https://www.algorithm-archive.org/contents/IFS/res/IFS_triangle_3.png"/></p>
+<p>From here, each new point (<script type="math/tex; ">D</script>, <script type="math/tex; ">E</script>, and <script type="math/tex; ">F</script>) will spawn 3 children, and each child will move according to one of the three possible functions in the Hutchinson operator, as shown below:</p>
+<div style="text-align:center">
+<video style="width:100%" controls="">
+  <source src="res/IFS_triangle_vid_1.mp4" type="video/mp4">
+  <img class="center" src="../Images/861543eb2326f2306c48ad2d447779d8.png" alt="First Children" style="width:100%" data-original-src="https://www.algorithm-archive.org/contents/IFS/res/IFS_triangle_4.png"/>
+</source></video>
+</div>
+
+<p>Here, all red children come from <script type="math/tex; ">D</script>, green children come from <script type="math/tex; ">E</script> and blue children come from <script type="math/tex; ">F</script>.
+At this stage, the children will then spawn 3 more children, each of which will move according to a different function.
+Those children will then spawn more children, who act accordingly.
+As this process continues on and on, we begin to see an interesting pattern form:</p>
+<div style="text-align:center">
+<video style="width:100%" controls="">
+  <source src="res/IFS_triangle_vid_2.mp4" type="video/mp4">
+  <img class="center" src="../Images/879df4148508d113c6c472c0ea472cfb.png" alt="Last children" style="width:100%" data-original-src="https://www.algorithm-archive.org/contents/IFS/res/IFS_triangle_5.png"/>
+</source></video>
+</div>
+
+<p>This is the Sierpinski triangle.
+At first, it might seem like mathematical magic that a simple set of 3 functions can create such a pattern.
+After all, why aren't any of the children migrating to the empty spaces in the structure?
+This will require some thought, but the simplest answer is that no function within the Hutchinson operator allows for children to enter those spaces; therefore, none of the children can enter them.</p>
+<h2 id="what-about-a-square">What about a square?</h2>
+<p>When I learned about how the Sierpinski triangle could be generated from 3 simple functions, I began to wonder about other shapes.
+Could we create fractal squares? Hexagons? Circles?
+Such shapes <em>seem</em> like natural extensions to the triangular Hutchinson operator provided above, but there's a bit of a hitch...</p>
+<p>First, let's take 4 points, <script type="math/tex; ">A</script>, <script type="math/tex; ">B</script>, <script type="math/tex; ">C</script>, and <script type="math/tex; ">D</script>, this time located at the four vertices of a square, like so:</p>
+<p><img class="center" src="../Images/3a7023480715fa18a32d00b9a6992c0d.png" alt="Sierpinsky Triangle Chaos Game" style="width:100%" data-original-src="https://www.algorithm-archive.org/contents/IFS/res/IFS_square_1.png"/></p>
+<p>In a similar fashion, we'll create 4 functions with <script type="math/tex; ">H(P) = \bigcup_{i=1}^4f_i(P)</script>, and <script type="math/tex; ">P \in \mathbb{R}^2</script> such that:</p>
+<p><script type="math/tex; mode=display">
+\begin{align}
+f_1(P) &amp;amp;= \frac{P + A}{2}\\
+f_2(P) &amp;amp;= \frac{P + B}{2}\\
+f_3(P) &amp;amp;= \frac{P + C}{2}\\
+f_4(P) &amp;amp;= \frac{P + D}{2}\\
+\end{align}
+</script></p>
+<p>If we then create 5 initial points located between all the vertices and allow these points to continually spawn children like before, something peculiar happens:</p>
+<div style="text-align:center">
+<video style="width:100%" controls="">
+  <source src="res/IFS_square_vid_1.mp4" type="video/mp4">
+  <img class="center" src="../Images/7cfa60fc540bef4680672116d7b06832.png" alt="Hutchinson square" style="width:100%" data-original-src="https://www.algorithm-archive.org/contents/IFS/res/IFS_square_2.png"/>
+</source></video>
+</div>
+
+<p>We essentially see a square of squares.
+What happened to the self-similar structure we were getting before?
+Why isn't this more interesting?</p>
+<p>The best answer I have for now is that some Hutchinson operators are interesting and some are not.
+Still, this square is a bit more interesting than it first appears, but to see why, we need to use the Hutchinson operator in a slightly different way.</p>
+<h2 id="chaos-games-and-attractors">Chaos games and attractors</h2>
+<p>Until now, our visualizations for both the Sierpinski triangle and the square have been computationally costly.
+Every iteration, we generate 3 or 4 new children per child per step of the simulation.
+This scales exponentially and means that we will quickly have millions of children to keep track of!
+In fact, to deal with this, we developed our own method of counting through the tree to more efficiently keep track of everything, but that is a story for another day.</p>
+<p>The question for now is whether there is a more computationally feasible way of iterating through our Hutchinson operator.</p>
+<p>As it turns out, there is!
+Rather than keeping track of every possible movement within the Hutchinson operator to draw out a shape, it's actually possible to randomly sample the function set instead through a process known as a <em>chaos game</em> <a href="#cite-11">[11]</a><a href="#cite-12">[12]</a>..
+Here, instead of tracking children of children, we track a single individual that chooses randomly between the Hutchinson functions, as shown here:</p>
+<div class="code-method"><div class="code-method-definition"/><div class="code-method-code"><div class="code-method-sample" data-lang="jl" data-name="Julia"><pre class="language-"><code class="lang-julia"><span class="token keyword">function</span> chaos_game<span class="token punctuation">(</span>n<span class="token punctuation">::</span>Int<span class="token punctuation">,</span> shape_points<span class="token punctuation">)</span>
+
+    <span class="token comment"># Initializing the output array and the initial point</span>
+    output_points <span class="token operator">=</span> zeros<span class="token punctuation">(</span>n<span class="token punctuation">,</span><span class="token number">2</span><span class="token punctuation">)</span>
+    point <span class="token operator">=</span> <span class="token punctuation">[</span>rand<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> rand<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">]</span>
+
+    <span class="token keyword">for</span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">:</span>n
+        output_points<span class="token punctuation">[</span>i<span class="token punctuation">,</span><span class="token punctuation">:</span><span class="token punctuation">]</span> <span class="token punctuation">.</span><span class="token operator">=</span> point
+        point <span class="token operator">=</span> <span class="token number">0.5</span><span class="token operator">*</span><span class="token punctuation">(</span>rand<span class="token punctuation">(</span>shape_points<span class="token punctuation">)</span> <span class="token punctuation">.</span><span class="token operator">+</span> point<span class="token punctuation">)</span>
+    <span class="token keyword">end</span>
+
+    <span class="token keyword">return</span> output_points
+
+<span class="token keyword">end</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="hs" data-name="Haskell"><pre class="language-"><code class="lang-haskell"><span class="token hvariable">chaosGame</span> <span class="token operator">::</span> <span class="token constant">RandomGen</span> <span class="token hvariable">g</span> <span class="token operator">=&gt;</span> <span class="token hvariable">g</span> <span class="token operator">-&gt;</span> <span class="token constant">Int</span> <span class="token operator">-&gt;</span> <span class="token constant">Array</span> <span class="token constant">Int</span> <span class="token punctuation">(</span><span class="token constant">Point</span> <span class="token operator">-&gt;</span> <span class="token constant">Point</span><span class="token punctuation">)</span> <span class="token operator">-&gt;</span> <span class="token punctuation">[</span><span class="token constant">Point</span><span class="token punctuation">]</span>
+<span class="token hvariable">chaosGame</span> <span class="token hvariable">g</span> <span class="token hvariable">n</span> <span class="token hvariable">hutchinson</span> <span class="token operator">=</span> <span class="token builtin">take</span> <span class="token hvariable">n</span> <span class="token hvariable">points</span>
+  <span class="token keyword">where</span>
+    <span class="token punctuation">(</span><span class="token hvariable">x</span><span class="token punctuation">,</span> <span class="token hvariable">g'</span><span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token hvariable">random</span> <span class="token hvariable">g</span>
+    <span class="token punctuation">(</span><span class="token hvariable">y</span><span class="token punctuation">,</span> <span class="token hvariable">g''</span><span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token hvariable">random</span> <span class="token hvariable">g'</span>
+    <span class="token hvariable">choices</span> <span class="token operator">=</span> <span class="token hvariable">randomRs</span> <span class="token punctuation">(</span><span class="token hvariable">bounds</span> <span class="token hvariable">hutchinson</span><span class="token punctuation">)</span> <span class="token hvariable">g''</span>
+    <span class="token hvariable">points</span> <span class="token operator">=</span> <span class="token constant">Point</span> <span class="token hvariable">x</span> <span class="token hvariable">y</span> <span class="token operator">:</span> <span class="token builtin">zipWith</span> <span class="token punctuation">(</span><span class="token hvariable">hutchinson</span> <span class="token operator">!</span><span class="token punctuation">)</span> <span class="token hvariable">choices</span> <span class="token hvariable">points</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="cpp" data-name="C++"><pre class="language-"><code class="lang-cpp"><span class="token comment">// This is a function to simulate a "chaos game"</span>
+PointVector <span class="token function">chaosGame</span><span class="token punctuation">(</span><span class="token keyword">int</span> numOutputPoints<span class="token punctuation">,</span> <span class="token keyword">const</span> PointVector<span class="token operator">&amp;</span> inputPoints<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token comment">// Choose first point randomly</span>
+  Point curPoint <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token function">drand</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token function">drand</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// For each output point, compute midpoint to random input point</span>
+  PointVector <span class="token function">outputPoints</span><span class="token punctuation">(</span>numOutputPoints<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">auto</span><span class="token operator">&amp;</span> outPoint <span class="token operator">:</span> outputPoints<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    outPoint <span class="token operator">=</span> curPoint<span class="token punctuation">;</span>
+    curPoint <span class="token operator">=</span> <span class="token number">0.5</span> <span class="token operator">*</span> <span class="token punctuation">(</span>curPoint <span class="token operator">+</span> <span class="token function">choose</span><span class="token punctuation">(</span>inputPoints<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token keyword">return</span> outputPoints<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="py" data-name="Python"><pre class="language-"><code class="lang-python"><span class="token keyword">def</span> <span class="token function">chaos_game</span><span class="token punctuation">(</span>n<span class="token punctuation">,</span> shape_points<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token comment"># Initialize the starting point</span>
+    point <span class="token operator">=</span> <span class="token punctuation">[</span>random<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> random<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">]</span>
+
+    <span class="token keyword">for</span> _ <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>n<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token comment"># Update the point position and yield the result</span>
+        point <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">(</span>p <span class="token operator">+</span> s<span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token number">2</span> <span class="token keyword">for</span> p<span class="token punctuation">,</span> s <span class="token keyword">in</span> <span class="token builtin">zip</span><span class="token punctuation">(</span>point<span class="token punctuation">,</span> choice<span class="token punctuation">(</span>shape_points<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">]</span>
+        <span class="token keyword">yield</span> point
+</code></pre>
+</div><div class="code-method-sample" data-lang="c" data-name="C"><pre class="language-"><code class="lang-c"><span class="token keyword">void</span> <span class="token function">chaos_game</span><span class="token punctuation">(</span><span class="token keyword">struct</span> <span class="token class-name">point</span> <span class="token operator">*</span>in<span class="token punctuation">,</span> <span class="token class-name">size_t</span> in_n<span class="token punctuation">,</span> <span class="token keyword">struct</span> <span class="token class-name">point</span> <span class="token operator">*</span>out<span class="token punctuation">,</span>
+                <span class="token class-name">size_t</span> out_n<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+
+    <span class="token keyword">struct</span> <span class="token class-name">point</span> cur_point <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token function">drand</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token function">drand</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token class-name">size_t</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> out_n<span class="token punctuation">;</span> <span class="token operator">++</span>i<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        out<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> cur_point<span class="token punctuation">;</span>
+        <span class="token keyword">struct</span> <span class="token class-name">point</span> tmp <span class="token operator">=</span> <span class="token function">random_element</span><span class="token punctuation">(</span>in<span class="token punctuation">,</span> in_n<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        cur_point<span class="token punctuation">.</span>x <span class="token operator">=</span> <span class="token number">0.5</span> <span class="token operator">*</span> <span class="token punctuation">(</span>cur_point<span class="token punctuation">.</span>x <span class="token operator">+</span> tmp<span class="token punctuation">.</span>x<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        cur_point<span class="token punctuation">.</span>y <span class="token operator">=</span> <span class="token number">0.5</span> <span class="token operator">*</span> <span class="token punctuation">(</span>cur_point<span class="token punctuation">.</span>y <span class="token operator">+</span> tmp<span class="token punctuation">.</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="lisp" data-name="Common Lisp"><pre class="language-"><code class="lang-lisp"><span class="token punctuation">(</span><span class="token defun"><span class="token keyword">defun</span> <span class="token function">chaos-game</span> <span class="token punctuation">(</span><span class="token arguments"><span class="token argument variable">iterations</span> <span class="token argument variable">shape-points</span></span><span class="token punctuation">)</span></span>
+  <span class="token string">"Plays a chaos game with a certain shape for a determined amount of iterations"</span>
+  <span class="token punctuation">(</span><span class="token car">loop</span>
+    repeat iterations
+    for rand-point = <span class="token punctuation">(</span><span class="token car">svref</span> shape-points <span class="token punctuation">(</span><span class="token car">random</span> <span class="token punctuation">(</span><span class="token car">length</span> shape-points<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    for point = <span class="token punctuation">(</span><span class="token car">make-point</span> <span class="token punctuation">(</span><span class="token car">random</span> <span class="token number">1.0</span><span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token car">random</span> <span class="token number">1.0</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">; starting point</span>
+    then <span class="token punctuation">(</span><span class="token car">make-point</span>
+           <span class="token punctuation">(</span><span class="token car">*</span> <span class="token number">0.5</span> <span class="token punctuation">(</span><span class="token car">+</span> <span class="token punctuation">(</span><span class="token car">point-x</span> rand-point<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token car">point-x</span> point<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+           <span class="token punctuation">(</span><span class="token car">*</span> <span class="token number">0.5</span> <span class="token punctuation">(</span><span class="token car">+</span> <span class="token punctuation">(</span><span class="token car">point-y</span> rand-point<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token car">point-y</span> point<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">; every subsequent point</span>
+    collect point<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="coco" data-name="Coconut"><pre class="language-"><code class="lang-coconut">data point(x=0, y=0):
+    def __add__(self, other):
+        return point(self.x + other.x, self.y + other.y)
+
+    def __rmul__(self, other):
+        return point(self.x * other, self.y * other)
+
+def chaos_game(n, shape_points):
+    p = point(random(), random())
+
+    for _ in range(n):
+        p = (1/2) * (p + choice(shape_points))
+        yield p
+</code></pre>
+</div><div class="code-method-sample" data-lang="rust" data-name="Rust"><pre class="language-"><code class="lang-rust"><span class="token keyword">fn</span> <span class="token function-definition function">chaos_game</span><span class="token punctuation">(</span>iters<span class="token punctuation">:</span> <span class="token keyword">usize</span><span class="token punctuation">,</span> shapes<span class="token punctuation">:</span> <span class="token class-name">Vec</span><span class="token operator">&lt;</span><span class="token class-name">Point</span><span class="token operator">&gt;</span><span class="token punctuation">)</span> <span class="token punctuation">-&gt;</span> <span class="token class-name">Vec</span><span class="token operator">&lt;</span><span class="token class-name">Point</span><span class="token operator">&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">let</span> <span class="token keyword">mut</span> rng <span class="token operator">=</span> <span class="token namespace">rand<span class="token punctuation">::</span></span><span class="token function">thread_rng</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">let</span> <span class="token keyword">mut</span> p   <span class="token operator">=</span> <span class="token class-name">Point</span><span class="token punctuation">{</span>x<span class="token punctuation">:</span> rng<span class="token punctuation">.</span><span class="token function">gen</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> y<span class="token punctuation">:</span> rng<span class="token punctuation">.</span><span class="token function">gen</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">..</span>iters<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">into_iter</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">map</span><span class="token punctuation">(</span><span class="token closure-params"><span class="token closure-punctuation punctuation">|</span>_<span class="token closure-punctuation punctuation">|</span></span> <span class="token punctuation">{</span>
+        <span class="token keyword">let</span> old_point <span class="token operator">=</span> p<span class="token punctuation">;</span>
+        <span class="token keyword">let</span> tmp <span class="token operator">=</span> shapes<span class="token punctuation">[</span>rng<span class="token punctuation">.</span><span class="token function">gen_range</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">..</span>shapes<span class="token punctuation">.</span><span class="token function">len</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+        p<span class="token punctuation">.</span>x <span class="token operator">=</span> <span class="token number">0.5</span> <span class="token operator">*</span> <span class="token punctuation">(</span>p<span class="token punctuation">.</span>x <span class="token operator">+</span> tmp<span class="token punctuation">.</span>x<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        p<span class="token punctuation">.</span>y <span class="token operator">=</span> <span class="token number">0.5</span> <span class="token operator">*</span> <span class="token punctuation">(</span>p<span class="token punctuation">.</span>y <span class="token operator">+</span> tmp<span class="token punctuation">.</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        old_point
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">collect</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">}</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="java" data-name="Java"><pre class="language-"><code class="lang-java"><span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token class-name">Point</span><span class="token punctuation">[</span><span class="token punctuation">]</span> <span class="token function">chaosGame</span><span class="token punctuation">(</span><span class="token keyword">int</span> n<span class="token punctuation">,</span> <span class="token class-name">Point</span><span class="token punctuation">[</span><span class="token punctuation">]</span> shapePoints<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token class-name">Random</span> rng <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Random</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// Initialize output vector</span>
+    <span class="token class-name">Point</span><span class="token punctuation">[</span><span class="token punctuation">]</span> outputPoints <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Point</span><span class="token punctuation">[</span>n<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// Choose first point randomly</span>
+    <span class="token class-name">Point</span> point <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Point</span><span class="token punctuation">(</span>rng<span class="token punctuation">.</span><span class="token function">nextDouble</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> rng<span class="token punctuation">.</span><span class="token function">nextDouble</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> n<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        outputPoints<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> point<span class="token punctuation">;</span>
+
+        <span class="token comment">// Clone point to get a new reference</span>
+        point <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Point</span><span class="token punctuation">(</span>point<span class="token punctuation">.</span>x<span class="token punctuation">,</span> point<span class="token punctuation">.</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token comment">// Retrieve random shape point</span>
+        <span class="token class-name">Point</span> temp <span class="token operator">=</span> shapePoints<span class="token punctuation">[</span>rng<span class="token punctuation">.</span><span class="token function">nextInt</span><span class="token punctuation">(</span>shapePoints<span class="token punctuation">.</span>length<span class="token punctuation">)</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+        <span class="token comment">// Calculate midpoint</span>
+        point<span class="token punctuation">.</span>x <span class="token operator">=</span> <span class="token number">0.5</span> <span class="token operator">*</span> <span class="token punctuation">(</span>point<span class="token punctuation">.</span>x <span class="token operator">+</span> temp<span class="token punctuation">.</span>x<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        point<span class="token punctuation">.</span>y <span class="token operator">=</span> <span class="token number">0.5</span> <span class="token operator">*</span> <span class="token punctuation">(</span>point<span class="token punctuation">.</span>y <span class="token operator">+</span> temp<span class="token punctuation">.</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">return</span> outputPoints<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="ps1" data-name="PowerShell"><pre class="language-"><code class="lang-powershell"><span class="token keyword">function</span> Simulate-ChaosGame<span class="token punctuation">(</span><span class="token variable">$n</span><span class="token punctuation">,</span> <span class="token variable">$shapePoints</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token variable">$outputPoints</span> = <span class="token function">New-Object</span> System<span class="token punctuation">.</span>Collections<span class="token punctuation">.</span>ArrayList
+
+    <span class="token comment"># Initialize the starting point</span>
+    <span class="token variable">$point</span> = @<span class="token punctuation">(</span>$<span class="token punctuation">(</span><span class="token function">Get-Random</span> <span class="token operator">-</span>Minimum 0<span class="token punctuation">.</span>0 <span class="token operator">-</span>Maximum 1<span class="token punctuation">.</span>0<span class="token punctuation">)</span><span class="token punctuation">,</span> $<span class="token punctuation">(</span><span class="token function">Get-Random</span> <span class="token operator">-</span>Minimum 0<span class="token punctuation">.</span>0 <span class="token operator">-</span>Maximum 1<span class="token punctuation">.</span>0<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token variable">$i</span> = 0<span class="token punctuation">;</span> <span class="token variable">$i</span> <span class="token operator">-lt</span> <span class="token variable">$n</span><span class="token punctuation">;</span> <span class="token variable">$i</span><span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      <span class="token variable">$outputPoints</span><span class="token punctuation">.</span>add<span class="token punctuation">(</span><span class="token variable">$point</span><span class="token punctuation">)</span> <span class="token punctuation">|</span> <span class="token function">Out-Null</span>
+      <span class="token variable">$temp</span> = <span class="token variable">$shapePoints</span><span class="token punctuation">[</span>$<span class="token punctuation">(</span><span class="token function">Get-Random</span> <span class="token operator">-</span>Maximum <span class="token variable">$shapePoints</span><span class="token punctuation">.</span>Count<span class="token punctuation">)</span><span class="token punctuation">]</span>
+
+      <span class="token variable">$point</span> = @<span class="token punctuation">(</span>
+          0<span class="token punctuation">.</span>5 <span class="token operator">*</span> <span class="token punctuation">(</span><span class="token variable">$point</span><span class="token punctuation">[</span>0<span class="token punctuation">]</span> <span class="token operator">+</span> <span class="token variable">$temp</span><span class="token punctuation">[</span>0<span class="token punctuation">]</span><span class="token punctuation">)</span>
+          0<span class="token punctuation">.</span>5 <span class="token operator">*</span> <span class="token punctuation">(</span><span class="token variable">$point</span><span class="token punctuation">[</span>1<span class="token punctuation">]</span> <span class="token operator">+</span> <span class="token variable">$temp</span><span class="token punctuation">[</span>1<span class="token punctuation">]</span><span class="token punctuation">)</span>
+      <span class="token punctuation">)</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">return</span> <span class="token variable">$outputPoints</span>
+<span class="token punctuation">}</span>
+</code></pre>
+</div></div></div>
+
+<p>If we set the initial point to the on the equilateral triangle we saw before, we can see the Sierpinski triangle again after a few thousand iterations, as shown below:</p>
+<div style="text-align:center">
+<video style="width:100%" controls="">
+  <source src="res/chaos_vid_1.mp4" type="video/mp4">
+  <img class="center" src="../Images/b0e14f372f09f1b326371e38dd862561.png" alt="Chaos game" style="width:100%" data-original-src="https://www.algorithm-archive.org/contents/IFS/res/chaos_1.png"/>
+</source></video>
+</div>
+
+<p>Here, we are plotting 200,000 point locations in sets of 1000, and every set becomes successively more blue as the visualization continues.
+At first glance, this visualization seems bewildering.
+After all, it appears as if the entire triangle just magically comes into view in a few seconds.
+The important thing to remember here is that each of these 200,000 dots is another location that our initial point decided to visit.</p>
+<p>That said, there is something peculiar about the way the chaos game starts.
+We are actually allowed to start the simulation <em>off</em> of the Sierpinski triangle.
+As we mentioned earlier, none of the functions for the Sierpinski visualization allow children to enter the empty spaces of the triangle, so let's see what happens if we start the point off at the center of the triangle:</p>
+<div style="text-align:center">
+<video style="width:100%" controls="">
+  <source src="res/chaos_vid_2.mp4" type="video/mp4">
+  <img class="center" src="../Images/fd89951e5426ac197f7a1d3abb3ca16c.png" alt="Chaos game with initial points" style="width:100%" data-original-src="https://www.algorithm-archive.org/contents/IFS/reschaos_2.png"/>
+</source></video>
+</div>
+
+<p>Here, I have plotted the first 20 steps of the chaos game, and it is clear that the point gets closer and closer to the triangle each iteration.
+Once it lands on the triangle, it can no longer escape and every movement from then on will be on the triangle.</p>
+<p>In a sense, the wanderin point is <em>attracted</em> to the Sierpinski triangle with this set of functions, and that is actually the case!
+The truth is that the word <em>attractor</em> is a very loaded term in the literature, but for the purposes of our discussion here, an <em>attractor</em> is any shape defined by the iteration through Hutchinson operator functions.</p>
+<p>So let's go back to the example with the 4 points along the square and generate the attractor via a chaos game instead of going through every branch of the Hutchinson operator.
+If we do this, we get what seems to be a random distribution of points:</p>
+<p><img class="center" src="../Images/6388e9ae1ac2c81fcffef436bbccb490.png" alt="Hutchinson square" style="width:100%" data-original-src="https://www.algorithm-archive.org/contents/IFS/res/IFS_square_3.png"/></p>
+<p>This kinda boggled my mind a bit when I looked at it for the first time.
+What does a random distribution of points mean in this context?</p>
+<p>Well, firstly, it's only a random distribution between the square vertices of <script type="math/tex; ">A</script>, <script type="math/tex; ">B</script>, <script type="math/tex; ">C</script>, and <script type="math/tex; ">D</script>, but nothing exists outside of these points.
+This means that it's not actually a random distribution of points, but instead an attractive plane that our lone wandering point can exist happily within.</p>
+<p>This really helped me understand how attractors present themselves in different dimensions.
+The Sierpinski triangle seems like a series of lines (one-dimensional objects) in two-dimensional space, but the square is a truly two-dimensional object.
+In general, this means that an attractor embedded within <script type="math/tex; ">\mathbb{R}^N</script> can be any shape of dimension N or lower.</p>
+<p>The next obvious question is whether a square can create any more interesting fractally patterns, and the answer is "yes, but only if we restrict the movement a bit."
+Which brings us to another topic entirely: restricted chaos games.
+Discussing restricted chaos games in more detail is a chapter in its own right, so I will forego the discussion here.
+If you are interested, please let me know and I will be more than willing to add the chapter in the future!</p>
+<h2 id="video-explanation">Video Explanation</h2>
+<p>Here is a video describing iterated function systems:</p>
+<div style="text-align:center">
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/nIIp-vo8rHg" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; pic&#10;ture-in-picture" allowfullscreen=""/>
+</div>
+
+<h2 id="example-code">Example Code</h2>
+<p>For the code in this chapter, we have decided to write it specifically for the Chaos game, not the hutchinson animations shown at the start of the chapter.
+This is because that animation is slightly tricky to create and distracts from the overall purpose of this chapter.
+In addition, we have written the chaos game code to take in a set of points so that it is not hard-coded for the Sierpinski triangle and can be easily extended to other shapes like the square or restricted chaos games, as we mentioned before!</p>
+<div class="code-method"><div class="code-method-definition"/><div class="code-method-code"><div class="code-method-sample" data-lang="jl" data-name="Julia"><pre class="language-"><code class="lang-julia"><span class="token keyword">using</span> DelimitedFiles
+
+<span class="token comment"># This is a function to simulate a "chaos game"</span>
+<span class="token keyword">function</span> chaos_game<span class="token punctuation">(</span>n<span class="token punctuation">::</span>Int<span class="token punctuation">,</span> shape_points<span class="token punctuation">)</span>
+
+    <span class="token comment"># Initializing the output array and the initial point</span>
+    output_points <span class="token operator">=</span> zeros<span class="token punctuation">(</span>n<span class="token punctuation">,</span><span class="token number">2</span><span class="token punctuation">)</span>
+    point <span class="token operator">=</span> <span class="token punctuation">[</span>rand<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> rand<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">]</span>
+
+    <span class="token keyword">for</span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">:</span>n
+        output_points<span class="token punctuation">[</span>i<span class="token punctuation">,</span><span class="token punctuation">:</span><span class="token punctuation">]</span> <span class="token punctuation">.</span><span class="token operator">=</span> point
+        point <span class="token operator">=</span> <span class="token number">0.5</span><span class="token operator">*</span><span class="token punctuation">(</span>rand<span class="token punctuation">(</span>shape_points<span class="token punctuation">)</span> <span class="token punctuation">.</span><span class="token operator">+</span> point<span class="token punctuation">)</span>
+    <span class="token keyword">end</span>
+
+    <span class="token keyword">return</span> output_points
+
+<span class="token keyword">end</span>
+
+<span class="token comment"># This will generate a Sierpinski triangle with a chaos game of n points for an </span>
+<span class="token comment"># initial triangle with three points on the vertices of an equilateral triangle:</span>
+<span class="token comment">#     A = (0.0, 0.0)</span>
+<span class="token comment">#     B = (0.5, sqrt(0.75))</span>
+<span class="token comment">#     C = (1.0, 0.0)</span>
+<span class="token comment"># It will output the file sierpinski.dat, which can be plotted after</span>
+shape_points <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">[</span><span class="token number">0.0</span><span class="token punctuation">,</span> <span class="token number">0.0</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span><span class="token number">0.5</span><span class="token punctuation">,</span> sqrt<span class="token punctuation">(</span><span class="token number">0.75</span><span class="token punctuation">)</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span><span class="token number">1.0</span><span class="token punctuation">,</span> <span class="token number">0.0</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+output_points <span class="token operator">=</span> chaos_game<span class="token punctuation">(</span><span class="token number">10000</span><span class="token punctuation">,</span> shape_points<span class="token punctuation">)</span>
+writedlm<span class="token punctuation">(</span><span class="token string">"sierpinski.dat"</span><span class="token punctuation">,</span> output_points<span class="token punctuation">)</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="hs" data-name="Haskell"><pre class="language-"><code class="lang-haskell"><span class="token import-statement"><span class="token keyword">import</span> Data<span class="token punctuation">.</span>Array</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token operator">!</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token constant">Array</span><span class="token punctuation">,</span> <span class="token hvariable">bounds</span><span class="token punctuation">,</span> <span class="token hvariable">listArray</span><span class="token punctuation">)</span>
+<span class="token import-statement"><span class="token keyword">import</span> Data<span class="token punctuation">.</span>List</span> <span class="token punctuation">(</span><span class="token hvariable">intercalate</span><span class="token punctuation">)</span>
+<span class="token import-statement"><span class="token keyword">import</span> System<span class="token punctuation">.</span>Random</span>
+
+<span class="token keyword">data</span> <span class="token constant">Point</span> <span class="token operator">=</span> <span class="token constant">Point</span> <span class="token constant">Double</span> <span class="token constant">Double</span>
+
+<span class="token hvariable">chaosGame</span> <span class="token operator">::</span> <span class="token constant">RandomGen</span> <span class="token hvariable">g</span> <span class="token operator">=&gt;</span> <span class="token hvariable">g</span> <span class="token operator">-&gt;</span> <span class="token constant">Int</span> <span class="token operator">-&gt;</span> <span class="token constant">Array</span> <span class="token constant">Int</span> <span class="token punctuation">(</span><span class="token constant">Point</span> <span class="token operator">-&gt;</span> <span class="token constant">Point</span><span class="token punctuation">)</span> <span class="token operator">-&gt;</span> <span class="token punctuation">[</span><span class="token constant">Point</span><span class="token punctuation">]</span>
+<span class="token hvariable">chaosGame</span> <span class="token hvariable">g</span> <span class="token hvariable">n</span> <span class="token hvariable">hutchinson</span> <span class="token operator">=</span> <span class="token builtin">take</span> <span class="token hvariable">n</span> <span class="token hvariable">points</span>
+  <span class="token keyword">where</span>
+    <span class="token punctuation">(</span><span class="token hvariable">x</span><span class="token punctuation">,</span> <span class="token hvariable">g'</span><span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token hvariable">random</span> <span class="token hvariable">g</span>
+    <span class="token punctuation">(</span><span class="token hvariable">y</span><span class="token punctuation">,</span> <span class="token hvariable">g''</span><span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token hvariable">random</span> <span class="token hvariable">g'</span>
+    <span class="token hvariable">choices</span> <span class="token operator">=</span> <span class="token hvariable">randomRs</span> <span class="token punctuation">(</span><span class="token hvariable">bounds</span> <span class="token hvariable">hutchinson</span><span class="token punctuation">)</span> <span class="token hvariable">g''</span>
+    <span class="token hvariable">points</span> <span class="token operator">=</span> <span class="token constant">Point</span> <span class="token hvariable">x</span> <span class="token hvariable">y</span> <span class="token operator">:</span> <span class="token builtin">zipWith</span> <span class="token punctuation">(</span><span class="token hvariable">hutchinson</span> <span class="token operator">!</span><span class="token punctuation">)</span> <span class="token hvariable">choices</span> <span class="token hvariable">points</span>
+
+<span class="token hvariable">main</span> <span class="token operator">::</span> <span class="token constant">IO</span> <span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token hvariable">main</span> <span class="token operator">=</span> <span class="token keyword">do</span>
+  <span class="token hvariable">g</span> <span class="token operator">&lt;-</span> <span class="token hvariable">newStdGen</span>
+
+  <span class="token keyword">let</span> <span class="token hvariable">midPoint</span> <span class="token punctuation">(</span><span class="token constant">Point</span> <span class="token hvariable">a</span> <span class="token hvariable">b</span><span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token constant">Point</span> <span class="token hvariable">x</span> <span class="token hvariable">y</span><span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token constant">Point</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token hvariable">a</span> <span class="token operator">+</span> <span class="token hvariable">x</span><span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token number">2</span><span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token hvariable">b</span> <span class="token operator">+</span> <span class="token hvariable">y</span><span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token number">2</span><span class="token punctuation">)</span>
+      <span class="token hvariable">sierpinski</span> <span class="token operator">=</span>
+        <span class="token hvariable">listArray</span>
+          <span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">)</span>
+          <span class="token punctuation">[</span> <span class="token hvariable">midPoint</span> <span class="token punctuation">(</span><span class="token constant">Point</span> <span class="token number">0</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+            <span class="token hvariable">midPoint</span> <span class="token punctuation">(</span><span class="token constant">Point</span> <span class="token number">0.5</span> <span class="token punctuation">(</span><span class="token builtin">sqrt</span> <span class="token number">0.75</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+            <span class="token hvariable">midPoint</span> <span class="token punctuation">(</span><span class="token constant">Point</span> <span class="token number">1</span> <span class="token number">0</span><span class="token punctuation">)</span>
+          <span class="token punctuation">]</span>
+      <span class="token hvariable">points</span> <span class="token operator">=</span> <span class="token hvariable">chaosGame</span> <span class="token hvariable">g</span> <span class="token number">10000</span> <span class="token hvariable">sierpinski</span>
+      <span class="token hvariable">showPoint</span> <span class="token punctuation">(</span><span class="token constant">Point</span> <span class="token hvariable">x</span> <span class="token hvariable">y</span><span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token builtin">show</span> <span class="token hvariable">x</span> <span class="token operator">++</span> <span class="token string">"\t"</span> <span class="token operator">++</span> <span class="token builtin">show</span> <span class="token hvariable">y</span>
+
+  <span class="token builtin">writeFile</span> <span class="token string">"sierpinski.dat"</span> <span class="token operator">$</span> <span class="token hvariable">intercalate</span> <span class="token string">"\n"</span> <span class="token operator">$</span> <span class="token builtin">map</span> <span class="token hvariable">showPoint</span> <span class="token hvariable">points</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="cpp" data-name="C++"><pre class="language-"><code class="lang-cpp"><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;cmath&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;fstream&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;random&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;vector&gt;</span></span>
+
+<span class="token comment">// Simple X-Y point structure, along with some operators</span>
+<span class="token keyword">struct</span> <span class="token class-name">Point</span> <span class="token punctuation">{</span>
+  <span class="token keyword">double</span> x<span class="token punctuation">,</span> y<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+Point <span class="token keyword">operator</span><span class="token operator">+</span><span class="token punctuation">(</span>Point lhs<span class="token punctuation">,</span> Point rhs<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> <span class="token punctuation">{</span>lhs<span class="token punctuation">.</span>x <span class="token operator">+</span> rhs<span class="token punctuation">.</span>x<span class="token punctuation">,</span> lhs<span class="token punctuation">.</span>y <span class="token operator">+</span> rhs<span class="token punctuation">.</span>y<span class="token punctuation">}</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+Point <span class="token keyword">operator</span><span class="token operator">*</span><span class="token punctuation">(</span><span class="token keyword">double</span> k<span class="token punctuation">,</span> Point pt<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> <span class="token punctuation">{</span>k <span class="token operator">*</span> pt<span class="token punctuation">.</span>x<span class="token punctuation">,</span> k <span class="token operator">*</span> pt<span class="token punctuation">.</span>y<span class="token punctuation">}</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+Point <span class="token keyword">operator</span><span class="token operator">*</span><span class="token punctuation">(</span>Point pt<span class="token punctuation">,</span> <span class="token keyword">double</span> k<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> k <span class="token operator">*</span> pt<span class="token punctuation">;</span> <span class="token punctuation">}</span>
+
+<span class="token keyword">using</span> PointVector <span class="token operator">=</span> std<span class="token double-colon punctuation">::</span>vector<span class="token operator">&lt;</span>Point<span class="token operator">&gt;</span><span class="token punctuation">;</span>
+
+<span class="token comment">// Returns a pseudo-random number generator</span>
+std<span class="token double-colon punctuation">::</span>default_random_engine<span class="token operator">&amp;</span> <span class="token function">rng</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token comment">// Initialize static pseudo-random engine with non-deterministic random seed</span>
+  <span class="token keyword">static</span> std<span class="token double-colon punctuation">::</span>default_random_engine <span class="token function">randEngine</span><span class="token punctuation">(</span>std<span class="token double-colon punctuation">::</span>random_device<span class="token punctuation">{</span><span class="token punctuation">}</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">return</span> randEngine<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// Returns a random double in [0, 1)</span>
+<span class="token keyword">double</span> <span class="token function">drand</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">return</span> std<span class="token double-colon punctuation">::</span><span class="token generic-function"><span class="token function">uniform_real_distribution</span><span class="token generic class-name"><span class="token operator">&lt;</span><span class="token keyword">double</span><span class="token operator">&gt;</span></span></span><span class="token punctuation">(</span><span class="token number">0.0</span><span class="token punctuation">,</span> <span class="token number">1.0</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token function">rng</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// Returns a random integer in [0, numElems-1]</span>
+std<span class="token double-colon punctuation">::</span>size_t <span class="token function">randrange</span><span class="token punctuation">(</span>std<span class="token double-colon punctuation">::</span>size_t numElems<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">return</span> std<span class="token double-colon punctuation">::</span><span class="token generic-function"><span class="token function">uniform_int_distribution</span><span class="token generic class-name"><span class="token operator">&lt;</span>std<span class="token double-colon punctuation">::</span>size_t<span class="token operator">&gt;</span></span></span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> numElems <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token function">rng</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// Return a random point from the non-empty PointVector</span>
+Point <span class="token function">choose</span><span class="token punctuation">(</span><span class="token keyword">const</span> PointVector<span class="token operator">&amp;</span> points<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">return</span> points<span class="token punctuation">[</span><span class="token function">randrange</span><span class="token punctuation">(</span>points<span class="token punctuation">.</span><span class="token function">size</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// This is a function to simulate a "chaos game"</span>
+PointVector <span class="token function">chaosGame</span><span class="token punctuation">(</span><span class="token keyword">int</span> numOutputPoints<span class="token punctuation">,</span> <span class="token keyword">const</span> PointVector<span class="token operator">&amp;</span> inputPoints<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token comment">// Choose first point randomly</span>
+  Point curPoint <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token function">drand</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token function">drand</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// For each output point, compute midpoint to random input point</span>
+  PointVector <span class="token function">outputPoints</span><span class="token punctuation">(</span>numOutputPoints<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">auto</span><span class="token operator">&amp;</span> outPoint <span class="token operator">:</span> outputPoints<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    outPoint <span class="token operator">=</span> curPoint<span class="token punctuation">;</span>
+    curPoint <span class="token operator">=</span> <span class="token number">0.5</span> <span class="token operator">*</span> <span class="token punctuation">(</span>curPoint <span class="token operator">+</span> <span class="token function">choose</span><span class="token punctuation">(</span>inputPoints<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token keyword">return</span> outputPoints<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token comment">// This will generate a Sierpinski triangle with a chaos game of n points for</span>
+  <span class="token comment">// an initial triangle with three points on the vertices of an equilateral</span>
+  <span class="token comment">// triangle.</span>
+  PointVector inputPoints <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">{</span><span class="token number">0.0</span><span class="token punctuation">,</span> <span class="token number">0.0</span><span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">{</span><span class="token number">0.5</span><span class="token punctuation">,</span> std<span class="token double-colon punctuation">::</span><span class="token function">sqrt</span><span class="token punctuation">(</span><span class="token number">0.75</span><span class="token punctuation">)</span><span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">{</span><span class="token number">1.0</span><span class="token punctuation">,</span> <span class="token number">0.0</span><span class="token punctuation">}</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+  <span class="token keyword">auto</span> outputPoints <span class="token operator">=</span> <span class="token function">chaosGame</span><span class="token punctuation">(</span><span class="token number">10000</span><span class="token punctuation">,</span> inputPoints<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// It will output the file sierpinski.dat, which can be plotted after</span>
+  std<span class="token double-colon punctuation">::</span>ofstream <span class="token function">ofs</span><span class="token punctuation">(</span><span class="token string">"sierpinski.dat"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">auto</span> pt <span class="token operator">:</span> outputPoints<span class="token punctuation">)</span>
+    ofs <span class="token operator">&lt;&lt;</span> pt<span class="token punctuation">.</span>x <span class="token operator">&lt;&lt;</span> <span class="token char">'\t'</span> <span class="token operator">&lt;&lt;</span> pt<span class="token punctuation">.</span>y <span class="token operator">&lt;&lt;</span> <span class="token char">'\n'</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="py" data-name="Python"><pre class="language-"><code class="lang-python"><span class="token keyword">from</span> random <span class="token keyword">import</span> random<span class="token punctuation">,</span> choice
+<span class="token keyword">from</span> math <span class="token keyword">import</span> sqrt
+
+<span class="token comment"># This generator simulates a "chaos game"</span>
+<span class="token keyword">def</span> <span class="token function">chaos_game</span><span class="token punctuation">(</span>n<span class="token punctuation">,</span> shape_points<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token comment"># Initialize the starting point</span>
+    point <span class="token operator">=</span> <span class="token punctuation">[</span>random<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> random<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">]</span>
+
+    <span class="token keyword">for</span> _ <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>n<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token comment"># Update the point position and yield the result</span>
+        point <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">(</span>p <span class="token operator">+</span> s<span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token number">2</span> <span class="token keyword">for</span> p<span class="token punctuation">,</span> s <span class="token keyword">in</span> <span class="token builtin">zip</span><span class="token punctuation">(</span>point<span class="token punctuation">,</span> choice<span class="token punctuation">(</span>shape_points<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">]</span>
+        <span class="token keyword">yield</span> point
+
+<span class="token comment"># This will generate a Sierpinski triangle with a chaos game of n points for an</span>
+<span class="token comment"># initial triangle with three points on the vertices of an equilateral triangle:</span>
+<span class="token comment">#     A = (0.0, 0.0)</span>
+<span class="token comment">#     B = (0.5, sqrt(0.75))</span>
+<span class="token comment">#     C = (1.0, 0.0)</span>
+<span class="token comment"># It will output the file sierpinski.dat, which can be plotted after</span>
+shape_points <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">[</span><span class="token number">0.0</span><span class="token punctuation">,</span> <span class="token number">0.0</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span><span class="token number">0.5</span><span class="token punctuation">,</span> sqrt<span class="token punctuation">(</span><span class="token number">0.75</span><span class="token punctuation">)</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                <span class="token punctuation">[</span><span class="token number">1.0</span><span class="token punctuation">,</span> <span class="token number">0.0</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
+<span class="token keyword">with</span> <span class="token builtin">open</span><span class="token punctuation">(</span><span class="token string">"sierpinski.dat"</span><span class="token punctuation">,</span> <span class="token string">"w"</span><span class="token punctuation">)</span> <span class="token keyword">as</span> f<span class="token punctuation">:</span>
+    <span class="token keyword">for</span> point <span class="token keyword">in</span> chaos_game<span class="token punctuation">(</span><span class="token number">10000</span><span class="token punctuation">,</span> shape_points<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        f<span class="token punctuation">.</span>write<span class="token punctuation">(</span><span class="token string">"{0}\t{1}\n"</span><span class="token punctuation">.</span><span class="token builtin">format</span><span class="token punctuation">(</span><span class="token operator">*</span>point<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="c" data-name="C"><pre class="language-"><code class="lang-c"><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;math.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdlib.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;time.h&gt;</span></span>
+
+<span class="token keyword">struct</span> <span class="token class-name">point</span> <span class="token punctuation">{</span>
+    <span class="token keyword">double</span> x<span class="token punctuation">,</span> y<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword">double</span> <span class="token function">drand</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token keyword">double</span><span class="token punctuation">)</span> <span class="token function">rand</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token punctuation">(</span>RAND_MAX<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">struct</span> <span class="token class-name">point</span> <span class="token function">random_element</span><span class="token punctuation">(</span><span class="token keyword">struct</span> <span class="token class-name">point</span> <span class="token operator">*</span>array<span class="token punctuation">,</span> <span class="token class-name">size_t</span> n<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> array<span class="token punctuation">[</span><span class="token function">rand</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token punctuation">(</span><span class="token keyword">int</span><span class="token punctuation">)</span>n<span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">void</span> <span class="token function">chaos_game</span><span class="token punctuation">(</span><span class="token keyword">struct</span> <span class="token class-name">point</span> <span class="token operator">*</span>in<span class="token punctuation">,</span> <span class="token class-name">size_t</span> in_n<span class="token punctuation">,</span> <span class="token keyword">struct</span> <span class="token class-name">point</span> <span class="token operator">*</span>out<span class="token punctuation">,</span>
+                <span class="token class-name">size_t</span> out_n<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+
+    <span class="token keyword">struct</span> <span class="token class-name">point</span> cur_point <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token function">drand</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token function">drand</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token class-name">size_t</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> out_n<span class="token punctuation">;</span> <span class="token operator">++</span>i<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        out<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> cur_point<span class="token punctuation">;</span>
+        <span class="token keyword">struct</span> <span class="token class-name">point</span> tmp <span class="token operator">=</span> <span class="token function">random_element</span><span class="token punctuation">(</span>in<span class="token punctuation">,</span> in_n<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        cur_point<span class="token punctuation">.</span>x <span class="token operator">=</span> <span class="token number">0.5</span> <span class="token operator">*</span> <span class="token punctuation">(</span>cur_point<span class="token punctuation">.</span>x <span class="token operator">+</span> tmp<span class="token punctuation">.</span>x<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        cur_point<span class="token punctuation">.</span>y <span class="token operator">=</span> <span class="token number">0.5</span> <span class="token operator">*</span> <span class="token punctuation">(</span>cur_point<span class="token punctuation">.</span>y <span class="token operator">+</span> tmp<span class="token punctuation">.</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> <span class="token class-name">size_t</span> point_count <span class="token operator">=</span> <span class="token number">10000</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">struct</span> <span class="token class-name">point</span> shape_points <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token punctuation">{</span><span class="token number">0.0</span><span class="token punctuation">,</span><span class="token number">0.0</span><span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">{</span><span class="token number">0.5</span><span class="token punctuation">,</span><span class="token function">sqrt</span><span class="token punctuation">(</span><span class="token number">0.75</span><span class="token punctuation">)</span><span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">{</span><span class="token number">1.0</span><span class="token punctuation">,</span><span class="token number">0.0</span><span class="token punctuation">}</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+    <span class="token keyword">struct</span> <span class="token class-name">point</span> out_points<span class="token punctuation">[</span>point_count<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+    <span class="token function">srand</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token keyword">unsigned</span> <span class="token keyword">int</span><span class="token punctuation">)</span><span class="token function">time</span><span class="token punctuation">(</span><span class="token constant">NULL</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">chaos_game</span><span class="token punctuation">(</span>shape_points<span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> out_points<span class="token punctuation">,</span> point_count<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    FILE <span class="token operator">*</span>fp <span class="token operator">=</span> <span class="token function">fopen</span><span class="token punctuation">(</span><span class="token string">"sierpinksi.dat"</span><span class="token punctuation">,</span> <span class="token string">"w+"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token class-name">size_t</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> point_count<span class="token punctuation">;</span> <span class="token operator">++</span>i<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">fprintf</span><span class="token punctuation">(</span>fp<span class="token punctuation">,</span> <span class="token string">"%f\t%f\n"</span><span class="token punctuation">,</span> out_points<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>x<span class="token punctuation">,</span> out_points<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token function">fclose</span><span class="token punctuation">(</span>fp<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="lisp" data-name="Common Lisp"><pre class="language-"><code class="lang-lisp"><span class="token heading comment title">;;;; Iterated Function System implementation</span>
+
+<span class="token punctuation">(</span><span class="token car">defstruct</span> <span class="token punctuation">(</span><span class="token car">point</span> <span class="token punctuation">(</span><span class="token lisp-property property">:constructor</span> make-point <span class="token punctuation">(</span><span class="token car">x</span> y<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span> x y<span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token defun"><span class="token keyword">defun</span> <span class="token function">chaos-game</span> <span class="token punctuation">(</span><span class="token arguments"><span class="token argument variable">iterations</span> <span class="token argument variable">shape-points</span></span><span class="token punctuation">)</span></span>
+  <span class="token string">"Plays a chaos game with a certain shape for a determined amount of iterations"</span>
+  <span class="token punctuation">(</span><span class="token car">loop</span>
+    repeat iterations
+    for rand-point = <span class="token punctuation">(</span><span class="token car">svref</span> shape-points <span class="token punctuation">(</span><span class="token car">random</span> <span class="token punctuation">(</span><span class="token car">length</span> shape-points<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    for point = <span class="token punctuation">(</span><span class="token car">make-point</span> <span class="token punctuation">(</span><span class="token car">random</span> <span class="token number">1.0</span><span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token car">random</span> <span class="token number">1.0</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">; starting point</span>
+    then <span class="token punctuation">(</span><span class="token car">make-point</span>
+           <span class="token punctuation">(</span><span class="token car">*</span> <span class="token number">0.5</span> <span class="token punctuation">(</span><span class="token car">+</span> <span class="token punctuation">(</span><span class="token car">point-x</span> rand-point<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token car">point-x</span> point<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+           <span class="token punctuation">(</span><span class="token car">*</span> <span class="token number">0.5</span> <span class="token punctuation">(</span><span class="token car">+</span> <span class="token punctuation">(</span><span class="token car">point-y</span> rand-point<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token car">point-y</span> point<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">; every subsequent point</span>
+    collect point<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token car">defparameter</span> *shape-points*
+  <span class="token punctuation">(</span><span class="token car">map</span>
+    <span class="token quoted-symbol variable symbol">'vector</span>
+    <span class="token punctuation">(</span><span class="token lambda"><span class="token keyword">lambda</span> <span class="token punctuation">(</span><span class="token arguments"><span class="token argument variable">e</span></span><span class="token punctuation">)</span></span> <span class="token punctuation">(</span><span class="token car">apply</span> <span class="token quoted-symbol variable symbol">#'make-point</span> e<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token comment">;; the backquote allows us to selectively evaluate (sqrt 0.75) with the comma</span>
+    <span class="token punctuation">`(</span><span class="token punctuation">(</span><span class="token number">0</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token number">0.5</span> <span class="token punctuation">,(</span><span class="token car">sqrt</span> <span class="token number">0.75</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token number">1</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token comment">;; output the data to the "out.dat" file</span>
+<span class="token punctuation">(</span><span class="token car">with-open-file</span> <span class="token punctuation">(</span><span class="token car">out</span> <span class="token string">"sierpinski.dat"</span> <span class="token lisp-property property">:direction</span> <span class="token lisp-property property">:output</span> <span class="token lisp-property property">:if-exists</span> <span class="token lisp-property property">:supersede</span><span class="token punctuation">)</span>
+  <span class="token punctuation">(</span><span class="token car">flet</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">format-point</span> <span class="token punctuation">(</span><span class="token car">p</span><span class="token punctuation">)</span>
+           <span class="token comment">;; this is not very clean, but it's the simplest way to insert a tab into a string.</span>
+           <span class="token punctuation">(</span><span class="token car">format</span> <span class="token boolean">nil</span> <span class="token string">"~f~c~f"</span> <span class="token punctuation">(</span><span class="token car">point-x</span> p<span class="token punctuation">)</span> #\tab <span class="token punctuation">(</span><span class="token car">point-y</span> p<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token car">format</span> out <span class="token string">"~{~a~%~}"</span> <span class="token punctuation">(</span><span class="token car">map</span> <span class="token quoted-symbol variable symbol">'list</span> <span class="token quoted-symbol variable symbol">#'format-point</span> <span class="token punctuation">(</span><span class="token car">chaos-game</span> <span class="token number">10000</span> *shape-points*<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="coco" data-name="Coconut"><pre class="language-"><code class="lang-coconut">from math import sqrt
+from random import random, choice
+
+data point(x=0, y=0):
+    def __add__(self, other):
+        return point(self.x + other.x, self.y + other.y)
+
+    def __rmul__(self, other):
+        return point(self.x * other, self.y * other)
+
+def chaos_game(n, shape_points):
+    p = point(random(), random())
+
+    for _ in range(n):
+        p = (1/2) * (p + choice(shape_points))
+        yield p
+
+
+# This will generate a Sierpinski triangle with a chaos game of n points for an
+# initial triangle with three points on the vertices of an equilateral triangle:
+#     A = (0.0, 0.0)
+#     B = (0.5, sqrt(0.75))
+#     C = (1.0, 0.0)
+# It will output the file sierpinski.dat, which can be plotted after
+shape_points = [point(0.0, 0.0),
+                point(0.5, sqrt(0.75)),
+                point(1.0, 0.0)]
+with open("sierpinski.dat", "w") as f:
+    for p in chaos_game(10000, shape_points):
+        f.write("{0}\t{1}\n".format(p.x, p.y))
+</code></pre>
+</div><div class="code-method-sample" data-lang="rust" data-name="Rust"><pre class="language-"><code class="lang-rust"><span class="token keyword">use</span> <span class="token namespace">rand<span class="token punctuation">::</span></span><span class="token operator">*</span><span class="token punctuation">;</span>
+
+<span class="token attribute attr-name">#[derive(Clone, Copy)]</span>
+<span class="token keyword">struct</span> <span class="token type-definition class-name">Point</span> <span class="token punctuation">{</span>
+    x<span class="token punctuation">:</span> <span class="token keyword">f64</span><span class="token punctuation">,</span>
+    y<span class="token punctuation">:</span> <span class="token keyword">f64</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">fn</span> <span class="token function-definition function">chaos_game</span><span class="token punctuation">(</span>iters<span class="token punctuation">:</span> <span class="token keyword">usize</span><span class="token punctuation">,</span> shapes<span class="token punctuation">:</span> <span class="token class-name">Vec</span><span class="token operator">&lt;</span><span class="token class-name">Point</span><span class="token operator">&gt;</span><span class="token punctuation">)</span> <span class="token punctuation">-&gt;</span> <span class="token class-name">Vec</span><span class="token operator">&lt;</span><span class="token class-name">Point</span><span class="token operator">&gt;</span> <span class="token punctuation">{</span>
+    <span class="token keyword">let</span> <span class="token keyword">mut</span> rng <span class="token operator">=</span> <span class="token namespace">rand<span class="token punctuation">::</span></span><span class="token function">thread_rng</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">let</span> <span class="token keyword">mut</span> p   <span class="token operator">=</span> <span class="token class-name">Point</span><span class="token punctuation">{</span>x<span class="token punctuation">:</span> rng<span class="token punctuation">.</span><span class="token function">gen</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> y<span class="token punctuation">:</span> rng<span class="token punctuation">.</span><span class="token function">gen</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">..</span>iters<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">into_iter</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">map</span><span class="token punctuation">(</span><span class="token closure-params"><span class="token closure-punctuation punctuation">|</span>_<span class="token closure-punctuation punctuation">|</span></span> <span class="token punctuation">{</span>
+        <span class="token keyword">let</span> old_point <span class="token operator">=</span> p<span class="token punctuation">;</span>
+        <span class="token keyword">let</span> tmp <span class="token operator">=</span> shapes<span class="token punctuation">[</span>rng<span class="token punctuation">.</span><span class="token function">gen_range</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">..</span>shapes<span class="token punctuation">.</span><span class="token function">len</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+        p<span class="token punctuation">.</span>x <span class="token operator">=</span> <span class="token number">0.5</span> <span class="token operator">*</span> <span class="token punctuation">(</span>p<span class="token punctuation">.</span>x <span class="token operator">+</span> tmp<span class="token punctuation">.</span>x<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        p<span class="token punctuation">.</span>y <span class="token operator">=</span> <span class="token number">0.5</span> <span class="token operator">*</span> <span class="token punctuation">(</span>p<span class="token punctuation">.</span>y <span class="token operator">+</span> tmp<span class="token punctuation">.</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        old_point
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">collect</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">fn</span> <span class="token function-definition function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">let</span> shapes <span class="token operator">=</span> <span class="token macro property">vec!</span><span class="token punctuation">[</span>
+        <span class="token class-name">Point</span><span class="token punctuation">{</span>x<span class="token punctuation">:</span> <span class="token number">0</span><span class="token punctuation">.</span><span class="token punctuation">,</span> y<span class="token punctuation">:</span> <span class="token number">0</span><span class="token punctuation">.</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token class-name">Point</span><span class="token punctuation">{</span>x<span class="token punctuation">:</span> <span class="token number">0.5</span><span class="token punctuation">,</span> y<span class="token punctuation">:</span> <span class="token number">0.75_f64</span><span class="token punctuation">.</span><span class="token function">sqrt</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token class-name">Point</span><span class="token punctuation">{</span>x<span class="token punctuation">:</span> <span class="token number">1</span><span class="token punctuation">.</span><span class="token punctuation">,</span> y<span class="token punctuation">:</span> <span class="token number">0</span><span class="token punctuation">.</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">let</span> <span class="token keyword">mut</span> out <span class="token operator">=</span> <span class="token class-name">String</span><span class="token punctuation">::</span><span class="token function">new</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">for</span> point <span class="token keyword">in</span> <span class="token function">chaos_game</span><span class="token punctuation">(</span><span class="token number">10_000</span><span class="token punctuation">,</span> shapes<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        out <span class="token operator">+=</span> <span class="token macro property">format!</span><span class="token punctuation">(</span><span class="token string">"{}\t{}\n"</span><span class="token punctuation">,</span> point<span class="token punctuation">.</span>x<span class="token punctuation">,</span> point<span class="token punctuation">.</span>y<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">as_str</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token namespace">std<span class="token punctuation">::</span>fs<span class="token punctuation">::</span></span><span class="token function">write</span><span class="token punctuation">(</span><span class="token string">"./sierpinski.dat"</span><span class="token punctuation">,</span> out<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">unwrap</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="java" data-name="Java"><pre class="language-"><code class="lang-java"><span class="token keyword">import</span> <span class="token import"><span class="token namespace">java<span class="token punctuation">.</span>io<span class="token punctuation">.</span></span><span class="token class-name">FileWriter</span></span><span class="token punctuation">;</span>
+<span class="token keyword">import</span> <span class="token import"><span class="token namespace">java<span class="token punctuation">.</span>util<span class="token punctuation">.</span></span><span class="token class-name">Random</span></span><span class="token punctuation">;</span>
+
+<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">IFS</span> <span class="token punctuation">{</span>
+
+    <span class="token keyword">private</span> <span class="token keyword">static</span> <span class="token keyword">class</span> <span class="token class-name">Point</span> <span class="token punctuation">{</span>
+        <span class="token keyword">double</span> x<span class="token punctuation">,</span> y<span class="token punctuation">;</span>
+
+        <span class="token keyword">public</span> <span class="token class-name">Point</span><span class="token punctuation">(</span><span class="token keyword">double</span> x<span class="token punctuation">,</span> <span class="token keyword">double</span> y<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">this</span><span class="token punctuation">.</span>x <span class="token operator">=</span> x<span class="token punctuation">;</span>
+            <span class="token keyword">this</span><span class="token punctuation">.</span>y <span class="token operator">=</span> y<span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// This is a function to simulate a "chaos game"</span>
+    <span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token class-name">Point</span><span class="token punctuation">[</span><span class="token punctuation">]</span> <span class="token function">chaosGame</span><span class="token punctuation">(</span><span class="token keyword">int</span> n<span class="token punctuation">,</span> <span class="token class-name">Point</span><span class="token punctuation">[</span><span class="token punctuation">]</span> shapePoints<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token class-name">Random</span> rng <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Random</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token comment">// Initialize output vector</span>
+        <span class="token class-name">Point</span><span class="token punctuation">[</span><span class="token punctuation">]</span> outputPoints <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Point</span><span class="token punctuation">[</span>n<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+        <span class="token comment">// Choose first point randomly</span>
+        <span class="token class-name">Point</span> point <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Point</span><span class="token punctuation">(</span>rng<span class="token punctuation">.</span><span class="token function">nextDouble</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> rng<span class="token punctuation">.</span><span class="token function">nextDouble</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> n<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            outputPoints<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> point<span class="token punctuation">;</span>
+
+            <span class="token comment">// Clone point to get a new reference</span>
+            point <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Point</span><span class="token punctuation">(</span>point<span class="token punctuation">.</span>x<span class="token punctuation">,</span> point<span class="token punctuation">.</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+            <span class="token comment">// Retrieve random shape point</span>
+            <span class="token class-name">Point</span> temp <span class="token operator">=</span> shapePoints<span class="token punctuation">[</span>rng<span class="token punctuation">.</span><span class="token function">nextInt</span><span class="token punctuation">(</span>shapePoints<span class="token punctuation">.</span>length<span class="token punctuation">)</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+            <span class="token comment">// Calculate midpoint</span>
+            point<span class="token punctuation">.</span>x <span class="token operator">=</span> <span class="token number">0.5</span> <span class="token operator">*</span> <span class="token punctuation">(</span>point<span class="token punctuation">.</span>x <span class="token operator">+</span> temp<span class="token punctuation">.</span>x<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            point<span class="token punctuation">.</span>y <span class="token operator">=</span> <span class="token number">0.5</span> <span class="token operator">*</span> <span class="token punctuation">(</span>point<span class="token punctuation">.</span>y <span class="token operator">+</span> temp<span class="token punctuation">.</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+
+        <span class="token keyword">return</span> outputPoints<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token keyword">void</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token class-name">String</span><span class="token punctuation">[</span><span class="token punctuation">]</span> args<span class="token punctuation">)</span> <span class="token keyword">throws</span> <span class="token class-name">Exception</span> <span class="token punctuation">{</span>
+        <span class="token comment">// This will generate a Sierpinski triangle with a chaos game of n points for an</span>
+        <span class="token comment">// initial triangle with three points on the vertices of an equilateral triangle:</span>
+        <span class="token comment">//     A = (0.0, 0.0)</span>
+        <span class="token comment">//     B = (0.5, sqrt(0.75))</span>
+        <span class="token comment">//     C = (1.0, 0.0)</span>
+        <span class="token comment">// It will output the file sierpinski.dat, which can be plotted after</span>
+        <span class="token class-name">Point</span><span class="token punctuation">[</span><span class="token punctuation">]</span> shapePoints <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">Point</span><span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">{</span>
+                <span class="token keyword">new</span> <span class="token class-name">Point</span><span class="token punctuation">(</span><span class="token number">0.0</span><span class="token punctuation">,</span> <span class="token number">0.0</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+                <span class="token keyword">new</span> <span class="token class-name">Point</span><span class="token punctuation">(</span><span class="token number">0.5</span><span class="token punctuation">,</span> <span class="token class-name">Math</span><span class="token punctuation">.</span><span class="token function">sqrt</span><span class="token punctuation">(</span><span class="token number">0.75</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+                <span class="token keyword">new</span> <span class="token class-name">Point</span><span class="token punctuation">(</span><span class="token number">1.0</span><span class="token punctuation">,</span> <span class="token number">0.0</span><span class="token punctuation">)</span>
+        <span class="token punctuation">}</span><span class="token punctuation">;</span>
+        <span class="token class-name">Point</span><span class="token punctuation">[</span><span class="token punctuation">]</span> outputPoints <span class="token operator">=</span> <span class="token function">chaosGame</span><span class="token punctuation">(</span><span class="token number">10000</span><span class="token punctuation">,</span> shapePoints<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token class-name">FileWriter</span> fw <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">FileWriter</span><span class="token punctuation">(</span><span class="token string">"sierpinski.dat"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token class-name">Point</span> p <span class="token operator">:</span> outputPoints<span class="token punctuation">)</span>
+            fw<span class="token punctuation">.</span><span class="token function">write</span><span class="token punctuation">(</span>p<span class="token punctuation">.</span>x <span class="token operator">+</span> <span class="token string">"\t"</span> <span class="token operator">+</span> p<span class="token punctuation">.</span>y <span class="token operator">+</span> <span class="token string">"\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        fw<span class="token punctuation">.</span><span class="token function">close</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+<span class="token punctuation">}</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="ps1" data-name="PowerShell"><pre class="language-"><code class="lang-powershell"><span class="token comment"># This function simulates a "chaos game"</span>
+<span class="token keyword">function</span> Simulate-ChaosGame<span class="token punctuation">(</span><span class="token variable">$n</span><span class="token punctuation">,</span> <span class="token variable">$shapePoints</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token variable">$outputPoints</span> = <span class="token function">New-Object</span> System<span class="token punctuation">.</span>Collections<span class="token punctuation">.</span>ArrayList
+
+    <span class="token comment"># Initialize the starting point</span>
+    <span class="token variable">$point</span> = @<span class="token punctuation">(</span>$<span class="token punctuation">(</span><span class="token function">Get-Random</span> <span class="token operator">-</span>Minimum 0<span class="token punctuation">.</span>0 <span class="token operator">-</span>Maximum 1<span class="token punctuation">.</span>0<span class="token punctuation">)</span><span class="token punctuation">,</span> $<span class="token punctuation">(</span><span class="token function">Get-Random</span> <span class="token operator">-</span>Minimum 0<span class="token punctuation">.</span>0 <span class="token operator">-</span>Maximum 1<span class="token punctuation">.</span>0<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token variable">$i</span> = 0<span class="token punctuation">;</span> <span class="token variable">$i</span> <span class="token operator">-lt</span> <span class="token variable">$n</span><span class="token punctuation">;</span> <span class="token variable">$i</span><span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      <span class="token variable">$outputPoints</span><span class="token punctuation">.</span>add<span class="token punctuation">(</span><span class="token variable">$point</span><span class="token punctuation">)</span> <span class="token punctuation">|</span> <span class="token function">Out-Null</span>
+      <span class="token variable">$temp</span> = <span class="token variable">$shapePoints</span><span class="token punctuation">[</span>$<span class="token punctuation">(</span><span class="token function">Get-Random</span> <span class="token operator">-</span>Maximum <span class="token variable">$shapePoints</span><span class="token punctuation">.</span>Count<span class="token punctuation">)</span><span class="token punctuation">]</span>
+
+      <span class="token variable">$point</span> = @<span class="token punctuation">(</span>
+          0<span class="token punctuation">.</span>5 <span class="token operator">*</span> <span class="token punctuation">(</span><span class="token variable">$point</span><span class="token punctuation">[</span>0<span class="token punctuation">]</span> <span class="token operator">+</span> <span class="token variable">$temp</span><span class="token punctuation">[</span>0<span class="token punctuation">]</span><span class="token punctuation">)</span>
+          0<span class="token punctuation">.</span>5 <span class="token operator">*</span> <span class="token punctuation">(</span><span class="token variable">$point</span><span class="token punctuation">[</span>1<span class="token punctuation">]</span> <span class="token operator">+</span> <span class="token variable">$temp</span><span class="token punctuation">[</span>1<span class="token punctuation">]</span><span class="token punctuation">)</span>
+      <span class="token punctuation">)</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">return</span> <span class="token variable">$outputPoints</span>
+<span class="token punctuation">}</span>
+
+
+<span class="token comment"># This will generate a Sierpinski triangle with a chaos game of n points for an</span>
+<span class="token comment"># initial triangle with three points on the vertices of an equilateral triangle:</span>
+<span class="token comment">#     A = (0.0, 0.0)</span>
+<span class="token comment">#     B = (0.5, sqrt(0.75))</span>
+<span class="token comment">#     C = (1.0, 0.0)</span>
+<span class="token comment"># It will output the file sierpinski.dat, which can be plotted after</span>
+<span class="token variable">$shapePoints</span> = @<span class="token punctuation">(</span>
+    @<span class="token punctuation">(</span>0<span class="token punctuation">.</span>0<span class="token punctuation">,</span> 0<span class="token punctuation">.</span>0<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    @<span class="token punctuation">(</span>0<span class="token punctuation">.</span>5<span class="token punctuation">,</span> <span class="token namespace">[math]</span>::sqrt<span class="token punctuation">(</span>0<span class="token punctuation">.</span>75<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    @<span class="token punctuation">(</span>1<span class="token punctuation">.</span>0<span class="token punctuation">,</span> 0<span class="token punctuation">.</span>0<span class="token punctuation">)</span>
+<span class="token punctuation">)</span>
+
+Simulate-ChaosGame <span class="token operator">-</span>n 10000 <span class="token operator">-</span>shapePoints <span class="token variable">$shapePoints</span> <span class="token punctuation">|</span> <span class="token operator">%</span> <span class="token punctuation">{</span> <span class="token string">"<span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">[</span>0<span class="token punctuation">]</span><span class="token punctuation">)</span></span>`t<span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">[</span>1<span class="token punctuation">]</span><span class="token punctuation">)</span></span>"</span> <span class="token punctuation">}</span> <span class="token punctuation">|</span> <span class="token function">Out-File</span> <span class="token operator">-</span>Path <span class="token string">"sierpinski.dat"</span>
+</code></pre>
+</div></div></div>
+
+<h3 id="bibliography">Bibliography</h3>
+<p/><div class="references"><div class="citation"><div class="citation-number" id="cite-1">1.</div><div class="citation-text"><a href="https://en.wikipedia.org/wiki/Self-similarity" target="_blank">Wikipedia: Self-similarity</a>, 2019.</div></div><div class="citation"><div class="citation-number" id="cite-2">2.</div><div class="citation-text">Mandelbrot, Benoit, How long is the coast of Britain? Statistical self-similarity and fractional dimension, <i>American Association for the Advancement of Science</i>, 1967.</div></div><div class="citation"><div class="citation-number" id="cite-3">3.</div><div class="citation-text">Jampour, Mahdi  <i>et al.</i>, A new fast technique for fingerprint identification with fractal and chaos game theory, <i>World Scientific</i>, 2010.</div></div><div class="citation"><div class="citation-number" id="cite-4">4.</div><div class="citation-text"><a href="https://en.wikipedia.org/wiki/Fractal_compression" target="_blank">Wikipedia: Fractal Compression</a>, 2019.</div></div><div class="citation"><div class="citation-number" id="cite-5">5.</div><div class="citation-text">Saupe, Dietmar and Hamzaoui, Raouf, A review of the fractal image compression literature, <i>ACM</i>, 1994.</div></div><div class="citation"><div class="citation-number" id="cite-6">6.</div><div class="citation-text">Sanderson, G, <a href="https://www.youtube.com/watch?v=gB9n2gHsHN4" target="_blank">3blue1brown: Fractals are typically not self-similar</a>, 2017.</div></div><div class="citation"><div class="citation-number" id="cite-7">7.</div><div class="citation-text"><a href="https://en.wikipedia.org/wiki/Hausdorff_dimension" target="_blank">Wikipedia: Hausdorff dimension</a>, 2019.</div></div><div class="citation"><div class="citation-number" id="cite-8">8.</div><div class="citation-text">Gneiting, Tilmann and Ševčíková, Hana and Percival, Donald B, Estimators of fractal dimension: Assessing the roughness of time series and spatial data, <i>JSTOR</i>, 2012.</div></div><div class="citation"><div class="citation-number" id="cite-9">9.</div><div class="citation-text"><a href="https://en.wikipedia.org/wiki/Hutchinson_operator" target="_blank">Wikipedia: Hutchinson Operator</a>, 2019.</div></div><div class="citation"><div class="citation-number" id="cite-10">10.</div><div class="citation-text">Hutchinson, John E, Fractals and self similarity, <i>JSTOR</i>, 1981.</div></div><div class="citation"><div class="citation-number" id="cite-11">11.</div><div class="citation-text"><a href="https://en.wikipedia.org/wiki/Chaos_game" target="_blank">Wikipedia: Chaos Game</a>, 2019.</div></div><div class="citation"><div class="citation-number" id="cite-12">12.</div><div class="citation-text"><a href="http://mathworld.wolfram.com/ChaosGame.html" target="_blank">Wolfram: Chaos Game</a>, 2019.</div></div></div>
+<script>
+MathJax.Hub.Queue(["Typeset",MathJax.Hub]);
+</script>
+
+<h2 id="license">License</h2>
+<h5 id="code-examples">Code Examples</h5>
+<p>The code examples are licensed under the MIT license (found in <a href="https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md" target="_blank">LICENSE.md</a>).</p>
+<h5 id="text">Text</h5>
+<p>The text of this chapter was written by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+<p><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank"><p><img class="center" src="../Images/c7782818305d7cc32e33f74558a972b7.png" data-original-src="https://www.algorithm-archive.org/contents/cc/CC-BY-SA_icon.svg"/></p></a></p>
+<h4 id="imagesgraphics">Images/Graphics</h4>
+<ul>
+<li>The image "<a href="res/IFS_triangle_1.png">IFS triangle 1</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The image "<a href="res/IFS_triangle_2.png">IFS triangle 2</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The image "<a href="res/IFS_triangle_3.png">IFS triangle 3</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The image "<a href="res/IFS_triangle_4.png">IFS triangle 4</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The image "<a href="res/IFS_triangle_5.png">IFS triangle 5</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The image "<a href="res/IFS_square_1.png">IFS square 1</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The image "<a href="res/IFS_square_2.png">IFS square 2</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The image "<a href="res/IFS_square_3.png">IFS square 3</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The image "<a href="res/chaos_1.png">Chaos 1</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The image "<a href="res/chaos_2.png">Chaos 2</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/IFS_triangle_vid_1.mp4">IFS triangle video 1</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/IFS_triangle_vid_2.mp4">IFS triangle video 2</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/IFS_square_vid_1.mp4">IFS square video 1</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/chaos_vid_1.mp4">Chaos video 1</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/chaos_vid_2.mp4">Chaos video 2</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+</ul>
+
+                                
+                                    
+</body>
+</html>

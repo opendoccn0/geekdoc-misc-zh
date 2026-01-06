@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>What's a probability distribution?</title>
+<link href="../Styles/Style.css" type="text/css" rel="stylesheet"/>
+</head>
+<body>
+<h1>What's a probability distribution?</h1>
+<blockquote>原文：<a href="https://www.algorithm-archive.org/contents/probability_distributions/distributions.html">https://www.algorithm-archive.org/contents/probability_distributions/distributions.html</a></blockquote>
+                                
+                                
+<p>Probability distributions are mathematical functions that give the probabilities of a range or set of outcomes. 
+These outcomes can be the result of an experiment or procedure, such as tossing a coin or rolling dice. 
+They can also be the result of a physical measurement, such as measuring the temperature of an object, counting how many electrons are spin up, etc.
+Broadly speaking, we can classify probability distributions into two categories - <strong>discrete probability distributions</strong> and <strong>continuous probability distributions</strong>.</p>
+<h2 id="discrete-probability-distributions">Discrete Probability Distributions</h2>
+<p>It's intuitive for us to understand what a <strong>discrete</strong> probability distribution is. 
+For example, we understand the outcomes of a coin toss very well, and also that of a dice roll. 
+For a single coin toss, we know that the probability of getting heads <script type="math/tex; ">(H)</script> is half, or <script type="math/tex; ">P(H) = \frac{1}{2}</script>. 
+Similarly, the probability of getting tails <script type="math/tex; ">(T)</script> is <script type="math/tex; ">P(T) = \frac{1}{2}</script>. 
+Formally, we can write the probability distribution for such a coin toss as,</p>
+<p><script type="math/tex; mode=display">
+P(n) =    \begin{matrix}
+        \displaystyle \frac 1 2 &amp;amp;;&amp;amp; n \in \left\{H,T\right\}. 
+        \end{matrix}
+</script></p>
+<p>Here, <script type="math/tex; ">n</script> denotes the outcome, and we used the "set notation", <script type="math/tex; ">n \in\left\{H,T\right\}</script>, which means "<script type="math/tex; ">n</script> belongs to a set containing <script type="math/tex; ">H</script> and <script type="math/tex; ">T</script>". 
+From the above equation, we can also assume that any other outcome for <script type="math/tex; ">n</script> (such as landing on an edge) is incredibly unlikely, impossible, or simply "not allowed" (for example, just toss again if it <em>does</em> land on its edge!).</p>
+<p>For a probability distribution, it's important to take note of the set of possibilities, or the <strong>domain</strong> of the distribution. 
+Here, <script type="math/tex; ">\left\{H,T\right\}</script> is the domain of <script type="math/tex; ">P(n)</script>, telling us that <script type="math/tex; ">n</script> can only be either <script type="math/tex; ">H</script> or <script type="math/tex; ">T</script>.</p>
+<p>If we use a different system, the outcome <script type="math/tex; ">n</script> could mean other things.
+For example, it could be a number like the outcome of a <strong>die roll</strong> which has the probability distribution,</p>
+<p><script type="math/tex; mode=display">
+P(n) = \begin{matrix}
+        \displaystyle\frac 1 6 &amp;amp;;&amp;amp; n \in [\![1,6]\!] 
+        \end{matrix}.
+</script>
+This is saying that the probability of <script type="math/tex; ">n</script> being a whole number between <script type="math/tex; ">1</script> and <script type="math/tex; ">6</script> is <script type="math/tex; ">1/6</script>, and we assume that the probability of getting any other <script type="math/tex; ">n</script> is <script type="math/tex; ">0</script>. 
+This is a discrete probability function because <script type="math/tex; ">n</script> is an integer, and thus only takes discrete values. </p>
+<p>Both of the above examples are rather boring, because the value of <script type="math/tex; ">P(n)</script> is the same for all <script type="math/tex; ">n</script>. 
+An example of a discrete probability function where the probability actually depends on <script type="math/tex; ">n</script>, is when <script type="math/tex; ">n</script> is the sum of numbers on a <strong>roll of two dice</strong>. 
+In this case, <script type="math/tex; ">P(n)</script>  is different for each <script type="math/tex; ">n</script> as some possibilities like <script type="math/tex; ">n=2</script> can happen in only one possible way (by getting a <script type="math/tex; ">1</script> on both dice), whereas <script type="math/tex; ">n=4</script> can happen in <script type="math/tex; ">3</script> ways (<script type="math/tex; ">1</script> and <script type="math/tex; ">3</script>; or <script type="math/tex; ">2</script> and <script type="math/tex; ">2</script>; or <script type="math/tex; ">3</script> and <script type="math/tex; ">1</script>). </p>
+<p>The example of rolling two dice is a great case study for how we can construct a probability distribution, since the probability varies and it is not immediately obvious how it varies. 
+So let's go ahead and construct it! </p>
+<p>Let's first define the domain of our target <script type="math/tex; ">P(n)</script>. 
+We know that the lowest sum of two dice is <script type="math/tex; ">2</script> (a <script type="math/tex; ">1</script> on both dice), so <script type="math/tex; ">n \geq 2</script> for sure. Similarly, the maximum is the sum of two sixes, or <script type="math/tex; ">12</script>, so <script type="math/tex; ">n \leq 12</script> also. </p>
+<p>So now we know the domain of possibilities, i.e., <script type="math/tex; ">n \in [\![2,12]\!]</script>. 
+Next, we take a very common approach - for each outcome <script type="math/tex; ">n</script>, we count up the number of different ways it can occur. 
+Let's call this number the <strong>frequency of</strong> <script type="math/tex; ">n</script>, <script type="math/tex; ">f(n)</script>. 
+We already mentioned that there is only one way to get <script type="math/tex; ">n=2</script>, by getting a pair of <script type="math/tex; ">1</script>s. 
+By our definition of the function <script type="math/tex; ">f</script>, this means that <script type="math/tex; ">f(2)=1</script>. 
+For <script type="math/tex; ">n=3</script>, we see that there are two possible ways of getting this outcome: the first die shows a <script type="math/tex; ">1</script> and the second a  <script type="math/tex; ">2</script>, or the first die shows a  <script type="math/tex; ">2</script> and the second a <script type="math/tex; ">1</script>. 
+Thus, <script type="math/tex; ">f(3)=2</script>. 
+If you continue doing this for all <script type="math/tex; ">n</script>, you may see a pattern (homework for the reader!). 
+Once you have all the <script type="math/tex; ">f(n)</script>, we can visualize it by plotting <script type="math/tex; ">f(n)</script> vs <script type="math/tex; ">n</script>, as shown below.</p>
+<p>
+    <img class="center" src="../Images/83499473bbc6502cf70f678d932d6e23.png" alt="&lt;FIG&gt; Die Roll" style="width:80%" data-original-src="https://www.algorithm-archive.org/contents/probability_distributions/res/double_die_frequencies.png"/>
+</p>
+
+<p>We can see from the plot that the most common outcome for the sum of two dice is a <script type="math/tex; ">n=7</script>, and the further away from <script type="math/tex; ">n=7</script> you get, the less likely the outcome. 
+Good to know, for a prospective gambler!</p>
+<h3 id="normalization">Normalization</h3>
+<p>The <script type="math/tex; ">f(n)</script> plotted above is technically NOT the probability <script type="math/tex; ">P(n)</script> – because we know that the sum of all probabilities should be <script type="math/tex; ">1</script>, which clearly isn't the case for <script type="math/tex; ">f(n)</script>. 
+But we can get the probability by dividing <script type="math/tex; ">f(n)</script> by the <em>total</em> number of possibilities, <script type="math/tex; ">N</script>. 
+For two dice, that is <script type="math/tex; ">N = 6 \times 6 = 36</script>, but we could also express it as the <em>sum of all frequencies</em>,</p>
+<p><script type="math/tex; mode=display">
+N = \sum_n f(n),
+</script></p>
+<p>which would also equal to <script type="math/tex; ">36</script> in this case. 
+So, by dividing <script type="math/tex; ">f(n)</script> by <script type="math/tex; ">\sum_n f(n)</script> we get our target probability distribution, <script type="math/tex; ">P(n)</script>. 
+This process is called <strong>normalization</strong> and is crucial for determining almost any probability distribution. 
+So in general, if we have the function <script type="math/tex; ">f(n)</script>, we can get the probability as</p>
+<p><script type="math/tex; mode=display">
+P(n) = \frac{f(n)}{\displaystyle\sum_{n} f(n)}.
+</script></p>
+<p>Note that <script type="math/tex; ">f(n)</script> does not necessarily have to be the frequency of <script type="math/tex; ">n</script> – it could be any function which is <em>proportional</em> to <script type="math/tex; ">P(n)</script>, and the above definition of <script type="math/tex; ">P(n)</script> would still hold. 
+It's easy to check that the sum is now equal to <script type="math/tex; ">1</script>, since</p>
+<p><script type="math/tex; mode=display">
+\sum_n P(n) = \frac{\displaystyle\sum_{n}f(n)}{\displaystyle\sum_{n} f(n)} = 1.
+</script></p>
+<p>Once we have the probability function <script type="math/tex; ">P(n)</script>, we can calculate all sorts of probabilites. 
+For example, let's say we want to find the probability that <script type="math/tex; ">n</script> will be between two integers <script type="math/tex; ">a</script> and <script type="math/tex; ">b</script>, inclusively (also including <script type="math/tex; ">a</script> and <script type="math/tex; ">b</script>). 
+For brevity, we will use the notation <script type="math/tex; ">\mathbb{P}(a \leq n \leq b)</script> to denote this probability. 
+And to calculate it, we simply have to sum up all the probabilities for each value of <script type="math/tex; ">n</script> in that range, i.e.,</p>
+<p><script type="math/tex; mode=display">
+\mathbb{P}(a \leq n \leq b) = \sum_{n=a}^{b} P(n).
+</script></p>
+<h2 id="probability-density-functions">Probability Density Functions</h2>
+<p>What if instead of a discrete variable <script type="math/tex; ">n</script>, we had a continuous variable <script type="math/tex; ">x</script>, like temperature or weight? 
+In that case, it doesn't make sense to ask what the probability is of <script type="math/tex; ">x</script> being <em>exactly</em> a particular number – there are infinite possible real numbers, after all, so the probability of <script type="math/tex; ">x</script> being exactly any one of them is essentially zero! 
+But it <em>does</em> make sense to ask what the probability is that <script type="math/tex; ">x</script> will be <em>between</em> a certain range of values. 
+For example, one might say that there is <script type="math/tex; ">50\%</script> chance that the temperature tomorrow at noon will be between <script type="math/tex; ">5</script> and <script type="math/tex; ">15</script>, or <script type="math/tex; ">5\%</script> chance that it will be between <script type="math/tex; ">16</script> and <script type="math/tex; ">16.5</script>. 
+But how do we put all that information, for every possible range, in a single function? 
+The answer is to use a <strong>probability density function</strong>. </p>
+<p> What does that mean? 
+Well, suppose <script type="math/tex; ">x</script> is a continous quantity, and we have a probability density function, <script type="math/tex; ">P(x)</script> which looks like</p>
+<p>
+    <img class="center" src="../Images/7d35cde6806e47bd78cf3de9a6f78648.png" alt="&lt;FIG&gt; probability density" style="width:100%" data-original-src="https://www.algorithm-archive.org/contents/probability_distributions/res/normal_distribution.png"/>
+</p>
+
+<p>Now, if we are interested in the probability of the range of values that lie between <script type="math/tex; ">x_0</script> and <script type="math/tex; ">x_0 + dx</script>, all we have to do is calculate the <em>area</em> of the green sliver above. 
+This is the defining feature of a  probability density function: </p>
+<p> <strong>the probability of a range of values is the <em>area</em> of the region under the probability density curve which is within that range.</strong> </p>
+<p>So if <script type="math/tex; ">dx</script> is infinitesimally small, then the area of the green sliver becomes <script type="math/tex; ">P(x)dx</script>, and hence,</p>
+<p><script type="math/tex; mode=display">
+\mathbb{P}(x_0 \leq x \leq x_0 + dx) = P(x)dx.
+</script></p>
+<p>So strictly speaking, <script type="math/tex; ">P(x)</script> itself is NOT a probability, but rather the probability is the quantity <script type="math/tex; ">P(x)dx</script>, or any area under the curve. 
+That is why we call <script type="math/tex; ">P(x)</script> the probability <em>density</em> at <script type="math/tex; ">x</script>, while the actual probability is only defined for ranges of <script type="math/tex; ">x</script>. </p>
+<p>Thus, to obtain the probability of <script type="math/tex; ">x</script> lying within a range, we simply integrate <script type="math/tex; ">P(x)</script> between that range, i.e.,</p>
+<p><script type="math/tex; mode=display">
+\mathbb{P}(a \leq x \leq b ) = \int_a^b P(x)dx.
+</script></p>
+<p>This is analagous to finding the probability of a range of discrete values from the previous section:</p>
+<p><script type="math/tex; mode=display">
+\mathbb{P}(a \leq n \leq b) = \sum_{n=a}^{b} P(n).
+</script></p>
+<p>The fact that all probabilities must sum to <script type="math/tex; ">1</script> translates to</p>
+<p><script type="math/tex; mode=display">
+\int_D P(x)dx = 1.
+</script></p>
+<p>where <script type="math/tex; ">D</script> denotes the <strong>domain</strong> of <script type="math/tex; ">P(x)</script>, i.e., the entire range of possible values of <script type="math/tex; ">x</script> for which <script type="math/tex; ">P(x)</script> is defined.</p>
+<h3 id="normalization-of-a-density-function">Normalization of a Density Function</h3>
+<p>Just like in the discrete case, we often first calculate some density or frequency function <script type="math/tex; ">f(x)</script>, which is NOT <script type="math/tex; ">P(x)</script>, but proportional to it. 
+We can get the probability density function by normalizing it in a similar way, except that we integrate instead of sum:</p>
+<p><script type="math/tex; mode=display">
+P(\mathbf{x}) = \frac{f(\mathbf{x})}{\int_D f(\mathbf{x})d\mathbf{x}}.
+</script></p>
+<p>For example, consider the following  <strong>Gaussian function</strong> (popularly used in  <strong>normal distributions</strong>), </p>
+<p><script type="math/tex; mode=display">
+f(x) = e^{-x^2},
+</script></p>
+<p>which is defined for all real numbers <script type="math/tex; ">x</script>. 
+We first integrate it (or do a quick google search, as it is rather tricky) to get</p>
+<p><script type="math/tex; mode=display">
+N = \int_{-\infty}^{\infty} e^{-x^2} dx = \sqrt{\pi}.
+</script></p>
+<p>Now we have a Gaussian probability distribution,</p>
+<p><script type="math/tex; mode=display">
+P(x) = \frac{1}{N} e^{-x^2} = \frac{1}{\sqrt{\pi}} e^{-x^2}.
+</script></p>
+<p>In general, normalization can allow us to create a probability distribution out of almost any function <script type="math/tex; ">f(\mathbf{x})</script>. 
+There are really only two rules that <script type="math/tex; ">f(\mathbf{x})</script> must satisfy to be a candidate for a probability density distribution:</p>
+<ol>
+<li>The integral of <script type="math/tex; ">f(\mathbf{x})</script> over any subset of <script type="math/tex; ">D</script> (denoted by <script type="math/tex; ">S</script>) has to be non-negative (it can be zero):
+<script type="math/tex; mode=display">
+\int_{S}f(\mathbf{x})d\mathbf{x} \geq 0.
+</script> </li>
+<li>The following integral must be finite:
+<script type="math/tex; mode=display">
+\int_{D} f(\mathbf{x})d\mathbf{x}.
+</script> </li>
+</ol>
+<script>
+MathJax.Hub.Queue(["Typeset",MathJax.Hub]);
+</script>
+
+<h2 id="license">License</h2>
+<h5 id="imagesgraphics">Images/Graphics</h5>
+<ul>
+<li><p>The image "<a href="res/double_die_frequencies.png">Frequency distribution of a double die roll</a>" was created by <a href="https://github.com/shudipto-amin" target="_blank">K. Shudipto Amin</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+</li>
+<li><p>The image "<a href="res/normal_distribution.png">Probability Density</a>" was created by <a href="https://github.com/shudipto-amin" target="_blank">K. Shudipto Amin</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+</li>
+</ul>
+<h5 id="text">Text</h5>
+<p>The text of this chapter was written by <a href="https://github.com/shudipto-amin" target="_blank">K. Shudipto Amin</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+<p><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank"><p><img class="center" src="../Images/c7782818305d7cc32e33f74558a972b7.png" data-original-src="https://www.algorithm-archive.org/contents/cc/CC-BY-SA_icon.svg"/></p></a></p>
+<h5 id="pull-requests">Pull Requests</h5>
+<p>After initial licensing (<a href="https://github.com/algorithm-archivists/algorithm-archive/pull/560" target="_blank">#560</a>), the following pull requests have modified the text or graphics of this chapter:</p>
+<ul>
+<li>none</li>
+</ul>
+
+                                
+                                    
+</body>
+</html>

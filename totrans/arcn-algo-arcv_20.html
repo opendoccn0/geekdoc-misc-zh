@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Convolutional Theorem</title>
+<link href="../Styles/Style.css" type="text/css" rel="stylesheet"/>
+</head>
+<body>
+<h1>Convolutional Theorem</h1>
+<blockquote>原文：<a href="https://www.algorithm-archive.org/contents/convolutions/convolutional_theorem/convolutional_theorem.html">https://www.algorithm-archive.org/contents/convolutions/convolutional_theorem/convolutional_theorem.html</a></blockquote>
+                                
+                                
+<p>Important note: this particular section will be expanded upon after the Fourier transform and Fast Fourier Transform (FFT) chapters have been revised.</p>
+<p>Now, let me tell you about a bit of computational magic:</p>
+<p><strong>Convolutions can be performed with Fourier Transforms!</strong></p>
+<p>This is crazy, but it is also incredibly hard to explain, so let me do my best.
+As described in the chapter on <a href="../cooley_tukey/cooley_tukey.md">Fourier Transforms</a>, Fourier Transforms allow programmers to move from real space to frequency space.
+When we transform a wave into frequency space, we can see a single peak in frequency space related to the frequency of that wave.
+No matter what function we send into a Fourier Transform, the frequency-space image can be interpreted as a series of different waves with a specified frequency.
+Each of these waves is parameterized by another <script type="math/tex; ">e^{2\pi i k n / N}</script> term, where <script type="math/tex; ">k</script> is the element's value in the frequency domain, <script type="math/tex; ">n</script> is its value in the time domain, and <script type="math/tex; ">N</script> is the overall length of the signal.
+In this way, each wave can be seen as a complex exponential.</p>
+<p>So here's the idea: if we take two functions <script type="math/tex; ">f(x)</script> and <script type="math/tex; ">g(x)</script> and move them to frequency space to be <script type="math/tex; ">\hat f(\xi)</script> and <script type="math/tex; ">\hat g(\xi)</script>, we can then multiply those two functions and transform them back into to blend the signals together.
+In this way, we will have a third function that relates the frequency-space images of the two input functions.
+This is known as the <em>convolution theorem</em> which looks something like this:</p>
+<p><script type="math/tex; ">\mathcal{F}(f*g) = \mathcal{F}(f) \cdot \mathcal{F}(g)</script></p>
+<p>Where <script type="math/tex; ">\mathcal{F}</script> denotes the Fourier Transform.</p>
+<p>At first, this might not seem particularly intuitive, but remember that frequency space is essentially composed of a set of exponentials.
+As mentioned in the section about <a href="../multiplication/multiplication.html">Multiplication as a Convolution</a>, multiplication in base 10 space is also a convolution.
+The convolutional theorem extends this concept into multiplication with <em>any</em> set of exponentials, not just base 10.
+Obviously, this description is still lacking a bit of explanation, but I promise we will add more when revising the Fourier transform sections!</p>
+<p>By using a Fast Fourier Transform (FFT) in code, this can take a standard convolution on two arrays of length <script type="math/tex; ">n</script>, which is an <script type="math/tex; ">\mathcal{O}(n^2)</script> process, to <script type="math/tex; ">\mathcal{O}(n\log(n))</script>.
+This means that the convolution theorem is fundamental to creating fast convolutional methods for certain large inputs.</p>
+<div class="code-method"><div class="code-method-definition"/><div class="code-method-code"><div class="code-method-sample" data-lang="jl" data-name="Julia"><pre class="language-"><code class="lang-julia"><span class="token comment"># using the convolutional theorem</span>
+<span class="token keyword">function</span> convolve_fft<span class="token punctuation">(</span>signal1<span class="token punctuation">::</span>Array<span class="token punctuation">{</span>T<span class="token punctuation">}</span><span class="token punctuation">,</span> signal2<span class="token punctuation">::</span>Array<span class="token punctuation">{</span>T<span class="token punctuation">}</span><span class="token punctuation">)</span> where <span class="token punctuation">{</span>T <span class="token operator">&lt;:</span> Number<span class="token punctuation">}</span>
+    <span class="token keyword">return</span> ifft<span class="token punctuation">(</span>fft<span class="token punctuation">(</span>signal1<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token operator">*</span>fft<span class="token punctuation">(</span>signal2<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">end</span>
+</code></pre>
+</div></div></div>
+
+<p>This method also has the added advantage that it will <em>always output an array of the size of your signal</em>; however, if your signals are not of equal size, we need to pad the smaller signal with zeros.
+Also note that the Fourier Transform is a periodic or cyclic operation, so there are no real edges in this method, instead the arrays "wrap around" to the other side, creating a cyclic convolution like we showed in the periodic boundary condition case for the <a href="../1d/1d.html">one-dimensional convolution</a>.</p>
+<h2 id="example-code">Example Code</h2>
+<p>For this example code, we will be using two sawtooth functions as we did in the chapter on <a href="../1d/1d.html">one-dimensional convolutions</a>:</p>
+<div class="code-method"><div class="code-method-definition"/><div class="code-method-code"><div class="code-method-sample" data-lang="jl" data-name="Julia"><pre class="language-"><code class="lang-julia"><span class="token keyword">using</span> FFTW
+<span class="token keyword">using</span> LinearAlgebra
+<span class="token keyword">using</span> DelimitedFiles
+
+<span class="token comment"># using the convolutional theorem</span>
+<span class="token keyword">function</span> convolve_fft<span class="token punctuation">(</span>signal1<span class="token punctuation">::</span>Array<span class="token punctuation">{</span>T<span class="token punctuation">}</span><span class="token punctuation">,</span> signal2<span class="token punctuation">::</span>Array<span class="token punctuation">{</span>T<span class="token punctuation">}</span><span class="token punctuation">)</span> where <span class="token punctuation">{</span>T <span class="token operator">&lt;:</span> Number<span class="token punctuation">}</span>
+    <span class="token keyword">return</span> ifft<span class="token punctuation">(</span>fft<span class="token punctuation">(</span>signal1<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token operator">*</span>fft<span class="token punctuation">(</span>signal2<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">end</span>
+
+<span class="token keyword">function</span> main<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># sawtooth functions for x and y</span>
+    x <span class="token operator">=</span> <span class="token punctuation">[</span>float<span class="token punctuation">(</span>i<span class="token punctuation">)</span><span class="token operator">/</span><span class="token number">200</span> <span class="token keyword">for</span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">:</span><span class="token number">200</span><span class="token punctuation">]</span>
+    y <span class="token operator">=</span> <span class="token punctuation">[</span>float<span class="token punctuation">(</span>i<span class="token punctuation">)</span><span class="token operator">/</span><span class="token number">200</span> <span class="token keyword">for</span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">:</span><span class="token number">200</span><span class="token punctuation">]</span>
+
+    <span class="token comment"># Normalization is not strictly necessary, but good practice</span>
+    normalize<span class="token operator">!</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span>
+    normalize<span class="token operator">!</span><span class="token punctuation">(</span>y<span class="token punctuation">)</span>
+
+    <span class="token comment"># cyclic convolution via the convolutional theorem</span>
+    fft_output <span class="token operator">=</span> convolve_fft<span class="token punctuation">(</span>x<span class="token punctuation">,</span> y<span class="token punctuation">)</span>
+
+    <span class="token comment"># outputting convolutions to different files for plotting in external code</span>
+    <span class="token comment"># note: we are outputting just the real component because the imaginary</span>
+    <span class="token comment">#       component is virtually 0</span>
+    writedlm<span class="token punctuation">(</span><span class="token string">"fft.dat"</span><span class="token punctuation">,</span> real<span class="token punctuation">(</span>fft_output<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token keyword">end</span>
+
+main<span class="token punctuation">(</span><span class="token punctuation">)</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="py" data-name="Python"><pre class="language-"><code class="lang-python"><span class="token keyword">from</span> scipy<span class="token punctuation">.</span>fft <span class="token keyword">import</span> fft<span class="token punctuation">,</span> ifft
+<span class="token keyword">import</span> numpy <span class="token keyword">as</span> np
+
+<span class="token comment"># using the convolutional theorem</span>
+<span class="token keyword">def</span> <span class="token function">convolve_fft</span><span class="token punctuation">(</span>signal1<span class="token punctuation">,</span> signal2<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">return</span> ifft<span class="token punctuation">(</span>np<span class="token punctuation">.</span>multiply<span class="token punctuation">(</span>fft<span class="token punctuation">(</span>signal1<span class="token punctuation">)</span><span class="token punctuation">,</span>fft<span class="token punctuation">(</span>signal2<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token comment"># Sawtooth functions</span>
+x <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token builtin">float</span><span class="token punctuation">(</span>i<span class="token punctuation">)</span><span class="token operator">/</span><span class="token number">200</span> <span class="token keyword">for</span> i <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token number">101</span><span class="token punctuation">)</span><span class="token punctuation">]</span>
+y <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token builtin">float</span><span class="token punctuation">(</span>i<span class="token punctuation">)</span><span class="token operator">/</span><span class="token number">200</span> <span class="token keyword">for</span> i <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token number">101</span><span class="token punctuation">)</span><span class="token punctuation">]</span>
+
+x <span class="token operator">/=</span> np<span class="token punctuation">.</span>linalg<span class="token punctuation">.</span>norm<span class="token punctuation">(</span>x<span class="token punctuation">)</span>
+y <span class="token operator">/=</span> np<span class="token punctuation">.</span>linalg<span class="token punctuation">.</span>norm<span class="token punctuation">(</span>y<span class="token punctuation">)</span>
+
+<span class="token comment"># Convolving the two signals</span>
+fft_output <span class="token operator">=</span> convolve_fft<span class="token punctuation">(</span>x<span class="token punctuation">,</span> y<span class="token punctuation">)</span>
+
+np<span class="token punctuation">.</span>savetxt<span class="token punctuation">(</span><span class="token string">"fft.dat"</span><span class="token punctuation">,</span> np<span class="token punctuation">.</span>real<span class="token punctuation">(</span>fft_output<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre>
+</div></div></div>
+
+<p>This should produce the following output:</p>
+<p>
+    <img class="center" src="../Images/0e5df4fc813d4fa6da84a546ad5b2a9f.png" style="width:75%" data-original-src="https://www.algorithm-archive.org/contents/convolutions/res/cyclic.png"/>
+</p>
+
+<script>
+MathJax.Hub.Queue(["Typeset",MathJax.Hub]);
+</script>
+
+<h2 id="license">License</h2>
+<h5 id="code-examples">Code Examples</h5>
+<p>The code examples are licensed under the MIT license (found in <a href="https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md" target="_blank">LICENSE.md</a>).</p>
+<h5 id="imagesgraphics">Images/Graphics</h5>
+<ul>
+<li>The image "<a href="../res/cyclic.png">Cyclic</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+</ul>
+<h5 id="text">Text</h5>
+<p>The text of this chapter was written by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+<p><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank"><p><img class="center" src="../Images/c7782818305d7cc32e33f74558a972b7.png" data-original-src="https://www.algorithm-archive.org/contents/cc/CC-BY-SA_icon.svg"/></p></a></p>
+<h5 id="pull-requests">Pull Requests</h5>
+<p>After initial licensing (<a href="https://github.com/algorithm-archivists/algorithm-archive/pull/560" target="_blank">#560</a>), the following pull requests have modified the text or graphics of this chapter:</p>
+<ul>
+<li>none</li>
+</ul>
+
+                                
+                                    
+</body>
+</html>

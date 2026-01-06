@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>The Metropolis Algorithm</title>
+<link href="../Styles/Style.css" type="text/css" rel="stylesheet"/>
+</head>
+<body>
+<h1>The Metropolis Algorithm</h1>
+<blockquote>原文：<a href="https://www.algorithm-archive.org/contents/metropolis/metropolis.html">https://www.algorithm-archive.org/contents/metropolis/metropolis.html</a></blockquote>
+                                
+                                
+<p>The <a href="../monte_carlo_integration/monte_carlo_integration.html">Monte Carlo Integration</a> method uses random numbers to approximate the area of pretty much any shape we choose. 
+The Metropolis algorithm <a href="#cite-1">[1]</a> is a slightly more advanced Monte Carlo method which uses random numbers to approximate a <a href="../probability_distributions/distributions.html">probability distribution</a>:</p>
+<p><script type="math/tex; mode=display">
+P(\mathbf{x}) = \frac{f(\mathbf{x})}{\displaystyle\int_D f(\mathbf{x})d\mathbf{x}},
+</script></p>
+<p>where <script type="math/tex; ">D</script> is the domain of <script type="math/tex; ">P(\mathbf{x})</script>, i.e., all possible values of the <script type="math/tex; ">\mathbf{x}</script> for which <script type="math/tex; ">P(\mathbf{x})</script> is defined.
+<script type="math/tex; ">f(\mathbf{x})</script> is a function that is proportional to <script type="math/tex; ">P(x)</script>, such as a statistical frequency distribution which counts the number of occurrences of each <script type="math/tex; ">\mathbf{x}</script>.
+The integral in the denominator is the <strong>normalization factor</strong> which ensures that the sum of all probabilities is unity, i.e.,
+<script type="math/tex; mode=display">
+\int_D P(\mathbf{x}) d\mathbf{x} = 1.
+</script>
+A one-dimensional example is the <strong>normal distribution</strong>, or <strong>Gaussian distribution</strong>, given by</p>
+<p><script type="math/tex; mode=display">
+P(x) = \frac{e^{-x^2}}{\displaystyle\int_{-\infty}^{\infty} e^{-x^2} dx} = \frac{1}{\sqrt{\pi}} e^{-x^2}.
+</script></p>
+<p>In practice, it's often easy for us to know <script type="math/tex; ">f(x)</script>, but the integral in the denominator can be quite difficult to calculate, even numerically. 
+This is especially true when the coordinates (<script type="math/tex; ">\mathbf{x}</script>) are multidimensional, and <script type="math/tex; ">f(\mathbf{x})</script> is an expensive calculation, as we shall see in the examples below.</p>
+<h2 id="an--example-application">An  example application</h2>
+<p>One example of a complicated probability function arises when considering a physical system of <script type="math/tex; ">N</script> particles. 
+These could be atoms, molecules, or even star systems! 
+For such systems, we can usually describe the <strong>potential energy</strong> <a href="#cite-2">[2]</a> of the system as a function of the coordinates of all particles, <script type="math/tex; ">\mathbf{x}</script>,</p>
+<p><script type="math/tex; mode=display">
+E(\mathbf{x}) = E(x_1, y_1, z_1, x_2, y_2, z_2, ... ,x_N, y_N, z_N),
+</script></p>
+<p>where <script type="math/tex; ">x_i, y_i, z_i</script> are the spatial coordinates of particle <script type="math/tex; ">i</script>. 
+So altogether there are <script type="math/tex; ">3N</script> coordinates – making <script type="math/tex; ">E(\mathbf{x})</script> a <script type="math/tex; ">3N</script> dimensional function, which can be a computationally intensive calculation on it's own. But it doesn't end there!</p>
+<p>The physicist Ludwig Boltzmann <a href="#cite-3">[3]</a> discovered that when such a system is in equilibrium at some temperature <script type="math/tex; ">T</script>, you can describe the probability density of the system for any set of coordinates <script type="math/tex; ">\mathbf{x}</script> using, <a href="#cite-4">[4]</a> </p>
+<p><script type="math/tex; mode=display">
+P(\mathbf{x}) = \frac{\displaystyle \exp\left[{\displaystyle\frac{-E(\mathbf{x})}{T} } \right]} {Q},
+</script></p>
+<p>where the numerator is called the <strong>Boltzmann factor</strong>, and <script type="math/tex; ">Q</script> is the <a href="../probability_distributions/distributions.html">normalization constant</a>,</p>
+<p><script type="math/tex; mode=display">
+Q = \int_D \exp\left[{\displaystyle\frac{-E(\mathbf{x})}{T} } \right] d\mathbf{x}.
+</script></p>
+<p>We can see now that the probability density function is a difficult calculation, particularly because of <script type="math/tex; ">Q</script>. 
+Almost always, no analytical solution exists to the integral in <script type="math/tex; ">Q</script>, and the numerical integration is unfeasible. </p>
+<p>To see that <script type="math/tex; ">Q</script> is unfeasible to calculate, imagine there are just <script type="math/tex; ">10</script> particles which all exist in a <script type="math/tex; ">1</script>D world, restricted to a line segment.</p>
+<p>
+    <img class="center" src="../Images/4f4beddccb2d58a31fcb3592c0ce7ebf.png" style="width:100%" alt="&lt;FIG&gt; 1D particles" data-original-src="https://www.algorithm-archive.org/contents/metropolis/res/1D_particles.png"/>
+</p>
+
+<p>Let's assume that the particles <em>interact</em>, meaning that the position of one particle affects that of another. 
+This could be the case, for example, if all the particles were charged, and so they would be repelling or attracting each other. 
+This means that the energy <script type="math/tex; ">E(\mathbf{x}) = E(x_1,...,x_{10})</script> of the system is a <script type="math/tex; ">10</script>D function, and it would not be possible to simplify it any further due to the interactions. 
+Thus, the Boltzmann factor, <script type="math/tex; ">\exp\left[-E(\mathbf{x})/T\right]</script>, is also a <script type="math/tex; ">10</script>D function. To calculate <script type="math/tex; ">Q</script>, we would have to integrate the Boltzmann factor <script type="math/tex; ">10</script> times, one for each coordinate,</p>
+<p><script type="math/tex; mode=display">
+Q = \int_{x_1} \dots \int_{x_{10}} \exp\left[\frac{-E(x_1,\dots x_{10})}{T}\right]\ dx_1\dots dx_{10}.
+</script></p>
+<p>In most cases, there is no known analytical expression for the above integral, so it has to be done numerically.
+To do so, imagine that we divide the <script type="math/tex; ">1</script>D line segment into only <script type="math/tex; ">50</script> different intervals, allowing each particle to take on <script type="math/tex; ">50</script> different positions. 
+This is equivalent to dividing the length of a football field into intervals of about <script type="math/tex; ">2</script> meters – not a resolution you'd wanna watch a game in! 
+Even with such poor resolution, the number of different combinations of positions is <script type="math/tex; ">10^{50}</script> – a colossal number indeed. 
+To see how large this number is, imagine that a single computation of <script type="math/tex; ">E(\mathbf{x})</script> took only <script type="math/tex; ">1</script> nanosecond on a single processor, which is much faster than most energy calculations for physical systems in practice.
+ With that speed, it would require <script type="math/tex; ">10^{41}</script> seconds on a single processor to calculate <script type="math/tex; ">Q</script> – which means that <em>even</em> with all the processors in the world running in parallel (there could be billions or trillions of them), calculating <script type="math/tex; ">Q</script> would still take longer than the age of the universe – by many orders of magnitude!</p>
+<p>What's really powerful about the Metropolis approach is that you don't need to know the probability function itself.
+Instead, you just need a function which is <em>proportional</em> to it. 
+What this means for the Boltzmann distribution is that you only need to know the term,</p>
+<p><script type="math/tex; mode=display">
+f(\mathbf{x}) = \exp\left[{\displaystyle\frac{-E(\mathbf{x})}{T} } \right].
+</script></p>
+<p>The Metropolis algorithm can bypass the calculation of <script type="math/tex; ">Q</script> altogether and use <script type="math/tex; ">f(x)</script> to generate a distribution of <script type="math/tex; ">x</script> which follows the probability density <script type="math/tex; ">P(x)</script>. 
+In other words, it can sample values of <script type="math/tex; ">x</script> in such away that the probability of sampling <script type="math/tex; ">x</script> will follow the actual distribution <script type="math/tex; ">P(x)</script>. 
+Thus, if Metropolis was used to sample from <script type="math/tex; ">x</script>, the number of occurrences of <script type="math/tex; ">x</script> would be proportional to <script type="math/tex; ">P(x)</script>.
+Numerical normalization can then be done by using the total number of samples instead of performing an integration. 
+This fact dramatically reduces the number of calculations needed to approximate the probability distribution.</p>
+<p>Finally, the Metropolis algorithm can be modified or implemented in other methods, and forms the basis of many advanced sampling algorithms. 
+The most popular is probably the Metropolis-Hastings algorithm <a href="#cite-5">[5]</a> which is fundamentally the same. 
+Some other algorithms that use this method are Metropolis-adjusted Langevin algorithm <a href="#cite-6">[6]</a>, and Hamiltonian Monte Carlo <a href="#cite-7">[7]</a>, to name a few. 
+They are often used for physical systems that follow a Boltzmann distribution.</p>
+<h2 id="a-random-walk-in-one-dimension">A Random Walk in One Dimension</h2>
+<p>In the rest of this chapter, we will look at <script type="math/tex; ">1</script>D examples to understand the Metropolis algorithm. 
+Although the algorithm is not particularly efficient in just one dimension, it is much easier to understand in one dimension than in multiple dimensions. 
+The Metropolis algorithm is very similar to a random walk, so let's first see how we can get a distribution from a random walk.</p>
+<div style="text-align:center">
+<video style="width:80%" controls="" loop="">
+  <source src="res/animated_random_walk.mp4" type="video/mp4">
+Your browser does not support the video tag.
+</source></video>
+</div>
+
+<p>The dot in the figure above is a "walker", whose initial position is <script type="math/tex; ">x=0</script>. 
+The step size, <script type="math/tex; ">g</script>, is a random number in the interval <script type="math/tex; ">(-1, 1)</script>. 
+To get the next position of the walker, we simply generate <script type="math/tex; ">g</script> and add it to the current position. 
+To get a distribution of <script type="math/tex; ">x</script> from this walk, we can divide the domain into discrete locations or "bins" and count how often the walker visits each bin. 
+Each time it visits a bin, the frequency for that bin goes up by one. 
+Over many iterations, we get a frequency distribution of <script type="math/tex; ">x</script>. </p>
+<h2 id="a-random-walk-with-an-acceptance-criterion">A Random Walk With an Acceptance Criterion</h2>
+<p>The Metropolis algorithm works in a similar way to the random walk, but differs crucially in one way – after choosing a random step for the walker, a decision is made about whether to <strong>accept</strong>  or <strong>reject</strong> the step based on the function <script type="math/tex; ">f(x)</script>. 
+To understand how this works, let's call <script type="math/tex; ">x_t</script> the position before the step, and <script type="math/tex; ">x'</script> the position after it. 
+We then define the probability of <strong>accepting the step</strong> to be</p>
+<p><script type="math/tex; mode=display">
+A = \min \left(\frac{f(x')}{f(x_t)}, 1\right).
+</script></p>
+<p>The <script type="math/tex; ">\min</script> function above implies that <script type="math/tex; ">A=1</script> if <script type="math/tex; ">f(x') \gt f(x_t)</script>, which means that the move will <strong>always</strong> be accepted if it is toward a higher probability position. 
+Otherwise, it will be accepted with a probability of <script type="math/tex; ">f(x') / f(x_t)</script>. 
+If we create a histogram of this walk for some arbitrary target function <script type="math/tex; ">P(x)</script>, we can see from the figure below that the frequency starts to look very much like it after many iterations! </p>
+<div style="text-align:center">
+<video style="width:80%" controls="" loop="">
+  <source src="res/animated_metropolis.mp4" type="video/mp4">
+Your browser does not support the video tag.
+</source></video>
+</div>
+
+<p>Although convergence occurs eventually, not all parts of the distribution achieve convergence quickly. 
+Note from the animation above, that the walker very quickly replicates the distribution of the two peaks on the left, but takes quite a while to even reach the third peak to the right. 
+This is because there is a long low probability region between the third peak and second peak that acts as a "barrier." 
+This may not necessarily be a bad thing – sometimes one might want to estimate how long something takes to transition from one state to another, and often these peaks represent such 'states'. 
+So averaging over many metropolis runs may give some estimate of these transition times. 
+If global sampling is the goal, the process of exploration could be sped up by choosing larger step sizes for the walker, for example by choosing step size <script type="math/tex; ">g</script> from an interval like <script type="math/tex; ">(-3,3)</script> instead of <script type="math/tex; ">(-1,1)</script>. </p>
+<h2 id="the-algorithm-for-a-one-dimensional-example">The Algorithm for a One Dimensional Example</h2>
+<p>Now let's dive into the actual algorithm with some example code!</p>
+<h3 id="the-initial-setup">The Initial Setup</h3>
+<p>Let our target distribution be
+<script type="math/tex; mode=display">
+P(x) = \frac{f(x)}{\int_{-10}^{10} f(x)},
+</script></p>
+<p>where <script type="math/tex; ">f(x)</script> is the same function we have shown above and is given by
+<script type="math/tex; mode=display">
+f(x) = 10e^{-4(x+4)^2} + 3e^{-0.2(x+1)^2} + e^{-2(x-5)^2}.
+</script></p>
+<p>The code for defining this function is given below.</p>
+<div class="code-method"><div class="code-method-definition"/><div class="code-method-code"><div class="code-method-sample" data-lang="py" data-name="Python"><pre class="language-"><code class="lang-python"><span class="token keyword">def</span> <span class="token function">f</span><span class="token punctuation">(</span>x<span class="token punctuation">,</span> normalize<span class="token operator">=</span><span class="token boolean">False</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token triple-quoted-string string">'''
+    Function proportional to target distribution, a sum of Gaussians.
+    For testing, set normalize to True, to get target distribution exactly.
+    '''</span>
+    <span class="token comment"># Gaussian heights, width parameters, and mean positions respectively:</span>
+    a <span class="token operator">=</span> np<span class="token punctuation">.</span>array<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token number">10.</span><span class="token punctuation">,</span> <span class="token number">3.</span><span class="token punctuation">,</span> <span class="token number">1.</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">.</span>reshape<span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span>
+    b <span class="token operator">=</span> np<span class="token punctuation">.</span>array<span class="token punctuation">(</span><span class="token punctuation">[</span> <span class="token number">4.</span><span class="token punctuation">,</span> <span class="token number">0.2</span><span class="token punctuation">,</span> <span class="token number">2.</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">.</span>reshape<span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span>
+    xs <span class="token operator">=</span> np<span class="token punctuation">.</span>array<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token operator">-</span><span class="token number">4.</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">1.</span><span class="token punctuation">,</span> <span class="token number">5.</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">.</span>reshape<span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span>
+
+    <span class="token keyword">if</span> normalize<span class="token punctuation">:</span>
+        norm <span class="token operator">=</span> <span class="token punctuation">(</span>np<span class="token punctuation">.</span>sqrt<span class="token punctuation">(</span>np<span class="token punctuation">.</span>pi<span class="token punctuation">)</span> <span class="token operator">*</span> <span class="token punctuation">(</span>a <span class="token operator">/</span> np<span class="token punctuation">.</span>sqrt<span class="token punctuation">(</span>b<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token builtin">sum</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+        a <span class="token operator">/=</span> norm
+
+    <span class="token keyword">return</span> <span class="token punctuation">(</span>a <span class="token operator">*</span> np<span class="token punctuation">.</span>exp<span class="token punctuation">(</span><span class="token operator">-</span>b <span class="token operator">*</span> <span class="token punctuation">(</span>x <span class="token operator">-</span> xs<span class="token punctuation">)</span><span class="token operator">**</span><span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token builtin">sum</span><span class="token punctuation">(</span>axis<span class="token operator">=</span><span class="token number">0</span><span class="token punctuation">)</span>
+</code></pre>
+</div></div></div>
+
+<p>Since this is an easy function to integrate, and hence get our target distribution <script type="math/tex; ">P(x)</script> directly,  we can use it to verify the Metropolis algorithm. 
+The plot of <script type="math/tex; ">P(x)</script> in the figure below shows three different peaks of varying width and height, with some overlap as well.</p>
+<p>
+    <img class="center" src="../Images/00c6d79c4109aa22de765fe7f672a8af.png" alt="&lt;FIG&gt; Plot of P(x)" style="width:80%" data-original-src="https://www.algorithm-archive.org/contents/metropolis/res/plot_of_P.png"/>
+</p>
+
+<p>Next, we define our walker's symmetric step generating function. 
+As in the random walk example, we will use a random real number between <script type="math/tex; ">-1</script> and <script type="math/tex; ">+1</script> as the step size. </p>
+<div class="code-method"><div class="code-method-definition"/><div class="code-method-code"><div class="code-method-sample" data-lang="py" data-name="Python"><pre class="language-"><code class="lang-python"><span class="token keyword">def</span> <span class="token function">g</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token triple-quoted-string string">'''Random step vector.'''</span>
+    <span class="token keyword">return</span> np<span class="token punctuation">.</span>random<span class="token punctuation">.</span>uniform<span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">)</span>
+</code></pre>
+</div></div></div>
+
+<p>However, <script type="math/tex; ">g</script> can be any function symmetric about <script type="math/tex; ">0</script> for the above algorithm to work. 
+For example, it can be a number chosen randomly from a discrete list, such as <script type="math/tex; ">[ -3, -1, -1, +1, +1, +3]</script>. 
+It can also be a number chosen from a symmetric continuous distribution, like the Gaussian, <script type="math/tex; ">e^{-x^2}</script>. 
+In higher dimensions, the function should be spherically symmetric, such as a multidimensional Gaussian function, <script type="math/tex; ">e^{-(x^2 +y^2 + ...)}</script>. 
+Whatever function you choose, there are at least a couple of things to note:</p>
+<ol>
+<li>If the function <script type="math/tex; ">g</script> is discrete, you will only sample discrete values. 
+For example, if <script type="math/tex; ">g</script> returns only <script type="math/tex; ">-1</script> or <script type="math/tex; ">+1</script>, and nothing in between, you will sample only integer steps away from the initial <script type="math/tex; ">x_0</script>. </li>
+<li>The average step size really matters! 
+A small step-size means the walker will carefully sample nearby regions more, but will walk more slowly, so might not be good at exploring far and wide. 
+On the other hand, a walker with a large step size may not sample nearby regions accurately – and actually has a higher chance of being rejected if the walker is already in a high probability region, since the acceptance ratio is more drastic for large steps. 
+The effect of step-size on the walker's efficiency is far from obvious! </li>
+</ol>
+<p>The question of how to choose an optimal <script type="math/tex; ">g</script> is a research area on its own, and depends largely on what the goal of the sampling is.
+Some techniques even use an "adaptive" method where <script type="math/tex; ">g</script> is "trained" on-the-fly using a learning algorithm! 
+Some of these methods and others are discussed in Ref. <a href="#cite-8">[8]</a> and Ref. <a href="#cite-9">[9]</a>. 
+In a lot of cases, people just use trial and error, as the algorithm is not too difficult to implement.</p>
+<p>After choosing <script type="math/tex; ">g</script>, we are almost ready to iterate. 
+We just need to choose the domain of <script type="math/tex; ">x</script>, and an initial point for <script type="math/tex; "> x_0 </script> (<script type="math/tex; ">x_t</script> at <script type="math/tex; ">t = 0</script>) chosen randomly from the domain of <script type="math/tex; ">x</script>.</p>
+<div class="code-method"><div class="code-method-definition"/><div class="code-method-code"><div class="code-method-sample" data-lang="py" data-name="Python"><pre class="language-"><code class="lang-python">xmin<span class="token punctuation">,</span> xmax <span class="token operator">=</span> <span class="token operator">-</span><span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">10</span>
+x0 <span class="token operator">=</span> np<span class="token punctuation">.</span>random<span class="token punctuation">.</span>uniform<span class="token punctuation">(</span>xmin<span class="token punctuation">,</span> xmax<span class="token punctuation">)</span>
+</code></pre>
+</div></div></div>
+
+<h3 id="how-to-iterate">How to Iterate</h3>
+<ol>
+<li>Generate new proposed position <script type="math/tex; ">x' = x_t + g</script>.</li>
+<li>Calculate the acceptance probability, 
+<script type="math/tex; mode=display">
+A = \min\left(1, \frac{f(x')}{f(x_t)}\right).
+</script></li>
+<li>Accept proposal, <script type="math/tex; ">x'</script> with probability <script type="math/tex; ">A</script>. If your programming language doesn't have a built-in method for this,<ul>
+<li>Generate a random number <script type="math/tex; ">u</script> between <script type="math/tex; ">0</script> and <script type="math/tex; ">1</script>.</li>
+<li>If <script type="math/tex; "> u \leq A </script>, then <strong>accept</strong> move, and set new position, <script type="math/tex; ">x_{t+1} = x' </script>.</li>
+<li>Otherwise, <strong>reject</strong> move, and set new position to current position, <script type="math/tex; ">x_{t+1} = x_t </script>.</li>
+</ul>
+</li>
+<li>Increment <script type="math/tex; ">t \rightarrow t + 1</script> and repeat from step 1.</li>
+</ol>
+<p>The code for steps 1 to 3 is:</p>
+<div class="code-method"><div class="code-method-definition"/><div class="code-method-code"><div class="code-method-sample" data-lang="py" data-name="Python"><pre class="language-"><code class="lang-python"><span class="token keyword">def</span> <span class="token function">metropolis_iterate</span><span class="token punctuation">(</span>x0<span class="token punctuation">,</span> num_steps<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token triple-quoted-string string">'''Iterate metropolis algorithm for num_steps using iniital position x_0'''</span>
+
+    <span class="token keyword">for</span> n <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>num_steps<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token keyword">if</span> n <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">:</span>
+            x <span class="token operator">=</span> x0
+        <span class="token keyword">else</span><span class="token punctuation">:</span>
+            x <span class="token operator">=</span> metropolis_step<span class="token punctuation">(</span>x<span class="token punctuation">)</span>
+        <span class="token keyword">yield</span> x
+</code></pre>
+</div></div></div>
+
+<p>The following plot shows the result of running the algorithm for different numbers of iterations (<script type="math/tex; ">N</script>), with the same initial position. 
+The histograms are normalized so that they integrate to <script type="math/tex; ">1</script>. 
+We can see the convergence toward <script type="math/tex; ">P(x)</script> as we increase <script type="math/tex; ">N</script>.</p>
+<p>
+    <img class="center" src="../Images/36084119ded2d0e65adeb72667a25831.png" alt="&lt;FIG&gt; multiple histograms" style="width:80%" data-original-src="https://www.algorithm-archive.org/contents/metropolis/res/multiple_histograms.png"/>
+</p>
+
+
+<h2 id="example-code">Example Code</h2>
+<p>The following code puts everything together, and runs the Metropolis algorithm for a number of  steps given by <code>num_steps</code>. 
+All the positions visited by the algorithm are then written to a file, which can be later read and fed into a histogram or other density calculating scheme. 
+The code also incorporates a few tests of the algorithm using the <code>test_metropolis_iterate</code> method. 
+This test will create a normalized density histogram from the generated data, and compare it to <script type="math/tex; ">P(x)</script> using the Root Mean Square Deviations metric <a href="#cite-10">[10]</a>.</p>
+<div class="code-method"><div class="code-method-definition"/><div class="code-method-code"><div class="code-method-sample" data-lang="py" data-name="Python"><pre class="language-"><code class="lang-python"><span class="token keyword">import</span> numpy <span class="token keyword">as</span> np
+
+
+<span class="token keyword">def</span> <span class="token function">f</span><span class="token punctuation">(</span>x<span class="token punctuation">,</span> normalize<span class="token operator">=</span><span class="token boolean">False</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token triple-quoted-string string">'''
+    Function proportional to target distribution, a sum of Gaussians.
+    For testing, set normalize to True, to get target distribution exactly.
+    '''</span>
+    <span class="token comment"># Gaussian heights, width parameters, and mean positions respectively:</span>
+    a <span class="token operator">=</span> np<span class="token punctuation">.</span>array<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token number">10.</span><span class="token punctuation">,</span> <span class="token number">3.</span><span class="token punctuation">,</span> <span class="token number">1.</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">.</span>reshape<span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span>
+    b <span class="token operator">=</span> np<span class="token punctuation">.</span>array<span class="token punctuation">(</span><span class="token punctuation">[</span> <span class="token number">4.</span><span class="token punctuation">,</span> <span class="token number">0.2</span><span class="token punctuation">,</span> <span class="token number">2.</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">.</span>reshape<span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span>
+    xs <span class="token operator">=</span> np<span class="token punctuation">.</span>array<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token operator">-</span><span class="token number">4.</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">1.</span><span class="token punctuation">,</span> <span class="token number">5.</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">.</span>reshape<span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span>
+
+    <span class="token keyword">if</span> normalize<span class="token punctuation">:</span>
+        norm <span class="token operator">=</span> <span class="token punctuation">(</span>np<span class="token punctuation">.</span>sqrt<span class="token punctuation">(</span>np<span class="token punctuation">.</span>pi<span class="token punctuation">)</span> <span class="token operator">*</span> <span class="token punctuation">(</span>a <span class="token operator">/</span> np<span class="token punctuation">.</span>sqrt<span class="token punctuation">(</span>b<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token builtin">sum</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+        a <span class="token operator">/=</span> norm
+
+    <span class="token keyword">return</span> <span class="token punctuation">(</span>a <span class="token operator">*</span> np<span class="token punctuation">.</span>exp<span class="token punctuation">(</span><span class="token operator">-</span>b <span class="token operator">*</span> <span class="token punctuation">(</span>x <span class="token operator">-</span> xs<span class="token punctuation">)</span><span class="token operator">**</span><span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token builtin">sum</span><span class="token punctuation">(</span>axis<span class="token operator">=</span><span class="token number">0</span><span class="token punctuation">)</span>
+
+<span class="token keyword">def</span> <span class="token function">g</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token triple-quoted-string string">'''Random step vector.'''</span>
+    <span class="token keyword">return</span> np<span class="token punctuation">.</span>random<span class="token punctuation">.</span>uniform<span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">)</span>
+
+<span class="token keyword">def</span> <span class="token function">metropolis_step</span><span class="token punctuation">(</span>x<span class="token punctuation">,</span> f<span class="token operator">=</span>f<span class="token punctuation">,</span> g<span class="token operator">=</span>g<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token triple-quoted-string string">'''Perform one full iteration and return new position.'''</span>
+
+    x_proposed <span class="token operator">=</span> x <span class="token operator">+</span> g<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    a <span class="token operator">=</span> <span class="token builtin">min</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">(</span>f<span class="token punctuation">(</span>x_proposed<span class="token punctuation">)</span> <span class="token operator">/</span> f<span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span>item<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    x_new <span class="token operator">=</span> np<span class="token punctuation">.</span>random<span class="token punctuation">.</span>choice<span class="token punctuation">(</span><span class="token punctuation">[</span>x_proposed<span class="token punctuation">,</span> x<span class="token punctuation">]</span><span class="token punctuation">,</span> p<span class="token operator">=</span><span class="token punctuation">[</span>a<span class="token punctuation">,</span> <span class="token number">1</span><span class="token operator">-</span>a<span class="token punctuation">]</span><span class="token punctuation">)</span>
+
+    <span class="token keyword">return</span> x_new
+
+<span class="token keyword">def</span> <span class="token function">metropolis_iterate</span><span class="token punctuation">(</span>x0<span class="token punctuation">,</span> num_steps<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token triple-quoted-string string">'''Iterate metropolis algorithm for num_steps using iniital position x_0'''</span>
+
+    <span class="token keyword">for</span> n <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>num_steps<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token keyword">if</span> n <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">:</span>
+            x <span class="token operator">=</span> x0
+        <span class="token keyword">else</span><span class="token punctuation">:</span>
+            x <span class="token operator">=</span> metropolis_step<span class="token punctuation">(</span>x<span class="token punctuation">)</span>
+        <span class="token keyword">yield</span> x
+
+
+<span class="token keyword">def</span> <span class="token function">test_metropolis_iterate</span><span class="token punctuation">(</span>num_steps<span class="token punctuation">,</span> xmin<span class="token punctuation">,</span> xmax<span class="token punctuation">,</span> x0<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token triple-quoted-string string">'''
+    Calculate error in normalized density histogram of data  
+    generated by metropolis_iterate() by using 
+    normalized-root-mean-square-deviation metric. 
+    '''</span>
+
+    bin_width <span class="token operator">=</span> <span class="token number">0.25</span>
+    bins <span class="token operator">=</span> np<span class="token punctuation">.</span>arange<span class="token punctuation">(</span>xmin<span class="token punctuation">,</span> xmax <span class="token operator">+</span> bin_width<span class="token operator">/</span><span class="token number">2</span><span class="token punctuation">,</span> bin_width<span class="token punctuation">)</span>
+    centers <span class="token operator">=</span> np<span class="token punctuation">.</span>arange<span class="token punctuation">(</span>xmin <span class="token operator">+</span> bin_width<span class="token operator">/</span><span class="token number">2</span><span class="token punctuation">,</span> xmax<span class="token punctuation">,</span> bin_width<span class="token punctuation">)</span>
+
+    true_values <span class="token operator">=</span> f<span class="token punctuation">(</span>centers<span class="token punctuation">,</span> normalize<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span>
+    mean_value <span class="token operator">=</span> np<span class="token punctuation">.</span>mean<span class="token punctuation">(</span>true_values <span class="token operator">-</span> <span class="token builtin">min</span><span class="token punctuation">(</span>true_values<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    x_dat <span class="token operator">=</span> <span class="token builtin">list</span><span class="token punctuation">(</span>metropolis_iterate<span class="token punctuation">(</span>x0<span class="token punctuation">,</span> num_steps<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    heights<span class="token punctuation">,</span> _ <span class="token operator">=</span> np<span class="token punctuation">.</span>histogram<span class="token punctuation">(</span>x_dat<span class="token punctuation">,</span> bins<span class="token operator">=</span>bins<span class="token punctuation">,</span> density<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span>
+
+    nmsd <span class="token operator">=</span> np<span class="token punctuation">.</span>average<span class="token punctuation">(</span><span class="token punctuation">(</span>heights <span class="token operator">-</span> true_values<span class="token punctuation">)</span><span class="token operator">**</span><span class="token number">2</span> <span class="token operator">/</span> mean_value<span class="token punctuation">)</span>
+    nrmsd <span class="token operator">=</span> np<span class="token punctuation">.</span>sqrt<span class="token punctuation">(</span>nmsd<span class="token punctuation">)</span>
+
+    <span class="token keyword">return</span> nrmsd
+
+
+
+<span class="token keyword">if</span> __name__ <span class="token operator">==</span> <span class="token string">"__main__"</span><span class="token punctuation">:</span>
+    xmin<span class="token punctuation">,</span> xmax <span class="token operator">=</span> <span class="token operator">-</span><span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">10</span>
+    x0 <span class="token operator">=</span> np<span class="token punctuation">.</span>random<span class="token punctuation">.</span>uniform<span class="token punctuation">(</span>xmin<span class="token punctuation">,</span> xmax<span class="token punctuation">)</span>
+
+    num_steps <span class="token operator">=</span> <span class="token number">50_000</span>
+
+    x_dat <span class="token operator">=</span> <span class="token builtin">list</span><span class="token punctuation">(</span>metropolis_iterate<span class="token punctuation">(</span>x0<span class="token punctuation">,</span> <span class="token number">50_000</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># Write data to file</span>
+    output_string <span class="token operator">=</span> <span class="token string">"\n"</span><span class="token punctuation">.</span>join<span class="token punctuation">(</span><span class="token builtin">str</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span> <span class="token keyword">for</span> x <span class="token keyword">in</span> x_dat<span class="token punctuation">)</span>
+
+    <span class="token keyword">with</span> <span class="token builtin">open</span><span class="token punctuation">(</span><span class="token string">"output.dat"</span><span class="token punctuation">,</span> <span class="token string">"w"</span><span class="token punctuation">)</span> <span class="token keyword">as</span> out<span class="token punctuation">:</span>
+        out<span class="token punctuation">.</span>write<span class="token punctuation">(</span>output_string<span class="token punctuation">)</span>
+        out<span class="token punctuation">.</span>write<span class="token punctuation">(</span><span class="token string">"\n"</span><span class="token punctuation">)</span>
+
+
+    <span class="token comment"># Testing</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"Testing with x0 = </span><span class="token interpolation"><span class="token punctuation">{</span>x0<span class="token punctuation">:</span><span class="token format-spec">5.2f</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"</span><span class="token interpolation"><span class="token punctuation">{</span><span class="token string">'num_steps'</span><span class="token punctuation">:</span><span class="token format-spec">&gt;10s</span><span class="token punctuation">}</span></span><span class="token string"> </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token string">'NRMSD'</span><span class="token punctuation">:</span><span class="token format-spec">10s</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+    <span class="token keyword">for</span> num_steps <span class="token keyword">in</span> <span class="token punctuation">(</span><span class="token number">500</span><span class="token punctuation">,</span> <span class="token number">5_000</span><span class="token punctuation">,</span> <span class="token number">50_000</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+        nrmsd <span class="token operator">=</span> test_metropolis_iterate<span class="token punctuation">(</span>num_steps<span class="token punctuation">,</span> xmin<span class="token punctuation">,</span> xmax<span class="token punctuation">,</span> x0<span class="token punctuation">)</span>
+        <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"</span><span class="token interpolation"><span class="token punctuation">{</span>num_steps<span class="token punctuation">:</span><span class="token format-spec">10d</span><span class="token punctuation">}</span></span><span class="token string"> </span><span class="token interpolation"><span class="token punctuation">{</span>nrmsd<span class="token punctuation">:</span><span class="token format-spec">5.1%</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+</code></pre>
+</div></div></div>
+
+
+
+<script>
+MathJax.Hub.Queue(["Typeset",MathJax.Hub]);
+</script>
+
+<h3 id="bibliography">Bibliography</h3>
+<p/><div class="references"><div class="citation"><div class="citation-number" id="cite-1">1.</div><div class="citation-text">Metropolis,Nicholas   <i>et al.</i>, <a href="https://doi.org/10.1063/1.1699114&#10;    &#10;" target="_blank">Equation of State Calculations by Fast Computing Machines</a>, 1953.</div></div><div class="citation"><div class="citation-number" id="cite-2">2.</div><div class="citation-text"><a href="https://en.wikipedia.org/wiki/Potential_energy" target="_blank">Wikipedia: Potential Energy</a>, 2021.</div></div><div class="citation"><div class="citation-number" id="cite-3">3.</div><div class="citation-text"><a href="https://en.wikipedia.org/wiki/Ludwig_Boltzmann" target="_blank">Wikipedia: Ludwig Boltzmann</a>, 2021.</div></div><div class="citation"><div class="citation-number" id="cite-4">4.</div><div class="citation-text"><a href="https://en.wikipedia.org/wiki/Boltzmann_distribution" target="_blank">Wikipedia: Boltzmann distribution</a>, 2021.</div></div><div class="citation"><div class="citation-number" id="cite-5">5.</div><div class="citation-text">Hastings, W. K., <a href="https://doi.org/10.1093/biomet/57.1.97" target="_blank">Monte Carlo sampling methods using Markov chains and their applications</a>, 1970.</div></div><div class="citation"><div class="citation-number" id="cite-6">6.</div><div class="citation-text"><a href="https://en.wikipedia.org/wiki/Metropolis-adjusted_Langevin_algorithm" target="_blank">Wikipedia: Metropolis-adjusted Langevin Algorithm</a>, 2021.</div></div><div class="citation"><div class="citation-number" id="cite-7">7.</div><div class="citation-text"><a href="https://en.wikipedia.org/wiki/Hamiltonian_Monte_Carlo" target="_blank">Wikipedia: Hamiltonian Monte Carlo</a>, 2021.</div></div><div class="citation"><div class="citation-number" id="cite-8">8.</div><div class="citation-text">Rosenthal, Jeffrey S and others, Optimal proposal distributions and adaptive MCMC, <i>Chapman &amp; Hall/CRC Boca Raton, FL</i>, 2011.</div></div><div class="citation"><div class="citation-number" id="cite-9">9.</div><div class="citation-text">Gareth O. Roberts and Jeffrey S. Rosenthal, <a href="https://doi.org/10.1214/ss/1015346320" target="_blank">Optimal scaling for various Metropolis-Hastings algorithms</a>, <i>Institute of Mathematical Statistics</i>, 2001.</div></div><div class="citation"><div class="citation-number" id="cite-10">10.</div><div class="citation-text"><a href="https://en.wikipedia.org/wiki/Root-mean-square_deviation" target="_blank">Wikipedia: Root Mean Square Deviation</a>, 2021.</div></div></div>
+<h2 id="license">License</h2>
+<h5 id="code-examples">Code Examples</h5>
+<p>The code examples are licensed under the MIT license (found in <a href="https://github.com/algorithm-archivists/algorithm-archive/blob/master/LICENSE.md" target="_blank">LICENSE.md</a>).</p>
+<h5 id="imagesgraphics">Images/Graphics</h5>
+<ul>
+<li><p>The animation "<a href="res/animated_random_walk.gif">Animated Random Walk</a>" was created by <a href="https://github.com/shudipto-amin" target="_blank">K. Shudipto Amin</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+</li>
+<li><p>The animation "<a href="res/animated_metropolis.gif">Animated Metropolis</a>" was created by <a href="https://github.com/shudipto-amin" target="_blank">K. Shudipto Amin</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+</li>
+<li><p>The image "<a href="res/plot_of_P.png">Plot of P(x)</a>" was created by <a href="https://github.com/shudipto-amin" target="_blank">K. Shudipto Amin</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+</li>
+<li><p>The image "<a href="res/multiple_histograms.png">Multiple Histograms</a>" was created by <a href="https://github.com/shudipto-amin" target="_blank">K. Shudipto Amin</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+</li>
+</ul>
+<h5 id="text">Text</h5>
+<p>The text of this chapter was written by <a href="https://github.com/shudipto-amin" target="_blank">K. Shudipto Amin</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+<p><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank"><p><img class="center" src="../Images/c7782818305d7cc32e33f74558a972b7.png" data-original-src="https://www.algorithm-archive.org/contents/cc/CC-BY-SA_icon.svg"/></p></a></p>
+<h5 id="pull-requests">Pull Requests</h5>
+<p>After initial licensing (<a href="https://github.com/algorithm-archivists/algorithm-archive/pull/560" target="_blank">#560</a>), the following pull requests have modified the text or graphics of this chapter:</p>
+<ul>
+<li>none</li>
+</ul>
+
+                                
+                                    
+</body>
+</html>

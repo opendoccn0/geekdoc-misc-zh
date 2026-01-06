@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Complexity Notation</title>
+<link href="../Styles/Style.css" type="text/css" rel="stylesheet"/>
+</head>
+<body>
+<h1>Complexity Notation</h1>
+<blockquote>原文：<a href="https://www.algorithm-archive.org/contents/notation/notation.html">https://www.algorithm-archive.org/contents/notation/notation.html</a></blockquote>
+                                
+                                
+<p>Algorithms are designed to solve problems.
+Over time, new algorithms are created to solve problems that old algorithms have already solved.
+In some cases, the new algorithms are not intrinsically <em>better</em> than the older ones.
+In other cases, these new algorithms breathe life into areas of research and engineering that could not exist without them.
+The question is: what makes an algorithm "better" than another one?</p>
+<p>Obviously, there is no good answer to this question.
+If you write an algorithm to solve a problem, whatever you come up with will probably work just fine for small problems.
+That said, if you need to use the algorithm for a larger system, you might find yourself waiting for longer and longer on your code to run.
+In these cases, it's obvious that <em>if you are working on a large system, you need an algorithm that scales well with a large size</em>.
+Ideally, an algorithm that works well for a large system will also work with a smaller one; however, this is not always the case.</p>
+<p>In order to determine the best algorithm for your system, it's often best to consult a tool computer scientists use to describe how algorithms scale with system size: <em>complexity theory</em>.
+Here's the idea: algorithms operate on data.
+Complexity theory uses different notations to describe how many operations an algorithm will need.
+In this way, computational complexity measures runtime in terms of the number of operations an algorithm takes to complete its task.
+To be clear, the notations used are not at all exact, but they roughly describe the run-time of code and can be used to estimate how long an algorithm should take to run.
+In addition, there are many different notations depending on who you ask, but for now we'll focus on the big 3: <script type="math/tex; ">O</script>, <script type="math/tex; ">\Omega</script>, and <script type="math/tex; ">\Theta</script>.
+Big <script type="math/tex; ">O</script> assumes the worst, which is the often the most useful description of an algorithm.
+On the other hand, <script type="math/tex; ">\Omega</script> assumes the best and <script type="math/tex; ">\Theta</script> is used when the best and worst cases are the same.</p>
+<p>It <em>may</em> seems like strange that an algorithm can run in different time, but let me explain a while:</p>
+<pre class="language-"><code class="lang-julia"><span class="token keyword">function</span> constant<span class="token punctuation">(</span>a<span class="token punctuation">::</span>UInt64<span class="token punctuation">,</span> b<span class="token punctuation">::</span>UInt64<span class="token punctuation">)</span>
+    <span class="token keyword">println</span><span class="token punctuation">(</span>b<span class="token punctuation">)</span>
+    <span class="token keyword">for</span> i<span class="token operator">=</span><span class="token number">0</span><span class="token punctuation">:</span><span class="token number">18446744073709551615</span>
+        <span class="token keyword">if</span><span class="token punctuation">(</span>a <span class="token operator">&lt;</span> b<span class="token punctuation">)</span>
+            b <span class="token operator">=</span> a <span class="token operator">-</span> b
+            <span class="token keyword">println</span><span class="token punctuation">(</span>b<span class="token punctuation">)</span>
+        <span class="token keyword">end</span>
+    <span class="token keyword">end</span>
+<span class="token keyword">end</span>
+</code></pre>
+<p>If we calculates the big 3 in b, it will be <script type="math/tex; ">\Omega(1)</script> and <script type="math/tex; ">O(b)</script>, Obviously not the same.
+The best-case runtime will be <script type="math/tex; ">1</script> <code>println</code> statement if a &gt; b, the worst-case runtime will be <script type="math/tex; ">b</script> <code>println</code> statement if a = 1.
+So that's the explanation, and let's move on.</p>
+<p>Of the three Big <script type="math/tex; ">O</script> is used the most, and is used in conversation to mean that the algorithm will take "on the order of" <script type="math/tex; ">n</script> operations.
+Unfortunately, at this point, these notations might be a little vague.
+In fact, it was incredibly vague for me for a long time, and it wasn't until I saw the notations in action that it all started to make sense, so that's what this section is about: providing concrete examples to better understand computational complexity notation.</p>
+<h6 id="in-algorithms-below-let-us-consider-that-the-slowest-statement-is-println-and-we-always-talk-about-all-the-println-in-the-function">In algorithms below, let us consider that the <em>slowest</em> statement is <code>println</code>, and we always talk about all the <code>println</code> in the function.</h6>
+<h2 id="constant-time">Constant Time</h2>
+<p>Let's write some code that reads in an array of length <code>n</code> and runs with constant time:</p>
+<pre class="language-"><code class="lang-julia"><span class="token keyword">function</span> constant<span class="token punctuation">(</span>a<span class="token punctuation">::</span>Array<span class="token punctuation">{</span>Float64<span class="token punctuation">}</span><span class="token punctuation">)</span>
+    <span class="token keyword">println</span><span class="token punctuation">(</span>a<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+<span class="token keyword">end</span>
+</code></pre>
+<p>Obviously, no matter how large <code>a</code> is, this function will not take any longer to run.
+Because of this, we say it has a constant runtime and notate it with <script type="math/tex; ">O(1) = \Omega(1) = \Theta(1)</script>.
+Basically, we are saying that this function will run with 1 operation total (a single print).
+The best-case runtime will be 1 operation, the worst-case runtime will be 1 operation, and because they are both the same, we can use <script type="math/tex; ">\Theta</script> to notate that.
+Now imagine the following function:</p>
+<pre class="language-"><code class="lang-julia"><span class="token keyword">function</span> constant<span class="token punctuation">(</span>a<span class="token punctuation">::</span>Array<span class="token punctuation">{</span>Float64<span class="token punctuation">}</span><span class="token punctuation">)</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>length<span class="token punctuation">(</span>a<span class="token punctuation">)</span> <span class="token operator">&gt;=</span> <span class="token number">3</span><span class="token punctuation">)</span>
+        <span class="token keyword">println</span><span class="token punctuation">(</span>a<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+        <span class="token keyword">println</span><span class="token punctuation">(</span>a<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+        <span class="token keyword">println</span><span class="token punctuation">(</span>a<span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+    <span class="token keyword">end</span>
+<span class="token keyword">end</span>
+</code></pre>
+<p>This function has 3 print statements, so it has 3 operations total.
+Because of this, it's tempting to say that the runtime would be <script type="math/tex; ">O(3) = \Omega(3) = \Theta(3)</script>, and you would not be wrong; however, complexity notations often make a big assumption: <strong>we don't care about constants!</strong>
+What does this mean? Well, it means that we get rid of all constants that are not 1!
+In this case, that means we set <script type="math/tex; ">O(3) = O(1)</script>.</p>
+<p>Now, I know what you are thinking, <em>That's stupid! It's clear that the second function will take 3 times as long to run, shouldn't we notate that?</em>
+You're not wrong; however, complexity notation is mostly interested in how algorithms scale with larger and larger inputs.
+Because we are talking about constant run-time, there is no scaling with larger inputs. No matter what array you read in to the above functions, they will always take a constant number of operations to finish.
+Whether that constant time is 1 operation or 3 operations doesn't really matter because different machines will have different runtimes anyway.</p>
+<p>Now, here's the thing: as we move on to more complicated examples, we will continue to ignore constants and extra terms to make the notation easier to understand.
+Just because this is common practice does not mean it's the <em>best</em> practice.
+I have run into several situation where knowing the constants has saved me hours of run-time, so keep in mind that all of these notations are somewhat vague and dependent on a number of auxiliary factors.
+Still, that doesn't mean the notation is completely useless. For now, let's keep moving forward with some more complicated (and useful) examples!</p>
+<h2 id="linear-time">Linear Time</h2>
+<p>Now we are moving into interesting territory!
+Let's consider the following function:</p>
+<pre class="language-"><code class="lang-julia"><span class="token keyword">function</span> linear<span class="token punctuation">(</span>a<span class="token punctuation">::</span>Array<span class="token punctuation">{</span>Float64<span class="token punctuation">}</span><span class="token punctuation">)</span>
+    <span class="token keyword">for</span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">:</span>length<span class="token punctuation">(</span>a<span class="token punctuation">)</span>
+        <span class="token keyword">println</span><span class="token punctuation">(</span>a<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">)</span>
+    <span class="token keyword">end</span>
+<span class="token keyword">end</span>
+</code></pre>
+<p>Here, it's clear that if we increase <code>a</code> by one element, we will need to do another operation.
+That is, with an array of size <script type="math/tex; ">n</script>, we will need to do <script type="math/tex; ">n</script> operations, which means that our complexity is <script type="math/tex; ">O(n) = \Omega(n) = \Theta(n)</script>.
+As before, adding more operations into the <code>for</code> loop will change the constant in front of <script type="math/tex; ">n</script> in our complexity notation, but we'll continue to ignore those constants.
+For example:</p>
+<pre class="language-"><code class="lang-julia"><span class="token keyword">function</span> linear<span class="token punctuation">(</span>a<span class="token punctuation">::</span>Array<span class="token punctuation">{</span>Float64<span class="token punctuation">}</span><span class="token punctuation">)</span>
+    <span class="token keyword">println</span><span class="token punctuation">(</span><span class="token string">"The first element in our array is: "</span><span class="token punctuation">,</span> a<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+
+    <span class="token keyword">println</span><span class="token punctuation">(</span><span class="token string">"The sum of all pairs of elements in our array are..."</span><span class="token punctuation">)</span>
+    <span class="token keyword">for</span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">:</span>length<span class="token punctuation">(</span>a<span class="token punctuation">)</span><span class="token operator">/</span><span class="token number">2</span>
+        <span class="token keyword">println</span><span class="token punctuation">(</span><span class="token string">"a is: "</span><span class="token punctuation">,</span> a<span class="token punctuation">[</span><span class="token number">2</span><span class="token operator">*</span>i<span class="token punctuation">]</span><span class="token punctuation">)</span>
+        <span class="token keyword">println</span><span class="token punctuation">(</span><span class="token string">"b is: "</span><span class="token punctuation">,</span> a<span class="token punctuation">[</span><span class="token number">2</span><span class="token operator">*</span>i<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+        <span class="token keyword">println</span><span class="token punctuation">(</span><span class="token string">"The sum of a and b is: "</span><span class="token punctuation">,</span> a<span class="token punctuation">[</span><span class="token number">2</span><span class="token operator">*</span>i<span class="token punctuation">]</span> <span class="token operator">+</span> a<span class="token punctuation">[</span><span class="token number">2</span><span class="token operator">*</span>i<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+    <span class="token keyword">end</span>
+
+    <span class="token keyword">println</span><span class="token punctuation">(</span><span class="token string">"The last element in our array is: "</span><span class="token punctuation">,</span> a<span class="token punctuation">[</span><span class="token keyword">end</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+<span class="token keyword">end</span>
+</code></pre>
+<p>Technically has a complexity of <script type="math/tex; ">\Theta(\frac{3n}{2} + 2)</script>, but we'll just call it <script type="math/tex; ">\Theta(n)</script>.
+Regardless of the notation, if you see something that is <script type="math/tex; ">O(n)</script>, you know that <em>at worst</em> it will run at the speed of a <code>for</code> loop, which is pretty good!</p>
+<h3 id="polynomial-time">Polynomial Time</h3>
+<p>A promise of <script type="math/tex; ">O(n)</script> is not bad in terms of run-time; however, it is unlikely that you will run into too many straightforward algorithms that are <script type="math/tex; ">O(n)</script>.
+For example, let's say you have a square, 2D image and want to iterate through all of its points.
+Well, to do this, we might write code that looks something like:</p>
+<pre class="language-"><code class="lang-julia"><span class="token comment"># Here, size is the length of a single side of the image</span>
+<span class="token keyword">function</span> access_image<span class="token punctuation">(</span>img<span class="token punctuation">::</span>Array<span class="token punctuation">{</span>Float64<span class="token punctuation">}</span><span class="token punctuation">,</span> size<span class="token punctuation">::</span>Int64<span class="token punctuation">)</span>
+    <span class="token keyword">for</span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">:</span>size
+        <span class="token keyword">for</span> j <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">:</span>size
+            index <span class="token operator">=</span> j <span class="token operator">+</span> i<span class="token operator">*</span>size
+            <span class="token keyword">println</span><span class="token punctuation">(</span>img<span class="token punctuation">[</span>index<span class="token punctuation">]</span><span class="token punctuation">)</span>
+        <span class="token keyword">end</span>
+    <span class="token keyword">end</span>
+<span class="token keyword">end</span>
+</code></pre>
+<p>This is a simple case where a nested <code>for</code> loop is perfectly acceptable, and it's obvious geometrically that we need to access <script type="math/tex; ">\mathrm{size}\times\mathrm{size}</script> number of elements (because we are working with a square).
+This means that this example has <script type="math/tex; ">\Theta(n^2)</script> complexity. This is not great.
+If you have to access 3D space, this might require <script type="math/tex; ">\Theta(n^3)</script>, which is even worse! Don't even get me started on 4D!
+Intuitively, if you see anything that has a polynomial runtime, it's easy to think of it as a bunch of nested <code>for</code> loops.
+That said, there have been several cases throughout the history of algorithms where polynomial runtimes have inhibited certain algorithms from being used entirely, simply because it takes too long to run!</p>
+<p>For this reason, if you can avoid writing nested <code>for</code> loops, you certainly should!
+However, there are several cases where this cannot be avoided, so don't spend too much time worrying about it unless runtime becomes an issue!</p>
+<h2 id="exponential-and-logarithmic-time">Exponential and Logarithmic Time</h2>
+<p>These are two more cases that come up all the time and often require a common theme: <em>recursion</em>.
+Generally speaking, logarithmic algorithms are some of the fastest algorithms out there, while exponential algorithms are some of the slowest.
+Unfortunately, this means that recursion can be either the most useful tool in existence for realizing certain algorithms or the most harmful one, depending on your problem.</p>
+<p>Here is a simple example of a function with exponential runtime:</p>
+<pre class="language-"><code class="lang-julia"><span class="token comment"># Here, n is the number of iterations</span>
+<span class="token keyword">function</span> exponential<span class="token punctuation">(</span>value<span class="token punctuation">::</span>Int64<span class="token punctuation">,</span> n<span class="token punctuation">::</span>Int64<span class="token punctuation">)</span>
+    <span class="token keyword">println</span><span class="token punctuation">(</span>value<span class="token punctuation">)</span>
+    <span class="token keyword">if</span><span class="token punctuation">(</span>n <span class="token operator">&gt;=</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        value <span class="token operator">+=</span> <span class="token number">1</span>
+        exponential<span class="token punctuation">(</span>value<span class="token punctuation">,</span> n<span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span>
+        exponential<span class="token punctuation">(</span>value<span class="token punctuation">,</span> n<span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span>
+<span class="token keyword">end</span>
+</code></pre>
+<p>Here, we read in the maximum number <code>n</code> we are iterating through and recursively call the <code>exponential</code> function, decrementing the number of iterations left each time.
+Because we are calling the <code>exponential</code> function twice, this has a complexity of <script type="math/tex; ">\Theta(2^n)</script>, which is not great, but if it's the only way to get a job done, it's the only way to get a job done.</p>
+<p>Logarithmic algorithms can be thought of as the opposite of exponential ones.
+Instead of taking a value and computing more and more values each time, a good example of a logarithmic algorithm is one that takes an array and recursively divides it up, like so:</p>
+<pre class="language-"><code class="lang-julia"><span class="token comment"># Here, cutoff is an arbitrary variable to know when to stop recursing</span>
+<span class="token keyword">function</span> logarithmic<span class="token punctuation">(</span>a<span class="token punctuation">::</span>Array<span class="token punctuation">{</span>Float64<span class="token punctuation">}</span><span class="token punctuation">,</span> cutoff<span class="token punctuation">::</span>Int64<span class="token punctuation">)</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>length<span class="token punctuation">(</span>a<span class="token punctuation">)</span> <span class="token operator">&gt;</span> cutoff<span class="token punctuation">)</span>
+        logarithmic<span class="token punctuation">(</span>a<span class="token punctuation">[</span>length<span class="token punctuation">(</span>a<span class="token punctuation">)</span><span class="token operator">/</span><span class="token number">2</span><span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">:</span><span class="token keyword">end</span><span class="token punctuation">]</span><span class="token punctuation">,</span> cutoff<span class="token punctuation">)</span>
+    <span class="token keyword">end</span>
+    <span class="token keyword">println</span><span class="token punctuation">(</span>length<span class="token punctuation">(</span>a<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">end</span>
+</code></pre>
+<p>To be honest, it is not obvious that the provided <code>logarithmic</code> function should operate in <script type="math/tex; ">\Theta(\log(n))</script> time, where <script type="math/tex; ">n</script> is the size of <code>a</code>.
+That said, I encourage you to think about an array of size 8.
+First, we split it in half and run the algorithm on one of them, creating an array of 4 elements.
+If we split the new array and run it on 1 of them, we have an array of 2, and if we split it by two and run on 1 we have an array of 1 element each.
+This is as far as we can go, and we ended up dividing the array 3 times to get to this point.
+<script type="math/tex; ">3 = \log_2(8)</script>, so this function runs with a logarithmic number of operations.</p>
+<h2 id="putting-it-all-together">Putting it all together</h2>
+<p>We've outlined the most common complexity cases of different algorithms here, but at this point things might still be unclear.
+Which is better: <script type="math/tex; ">O(n^2)</script> or <script type="math/tex; ">O(log(n))</script>?
+Well, let's plot all the different cases out, and the answer should become obvious.</p>
+<p>
+    <img class="center" src="../Images/7c126ae1dc29818f2e0eb0c7c72285d4.png" data-original-src="https://www.algorithm-archive.org/contents/notation/res/cplot.png"/>
+</p>
+
+<p>Here, we see each of the complexity cases as <script type="math/tex; ">n</script> increases.
+Clearly, linear time is not bad when compared to polynomial or exponential time; however, if you can manage something in logarithmic or constant time, do it!</p>
+<p>Now, there is a lot more to say about computational complexity and we'll definitely cover it at some point, but I can only move so fast!
+In particular, I would love to have a discussion on the <script type="math/tex; ">P=NP</script> issue that has been rustling the jimmies of a few computer scientists for a while, but we'll get to that in due time.</p>
+<h3 id="final-warning">Final Warning</h3>
+<p>This is a book about algorithms.
+It would be nearly impossible to talk about most algorithms without touching on complexity theory and explaining why certain algorithms are faster than others.
+That said, just because an algorithm runs in <script type="math/tex; ">O(\log n)</script> does not mean it will always be faster than one that runs in <script type="math/tex; ">O(n^2)</script>.
+Because complexity notation often ignores constants, there could be a crazy constant that we are missing that actually makes a huge difference in runtime.
+In addition, in order to use an algorithm that seems faster based on complexity notation, you may need to use a library that massively increases runtime due to a plethora of other reasons.</p>
+<p>Basically, take complexity notation with a grain of salt.
+It is a useful descriptor of how fast algorithms should run in an ideal world; however, ideal worlds do not exist.
+When it comes to programming, there may be hundreds of other factors that need to be considered before implementing anything.
+That said, complexity notation should not be ignored.
+If you can easily implement an algorithm that is notationally faster with no repercussions, go for it!
+Just be sure you do not waste time trying to optimize code you haven't written yet.</p>
+<p>In general, my advice would be the following:
+write code first and optimize what you can on the first run-through without going too far out of your way.
+If the runtime is awful, go back and see about implementing algorithms that are faster based on complexity notation.</p>
+<script>
+MathJax.Hub.Queue(["Typeset",MathJax.Hub]);
+</script>
+
+<h2 id="license">License</h2>
+<h5 id="code-examples">Code Examples</h5>
+<p>The code examples are licensed under the MIT license (found in <a href="https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md" target="_blank">LICENSE.md</a>).</p>
+<h5 id="text">Text</h5>
+<p>The text of this chapter was written by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+<p><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank"><p><img class="center" src="../Images/c7782818305d7cc32e33f74558a972b7.png" data-original-src="https://www.algorithm-archive.org/contents/cc/CC-BY-SA_icon.svg"/></p></a></p>
+<h5 id="imagesgraphics">Images/Graphics</h5>
+<ul>
+<li>The image "<a href="res/cplot.png">Complexity Scaling</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+</ul>
+<h5 id="pull-requests">Pull Requests</h5>
+<p>After initial licensing (<a href="https://github.com/algorithm-archivists/algorithm-archive/pull/560" target="_blank">#560</a>), the following pull requests have modified the text or graphics of this chapter:</p>
+<ul>
+<li>none</li>
+</ul>
+
+                                
+                                    
+</body>
+</html>

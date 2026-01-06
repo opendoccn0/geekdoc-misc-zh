@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Affine Transformations</title>
+<link href="../Styles/Style.css" type="text/css" rel="stylesheet"/>
+</head>
+<body>
+<h1>Affine Transformations</h1>
+<blockquote>原文：<a href="https://www.algorithm-archive.org/contents/affine_transformations/affine_transformations.html">https://www.algorithm-archive.org/contents/affine_transformations/affine_transformations.html</a></blockquote>
+                                
+                                
+<p>Affine transformations are a class of mathematical operations that encompass rotation, scaling, translation, shearing, and several similar transformations that are regularly used for various applications in mathematics and computer graphics.
+To start, we will draw a distinct (yet thin) line between affine and linear transformations before discussing the augmented matrix formalism typically used in practice.</p>
+<h2 id="a-quick-intro-to-affine-and-linear-transforms">A quick intro to affine (and linear) transforms</h2>
+<p>Let us start with a provided point, <script type="math/tex; ">(x,y)</script>, on a two-dimensional plane.
+If we treat this point as a <script type="math/tex; ">1 \times 2</script> vector, we can transform it into another <script type="math/tex; ">1 \times 2</script> vector by multiplying it with a <script type="math/tex; ">2 \times 2</script> transformation matrix.
+Similarly, a three-dimensional point could be seen as a <script type="math/tex; ">1\times 3</script> vector and would need a <script type="math/tex; ">3 \times 3 </script> transformation matrix.
+These types of operations are known as linear transformations and are often notated as,</p>
+<p><script type="math/tex; mode=display">
+\mathbf{v} = \mathbf{A}\mathbf{v}_0.
+</script></p>
+<p>Here, <script type="math/tex; ">\mathbf{A}</script> is an <script type="math/tex; ">n\times n</script> transformation matrix, where <script type="math/tex; ">n</script> is the length of the input and output vectors, <script type="math/tex; ">\mathbf{v_0}</script> and <script type="math/tex; ">\mathbf{v}</script>, respectively.
+Though these transformations are powerful, all of them are centered about the origin.
+Affine transformations extend linear transformations beyond this limitation and allow us to also translate our initial vector locations such that</p>
+<p><script type="math/tex; mode=display">
+\textbf{v} = \mathbf{A}\mathbf{v}_0 + \ell.
+</script></p>
+<p>Here, <script type="math/tex; ">\ell</script> is an <script type="math/tex; ">n\times 1</script> translation vector.
+To understand the power of these transformations, it is important to see them in practice:</p>
+<table>
+<thead>
+<tr>
+<th>Description</th>
+<th>Transform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scaling along <script type="math/tex; ">x</script></td>
+<td><div style="text-align:center"> <video style="width:100%" controls="" loop=""> <source src="res/a11_square_white.mp4" type="video/mp4"> Your browser does not support the video tag. </source></video> </div></td>
+</tr>
+<tr>
+<td>Scaling along <script type="math/tex; ">y</script></td>
+<td><div style="text-align:center"> <video style="width:100%" controls="" loop=""> <source src="res/a22_square_white.mp4" type="video/mp4"> Your browser does not support the video tag. </source></video> </div></td>
+</tr>
+<tr>
+<td>Shearing along <script type="math/tex; ">x</script></td>
+<td><div style="text-align:center"> <video style="width:100%" controls="" loop=""> <source src="res/a12_square_white.mp4" type="video/mp4"> Your browser does not support the video tag. </source></video> </div></td>
+</tr>
+<tr>
+<td>Shearing along <script type="math/tex; ">y</script></td>
+<td><div style="text-align:center"> <video style="width:100%" controls="" loop=""> <source src="res/a21_square_white.mp4" type="video/mp4"> Your browser does not support the video tag. </source></video> </div></td>
+</tr>
+<tr>
+<td>Translation along <script type="math/tex; ">x</script></td>
+<td><div style="text-align:center"> <video style="width:100%" controls="" loop=""> <source src="res/a13_square_white.mp4" type="video/mp4"> Your browser does not support the video tag. </source></video> </div></td>
+</tr>
+<tr>
+<td>Translation along <script type="math/tex; ">y</script></td>
+<td><div style="text-align:center"> <video style="width:100%" controls="" loop=""> <source src="res/a23_square_white.mp4" type="video/mp4"> Your browser does not support the video tag. </source></video> </div></td>
+</tr>
+</tbody>
+</table>
+<p>For all of these visualizations, we show a set of 4 points that are assigned to the vertices of a square.
+Initially, <script type="math/tex; ">\mathbf{A}</script> is set to be the identity matrix and <script type="math/tex; ">\ell = [0,0]</script>, such that there is no transformation or translation to the input vectors.
+From there, each element of <script type="math/tex; ">\mathbf{A}</script> and <script type="math/tex; ">\ell</script> are modified individually and the resulting transformation can be seen on the left.
+The amount by which each element has been modified is shown numerically in the matrix representation and also as small dials underneath.</p>
+<p>The hope is that these visualizations show that each element within <script type="math/tex; ">\mathbf{A}</script> and <script type="math/tex; ">\ell</script> are simply dials that can be manipulated to perform a specified transformation on the set of input vectors.
+Of course, it is entirely possible to move more than one dial at a time, which is why it is worth diving into an example that everyone loves: rotation.</p>
+<h3 id="rotation-a-special-side-note">Rotation: a special side-note</h3>
+<p>I will be honest, when I initially learned how to perform rotation with a linear transformation, I did not really understand how it worked.
+For this reason, I think it is important to delve a bit deeper into this topic, hopefully providing an intuitive explanation for those who are new (and potentially those who already use the rotation matrix regularly, but do not fully understand it).</p>
+<p>If someone were to take the set of dials shown above and mix them to create a rotational effect, they might start by shearing in one direction along <script type="math/tex; ">x</script> and then another direction along <script type="math/tex; ">y</script> which will create a "pseudo-rotation" effect.
+This is definitely a step in the right direction, but if the shearing components are modified while the other components remain 1, the points will also move further away from the origin.
+For this reason, an additional scaling along <script type="math/tex; ">x</script> and <script type="math/tex; ">y</script> is necessary.
+This is shown in the following animation:</p>
+<div style="text-align:center">
+<video style="width:100%" controls="" loop="">
+  <source src="res/semi_rotate_white.mp4" type="video/mp4">
+Your browser does not support the video tag.
+</source></video>
+</div>
+
+<p>Here, we see that (at least for angles less than <script type="math/tex; ">\pi/2</script>), rotation is simply a matter of shearing in opposite directions and scaling accordingly.
+Now the only question is, <em>"How do we know the amount we need to shear and scale?"</em></p>
+<p>Well, the answer is not particularly surprising.
+If we want to rotate our points, we probably are already imagining this rotation along a circle with some angle <script type="math/tex; ">\theta</script>.
+We know that the identity matrix should correspond to a non-rotated object with <script type="math/tex; ">\theta = 0</script>.
+For this reason, we know that two elements should start at 1 (note: <script type="math/tex; ">\cos(0) = 1</script>) and the other two should start at 0 (note: <script type="math/tex; ">\sin(0) = 0</script>).
+We also know that the shearing should happen in opposite directions, so we might guess that the rotation matrix would be:</p>
+<p><script type="math/tex; mode=display">
+\mathbf{A}_{\text{rot}} = \begin{bmatrix}
+\cos(\theta) &amp;amp; -\sin(\theta) \\
+\sin(\theta) &amp;amp; \cos(\theta) \\
+\end{bmatrix}
+</script></p>
+<p>In this case, the amount we want to shear should start at 0 when <script type="math/tex; ">\theta = 0</script> and then go to <script type="math/tex; ">\pm 1</script> when <script type="math/tex; ">\theta = \pm \pi/2</script>.
+Meanwhile, the scale factor should start at 1 when <script type="math/tex; ">\theta = 0</script> and go to <script type="math/tex; ">0</script> when <script type="math/tex; ">\theta = \pi/2</script>.</p>
+<p>This <em>seems</em> right, but it is worth dwelling on this a bit more.
+If the scale factor is 0 at <script type="math/tex; ">\pi/2</script>, surely this means that all points on the square are also at 0, right?
+After all, anything scaled by 0 should be 0!
+Well, not exactly.
+In this case,</p>
+<p><script type="math/tex; mode=display">
+\mathbf{A} = \begin{bmatrix}
+1 &amp;amp; 0 \\
+0 &amp;amp; 1 \\
+\end{bmatrix}
+\rightarrow
+\begin{bmatrix}
+0 &amp;amp; -1 \\
+1 &amp;amp; 0 \\
+\end{bmatrix}
+</script></p>
+<p>This means that even though the scaling components are 0, the shear components are <script type="math/tex; ">\pm 1</script>.
+This might still be a little confusing so let us multiply the vector <script type="math/tex; ">[1,2]</script> with both of these matrices:</p>
+<p><script type="math/tex; mode=display">
+\begin{align}
+\begin{bmatrix}
+1 &amp;amp; 0 \\
+0 &amp;amp; 1 \\
+\end{bmatrix}
+\begin{bmatrix}
+1 \\
+2 \\
+\end{bmatrix}
+&amp;amp;=
+\begin{bmatrix}
+1 \\
+2 \\
+\end{bmatrix},\\
+
+
+\begin{bmatrix}
+0 &amp;amp; -1 \\
+1 &amp;amp; 0 \\
+\end{bmatrix}
+\begin{bmatrix}
+1 \\
+2 \\
+\end{bmatrix}
+&amp;amp;=
+\begin{bmatrix}
+-2 \\ 
+1 \\
+\end{bmatrix}.
+
+\end{align}
+</script></p>
+<p>Here, we see that when multiplying by the identity matrix, the vector remains the same, but when multiplying by the second matrix, the x and y components flip.
+Essentially, all of the vector magnitude moved into the "shear" component, while none of it remains in the "scale" component.</p>
+<p>My point is that even though it is useful to think of two of our dials as scale factors along <script type="math/tex; ">x</script> and <script type="math/tex; ">y</script>, it does not necessarily paint the whole picture and it is important to consider how these different components work together.</p>
+<p>Before continuing to show what the <script type="math/tex; ">\mathbf{A}_{\text{rot}}</script> matrix does when applied to a square, it is worth considering two somewhat related matrices where the identity matrix is modified with only the <script type="math/tex; ">\sin(\theta)</script> or <script type="math/tex; ">\cos(\theta)</script> components.</p>
+<table>
+<thead>
+<tr>
+<th>Description</th>
+<th>Transform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Just sines</td>
+<td><div style="text-align:center"> <video style="width:100%" controls="" loop=""> <source src="res/sines_white.mp4" type="video/mp4"> Your browser does not support the video tag. </source></video> </div></td>
+</tr>
+<tr>
+<td>Just cosines</td>
+<td><div style="text-align:center"> <video style="width:100%" controls="" loop=""> <source src="res/cosines_white.mp4" type="video/mp4"> Your browser does not support the video tag. </source></video> </div></td>
+</tr>
+</tbody>
+</table>
+<p>Here, we see two completely different behaviors:</p>
+<ol>
+<li>In the sine-only case, we see that as <script type="math/tex; ">\theta</script> wraps around from <script type="math/tex; ">0 \rightarrow 2\pi</script>, the square seems to grow and rotate like expected, but at <script type="math/tex; ">\pi/2</script>, it somewhat abruptly decides to move in the other direction.</li>
+<li>In cosine-only case, we see the square flip around entirely at <script type="math/tex; ">\pi/2</script>.</li>
+</ol>
+<p>Before watching the next video, it is important to think for a little bit about how these two different interactions will work together in practice.
+When you are ready, go ahead and click the play button:</p>
+<div style="text-align:center">
+<video style="width:100%" controls="" loop="">
+  <source src="res/rotation_square_white.mp4" type="video/mp4">
+Your browser does not support the video tag.
+</source></video>
+</div>
+
+<p>At least for me, it took some thinking to figure out why the two animations above create rotation when put together.
+When thinking about it, it makes sense that at <script type="math/tex; ">\pi/2</script>, the sine component will start to encourage the square to slowly oscillate back towards the original position, but will be tugged in the opposite direction by the cosine component that has turned negative at the same time.
+This "coincidence" is what creates a rotational effect.</p>
+<p>Overall, the rotation matrix is a fun and interesting application to linear transformations that really helped me understand how the entire class of operations can be used to create more complicated movements.</p>
+<h3 id="guarantees-of-affine-transformations">Guarantees of affine transformations</h3>
+<p>At this stage, we have discussed what affine transforms are from a functional perspective; however, (as always) there is a lot more to discuss.
+This particular chapter is meant to provide an intuitive feel for the transformations for those who might need to use them for whatever application they need, so I am hesitant to dive too deeply into more rigorous definitions; however, it is important to talk about certain properties of affine transforms that make them suitable for a wide variety of applications.
+Namely, affine transformations preserve the following:</p>
+<ol>
+<li><strong>collinearity between points</strong>. This means that any points that are on the same line before an affine transform must be on that same line after the transformation. The line can still change in slope or position.</li>
+<li><strong>parallelism between lines</strong>. Any lines parallel before the transform must also be parallel after.</li>
+<li><strong>ratios of the lengths of parallel line segments</strong>. This means if you have two different line segments, one of which is parameterized by <script type="math/tex; ">p_1</script> and <script type="math/tex; ">p_2</script>, while the other is parameterized by <script type="math/tex; ">p_3</script> and <script type="math/tex; ">p_4</script>, then <script type="math/tex; ">\frac{\vec{p_1 p_2}}{\vec{p_3 p_4}}</script> must be the same before and after transformation.</li>
+<li><strong>convexity of any transformed shape</strong>. If a shape does not have any concave component (a point that points in towards its center), then it cannot have a concave component after the transformation.</li>
+<li><strong>barycenters of the collection of points</strong>. The barycenter is the collective center of mass of the system, like the balancing point for a plate. Essentially, there is an equal amount of "stuff" on either side of the barycenter. This location must remain at the same location relative to each point after transformation.</li>
+</ol>
+<p>Again, there is a lot more we could talk about, but I feel we will leave more rigorous discussions for later if we need them for subsequent algorithms.
+Instead, I believe it is useful to move on to a relatively common implementation of affine transformations: the augmented matrix formalism.</p>
+<h2 id="augmented-matrix-implementation">Augmented matrix implementation</h2>
+<p>As stated before, affine transformations are basically a mix of a transformation matrix and translation.
+For two-dimensional input vectors, the augmented matrix formalism combines both of these into a large <script type="math/tex; ">3 \times 3</script> transformation matrix.
+If you are like me, this might be a bit confusing.
+After all, if the two-dimensional vector is described by a <script type="math/tex; ">1 \times 2</script> array, then how do you do a matrix multiplication with a <script type="math/tex; ">3 \times 3</script> array?</p>
+<p>To be honest, the answer <em>feels</em> like a bit of a hack: we simply append a 1 to the end of the input, output, and translation vectors, such that:</p>
+<p><script type="math/tex; mode=display">
+\begin{bmatrix}
+\mathbf{v} \\
+1 \\
+\end{bmatrix}
+=
+\left[\begin{array}{@{}ccc|c@{}}
+ &amp;amp; \mathbf{A} &amp;amp;  &amp;amp; \ell \\
+0 &amp;amp; \cdots &amp;amp; 0 &amp;amp; 1 \\
+\end{array}\right]
+\begin{bmatrix}
+\mathbf{v}_0 \\
+1
+\end{bmatrix}
+</script></p>
+<p>So, using </p>
+<p><script type="math/tex; mode=display">
+\begin{align}
+\mathbf{v}_0 &amp;amp;= \begin{bmatrix}
+1 \\ 
+2 \\
+\end{bmatrix} \\
+\mathbf{A} &amp;amp;= \begin{bmatrix}
+0 &amp;amp; -1 \\
+1 &amp;amp; 0 \\
+\end{bmatrix} \\
+\ell &amp;amp;= \begin{bmatrix}
+0 \\ 
+0 \\
+\end{bmatrix}
+\end{align},
+</script></p>
+<p>we would perform the following computation:</p>
+<p><script type="math/tex; mode=display">
+\begin{bmatrix}
+\mathbf{v} \\
+1 \\
+\end{bmatrix}
+=
+\left[\begin{array}{@{}cc|c@{}}
+0 &amp;amp; -1 &amp;amp; 0 \\
+1 &amp;amp; 0 &amp;amp; 0 \\
+0 &amp;amp; 0 &amp;amp; 1 \\
+\end{array}\right]
+\begin{bmatrix}
+1 \\
+2 \\
+1
+\end{bmatrix}
+</script></p>
+<p>Doing this, we find that <script type="math/tex; ">\mathbf{v} = [-2,1]</script>, just as we found in the previous example.
+Ok, now we need to talk about why this works.</p>
+<p>Appending the 1 to the end of the two-dimensional vectors essentially turn them into three-dimensional vectors, with the <script type="math/tex; ">z</script> dimension simply set to be 1.
+The easiest way to visualize this is by thinking of the top plane on a larger cube, so here are the same vector operations as before on that cube:</p>
+<table>
+<thead>
+<tr>
+<th>Description</th>
+<th>Transform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scaling along <script type="math/tex; ">x</script></td>
+<td><div style="text-align:center"> <video style="width:100%" controls="" loop=""> <source src="res/a11_cube_white.mp4" type="video/mp4"> Your browser does not support the video tag. </source></video> </div></td>
+</tr>
+<tr>
+<td>Scaling along <script type="math/tex; ">y</script></td>
+<td><div style="text-align:center"> <video style="width:100%" controls="" loop=""> <source src="res/a22_cube_white.mp4" type="video/mp4"> Your browser does not support the video tag. </source></video> </div></td>
+</tr>
+<tr>
+<td>Shearing along <script type="math/tex; ">x</script></td>
+<td><div style="text-align:center"> <video style="width:100%" controls="" loop=""> <source src="res/a12_cube_white.mp4" type="video/mp4"> Your browser does not support the video tag. </source></video> </div></td>
+</tr>
+<tr>
+<td>Shearing along <script type="math/tex; ">y</script></td>
+<td><div style="text-align:center"> <video style="width:100%" controls="" loop=""> <source src="res/a21_cube_white.mp4" type="video/mp4"> Your browser does not support the video tag. </source></video> </div></td>
+</tr>
+<tr>
+<td>Translation along <script type="math/tex; ">x</script></td>
+<td><div style="text-align:center"> <video style="width:100%" controls="" loop=""> <source src="res/a13_cube_white.mp4" type="video/mp4"> Your browser does not support the video tag. </source></video> </div></td>
+</tr>
+<tr>
+<td>Translation along <script type="math/tex; ">y</script></td>
+<td><div style="text-align:center"> <video style="width:100%" controls="" loop=""> <source src="res/a23_cube_white.mp4" type="video/mp4"> Your browser does not support the video tag. </source></video> </div></td>
+</tr>
+</tbody>
+</table>
+<p>The shear and scaling operations seem about the same as before; however, the translation operations are now clearly a shear along the entire cube!
+The only reason this acts as translation for two dimensions is because we only care about the slice through the cube at <script type="math/tex; ">z=1</script>.</p>
+<p>Now, the reason I always feel this implementation is a bit hacky is because there is a little magic that everyone keeps quiet about: the last row in the matrix.
+With all of the operations shown above, it was simply set to <script type="math/tex; ">[0,0,1]</script> and never touched again...
+But that is terribly unsatisfying!</p>
+<p>What would happen if we actually moved those dials and modified the bottom row?
+Well...</p>
+<table>
+<thead>
+<tr>
+<th>Description</th>
+<th>Transform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shearing along <script type="math/tex; ">z</script> and <script type="math/tex; ">x</script></td>
+<td><div style="text-align:center"> <video style="width:100%" controls="" loop=""> <source src="res/a31_cube_white.mp4" type="video/mp4"> Your browser does not support the video tag. </source></video> </div></td>
+</tr>
+<tr>
+<td>Shearing along <script type="math/tex; ">z</script> and <script type="math/tex; ">y</script></td>
+<td><div style="text-align:center"> <video style="width:100%" controls="" loop=""> <source src="res/a32_cube_white.mp4" type="video/mp4"> Your browser does not support the video tag. </source></video> </div></td>
+</tr>
+<tr>
+<td>Scaling along <script type="math/tex; ">z</script></td>
+<td><div style="text-align:center"> <video style="width:100%" controls="" loop=""> <source src="res/a33_cube_white.mp4" type="video/mp4"> Your browser does not support the video tag. </source></video> </div></td>
+</tr>
+</tbody>
+</table>
+<p>In this case, the first two components are shearing along <script type="math/tex; ">z</script> and <script type="math/tex; ">x</script> and <script type="math/tex; ">z</script> and <script type="math/tex; ">y</script>, while the last component is a scale along <script type="math/tex; ">z</script>.
+If someone was taking a picture from above, none of these transformations would be visible.
+Because we are hyper-focused on the top-down view for affine transformations, none of these operations are technically affine; however, they are still linear, and it is still nice to show all possible linear transforms for the cube as well.</p>
+<p>Finally, let us go back to the rotation example:</p>
+<div style="text-align:center">
+<video style="width:100%" controls="" loop="">
+  <source src="res/rotation_cube_white.mp4" type="video/mp4">
+Your browser does not support the video tag.
+</source></video>
+</div>
+
+<p>Here, we see that we can embed just about any affine transformation into three dimensional space and still see the same results as in the two dimensional case.
+I think that is a nice note to end on: affine transformations are linear transformations in an <script type="math/tex; ">n+1</script> dimensional space.</p>
+<h2 id="video-explanation">Video Explanation</h2>
+<p>Here is a video describing affine transformations:</p>
+<div style="text-align:center">
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/E3Phj6J287o" frameborder="0" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""/>
+</div>
+
+<script>
+MathJax.Hub.Queue(["Typeset",MathJax.Hub]);
+</script>
+
+<h2 id="license">License</h2>
+<h5 id="code-examples">Code Examples</h5>
+<p>The code examples are licensed under the MIT license (found in <a href="https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md" target="_blank">LICENSE.md</a>).</p>
+<h5 id="text">Text</h5>
+<p>The text of this chapter was written by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+<p><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank"><p><img class="center" src="../Images/c7782818305d7cc32e33f74558a972b7.png" data-original-src="https://www.algorithm-archive.org/contents/cc/CC-BY-SA_icon.svg"/></p></a></p>
+<h5 id="imagesgraphics">Images/Graphics</h5>
+<ul>
+<li>The video "<a href="res/a11_square_white.mp4">A11 square</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/a22_square_white.mp4">A22 square</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/a12_square_white.mp4">A12 square</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/a21_square_white.mp4">A21 square</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/a13_square_white.mp4">A13 square</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/a23_square_white.mp4">A23 square</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/semi_rotate_white.mp4">Semi Rotate</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/sines_white.mp4">Sines</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/cosines_white.mp4">Cosines</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/rotation_square_white.mp4">Rotate Square</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/a11_cube_white.mp4">A11 cube</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/a22_cube_white.mp4">A22 cube</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/a12_cube_white.mp4">A12 cube</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/a21_cube_white.mp4">A21 cube</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/a13_cube_white.mp4">A13 cube</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/a23_cube_white.mp4">A23 cube</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/a31_cube_white.mp4">A31 cube</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/a32_cube_white.mp4">A32 cube</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/a33_cube_white.mp4">A33 cube</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The video "<a href="res/rotation_cube_white.mp4">Rotation cube</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+</ul>
+
+                                
+                                    
+</body>
+</html>

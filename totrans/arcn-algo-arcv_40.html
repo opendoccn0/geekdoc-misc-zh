@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Quantum Systems</title>
+<link href="../Styles/Style.css" type="text/css" rel="stylesheet"/>
+</head>
+<body>
+<h1>Quantum Systems</h1>
+<blockquote>原文：<a href="https://www.algorithm-archive.org/contents/quantum_systems/quantum_systems.html">https://www.algorithm-archive.org/contents/quantum_systems/quantum_systems.html</a></blockquote>
+                                
+                                
+<p>As I am sure you have heard, the quantum world is weird.
+As you deal with progressively smaller and smaller systems, at some point, it becomes less accurate to describe objects as particles.
+Instead, it is better to describe objects as probability densities.
+These densities are easiest to understand in terms of <em>wavefunctions</em>, which are complex functions characterizing a quantum system's behavior.</p>
+<p>Again, this is pretty common knowledge; however, there is a distinct lack of readable literature on how to simulate quantum systems, even though there are numerous methods for exactly that!
+This section will deal with the computation of quantum states with classical machines.
+Now, I know what you are thinking, "Wait. Why are we simulating quantum systems on classical computers? Why not simulate it with some sort of experiment or with quantum computers?"
+Well, here's where the notation gets really sticky.</p>
+<p>There is a clear difference between quantum computers and quantum simulators.
+A <em>quantum computer</em> is the quantum analog to a classical computer, replacing bits with qubits by using quantum information theory.
+Quantum computers are usually thought of as a way to use quantum mechanics to eventually solve real-world problems with new quantum algorithms.
+Both Grover's and Shor's algorithms are good examples of cases where quantum computation could greatly change the landscape of modern computation as we know it!</p>
+<p><em>Quantum simulators</em> on the other hand are quantum systems used to better understand quantum mechanics.
+These will often come in the form of experimental quantum systems that express quantum behavior and allow us to better understand other areas of quantum systems.
+In other words, quantum simulators are general techniques to study quantum systems on quantum hardware; however, quantum computers are quantum hardware used for the explicit purpose of quantum computation with qubits.
+Because supercomputers are not great at performing quantum computations, certain quantum simulators exist as a building block for quantum computation.
+A <em>universal quantum simulator</em> is often called a quantum computer for this reason.</p>
+<p>The truth is that quantum simulators are hard to make in laboratories, so simulating quantum systems on classical hardware is as good as we can do in most cases.
+This section is devoted to all the different methods currently used to solve complex quantum systems, so let's start with the Schrödinger Equation, which has many different formulations.
+Here is the easiest one to explain:</p>
+<p><script type="math/tex; mode=display">
+i \hbar \frac{\partial \Psi(\mathbf{r},t)}{\partial t} = \left[-\frac{\hbar^2}{2m} \nabla^2 + V(\mathbf{r},t) \right] \Psi(\mathbf{r},t)
+</script></p>
+<p>Where <script type="math/tex; ">\Psi(\mathbf{r},t)</script> is a quantum wavefunction, <script type="math/tex; ">V(\mathbf{r},t)</script> is a <em>trapping potential</em>, <script type="math/tex; ">\nabla^2</script> is a <em>Laplacian</em>, <script type="math/tex; ">\mathbf{r}</script> is some sort of spatial component, and <script type="math/tex; ">t</script> is time.
+There is a lot to take in here; however, it's ultimately just some time derivative on the left-hand side and a spatial derivative (with some extra steps) on the right-hand side.
+In this way, it isn't too different from the diffusion (heat) equation:</p>
+<p><script type="math/tex; mode=display">
+\frac{\partial\phi(\mathbf{r},t)}{\partial t} = D \nabla^2 \phi(\mathbf{r},t)
+</script></p>
+<p>where <script type="math/tex; ">D</script> is some positive definite matrix and <script type="math/tex; ">\phi(\mathbf{r},t)</script> is the density (or temperature) of the system.
+In fact, this is why one of the most common types of quantum simulation is sometimes called  <em>diffusion Monte Carlo</em>.
+There really isn't that much of a difference between the two systems in terms of how they are simulated on classical hardware... but we are getting ahead of ourselves.
+For now, let's talk about how quantum mechanics differs from classical mechanics and how we can use this to our advantage.</p>
+<h2 id="probability-density">Probability Density</h2>
+<p>Quantum mechanics works fundamentally differently than classical mechanics in physics.
+The wavefunction can be thought of as a set of all possible states for an object to be in, where there is some probability for the particle to be found in each state.
+This means that it is not possible to say that a particle is at a particular location, and instead we often say that it could be at any location with probability, as shown in the <em>probability density</em>:</p>
+<p><script type="math/tex; mode=display">
+P(\mathbf{r}, t) = |\Psi(\mathbf{r},t)|^2 = \Psi(\mathbf{r},t)^{*}\Psi(\mathbf{r},t)
+</script></p>
+<p>Here, there are 2 things to note:</p>
+<ol>
+<li>The absolute value squared of a complex parameter <script type="math/tex; ">\Psi(\mathbf{r},t)</script> is a dot product (inner product) between a complex function and it's Hermitian conjugate. This means the value will always be real, while the wavefunction, itself, might not be.</li>
+<li>As you have probably heard, once a wavefunction is observed it collapses onto a single state. This can be simply interpreted as absolute knowledge of the particle's location. A probability density doesn't make sense if we know where the particle is!</li>
+</ol>
+<p>Now, to be clear: the probabilities must all sum to 1, or (more formally):</p>
+<p><script type="math/tex; mode=display">
+\int_{-\infty}^{+\infty}|\Psi(\mathbf{r},t)|^2 d\mathbf{r} = 1
+</script></p>
+<p>This simply means that the probability of finding our quantum particle <em>somewhere in real space</em> is 1.
+In other words, our particle must exist somewhere in the known universe.</p>
+<p>As another note: Just like position space can be parameterized by a position vector <script type="math/tex; ">\textbf{x}</script>, wavefunctions can also be parameterized by a <em>wave</em> vector <script type="math/tex; ">\textbf{k}</script> in frequency space.
+Any wavevector <script type="math/tex; ">\textbf{k}</script> has the same units as reciprocal space and is thus analogous to angular frequency <script type="math/tex; ">\omega</script>.
+Often times, the wavevector space is called <em>momentum</em> space, which makes sense when considering the de Broglie formula:</p>
+<p><script type="math/tex; mode=display">
+p = \frac{h}{\lambda} = \frac{2 \pi h}{2 \pi \lambda} = \hbar k
+</script></p>
+<p>where <script type="math/tex; ">h</script> is Planck's constant and <script type="math/tex; ">\lambda</script> is the wavelength.
+This means that we can ultimately move between position and momentum space by using <a href="../../algorithms/cooley_tukey/cooley_tukey.md">Fourier Transforms</a>, which is incredibly useful in a number of cases!</p>
+<p>Even though the relation between position and momentum space is an essential cornerstone of understanding modern quantum mechanics, it is difficult to understand at a fundamental level.
+Position space and momentum space are related by a Fourier transform; however, the rather hand-wavey argument above might not have been convincing enough and it does not offer any intuitive description of <em>why</em> the Fourier transform comes into this discussion at all.
+The easiest way to understand this might be to look at the <em>Heisenberg uncertainty principle</em>, which is a fundamental relation between position and momentum space.</p>
+<h2 id="heisenberg-uncertainty-principle">Heisenberg Uncertainty Principle</h2>
+<p>Simply put, the Heisenberg uncertainty principle states that we cannot definitely know both the position and momentum of a quantum particle.
+In particular, it says:</p>
+<p><script type="math/tex; mode=display">
+\sigma_x \sigma_p \geq \frac{\hbar}{2}
+</script></p>
+<p>where <script type="math/tex; ">\hbar</script> is Planck's constant and <script type="math/tex; ">\sigma_q = \sqrt{\frac{1}{N}\sum_{i=1}^{N}(q_i-\mu)^2}</script>.
+In this case, <script type="math/tex; ">\sigma</script> is the standard deviation, <script type="math/tex; ">\mu</script> is the statistical mean of your distribution, <script type="math/tex; ">N</script> is the number of points sampled, <script type="math/tex; ">q_i</script> is the value for each point <script type="math/tex; ">i</script>, and <script type="math/tex; ">q</script> stands for <script type="math/tex; ">r</script> or <script type="math/tex; ">p</script>.
+Ultimately, this means that if we have a higher precision in position space, we will have a lower precision in momentum space.
+The converse is also true: a higher precision in momentum space will lead to a lower precision in position space.</p>
+<p>This makes the most sense if we imagine having a Gaussian-like probability density (<script type="math/tex; ">|\Psi(x)|^2</script>) in position space, which will provide a Gaussian-like density when in momentum space.
+Here, we see that if we have a broader distribution in one space, we must have a thinner distribution in the opposite space, as shown here:</p>
+<p>
+    <img class="center" src="../Images/f151240fc6cd76a63c58ea84c054584c.png" style="width:70%" data-original-src="https://www.algorithm-archive.org/contents/quantum_systems/res/gaussian.gif"/>
+</p>
+
+
+<p>Because the density can be interpreted as "the probability of finding a quantum particle at any provided location in position (<script type="math/tex; ">x_i</script>) or momentum (<script type="math/tex; ">k_i</script>) space, the interpretation is clear: the more we understand about a particle's position, the less we understand about it's momentum.
+This is a powerful statement and should be given some thought.</p>
+<p>To me, the most interesting part of this description is not the physical interpretation, but the fact that this act of transforming between larger and smaller Gaussians is precisely what Fourier transforms do!
+This further strengthens our argument from before.
+Position and momentum space are related by the Fourier transform!</p>
+<p>This is the heart of several algorithms for simulating quantum systems, including the <a href="../../algorithms/split-operator_method/split-operator_method">Split-operator method</a>.</p>
+<p>At least for me, I found this description to be intuitive, but not complete.
+There is still something missing from the picture that should be described in more depth, and to do that, we need to dive deeper into the heart of quantum mechanics and into <em>Hamiltonians</em>.</p>
+<h2 id="hamiltonian">Hamiltonian</h2>
+<p>Here is the Schrödinger equation again:</p>
+<p><script type="math/tex; mode=display">
+i \hbar \frac{\partial \Psi(\mathbf{r},t)}{\partial t} = \left[-\frac{\hbar^2}{2m} \nabla^2 + V(\mathbf{r},t) \right] \Psi(\mathbf{r},t)
+</script></p>
+<p>We described it in the initial section of this chapter.
+For the most part, when we are trying to solve this equation the left-hand side does not change.
+It's always <script type="math/tex; ">i \hbar \frac{\partial \Psi(\mathbf{r},t)}{\partial t}</script>.
+On the other hand, the right-hand side can change a lot depending on the situation.
+That is to say that we can easily simplify the Schrödinger equation by using a mathematical formalism known as the <em>Hamiltonian</em>.</p>
+<p>To be clear, Hamiltonian mechanics is not a quantum-specific idea.
+It's everywhere in statistical physics and is often taught in classical physics courses as an analogue to another notational form known as Lagrangian mechanics.
+For simplicity, we will restrict our discussion here to interpreting Hamiltonians physically.
+We can basically say that the Hamiltonian is a measure of the energy of our quantum system.
+More specifically, we can say that the Hamiltonian is a set of energy <em>operators</em> that act on our wavefunction.</p>
+<p>In the case of a 1D particle in a harmonic trap, we might use the following definitions:</p>
+<p><script type="math/tex; mode=display">
+\begin{align}
+\hat H &amp;amp;= \hat T + \hat V \\
+\hat T &amp;amp;= \frac{p^2}{2m} \\
+\hat V &amp;amp;= \frac{1}{2}\omega x^2
+\end{align}
+</script></p>
+<p>where <script type="math/tex; ">p = -i\hbar \nabla</script> is the <em>momentum operator</em> and <script type="math/tex; ">\omega</script> is the <em>trapping frequency</em> indicating how confined our quantum system will be.
+In this case, <script type="math/tex; ">\hat T</script> is an operator that works on our wavefunction in momentum space, while <script type="math/tex; ">\hat V</script> acts in position space.
+Both of these are operators.
+That is to say that they <em>operate</em> on our quantum system by transforming it in some way.
+Ultimately, this means that the operators are not meant to be interpreted on their own without acting on some other object, in this case, the wavefunction <script type="math/tex; ">\Psi(x)</script>.</p>
+<p>In the end, we can update our Schrödinger equation to be</p>
+<p><script type="math/tex; mode=display">
+i \hbar \frac{\partial \Psi(\mathbf{r},t)}{\partial t} = \hat H \Psi(\mathbf{r},t)
+</script></p>
+<p>Which is a lot cleaner and more general.
+Now, the Schrödinger equation can solve any quantum system so long as it can be written in terms of Hamiltonian mechanics!</p>
+<p>When looking at the operators, it is clear that the <script type="math/tex; ">\hat V</script> operator is in position space.
+We can clearly see that it operates as a function of <script type="math/tex; ">x</script>.
+That said, it is not immediately obvious why the <script type="math/tex; ">\hat T</script> is in momentum space.
+This is not an easy question to answer, but it is definitely important and will be covered in more depth when we discuss spectral methods.</p>
+<p>For now, we will blanketly say</p>
+<p><script type="math/tex; mode=display">
+\frac{\partial f}{\partial x} = \mathcal{F}^{-1}\left( 2\pi i k \mathcal{F}\left( f \right)\right)
+</script></p>
+<p>In other words, we can derive a function by performing a Fourier transform on the function, multiplying by some momentum-space grid, and then inverse-transforming it back.
+Because this operation inherently involves a transform into momentum space before transformation, it is a momentum-space operator.</p>
+<p>This is the most intuitive reasoning I can find; however, I am sure there are more intuitive explanations of why the derivatives are always momentum-space operations.
+This section will be updated further when we discuss spectral methods, but if you have better descriptions, please let me know!</p>
+<h2 id="bra-ket-notation">Bra Ket Notation</h2>
+<p>Unfortunately, the interpretation of quantum simulation is rather tricky and is sometimes easier to understand with slightly different notation.
+This notation is called <em>braket</em> notation, where a <em>ket</em> looks like this:</p>
+<p><script type="math/tex; mode=display">
+\lvert A \rangle
+</script></p>
+<p>and basically describes <script type="math/tex; ">A</script> as a column vector.
+The <em>bra</em> represents the Hermitian conjugate of the ket and looks like this:</p>
+<p><script type="math/tex; mode=display">
+\langle B \rvert
+</script></p>
+<p>The ket is often represented as a row vector for <script type="math/tex; ">B</script>.
+Because of this, <script type="math/tex; "> \langle B \rvert A \rangle </script> represents the inner product of the two vectors and <script type="math/tex; "> \lvert A \rangle \langle B \rvert </script> represents the outer product.
+Now, to this point, the braket notation does not have any particularly quantum-like features; however, it becomes useful when describing actual quantum phenomenon.
+For example, if we want to indicate the probability of a wavefunction <script type="math/tex; ">\psi</script> collapsing onto state <script type="math/tex; ">\phi</script>, we might write: <script type="math/tex; ">\langle \phi \rvert \psi \rangle</script>, which is precisely the same as the probability density defined above.</p>
+<p>Now that we have a basic understanding of the notation, we should go through several other important quantum mechanical ideas and properties.</p>
+<h2 id="eigenstates">Eigenstates</h2>
+<p>As mentioned, the wavefunction <script type="math/tex; ">\Psi(x)</script> is complex and has both real and imaginary parts; however, there are certain states that are exclusively real.
+These states are <em>eigenstates</em> of the system, and are often described as the constituent states that make up all other possible wavefunctions.
+In other words,</p>
+<p><script type="math/tex; mode=display">
+\lvert \Psi(x)\rangle = \sum_i c_i \lvert \Psi_i \rangle
+</script></p>
+<p>Where <script type="math/tex; ">c_i</script> is some constant describing <em>how much</em> of a given eigenstate <script type="math/tex; ">i</script> is in the full wavefunction.
+As you might expect, all of the <script type="math/tex; ">c_i</script>'s should sum to 1.</p>
+<h2 id="energy-calculations">Energy Calculations</h2>
+<p>When it comes to quantum systems, there is no quantity more important than energy.
+Basically, every eigenstate of the system has a different energy associated with it, and you can find this energy with a simple calculation:</p>
+<p><script type="math/tex; mode=display">
+E = \langle \Psi \lvert \hat H \lvert \Psi \rangle
+</script></p>
+<p>Which can be done rather trivially in code by finding the conjugate of the wavefunction and multiplying it with another wavefunction after operation in position and momentum space.
+This ultimately looks like this:</p>
+<div class="code-method"><div class="code-method-definition"/><div class="code-method-code"><div class="code-method-sample" data-lang="jl" data-name="Julia"><pre class="language-"><code class="lang-julia"><span class="token comment"># We are calculating the energy to check &lt;Psi|H|Psi&gt;</span>
+<span class="token keyword">function</span> calculate_energy<span class="token punctuation">(</span>par<span class="token punctuation">,</span> opr<span class="token punctuation">)</span>
+    <span class="token comment"># Creating real, momentum, and conjugate wavefunctions</span>
+    wfc_r <span class="token operator">=</span> opr<span class="token punctuation">.</span>wfc
+    wfc_k <span class="token operator">=</span> fft<span class="token punctuation">(</span>wfc_r<span class="token punctuation">)</span>
+    wfc_c <span class="token operator">=</span> conj<span class="token punctuation">(</span>wfc_r<span class="token punctuation">)</span>
+
+    <span class="token comment"># Finding the momentum and real-space energy terms</span>
+    energy_k <span class="token operator">=</span> <span class="token number">0.5</span><span class="token operator">*</span>wfc_c<span class="token punctuation">.</span><span class="token operator">*</span>ifft<span class="token punctuation">(</span><span class="token punctuation">(</span>par<span class="token punctuation">.</span>k<span class="token punctuation">.</span><span class="token operator">^</span><span class="token number">2</span><span class="token punctuation">)</span> <span class="token punctuation">.</span><span class="token operator">*</span> wfc_k<span class="token punctuation">)</span>
+    energy_r <span class="token operator">=</span> wfc_c<span class="token punctuation">.</span><span class="token operator">*</span>opr<span class="token punctuation">.</span>V <span class="token punctuation">.</span><span class="token operator">*</span> wfc_r
+
+    <span class="token comment"># Integrating over all space</span>
+    energy_final <span class="token operator">=</span> <span class="token number">0</span>
+    <span class="token keyword">for</span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">:</span>length<span class="token punctuation">(</span>energy_k<span class="token punctuation">)</span>
+        energy_final <span class="token operator">+=</span> real<span class="token punctuation">(</span>energy_k<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">+</span> energy_r<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">)</span>
+    <span class="token keyword">end</span>
+
+    <span class="token keyword">return</span> energy_final<span class="token operator">*</span>par<span class="token punctuation">.</span>dx
+<span class="token keyword">end</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="hs" data-name="Haskell"><pre class="language-"><code class="lang-haskell"><span class="token hvariable">calculateEnergy</span> <span class="token operator">::</span> <span class="token constant">Parameters</span> <span class="token operator">-&gt;</span> <span class="token constant">Operators</span> <span class="token operator">-&gt;</span> <span class="token constant">Double</span>
+<span class="token hvariable">calculateEnergy</span> <span class="token hvariable">param</span> <span class="token hvariable">ops</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token operator">*</span> <span class="token hvariable">dx</span> <span class="token hvariable">param</span><span class="token punctuation">)</span> <span class="token operator">.</span> <span class="token builtin">sum</span> <span class="token operator">.</span> <span class="token builtin">map</span> <span class="token hvariable">realPart</span> <span class="token operator">$</span> <span class="token hvariable">elems</span> <span class="token hvariable">totalE</span>
+  <span class="token keyword">where</span>
+    <span class="token hvariable">totalE</span> <span class="token operator">=</span> <span class="token hvariable">potentialE</span> <span class="token operator">.+</span> <span class="token hvariable">kineticE</span>
+    <span class="token hvariable">potentialE</span> <span class="token operator">=</span> <span class="token hvariable">wfcConj</span> <span class="token operator">.*</span> <span class="token hvariable">v</span> <span class="token hvariable">ops</span> <span class="token operator">.*</span> <span class="token hvariable">wfc</span> <span class="token hvariable">ops</span>
+    <span class="token hvariable">kineticOp</span> <span class="token operator">=</span> <span class="token hvariable">liftArray</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token operator">/</span> <span class="token number">2</span><span class="token punctuation">)</span> <span class="token operator">.</span> <span class="token punctuation">(</span><span class="token operator">^</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token hvariable">ks</span> <span class="token hvariable">param</span><span class="token punctuation">)</span>
+    <span class="token hvariable">kineticE</span> <span class="token operator">=</span> <span class="token hvariable">wfcConj</span> <span class="token operator">.*</span> <span class="token hvariable">idft</span> <span class="token punctuation">(</span><span class="token hvariable">kineticOp</span> <span class="token operator">.*</span> <span class="token hvariable">dft</span> <span class="token punctuation">(</span><span class="token hvariable">wfc</span> <span class="token hvariable">ops</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token hvariable">wfcConj</span> <span class="token operator">=</span> <span class="token hvariable">liftArray</span> <span class="token hvariable">conjugate</span> <span class="token operator">$</span> <span class="token hvariable">wfc</span> <span class="token hvariable">ops</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="c" data-name="C"><pre class="language-"><code class="lang-c"><span class="token keyword">double</span> <span class="token function">calculate_energy</span><span class="token punctuation">(</span><span class="token keyword">struct</span> <span class="token class-name">params</span> par<span class="token punctuation">,</span> <span class="token keyword">struct</span> <span class="token class-name">operators</span> opr<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">double</span> complex wfc_r<span class="token punctuation">[</span>opr<span class="token punctuation">.</span>size<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token keyword">double</span> complex wfc_k<span class="token punctuation">[</span>opr<span class="token punctuation">.</span>size<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token keyword">double</span> complex wfc_c<span class="token punctuation">[</span>opr<span class="token punctuation">.</span>size<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token function">memcpy</span><span class="token punctuation">(</span>wfc_r<span class="token punctuation">,</span> opr<span class="token punctuation">.</span>wfc<span class="token punctuation">,</span> <span class="token keyword">sizeof</span><span class="token punctuation">(</span>wfc_r<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">memcpy</span><span class="token punctuation">(</span>wfc_k<span class="token punctuation">,</span> opr<span class="token punctuation">.</span>wfc<span class="token punctuation">,</span> <span class="token keyword">sizeof</span><span class="token punctuation">(</span>wfc_k<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">fft</span><span class="token punctuation">(</span>wfc_k<span class="token punctuation">,</span> opr<span class="token punctuation">.</span>size<span class="token punctuation">,</span> false<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token class-name">size_t</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> opr<span class="token punctuation">.</span>size<span class="token punctuation">;</span> <span class="token operator">++</span>i<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        wfc_c<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">conj</span><span class="token punctuation">(</span>wfc_r<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">double</span> complex energy_k<span class="token punctuation">[</span>opr<span class="token punctuation">.</span>size<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token keyword">double</span> complex energy_r<span class="token punctuation">[</span>opr<span class="token punctuation">.</span>size<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token class-name">size_t</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> opr<span class="token punctuation">.</span>size<span class="token punctuation">;</span> <span class="token operator">++</span>i<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        energy_k<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> wfc_k<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">*</span> <span class="token function">cpow</span><span class="token punctuation">(</span>par<span class="token punctuation">.</span>k<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">+</span> <span class="token number">0.0</span><span class="token operator">*</span>I<span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token function">fft</span><span class="token punctuation">(</span>energy_k<span class="token punctuation">,</span> opr<span class="token punctuation">.</span>size<span class="token punctuation">,</span> true<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token class-name">size_t</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> opr<span class="token punctuation">.</span>size<span class="token punctuation">;</span> <span class="token operator">++</span>i<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        energy_k<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">*=</span> <span class="token number">0.5</span> <span class="token operator">*</span> wfc_c<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">;</span>
+        energy_r<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> wfc_c<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">*</span> opr<span class="token punctuation">.</span>v<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">*</span> wfc_r<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">double</span> energy_final <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token class-name">size_t</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> opr<span class="token punctuation">.</span>size<span class="token punctuation">;</span> <span class="token operator">++</span>i<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        energy_final <span class="token operator">+=</span> <span class="token function">creal</span><span class="token punctuation">(</span>energy_k<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">+</span> energy_r<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">return</span> energy_final <span class="token operator">*</span> par<span class="token punctuation">.</span>dx<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="cpp" data-name="C++"><pre class="language-"><code class="lang-cpp"><span class="token keyword">double</span> <span class="token function">calculate_energy</span><span class="token punctuation">(</span>Params <span class="token operator">&amp;</span>par<span class="token punctuation">,</span> Operators <span class="token operator">&amp;</span>opr<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    vector_complex <span class="token function">wfc_r</span><span class="token punctuation">(</span>opr<span class="token punctuation">.</span>wfc<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    vector_complex <span class="token function">wfc_k</span><span class="token punctuation">(</span>opr<span class="token punctuation">.</span>wfc<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    vector_complex <span class="token function">wfc_c</span><span class="token punctuation">(</span>opr<span class="token punctuation">.</span>size<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">fft</span><span class="token punctuation">(</span>wfc_k<span class="token punctuation">,</span> <span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">for</span> <span class="token punctuation">(</span>size_t i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> opr<span class="token punctuation">.</span>size<span class="token punctuation">;</span> <span class="token operator">++</span>i<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        wfc_c<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token function">conj</span><span class="token punctuation">(</span>wfc_r<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    vector_complex <span class="token function">energy_k</span><span class="token punctuation">(</span>opr<span class="token punctuation">.</span>size<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    vector_complex <span class="token function">energy_r</span><span class="token punctuation">(</span>opr<span class="token punctuation">.</span>size<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">for</span> <span class="token punctuation">(</span>size_t i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> opr<span class="token punctuation">.</span>size<span class="token punctuation">;</span> <span class="token operator">++</span>i<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        energy_k<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> wfc_k<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">*</span> <span class="token function">pow</span><span class="token punctuation">(</span><span class="token function">complex</span><span class="token punctuation">(</span>par<span class="token punctuation">.</span>k<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token number">0.0</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token function">fft</span><span class="token punctuation">(</span>energy_k<span class="token punctuation">,</span> <span class="token boolean">true</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">for</span> <span class="token punctuation">(</span>size_t i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> opr<span class="token punctuation">.</span>size<span class="token punctuation">;</span> <span class="token operator">++</span>i<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        energy_k<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">*=</span> <span class="token number">0.5</span> <span class="token operator">*</span> wfc_c<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">;</span>
+        energy_r<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> wfc_c<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">*</span> opr<span class="token punctuation">.</span>v<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">*</span> wfc_r<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">double</span> energy_final <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">for</span> <span class="token punctuation">(</span>size_t i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> opr<span class="token punctuation">.</span>size<span class="token punctuation">;</span> <span class="token operator">++</span>i<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        energy_final <span class="token operator">+=</span> <span class="token function">real</span><span class="token punctuation">(</span>energy_k<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">+</span> energy_r<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">return</span> energy_final <span class="token operator">*</span> par<span class="token punctuation">.</span>dx<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="py" data-name="Python"><pre class="language-"><code class="lang-python"><span class="token keyword">def</span> <span class="token function">calculate_energy</span><span class="token punctuation">(</span>par<span class="token punctuation">:</span> Param<span class="token punctuation">,</span> opr<span class="token punctuation">:</span> Operators<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">float</span><span class="token punctuation">:</span>
+    <span class="token triple-quoted-string string">"""Calculate the energy &lt;Psi|H|Psi&gt;."""</span>
+    <span class="token comment"># Creating real, momentum, and conjugate wavefunctions.</span>
+    wfc_r <span class="token operator">=</span> opr<span class="token punctuation">.</span>wfc
+    wfc_k <span class="token operator">=</span> np<span class="token punctuation">.</span>fft<span class="token punctuation">.</span>fft<span class="token punctuation">(</span>wfc_r<span class="token punctuation">)</span>
+    wfc_c <span class="token operator">=</span> np<span class="token punctuation">.</span>conj<span class="token punctuation">(</span>wfc_r<span class="token punctuation">)</span>
+
+    <span class="token comment"># Finding the momentum and real-space energy terms</span>
+    energy_k <span class="token operator">=</span> <span class="token number">0.5</span> <span class="token operator">*</span> wfc_c <span class="token operator">*</span> np<span class="token punctuation">.</span>fft<span class="token punctuation">.</span>ifft<span class="token punctuation">(</span><span class="token punctuation">(</span>par<span class="token punctuation">.</span>k <span class="token operator">**</span> <span class="token number">2</span><span class="token punctuation">)</span> <span class="token operator">*</span> wfc_k<span class="token punctuation">)</span>
+    energy_r <span class="token operator">=</span> wfc_c <span class="token operator">*</span> opr<span class="token punctuation">.</span>V <span class="token operator">*</span> wfc_r
+
+    <span class="token comment"># Integrating over all space</span>
+    energy_final <span class="token operator">=</span> <span class="token builtin">sum</span><span class="token punctuation">(</span>energy_k <span class="token operator">+</span> energy_r<span class="token punctuation">)</span><span class="token punctuation">.</span>real
+
+    <span class="token keyword">return</span> energy_final <span class="token operator">*</span> par<span class="token punctuation">.</span>dx
+</code></pre>
+</div></div></div>
+
+<p>This calculation will be used in many different simulations of quantum systems to check our results.
+In the end, many quantum simulations are focused on the <em>ground</em> state, which is the lowest energy state (<script type="math/tex; ">\Psi_0</script>); however, sometimes higher energy states are desired.</p>
+<h2 id="the-future">The Future</h2>
+<p>As we proceed to add new algorithms to simulate quantum systems, I will add more and more notation to this section; however, there are already huge textbooks out there related to understanding and studying quantum systems.
+We don't want to re-invent the wheel here.
+Instead, we want to focus on an area that is often not considered with too much detail: algorithms and methods researchers use to ascertain new knowledge about quantum mechanics, like the split-operator method, DMRG, quantum Monte Carlo, exact diagonalization, and many more.</p>
+<p>Quantum mechanics is one of those areas of physics that really does push the boundary of human knowledge in a number of different areas and computing is one of those areas.
+In fact, <a href="../quantum_information/quantum_information.html">quantum information theory</a> is currently set to be the next innovation to radically change the landscape of modern computation as we know it!
+Of course, because of the large-scale effects that this will likely have on the industry, it deserved it's own section.</p>
+<p>As always, if there is something that you feel is missing from this section, please feel free to contact me or create an issue on GitHub and we'll get to it as soon as we can!</p>
+<script>
+MathJax.Hub.Queue(["Typeset",MathJax.Hub]);
+</script>
+
+<h2 id="license">License</h2>
+<h5 id="code-examples">Code Examples</h5>
+<p>The code examples are licensed under the MIT license (found in <a href="https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md" target="_blank">LICENSE.md</a>).</p>
+<h5 id="text">Text</h5>
+<p>The text of this chapter was written by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+<p><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank"><p><img class="center" src="../Images/c7782818305d7cc32e33f74558a972b7.png" data-original-src="https://www.algorithm-archive.org/contents/cc/CC-BY-SA_icon.svg"/></p></a></p>
+<h5 id="imagesgraphics">Images/Graphics</h5>
+<ul>
+<li>The animation "<a href="res/gaussian.gif">FTgaussian</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+</ul>
+<h5 id="pull-requests">Pull Requests</h5>
+<p>After initial licensing (<a href="https://github.com/algorithm-archivists/algorithm-archive/pull/560" target="_blank">#560</a>), the following pull requests have modified the text or graphics of this chapter:</p>
+<ul>
+<li>none</li>
+</ul>
+
+                                
+                                    
+</body>
+</html>

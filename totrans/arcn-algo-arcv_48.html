@@ -1,0 +1,1193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>The Easter Algorithm (Computus)</title>
+<link href="../Styles/Style.css" type="text/css" rel="stylesheet"/>
+</head>
+<body>
+<h1>The Easter Algorithm (Computus)</h1>
+<blockquote>原文：<a href="https://www.algorithm-archive.org/contents/computus/computus.html">https://www.algorithm-archive.org/contents/computus/computus.html</a></blockquote>
+                                
+                                
+<p>Though the word <em>Computus</em> can technically describe any sort of computation <a href="#cite-1">[1]</a> or else a set of medieval tables for calculating various astrological events <a href="#cite-2">[2]</a>, it is also one of the most common historical names for the calculation of the Christian holiday of Easter every year.
+Nominally, Easter happens the Sunday after the first full moon after the spring equinox (roughly March 21st).
+This particular full moon is known by a number of names, such as the Pink (Strawberry) Moon, Hunter's Moon, or the Snow Moon, along with several others.
+The most common name for it is the paschal full moon, which translates to "Passover" in Greek and signifies an important Jewish festival.</p>
+<p>For the first few centuries, the date of Easter each year was dictated by the Pope; however, after the church grew, it was no longer straightforward to communicate this date to all of Christendom.
+As such, the church did what it could to algorithmically generate tables for clergy to determine the date of Easter each year.
+To this day, the calculation of Easter still poses a problem, with western and eastern (orthodox) churches celebrating on different dates approximately 50% of the time.</p>
+<p>I'll be honest, there is a lot of good, Christian drama surrounding the calculation of this event and it's remarkably interesting to read about <a href="#cite-3">[3]</a>.
+Suffice it to say that the date of Easter bamboozled many historical scholars, with at least one algorithm appearing in the early archives of the now famous scientific journal of <em>Nature</em> <a href="#cite-4">[4]</a>.
+The calculation was so complicated that even Frederick Gauss had to try his hand at it (and failed before being corrected by one of his students).</p>
+<p>Essentially, the date of Easter depends on both the lunar and solar cycles
+The date of the paschal full moon, for example, is static in the lunar calendar, but it is not in the solar calendar.
+In this way, computus is the act of mapping a lunar cycle onto the Gregorian (solar) calendar everyone knows and loves.
+Because many different calendar systems have existed throughout history, there was a natural question as to <em>which</em> calendar system would be used to calculate the precise date of Easter.
+The western churches chose the Gregorian calendar and the eastern churches chosethe Julian one, and this is one reason why western and eastern churches sometimes celebrate on different dates.
+That said, the Gregorian calendar more accurately represents the true date of the paschal full moon, so the western church's approach ended up being more precise.</p>
+<p>Though there are many methods to calculate Easter, for now, we will focus only on Gauss's algorithm; however, we mayl certainly come back (in subsequent years) to incorporate other Easter algorithms if there is demand.
+These algorithms are some of my favorite gems in the history of algorithm design because of all the drama surrounding the calculation of something that seems trivial!
+After all, how hard could it be to calculate Easter?</p>
+<h2 id="gausss-easter-algorithm-history">Gauss's Easter algorithm history</h2>
+<p>Gauss is known for a lot of things: Gaussian elimination, the Cooley-Tukey method before Cooley or Tukey even existed, Gauss's Law for electromagnetism, etc.
+One thing he is <em>not</em> particularly well known for is an algorithm he devised in 1800, which was later corrected by his student Peter Paul Tittle in 1816.
+In fact, there were a series of publications from Gauss in this era all relating to the precise date of Easter.
+The legend goes that Gauss actually did not know his real birthday in the Gregorian calendar and used this same algorithm to determine it.
+Apparently, his mother only told him that he was born on a Wednesday 8 days before Ascension Day in 1777, which corresponds to April 30th <a href="#cite-3">[3]</a>.</p>
+<p>Honestly, Gauss's Easter algorithm was the 19th century equivalent of undocumented code.
+I could imagine Gauss grumpily "patching" his method when users complained that it did not work on dates past 4200 or even certain dates within his own era!
+When some of his compatriots (such as Johann Lambert and Jean Joseph Delambre) expressed their concern over the method's performance, Gauss replied by saying,</p>
+<blockquote>
+<p>The investigation by which the formula [...] is found is based on higher arithmetic, for which I presumably cannot refer to any publication.</p>
+</blockquote>
+<p>Which was the 19th century equivalent of saying, "you are too dumb to understand my genius."
+I have definitely met a few fledgling programmers who feel the same, but none of them were anywhere near as prolific as Gauss.</p>
+<p>One of the most important fans of Gauss's work was Servois, who created a calendar based on Gauss's 1800 publication, shown below:</p>
+<p><img class="center" src="../Images/66bf92e9a149c267eab6db0cf12f079b.png" alt="Servois' 1800 table" style="width:80%" data-original-src="https://www.algorithm-archive.org/contents/computus/res/servois_1800.png"/></p>
+<p>This calendar shows the date the paschal full moon, indicating that Easter will be the following Sunday <a href="#cite-5">[5]</a>.
+In this table, a value greater than 22 indicates the full moon will be on the presented number (date) in March and a value less than 22 indicates the full moon will be on that date in April.
+The <script type="math/tex; ">y</script>-axis of this table indicates the decade and the <script type="math/tex; ">x</script>-axis indicates the precise year.
+Admittedly, the notation is a bit funky, but it was 1813.
+Times were different then.</p>
+<p>The task for this chapter will be to explain (to the best of my abilities) how one would go about using Gauss's Easter algorithm to calculate the date of Easter for any given year (within the limitations of the algorithm).</p>
+<h2 id="background">Background</h2>
+<p>Because Easter is the Sunday following the paschal full moon, which is the first full moon of spring, Gauss's algorithm is tasked at finding a way to map the lunar calendar to the Gregorian (solar) calendar.
+For this reason, before discussing the algorithm, itself, we must first introduce both calendar systems.
+The Gregorian (solar) calendar has been created to mark Earth's full revolution around the Sun, which is approximately 365.2425 days.
+Unfortunately, days are based on the Earth's rotation about its axis, not its revolution around the Sun, so the number of days in a year is not an integer number (such as 365).
+This discrepancy has actually lead to a large number of calendar systems, including one invented by Gauss, himself <a href="#cite-6">[6]</a>.
+Before the Gregorian calendar, there was another correction made from an old Roman calendar to set the days in a year to be 365.25 days.
+This was called the Julian calendar.
+From there, the Julian calendar was further corrected to the Gregorian calendar with 365.2425 days.
+Though there is only a small change necessary to use Gauss's Easter algorithm for the Julian calendar, this will not be covered here; however, if you want to see this, we can add it in upon request.</p>
+<p>To account for the non-integer nature of the Gregorian year, a leap day is celebrated on February 29th every 4 years, with exception of when the year is a multiple of 100, where no leap-day is observed; if the year is divisible by 400, however, a leap day is still observed.
+This means that every 400 years, there are 97 leap days.
+This is why a leap day was celebrated in 2020 and 2000, but was not in 1900.
+If at this point, you feel like your favorite calendar system is held together by duct tape and string, you would be right.</p>
+<p>In addition to the solar year, Gauss's Easter algorithm also needs to keep the lunar year into account.
+A lunar month corresponds to the time it takes the Moon to complete one full revolution around the Earth.
+In most cases, this is approximately 27.5 days <a href="#cite-7">[7]</a>.
+That said, space is complicated and the Moon is not the only revolving body.
+Lunar phases are related to the time it takes for the Moon to return to its location <em>in relation to</em> the line connecting the Sun and Earth, as shown below:</p>
+<p><img class="center" src="../Images/b258863f50b64949d6d14949b2a9503e.png" alt="Synodic half year" style="width:90%" data-original-src="https://www.algorithm-archive.org/contents/computus/res/orbit.svg"/></p>
+<p>This is called the synodic month and will be the approximation used for this chapter.
+Below, we also show a snapshot of this simulation after 6 synodic months:</p>
+<p><img class="center" src="../Images/0d72597ac2806c12663e1dee24784e2f.png" alt="Synodic half year" style="width:90%" data-original-src="https://www.algorithm-archive.org/contents/computus/res/synodic_half_year.png"/></p>
+<p>Here, we show an outline of the Earth and Moon in an arbitrary initial position, each with an angle of <script type="math/tex; ">-\frac{\pi}{4}</script> from the horizontal axis.
+In addition, we show the location of the Moon and Earth again after 6 synodic months and additional outlines for each intermediate synodic month.
+Red lines are drawn from the center of the sun to the moon to indicate the positioning of the moon in relation to the sun and earth.
+In all positions, the Moon is hidden behind the Earth, creating the full moon phase.
+In this way, the synodic month is the time between two consecutive phases, which is slightly longer than the time it takes to revolve around the Earth and return to the same angle (here <script type="math/tex; ">\frac{\pi}{4}</script>).
+Each synodic month is approximately 29.5 days, so a synodic year of 12 lunar months is 354 days, which is 11 days shorter than the normal 365 days in a Gregorian year.
+The following is a pictorial representation of offset between a solar and lunar year:</p>
+<p><img class="center" src="../Images/5b24753a92ea12101438126d0414da76.png" alt="Full year" style="width:90%" data-original-src="https://www.algorithm-archive.org/contents/computus/res/orbit.png"/></p>
+<p>Here, we see the Sun at the center, with the Earth and Moon starting the year at an angle of <script type="math/tex; ">-\frac{\pi}{4}</script> from the horizontal axis.
+The initial location of the Earth and Moon are shown as an outline with the letter "A" at their center.
+After a full synodic lunar year (12 lunar months), another outline of the Earth and Moon are shown at position B, and after a full Gregorian year, they are shown in position C.
+An arc is then drawn showing the difference of 11 days between the Earth's position after a synodic year, and another arc is drawn to show the difference between the Moon's position after a full Gregorian year.</p>
+<p>Because the synodic month and the solar year are not synchronized, the phase of the Moon will be different on the same day of the Gregorian year.
+That said, the lunar and solar calendars will re-synchronize roughly every 19 years.
+For example, if there is a new moon on January 1st, 2020, there will not be a new moon on January 1st, 2021; however, there <em>will</em> be a new moon on January 1st, 2039.
+This 19-year cycle where the Moon and Sun are waiting to re-synchronize is known as the Metonic cycle and has been studied for centuries.</p>
+<p>This cycle allows us to somewhat easily transition between solar and lunar calendars.
+If we imagine any Gregorian date (let's say January 1st again for clarity), the moon could be in one of 19 different phases, as shown below:</p>
+<p><img class="center" src="../Images/fbb76dd11b7857e35450ef0968d68301.png" alt="Metonic cycle" style="width:90%" data-original-src="https://www.algorithm-archive.org/contents/computus/res/metonic.png"/></p>
+<p>Here, we show each possible phase of the moon as an outline, but the actual phase as a grey circle.
+Essentially, by knowing what year we are on in the Metonic cycle, we can single out which phase of the moon we will see on any given date.
+This is powerful and will allow us to find the next full moon by looking ahead a few days.</p>
+<p>As a final note, there is a small offset in the Metonic cycle of 1 hour and 45 minutes every 19 years, so in 2500 years, it will be 8 days off, but that's a problem for people in 2500.
+For now, we should be able to start discussing the algorithm, itself.</p>
+<h2 id="the-algorithm">The algorithm</h2>
+<p>As alluded to in Gauss's quote above, the Easter algorithm is closer to a set of formulas than a method used to compute anything on a modern computer.
+This is partially because of bad software engineering by Gauss and partially because computers did not really exist at that point.
+Considering this method was literally called <em>Computus</em>, there probably was not much to compute at all at the time.
+Nowadays, you could more easily find the date of Easter with loops and conditions, but this is the <em>Arcane</em> Algorithm Archive, and this is definitely an arcane algorithm, so let's go!</p>
+<p>For this section, we will be following similar notation to Gauss's original 1800 work, which is a bit terse and hard to follow; however, each term is significantly meaningful.
+If you are reading this and think you have a better way to present anything, please let us know (with an issue or pull request on github) and we can correct the text!</p>
+<p>This method can be split into 2 parts:</p>
+<ol>
+<li>Calculating the days from March 21st to the next full moon</li>
+<li>Calculating the days from the full moon to the next Sunday</li>
+</ol>
+<p>In the following sections, we will discuss both individually.</p>
+<h3 id="calculating-the-date-of-the-next-full-moon">Calculating the date of the next full moon</h3>
+<p>To start, we will be calculating <script type="math/tex; ">d</script>, which is the number of days until the next full moon from March 21st (the first day of spring according to the pope).
+To calculate this, we need to first calculate a number of auxiliary variables, starting with the current year's location on the Metonic calendar,
+<script type="math/tex; mode=display">
+a = \text{year}~\%~19,
+</script>
+where <script type="math/tex; ">\%</script> is the modulo operator and 19 is the length of the Metonic calendar in years.
+From here, we also need to calculate an offset to <script type="math/tex; ">a</script>, and for this we need the century index,
+<script type="math/tex; mode=display">
+k = \left\lfloor\frac{\text{year}}{100}\right\rfloor,
+</script>
+where <script type="math/tex; ">\lfloor\cdot\rfloor</script> is the flooring operation of rounding the value down to the nearest integer.
+With this, we can calculate the shift in the Metonic cycle to be,</p>
+<p><script type="math/tex; mode=display">
+p = \left\lfloor\frac{13+8k}{25}\right\rfloor.
+</script></p>
+<p>This expression represents the fact that the Metonic cycle will be 8 days off every 2500 years and adds an additional offset of 13 to ensure the Metonic cycle aligns with empirical observation.</p>
+<p>At this point, we know what year we are at on the Metonic calendar and have calculated an offset accordingly; however, we have yet to take into account leap years.
+As stated above, there are 97 leap days every 400 years, and the calculation of <script type="math/tex; ">p</script> above requires correction for the 3 leap days missed.
+If one adds 25 leap days per century and subtracts <script type="math/tex; ">k</script>, they will find 96 leap days every 400 years instead, which is a close approximation, but off by one.
+This accounts for the fact that leap days are not celebrated on years that are multiples of 100.
+There is, however, an exception made for years that are multiples of 400, which is why Gauss calculated an additional variable,</p>
+<p><script type="math/tex; mode=display">
+q = \left\lfloor\frac{k}{4}\right\rfloor.
+</script></p>
+<p>This means that <script type="math/tex; ">100-k-q</script> will provide the appropriate number of leap days every 400 years.
+After this is found, we then calculate a sum of all offsets within a lunar month.</p>
+<p><script type="math/tex; mode=display">
+M = (15-p+k-q)~\%~30
+</script></p>
+<p>where 15 is an offset indicating that the full moon on year 0 is 15 days from March 21st, <script type="math/tex; ">p</script> is the number of days we are off from the Metonic cycle, and <script type="math/tex; ">k-q</script> are non-observed leap days.
+The values of <script type="math/tex; ">p</script>, <script type="math/tex; ">k</script>, and <script type="math/tex; ">q</script> all provide <em>century</em> offsets, which means that the value of <script type="math/tex; ">M</script> will provide the correct starting point for each century.
+The <script type="math/tex; ">\%30</script> (modulo 30 arithmetic) constricts our calculation to be within a single synodic lunar month of approximately 30 days.</p>
+<p>With all this information, we can finally calculate the number of days from March 21st until the first full moon, as</p>
+<p><script type="math/tex; mode=display">
+d = (19a+M)~\%~30
+</script></p>
+<p>Again, the <script type="math/tex; ">\%~30</script> operation makes sense here because there is no way the next full moon could occur over 30 days (a synodic lunar month) from March 21st.
+At first glance, this is simply a calculation of <script type="math/tex; ">a</script> (where we are on the Metonic cycle) with some offset, <script type="math/tex; ">M</script>.
+This is true, but there is an additional multiplicative factor of 19.
+One might be tempted to wave this away by saying, "19 is the number of years in the Metonic cycle, so this makes sense!"
+The truth is that that 19 is a bit more complicated.
+This calculation is a calculation of <em>days</em>, not years.</p>
+<p>Every 12 lunar months is roughly 354 days, which is 11 days shorter than 365.
+This means that every year in the Metonic cycle, the lunar phase will be 11 days behind.
+It just so happens that <script type="math/tex; ">-11~\%~30 = 19</script>.
+Thus, <script type="math/tex; ">19a</script> is a combination of this 11 day offset and the fact that we are using modulo 30 arithmetic.
+After 19 years, the lunar calendar will be a full 365 days off in the solar calendar, but again, we only care about <em>day</em> offsets in this calculation.
+No one really keeps track of lunar years, just solar ones.</p>
+<p>Regardless, we now have <script type="math/tex; ">d</script>, the number of days until the next full moon.
+Interestingly, this is all the information necessary to replicate Servois's table above.
+From here, we simply need to create a two-dimensional array with the decade on the <script type="math/tex; ">y</script> axis and year on the <script type="math/tex; ">x</script> axis and set within it the value of <script type="math/tex; ">(21+d)~\%~31</script>, where the 21 represents the 21st of March, and the <script type="math/tex; ">\%~31</script> comes from the fact that there are 31 days in March.
+For example, if we were to do this computation for the years from 2000 to 2099, we would find the following table:</p>
+<p><img class="center" src="../Images/ddbdfb06c6af3c4a022f388b25138a14.png" alt="Servois' 2000 table" style="width:90%" data-original-src="https://www.algorithm-archive.org/contents/computus/res/servois_2000.png"/></p>
+<p>Which shows that the date of the paschal full moon for 2020 is April 9th.
+Now we can move on to finding the precise date of Easter, which should be the following Sunday</p>
+<h3 id="calculating-the-next-sunday">Calculating the next Sunday</h3>
+<p>This calculation will take a few variables from the previous section, namely <script type="math/tex; ">k-q</script> (the number of non-observed leap days), and <script type="math/tex; ">d</script> (the number of days since March 21st to the next full moon).
+For the last calculation, we synchronized the number of days in a lunar month with the Gregorian (solar) calendar.
+For this computation, we do similar operations, but for the weekly calendar of 7 days, this value will be stored in <script type="math/tex; ">e</script>.
+The first step is calculating the correct offset each century based on the fact that Jan 1st, in year 1 was a Friday and then accounting for all the non-observed leap days (<script type="math/tex; ">k-q</script>),</p>
+<p><script type="math/tex; mode=display">
+N = (4+k-q)~\%~7.
+</script></p>
+<p>From here, things get a little tricky.
+There are 52 weeks in a year, but <script type="math/tex; ">52\times7=364</script>, meaning we are essentially one day off every year, with exception of leap years where we are two days off.
+As an example, look at the following table</p>
+<table>
+<thead>
+<tr>
+<th>January 1st</th>
+<th>Day of the week</th>
+<th>Special considerations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2017</td>
+<td>Sunday</td>
+<td>None</td>
+</tr>
+<tr>
+<td>2018</td>
+<td>Monday</td>
+<td>None</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>Tuesday</td>
+<td>None</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>Wednesday</td>
+<td>Leap Year</td>
+</tr>
+<tr>
+<td>2021</td>
+<td>Friday</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p>Simply put, every year we should subtract one day of the week, but on leap years, we should subtract 2.
+To keep tabs on this, we need two separate counts,</p>
+<p><script type="math/tex; mode=display">
+b = \text{year}~\%~4,
+</script>
+and
+<script type="math/tex; mode=display">
+c = \text{year}~\%~7,
+</script>
+where <script type="math/tex; ">b</script> keeps track of leap years, and <script type="math/tex; ">c</script> simply increments by 1 every year.
+Through a bit of mathematical magic, we can find the expression <script type="math/tex; ">2b+4c</script>, which will be -1 in modulo 7 arithmetic for every year, except leap years where it will be -2.</p>
+<p>With all these terms put together, we can finally calculate the offset from the full moon to Easter Sunday as</p>
+<p><script type="math/tex; mode=display">
+e = (2b+4c+6d+N)~\%~7.
+</script></p>
+<p>Here, all terms are described as above and the multiplicative factor of 6 to <script type="math/tex; ">d</script> will provide an offset to Sunday without correcting for leap days.</p>
+<h3 id="wrapping-up">Wrapping up</h3>
+<p>At this point, we can calculate the days from March 21st to Easter Sunday to be <script type="math/tex; ">d+e</script>.
+In particular</p>
+<p><script type="math/tex; mode=display">
+\text{Easter} = \left\{
+    \begin{align}
+        d+e+22\text{ March}&amp;amp; \qquad \text{if } 22+d+e\leq31 \\
+        d+e-9\text{ April}&amp;amp; \qquad \text{if } 22+d+e&amp;gt;31 \\
+    \end{align}
+\right.
+</script></p>
+<p>Remember that March 22nd would be the first possible day to celebrate Easter because March 21st would be the first possible full moon of spring.
+All said, there are a few exceptions that are somewhat tricky to understand, namely:</p>
+<p><script type="math/tex; mode=display">
+e = \left\{
+    \begin{align}
+       &amp;amp;e \\
+       &amp;amp;-1, \qquad \text{if } d=29 \text{ and } e=6 \text{ or } d=28, e=6, \text{ and } a&amp;gt;10
+    \end{align}
+\right.
+</script></p>
+<p>These conditionals are placed on the output of <script type="math/tex; ">d</script> and correspond to when Easter falls on April 26th (if <script type="math/tex; ">d = 29</script>) or April 25th (if <script type="math/tex; ">d = 28</script>).
+In both of these cases, we are setting <script type="math/tex; ">e=-1</script>, which has the effect of removing a week from the date of Easter.
+For example, an Easter that would be celebrated on the 26th would instead be celebrated on the 19th.</p>
+<p>Many say that these conditionals are placed on the output for historical reasons, but between you and me, I feel there is a more mathematical reason that I do not fully understand.
+After all, why is the correction for <script type="math/tex; ">d=28</script> only placed on the Easter date output on the second half of the Metonic cycle (if <script type="math/tex; ">a &amp;gt; 10</script>)?
+If you think you might have a better idea as to why these dates are corrected as such, please let us know!</p>
+<p>As mentioned, this particular algorithm does not make use of any standard computational techniques.
+There are no loops, conditionals, stacks, or queues.
+However, there can be no doubt that Gauss was a master of his craft.
+The sheer complexity of this calculation both baffles and astounds me -- especially because this was done hundreds of years before computational thinking became common-place.</p>
+<p>Sure, this can be done straightforwardly with a calculator, but it is no doubt an algorithm worth discussing and celebrating for its ingenuity at the time of creation.</p>
+<h2 id="video-explanation">Video Explanation</h2>
+<p>Here is a video describing key elements of Gauss's Easter Algorithm:</p>
+<div style="text-align:center">
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/x6Yud882QKE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""/>
+</div>
+
+<h2 id="example-code">Example Code</h2>
+<p>Unlike many other chapters in the Algorithm Archive, this particular method can be described almost entirely by mathematical expressions.
+As such, it should be relatively straightforward to implement in a number of different languages, and I heartily encourage you to do so!
+For now, we have the code outputting a tuple of <script type="math/tex; ">d</script> and <script type="math/tex; ">e</script>, so users can use this to calculate either the date of Easter or Servois's table, depending on their use-case; however, please modify the code however you wish!</p>
+<div class="code-method"><div class="code-method-definition"/><div class="code-method-code"><div class="code-method-sample" data-lang="jl" data-name="Julia"><pre class="language-"><code class="lang-julia"><span class="token keyword">function</span> computus<span class="token punctuation">(</span>year<span class="token punctuation">;</span> servois<span class="token operator">=</span><span class="token boolean">false</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># Year's position on the 19 year metonic cycle</span>
+    a <span class="token operator">=</span> mod<span class="token punctuation">(</span>year<span class="token punctuation">,</span> <span class="token number">19</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># Century index</span>
+    k <span class="token operator">=</span> fld<span class="token punctuation">(</span>year<span class="token punctuation">,</span> <span class="token number">100</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># Shift of metonic cycle, add a day offset every 300 years</span>
+    p <span class="token operator">=</span> fld<span class="token punctuation">(</span><span class="token number">13</span> <span class="token operator">+</span> <span class="token number">8</span> <span class="token operator">*</span> k<span class="token punctuation">,</span> <span class="token number">25</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># Correction for non-observed leap days</span>
+    q <span class="token operator">=</span> fld<span class="token punctuation">(</span>k<span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># Correction to starting point of calculation each century</span>
+    M <span class="token operator">=</span> mod<span class="token punctuation">(</span><span class="token number">15</span> <span class="token operator">-</span> p <span class="token operator">+</span> k <span class="token operator">-</span> q<span class="token punctuation">,</span> <span class="token number">30</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># Number of days from March 21st until the full moon</span>
+    d <span class="token operator">=</span> mod<span class="token punctuation">(</span><span class="token number">19</span> <span class="token operator">*</span> a <span class="token operator">+</span> M<span class="token punctuation">,</span> <span class="token number">30</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># Returning if user wants value for Servois' table</span>
+    <span class="token keyword">if</span> servois
+        <span class="token keyword">return</span> string<span class="token punctuation">(</span>mod<span class="token punctuation">(</span><span class="token number">21</span> <span class="token operator">+</span> d<span class="token punctuation">,</span><span class="token number">31</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token keyword">end</span>
+
+    <span class="token comment"># Finding the next Sunday</span>
+    <span class="token comment"># Century-based offset in weekly calculation</span>
+    N <span class="token operator">=</span> mod<span class="token punctuation">(</span><span class="token number">4</span> <span class="token operator">+</span> k <span class="token operator">-</span> q<span class="token punctuation">,</span> <span class="token number">7</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># Correction for leap days</span>
+    b <span class="token operator">=</span> mod<span class="token punctuation">(</span>year<span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">)</span>
+    c <span class="token operator">=</span> mod<span class="token punctuation">(</span>year<span class="token punctuation">,</span> <span class="token number">7</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># Days from d to next Sunday</span>
+    e <span class="token operator">=</span> mod<span class="token punctuation">(</span><span class="token number">2</span> <span class="token operator">*</span> b <span class="token operator">+</span> <span class="token number">4</span> <span class="token operator">*</span> c <span class="token operator">+</span> <span class="token number">6</span> <span class="token operator">*</span> d <span class="token operator">+</span> N<span class="token punctuation">,</span> <span class="token number">7</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># Historical corrections for April 26 and 25</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>d <span class="token operator">==</span> <span class="token number">29</span> <span class="token operator">&amp;&amp;</span> e <span class="token operator">==</span> <span class="token number">6</span><span class="token punctuation">)</span> <span class="token operator">||</span> <span class="token punctuation">(</span>d <span class="token operator">==</span> <span class="token number">28</span> <span class="token operator">&amp;&amp;</span> e <span class="token operator">==</span> <span class="token number">6</span> <span class="token operator">&amp;&amp;</span> a <span class="token operator">&gt;</span> <span class="token number">10</span><span class="token punctuation">)</span>
+        e <span class="token operator">=</span> <span class="token operator">-</span><span class="token number">1</span>
+    <span class="token keyword">end</span>
+
+    <span class="token comment"># Determination of the correct month for Easter</span>
+    <span class="token keyword">if</span><span class="token punctuation">(</span><span class="token number">22</span> <span class="token operator">+</span> d <span class="token operator">+</span> e <span class="token operator">&gt;</span> <span class="token number">31</span><span class="token punctuation">)</span>
+        <span class="token keyword">return</span> <span class="token string">"April "</span> <span class="token operator">*</span> string<span class="token punctuation">(</span>d <span class="token operator">+</span> e <span class="token operator">-</span> <span class="token number">9</span><span class="token punctuation">)</span>
+    <span class="token keyword">else</span>
+        <span class="token keyword">return</span> <span class="token string">"March "</span> <span class="token operator">*</span> string<span class="token punctuation">(</span><span class="token number">22</span> <span class="token operator">+</span> d <span class="token operator">+</span> e<span class="token punctuation">)</span>
+    <span class="token keyword">end</span>
+<span class="token keyword">end</span>
+
+<span class="token comment"># Here, we will output the date of the Paschal full moon</span>
+<span class="token comment"># (using Servois notation), and Easter for 2020-2030</span>
+
+a <span class="token operator">=</span> collect<span class="token punctuation">(</span><span class="token number">2020</span><span class="token punctuation">:</span><span class="token number">2030</span><span class="token punctuation">)</span>
+servois_numbers <span class="token operator">=</span> computus<span class="token punctuation">.</span><span class="token punctuation">(</span>a<span class="token punctuation">;</span> servois<span class="token operator">=</span><span class="token boolean">true</span><span class="token punctuation">)</span>
+easter_dates <span class="token operator">=</span> computus<span class="token punctuation">.</span><span class="token punctuation">(</span>a<span class="token punctuation">)</span>
+
+<span class="token keyword">println</span><span class="token punctuation">(</span><span class="token string">"The following are the dates of the Paschal full moon (using Servois "</span> <span class="token operator">*</span>
+        <span class="token string">"notation) and the date of Easter for 2020-2030 AD:"</span><span class="token punctuation">)</span>
+<span class="token keyword">println</span><span class="token punctuation">(</span><span class="token string">"Year\tServois number\tEaster"</span><span class="token punctuation">)</span>
+<span class="token keyword">for</span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">:</span>length<span class="token punctuation">(</span>a<span class="token punctuation">)</span>
+    <span class="token keyword">println</span><span class="token punctuation">(</span><span class="token string">"$(a[i])\t$(servois_numbers[i])\t\t$(easter_dates[i])"</span><span class="token punctuation">)</span>
+<span class="token keyword">end</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="hs" data-name="Haskell"><pre class="language-"><code class="lang-haskell"><span class="token keyword">data</span> <span class="token constant">Mode</span> <span class="token operator">=</span> <span class="token constant">Servois</span> <span class="token operator">|</span> <span class="token constant">Easter</span>
+
+<span class="token hvariable">computus</span> <span class="token operator">::</span> <span class="token constant">Mode</span> <span class="token operator">-&gt;</span> <span class="token constant">Int</span> <span class="token operator">-&gt;</span> <span class="token constant">String</span>
+<span class="token hvariable">computus</span> <span class="token hvariable">mode</span> <span class="token hvariable">year</span> <span class="token operator">=</span>
+  <span class="token keyword">case</span> <span class="token hvariable">mode</span> <span class="token keyword">of</span>
+    <span class="token constant">Servois</span> <span class="token operator">-&gt;</span>
+      <span class="token comment">-- Value for Servois' table</span>
+      <span class="token builtin">show</span> <span class="token operator">$</span> <span class="token punctuation">(</span><span class="token number">21</span> <span class="token operator">+</span> <span class="token hvariable">d</span><span class="token punctuation">)</span> <span class="token operator">`mod`</span> <span class="token number">31</span>
+    <span class="token constant">Easter</span> <span class="token operator">-&gt;</span>
+      <span class="token comment">-- Determination of the correct month for Easter</span>
+      <span class="token keyword">if</span> <span class="token number">22</span> <span class="token operator">+</span> <span class="token hvariable">d</span> <span class="token operator">+</span> <span class="token hvariable">f</span> <span class="token operator">&gt;</span> <span class="token number">31</span>
+        <span class="token keyword">then</span> <span class="token string">"April "</span> <span class="token operator">++</span> <span class="token builtin">show</span> <span class="token punctuation">(</span><span class="token hvariable">d</span> <span class="token operator">+</span> <span class="token hvariable">f</span> <span class="token operator">-</span> <span class="token number">9</span><span class="token punctuation">)</span>
+        <span class="token keyword">else</span> <span class="token string">"March "</span> <span class="token operator">++</span> <span class="token builtin">show</span> <span class="token punctuation">(</span><span class="token number">22</span> <span class="token operator">+</span> <span class="token hvariable">d</span> <span class="token operator">+</span> <span class="token hvariable">f</span><span class="token punctuation">)</span>
+  <span class="token keyword">where</span>
+    <span class="token hvariable">a</span><span class="token punctuation">,</span> <span class="token hvariable">b</span><span class="token punctuation">,</span> <span class="token hvariable">c</span><span class="token punctuation">,</span> <span class="token hvariable">d</span><span class="token punctuation">,</span> <span class="token hvariable">e</span><span class="token punctuation">,</span> <span class="token hvariable">f</span><span class="token punctuation">,</span> <span class="token hvariable">k</span><span class="token punctuation">,</span> <span class="token hvariable">m</span><span class="token punctuation">,</span> <span class="token hvariable">n</span><span class="token punctuation">,</span> <span class="token hvariable">p</span><span class="token punctuation">,</span> <span class="token hvariable">q</span> <span class="token operator">::</span> <span class="token constant">Int</span>
+    <span class="token comment">-- Year's position on the 19 year metonic cycle</span>
+    <span class="token hvariable">a</span> <span class="token operator">=</span> <span class="token hvariable">year</span> <span class="token operator">`mod`</span> <span class="token number">19</span>
+    <span class="token comment">-- Century index</span>
+    <span class="token hvariable">k</span> <span class="token operator">=</span> <span class="token hvariable">year</span> <span class="token operator">`div`</span> <span class="token number">100</span>
+    <span class="token comment">-- Shift of metonic cycle, add a day offset every 300 years</span>
+    <span class="token hvariable">p</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">13</span> <span class="token operator">+</span> <span class="token number">8</span> <span class="token operator">*</span> <span class="token hvariable">k</span><span class="token punctuation">)</span> <span class="token operator">`div`</span> <span class="token number">25</span>
+    <span class="token comment">-- Correction for non-observed leap days</span>
+    <span class="token hvariable">q</span> <span class="token operator">=</span> <span class="token hvariable">k</span> <span class="token operator">`div`</span> <span class="token number">4</span>
+    <span class="token comment">-- Correction to starting point of calculation each century</span>
+    <span class="token hvariable">m</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">15</span> <span class="token operator">-</span> <span class="token hvariable">p</span> <span class="token operator">+</span> <span class="token hvariable">k</span> <span class="token operator">-</span> <span class="token hvariable">q</span><span class="token punctuation">)</span> <span class="token operator">`mod`</span> <span class="token number">30</span>
+    <span class="token comment">-- Number of days from March 21st until the full moon</span>
+    <span class="token hvariable">d</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">19</span> <span class="token operator">*</span> <span class="token hvariable">a</span> <span class="token operator">+</span> <span class="token hvariable">m</span><span class="token punctuation">)</span> <span class="token operator">`mod`</span> <span class="token number">30</span>
+    <span class="token comment">-- Finding the next Sunday</span>
+    <span class="token comment">-- Century-based offset in weekly calculation</span>
+    <span class="token hvariable">n</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">4</span> <span class="token operator">+</span> <span class="token hvariable">k</span> <span class="token operator">-</span> <span class="token hvariable">q</span><span class="token punctuation">)</span> <span class="token operator">`mod`</span> <span class="token number">7</span>
+    <span class="token comment">-- Correction for leap days</span>
+    <span class="token hvariable">b</span> <span class="token operator">=</span> <span class="token hvariable">year</span> <span class="token operator">`mod`</span> <span class="token number">4</span>
+    <span class="token hvariable">c</span> <span class="token operator">=</span> <span class="token hvariable">year</span> <span class="token operator">`mod`</span> <span class="token number">7</span>
+    <span class="token comment">-- Days from d to next Sunday</span>
+    <span class="token hvariable">e</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">2</span> <span class="token operator">*</span> <span class="token hvariable">b</span> <span class="token operator">+</span> <span class="token number">4</span> <span class="token operator">*</span> <span class="token hvariable">c</span> <span class="token operator">+</span> <span class="token number">6</span> <span class="token operator">*</span> <span class="token hvariable">d</span> <span class="token operator">+</span> <span class="token hvariable">n</span><span class="token punctuation">)</span> <span class="token operator">`mod`</span> <span class="token number">7</span>
+    <span class="token comment">-- Historical corrections for April 26 and 25</span>
+    <span class="token hvariable">f</span> <span class="token operator">=</span>
+      <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token hvariable">d</span> <span class="token operator">==</span> <span class="token number">29</span> <span class="token operator">&amp;&amp;</span> <span class="token hvariable">e</span> <span class="token operator">==</span> <span class="token number">6</span><span class="token punctuation">)</span> <span class="token operator">||</span> <span class="token punctuation">(</span><span class="token hvariable">d</span> <span class="token operator">==</span> <span class="token number">28</span> <span class="token operator">&amp;&amp;</span> <span class="token hvariable">e</span> <span class="token operator">==</span> <span class="token number">6</span> <span class="token operator">&amp;&amp;</span> <span class="token hvariable">a</span> <span class="token operator">&gt;</span> <span class="token number">10</span><span class="token punctuation">)</span>
+        <span class="token keyword">then</span> <span class="token operator">-</span><span class="token number">1</span>
+        <span class="token keyword">else</span> <span class="token hvariable">e</span>
+
+<span class="token comment">-- Here, we will output the date of the Paschal full moon</span>
+<span class="token comment">-- (using Servois notation), and Easter for 2020-2030</span>
+<span class="token hvariable">main</span> <span class="token operator">::</span> <span class="token constant">IO</span> <span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token hvariable">main</span> <span class="token operator">=</span> <span class="token keyword">do</span>
+  <span class="token keyword">let</span> <span class="token hvariable">years</span> <span class="token operator">::</span> <span class="token punctuation">[</span><span class="token constant">Int</span><span class="token punctuation">]</span>
+      <span class="token hvariable">years</span> <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">2020</span> <span class="token operator">..</span> <span class="token number">2030</span><span class="token punctuation">]</span>
+      <span class="token hvariable">servoisNumbers</span><span class="token punctuation">,</span> <span class="token hvariable">easterDates</span> <span class="token operator">::</span> <span class="token punctuation">[</span><span class="token constant">String</span><span class="token punctuation">]</span>
+      <span class="token hvariable">servoisNumbers</span> <span class="token operator">=</span> <span class="token builtin">map</span> <span class="token punctuation">(</span><span class="token hvariable">computus</span> <span class="token constant">Servois</span><span class="token punctuation">)</span> <span class="token hvariable">years</span>
+      <span class="token hvariable">easterDates</span> <span class="token operator">=</span> <span class="token builtin">map</span> <span class="token punctuation">(</span><span class="token hvariable">computus</span> <span class="token constant">Easter</span><span class="token punctuation">)</span> <span class="token hvariable">years</span>
+  <span class="token builtin">putStrLn</span> <span class="token string">"The following are the dates of the Paschal full moon (using Servois notation) and the date of Easter for 2020-2030 AD:"</span>
+  <span class="token builtin">putStrLn</span> <span class="token string">"Year\tServois number\tEaster"</span>
+  <span class="token keyword">let</span> <span class="token hvariable">conc</span> <span class="token operator">::</span> <span class="token constant">Int</span> <span class="token operator">-&gt;</span> <span class="token constant">String</span> <span class="token operator">-&gt;</span> <span class="token constant">String</span> <span class="token operator">-&gt;</span> <span class="token constant">String</span>
+      <span class="token hvariable">conc</span> <span class="token hvariable">y</span> <span class="token hvariable">s</span> <span class="token hvariable">e</span> <span class="token operator">=</span> <span class="token builtin">show</span> <span class="token hvariable">y</span> <span class="token operator">++</span> <span class="token string">"\t"</span> <span class="token operator">++</span> <span class="token hvariable">s</span> <span class="token operator">++</span> <span class="token string">"\t\t"</span> <span class="token operator">++</span> <span class="token hvariable">e</span>
+  <span class="token builtin">mapM_</span> <span class="token builtin">putStrLn</span> <span class="token operator">$</span> <span class="token builtin">zipWith3</span> <span class="token hvariable">conc</span> <span class="token hvariable">years</span> <span class="token hvariable">servoisNumbers</span> <span class="token hvariable">easterDates</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="py" data-name="Python"><pre class="language-"><code class="lang-python"><span class="token keyword">def</span> <span class="token function">computus</span><span class="token punctuation">(</span>year<span class="token punctuation">,</span> servois<span class="token operator">=</span><span class="token boolean">False</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token comment"># Year's position on the 19-year metonic cycle</span>
+    a <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">19</span>
+
+    <span class="token comment"># Century index</span>
+    k <span class="token operator">=</span> year <span class="token operator">//</span> <span class="token number">100</span>
+
+    <span class="token comment"># Shift of metonic cycle, add a day offset every 300 years</span>
+    p <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">13</span> <span class="token operator">+</span> <span class="token number">8</span> <span class="token operator">*</span> k<span class="token punctuation">)</span> <span class="token operator">//</span> <span class="token number">25</span>
+
+    <span class="token comment"># Correction for non-observed leap days</span>
+    q <span class="token operator">=</span> k <span class="token operator">//</span> <span class="token number">4</span>
+
+    <span class="token comment"># Correction to starting point of calculation each century</span>
+    M <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">15</span> <span class="token operator">-</span> p <span class="token operator">+</span> k <span class="token operator">-</span> q<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">30</span>
+
+    <span class="token comment"># Number of days from March 21st until the full moon</span>
+    d <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">19</span> <span class="token operator">*</span> a <span class="token operator">+</span> M<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">30</span>
+
+    <span class="token comment"># Returning if user wants value for Servois' table</span>
+    <span class="token keyword">if</span> servois<span class="token punctuation">:</span>
+        <span class="token keyword">return</span> <span class="token builtin">str</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">21</span> <span class="token operator">+</span> d<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">31</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># Finding the next Sunday</span>
+    <span class="token comment"># Century-based offset in weekly calculation</span>
+    N <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">4</span> <span class="token operator">+</span> k <span class="token operator">-</span> q<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">7</span>
+
+    <span class="token comment"># Correction for leap days</span>
+    b <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">4</span>
+    c <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">7</span>
+
+    <span class="token comment"># Days from d to next Sunday</span>
+    e <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">2</span> <span class="token operator">*</span> b <span class="token operator">+</span> <span class="token number">4</span> <span class="token operator">*</span> c <span class="token operator">+</span> <span class="token number">6</span> <span class="token operator">*</span> d <span class="token operator">+</span> N<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">7</span>
+
+    <span class="token comment"># Historical corrections for April 26 and 25</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>d <span class="token operator">==</span> <span class="token number">29</span> <span class="token keyword">and</span> e <span class="token operator">==</span> <span class="token number">6</span><span class="token punctuation">)</span> <span class="token keyword">or</span> <span class="token punctuation">(</span>d <span class="token operator">==</span> <span class="token number">28</span> <span class="token keyword">and</span> e <span class="token operator">==</span> <span class="token number">6</span> <span class="token keyword">and</span> a <span class="token operator">&gt;</span> <span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+        e <span class="token operator">=</span> <span class="token operator">-</span><span class="token number">1</span>
+
+    <span class="token comment"># Determination of the correct month for Easter</span>
+    <span class="token keyword">if</span> <span class="token number">22</span> <span class="token operator">+</span> d <span class="token operator">+</span> e <span class="token operator">&gt;</span> <span class="token number">31</span><span class="token punctuation">:</span>
+        <span class="token keyword">return</span> <span class="token string">"April "</span> <span class="token operator">+</span> <span class="token builtin">str</span><span class="token punctuation">(</span>d <span class="token operator">+</span> e <span class="token operator">-</span> <span class="token number">9</span><span class="token punctuation">)</span>
+    <span class="token keyword">else</span><span class="token punctuation">:</span>
+        <span class="token keyword">return</span> <span class="token string">"March "</span> <span class="token operator">+</span> <span class="token builtin">str</span><span class="token punctuation">(</span><span class="token number">22</span> <span class="token operator">+</span> d <span class="token operator">+</span> e<span class="token punctuation">)</span>
+
+
+<span class="token comment"># Here, we will output the date of the Paschal full moon</span>
+<span class="token comment"># (using Servois notation), and Easter for 2020-2030</span>
+
+<span class="token keyword">print</span><span class="token punctuation">(</span>
+    <span class="token string">"The following are the dates of the Paschal full moon (using Servois"</span><span class="token punctuation">,</span>
+    <span class="token string">"notation) and the date of Easter for 2020-2030 AD:"</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"Year\tServois number\tEaster"</span><span class="token punctuation">)</span>
+<span class="token keyword">for</span> year <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token number">2020</span><span class="token punctuation">,</span> <span class="token number">2031</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"</span><span class="token interpolation"><span class="token punctuation">{</span>year<span class="token punctuation">}</span></span><span class="token string">\t</span><span class="token interpolation"><span class="token punctuation">{</span>computus<span class="token punctuation">(</span>year<span class="token punctuation">,</span> servois<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token string">\t\t</span><span class="token interpolation"><span class="token punctuation">{</span>computus<span class="token punctuation">(</span>year<span class="token punctuation">)</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="crystal" data-name="Crystal"><pre class="language-"><code class="lang-crystal"><span class="token keyword">def</span> <span class="token method-definition"><span class="token function">computus</span></span><span class="token punctuation">(</span>year<span class="token punctuation">,</span> servois <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">)</span>
+  <span class="token comment"># Year's position on the 19 year metonic cycle</span>
+  a <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">19</span>
+
+  <span class="token comment"># Century index</span>
+  k <span class="token operator">=</span> year <span class="token operator">/</span><span class="token operator">/</span> <span class="token number">100</span>
+
+  <span class="token comment"># Shift of metonic cycle, add a day offset every 300 years</span>
+  p <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">13</span> <span class="token operator">+</span> <span class="token number">8</span> <span class="token operator">*</span> k<span class="token punctuation">)</span> <span class="token operator">/</span><span class="token operator">/</span> <span class="token number">25</span>
+
+  <span class="token comment"># Correction for non-observed leap days</span>
+  q <span class="token operator">=</span> k <span class="token operator">/</span><span class="token operator">/</span> <span class="token number">4</span>
+
+  <span class="token comment"># Correction to starting point of calculation each century</span>
+  m <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">15</span> <span class="token operator">-</span> p <span class="token operator">+</span> k <span class="token operator">-</span> q<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">30</span>
+
+  <span class="token comment"># Number of days from March 21st until the full moon</span>
+  d <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">19</span> <span class="token operator">*</span> a <span class="token operator">+</span> m<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">30</span>
+
+  <span class="token comment"># Returning if user wants value for Servois' table</span>
+  <span class="token keyword">if</span> servois
+    <span class="token keyword">return</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">21</span> <span class="token operator">+</span> d<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">31</span><span class="token punctuation">)</span><span class="token punctuation">.</span>to_s
+  <span class="token keyword">end</span>
+
+  <span class="token comment"># Finding the next Sunday</span>
+  <span class="token comment"># Century-based offset in weekly calculation</span>
+  n <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">4</span> <span class="token operator">+</span> k <span class="token operator">-</span> q<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">7</span>
+
+  <span class="token comment"># Correction for leap days</span>
+  b <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">4</span>
+  c <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">7</span>
+
+  <span class="token comment"># Days from d to next Sunday</span>
+  e <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">2</span> <span class="token operator">*</span> b <span class="token operator">+</span> <span class="token number">4</span> <span class="token operator">*</span> c <span class="token operator">+</span> <span class="token number">6</span> <span class="token operator">*</span> d <span class="token operator">+</span> n<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">7</span>
+
+  <span class="token comment"># Historical corrections for April 26 and 25</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>d <span class="token operator">==</span> <span class="token number">29</span> <span class="token operator">&amp;&amp;</span> e <span class="token operator">==</span> <span class="token number">6</span><span class="token punctuation">)</span> <span class="token operator">||</span> <span class="token punctuation">(</span>d <span class="token operator">==</span> <span class="token number">28</span> <span class="token operator">&amp;&amp;</span> e <span class="token operator">==</span> <span class="token number">6</span> <span class="token operator">&amp;&amp;</span> a <span class="token operator">&gt;</span> <span class="token number">10</span><span class="token punctuation">)</span>
+    e <span class="token operator">=</span> <span class="token operator">-</span><span class="token number">1</span>
+  <span class="token keyword">end</span>
+
+  <span class="token comment"># Determination of the correct month for Easter</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token number">22</span> <span class="token operator">+</span> d <span class="token operator">+</span> e <span class="token operator">&gt;</span> <span class="token number">31</span><span class="token punctuation">)</span>
+    <span class="token keyword">return</span> <span class="token string-literal"><span class="token string">"April "</span></span> <span class="token operator">+</span> <span class="token punctuation">(</span>d <span class="token operator">+</span> e <span class="token operator">-</span> <span class="token number">9</span><span class="token punctuation">)</span><span class="token punctuation">.</span>to_s
+  <span class="token keyword">else</span>
+    <span class="token keyword">return</span> <span class="token string-literal"><span class="token string">"March "</span></span> <span class="token operator">+</span> <span class="token punctuation">(</span><span class="token number">22</span> <span class="token operator">+</span> d <span class="token operator">+</span> e<span class="token punctuation">)</span><span class="token punctuation">.</span>to_s
+  <span class="token keyword">end</span>
+<span class="token keyword">end</span>
+
+<span class="token comment"># Here, we will output the date of the Paschal full moon</span>
+<span class="token comment"># (using Servois notation), and Easter for 2020-2030</span>
+<span class="token keyword">def</span> <span class="token method-definition"><span class="token function">main</span></span>
+  a <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">2020</span><span class="token operator">..</span><span class="token number">2030</span><span class="token punctuation">)</span><span class="token punctuation">.</span>to_a
+  servois_numbers <span class="token operator">=</span> a<span class="token punctuation">.</span>map <span class="token punctuation">{</span> <span class="token operator">|</span>y<span class="token operator">|</span> computus<span class="token punctuation">(</span>y<span class="token punctuation">,</span> servois <span class="token operator">=</span> <span class="token boolean">true</span><span class="token punctuation">)</span> <span class="token punctuation">}</span>
+  easter_dates <span class="token operator">=</span> a<span class="token punctuation">.</span>map <span class="token punctuation">{</span> <span class="token operator">|</span>y<span class="token operator">|</span> computus<span class="token punctuation">(</span>y<span class="token punctuation">)</span> <span class="token punctuation">}</span>
+
+  puts <span class="token string-literal"><span class="token string">"The following are the dates of the Paschal full moon (using Servois "</span></span> <span class="token operator">+</span>
+       <span class="token string-literal"><span class="token string">"notation) and the date of Easter for 2020-2030 AD:"</span></span>
+  puts <span class="token string-literal"><span class="token string">"Year\tServois number\tEaster"</span></span>
+  a<span class="token punctuation">.</span>each_index <span class="token punctuation">{</span> <span class="token operator">|</span>i<span class="token operator">|</span>
+    puts <span class="token string-literal"><span class="token string">"</span><span class="token interpolation"><span class="token delimiter punctuation">#{</span><span class="token content">a<span class="token punctuation">[</span>i<span class="token punctuation">]</span></span><span class="token delimiter punctuation">}</span></span><span class="token string">\t</span><span class="token interpolation"><span class="token delimiter punctuation">#{</span><span class="token content">servois_numbers<span class="token punctuation">[</span>i<span class="token punctuation">]</span></span><span class="token delimiter punctuation">}</span></span><span class="token string">\t\t</span><span class="token interpolation"><span class="token delimiter punctuation">#{</span><span class="token content">easter_dates<span class="token punctuation">[</span>i<span class="token punctuation">]</span></span><span class="token delimiter punctuation">}</span></span><span class="token string">"</span></span>
+  <span class="token punctuation">}</span>
+<span class="token keyword">end</span>
+
+main
+</code></pre>
+</div><div class="code-method-sample" data-lang="rust" data-name="Rust"><pre class="language-"><code class="lang-rust"><span class="token keyword">fn</span> <span class="token function-definition function">computus</span><span class="token punctuation">(</span>year<span class="token punctuation">:</span> <span class="token keyword">usize</span><span class="token punctuation">,</span> servois<span class="token punctuation">:</span> <span class="token keyword">bool</span><span class="token punctuation">)</span> <span class="token punctuation">-&gt;</span> <span class="token class-name">String</span> <span class="token punctuation">{</span>
+    <span class="token comment">// Year's position on the 19 year metonic cycle</span>
+    <span class="token keyword">let</span> a <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">19</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// Century index</span>
+    <span class="token keyword">let</span> k <span class="token operator">=</span> year <span class="token operator">/</span> <span class="token number">100</span><span class="token punctuation">;</span> <span class="token comment">// NOTE: dividing integers always truncates the result</span>
+
+    <span class="token comment">// Shift of metonic cycle, add a day offset every 300 years</span>
+    <span class="token keyword">let</span> p <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">13</span> <span class="token operator">+</span> <span class="token number">8</span> <span class="token operator">*</span> k<span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token number">25</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// Correction for non-observed leap days</span>
+    <span class="token keyword">let</span> q <span class="token operator">=</span> k <span class="token operator">/</span> <span class="token number">4</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// Correction to starting point of calculation each century</span>
+    <span class="token keyword">let</span> m <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">15</span> <span class="token operator">-</span> p <span class="token operator">+</span> k <span class="token operator">-</span> q<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">30</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// Number of days from March 21st until the full moon</span>
+    <span class="token keyword">let</span> d <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">19</span> <span class="token operator">*</span> a <span class="token operator">+</span> m<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">30</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">if</span> servois <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">21</span> <span class="token operator">+</span> d<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">31</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">to_string</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// Finding the next Sunday</span>
+    <span class="token comment">// Century-based offset in weekly calculation</span>
+    <span class="token keyword">let</span> n <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">4</span> <span class="token operator">+</span> k <span class="token operator">-</span> q<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">7</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// Correction for leap days</span>
+    <span class="token keyword">let</span> b <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">4</span><span class="token punctuation">;</span>
+    <span class="token keyword">let</span> c <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">7</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// Days from d to next Sunday</span>
+    <span class="token keyword">let</span> temp_e <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">2</span> <span class="token operator">*</span> b <span class="token operator">+</span> <span class="token number">4</span> <span class="token operator">*</span> c <span class="token operator">+</span> <span class="token number">6</span> <span class="token operator">*</span> d <span class="token operator">+</span> n<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">7</span><span class="token punctuation">)</span> <span class="token keyword">as</span> <span class="token keyword">isize</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// Historical corrections for April 26 and 25</span>
+    <span class="token keyword">let</span> e <span class="token operator">=</span> <span class="token keyword">if</span> <span class="token punctuation">(</span>d <span class="token operator">==</span> <span class="token number">29</span> <span class="token operator">&amp;&amp;</span> temp_e <span class="token operator">==</span> <span class="token number">6</span><span class="token punctuation">)</span> <span class="token operator">||</span> <span class="token punctuation">(</span>d <span class="token operator">==</span> <span class="token number">28</span> <span class="token operator">&amp;&amp;</span> temp_e <span class="token operator">==</span> <span class="token number">6</span> <span class="token operator">&amp;&amp;</span> a <span class="token operator">&gt;</span> <span class="token number">10</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token operator">-</span><span class="token number">1</span>
+    <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+        temp_e
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// Determination of the correct month for Easter</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token number">22</span> <span class="token operator">+</span> d<span class="token punctuation">)</span> <span class="token keyword">as</span> <span class="token keyword">isize</span> <span class="token operator">+</span> e <span class="token operator">&gt;</span> <span class="token number">31</span> <span class="token punctuation">{</span>
+        <span class="token macro property">format!</span><span class="token punctuation">(</span><span class="token string">"April {}"</span><span class="token punctuation">,</span> d <span class="token keyword">as</span> <span class="token keyword">isize</span> <span class="token operator">+</span> e <span class="token operator">-</span> <span class="token number">9</span><span class="token punctuation">)</span>
+    <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+        <span class="token macro property">format!</span><span class="token punctuation">(</span><span class="token string">"March {}"</span><span class="token punctuation">,</span> <span class="token number">22</span> <span class="token operator">+</span> d <span class="token keyword">as</span> <span class="token keyword">isize</span> <span class="token operator">+</span> e<span class="token punctuation">)</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">fn</span> <span class="token function-definition function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// Here, we will output the date of the Paschal full moon</span>
+    <span class="token comment">// (using Servois notation), and Easter for 2020-2030</span>
+
+    <span class="token keyword">let</span> years <span class="token operator">=</span> <span class="token number">2020</span><span class="token punctuation">..=</span><span class="token number">2030</span><span class="token punctuation">;</span>
+
+    <span class="token macro property">println!</span><span class="token punctuation">(</span>
+        <span class="token string">"The following are the dates of the Paschal full moon (using \
+            Servois notation) and the date of Easter for 2020-2030 AD:"</span>
+    <span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token macro property">println!</span><span class="token punctuation">(</span><span class="token string">"Year\tServois number\tEaster"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    years<span class="token punctuation">.</span><span class="token function">for_each</span><span class="token punctuation">(</span><span class="token closure-params"><span class="token closure-punctuation punctuation">|</span>year<span class="token closure-punctuation punctuation">|</span></span> <span class="token punctuation">{</span>
+        <span class="token macro property">println!</span><span class="token punctuation">(</span>
+            <span class="token string">"{}\t{:&lt;14}\t{}"</span><span class="token punctuation">,</span>
+            year<span class="token punctuation">,</span>
+            <span class="token function">computus</span><span class="token punctuation">(</span>year<span class="token punctuation">,</span> <span class="token boolean">true</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+            <span class="token function">computus</span><span class="token punctuation">(</span>year<span class="token punctuation">,</span> <span class="token boolean">false</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+        <span class="token punctuation">)</span>
+    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="ps1" data-name="PowerShell"><pre class="language-"><code class="lang-powershell">﻿<span class="token keyword">function</span> Calculate-Computus<span class="token punctuation">(</span><span class="token namespace">[int]</span><span class="token variable">$Year</span><span class="token punctuation">,</span> <span class="token namespace">[switch]</span><span class="token variable">$Servois</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+
+    <span class="token comment"># Year's position on the 19 year metonic cycle</span>
+    <span class="token variable">$a</span> = <span class="token variable">$Year</span> <span class="token operator">%</span> 19
+
+    <span class="token comment"># Century index</span>
+    <span class="token variable">$k</span> = <span class="token namespace">[Math]</span>::Floor<span class="token punctuation">(</span><span class="token variable">$Year</span> <span class="token operator">/</span> 100<span class="token punctuation">)</span>
+
+    <span class="token comment"># Shift of metonic cycle, add a day offset every 300 years</span>
+    <span class="token variable">$p</span> = <span class="token namespace">[Math]</span>::Floor<span class="token punctuation">(</span><span class="token punctuation">(</span>13 <span class="token operator">+</span> 8 <span class="token operator">*</span> <span class="token variable">$k</span><span class="token punctuation">)</span> <span class="token operator">/</span> 25<span class="token punctuation">)</span>
+
+    <span class="token comment"># Correction for non-observed leap days</span>
+    <span class="token variable">$q</span> = <span class="token namespace">[Math]</span>::Floor<span class="token punctuation">(</span><span class="token variable">$k</span> <span class="token operator">/</span> 4<span class="token punctuation">)</span>
+
+    <span class="token comment"># Correction to starting point of calculation each century</span>
+    <span class="token variable">$M</span> = <span class="token punctuation">(</span>15 <span class="token operator">-</span> <span class="token variable">$p</span> <span class="token operator">+</span> <span class="token variable">$k</span> <span class="token operator">-</span> <span class="token variable">$q</span><span class="token punctuation">)</span> <span class="token operator">%</span> 30
+
+    <span class="token comment"># Number of days from March 21st until the full moon</span>
+    <span class="token variable">$d</span> = <span class="token punctuation">(</span>19 <span class="token operator">*</span> <span class="token variable">$a</span> <span class="token operator">+</span> <span class="token variable">$M</span><span class="token punctuation">)</span> <span class="token operator">%</span> 30
+
+    <span class="token comment"># Returning if user wants value for Servois' table</span>
+    <span class="token keyword">if</span><span class="token punctuation">(</span><span class="token variable">$Servois</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>21 <span class="token operator">+</span> <span class="token variable">$d</span><span class="token punctuation">)</span> <span class="token operator">%</span> 31<span class="token punctuation">)</span><span class="token punctuation">.</span>ToString<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment"># Finding the next Sunday</span>
+    <span class="token comment"># Century-based offset in weekly calculation</span>
+    <span class="token variable">$N</span> = <span class="token punctuation">(</span>4 <span class="token operator">+</span> <span class="token variable">$k</span> <span class="token operator">-</span> <span class="token variable">$q</span><span class="token punctuation">)</span> <span class="token operator">%</span> 7
+
+    <span class="token comment"># Correction for leap days</span>
+    <span class="token variable">$b</span> = <span class="token variable">$Year</span> <span class="token operator">%</span> 4
+    <span class="token variable">$c</span> = <span class="token variable">$Year</span> <span class="token operator">%</span> 7
+
+    <span class="token comment"># Days from d to next Sunday</span>
+    <span class="token variable">$e</span> = <span class="token punctuation">(</span>2 <span class="token operator">*</span> <span class="token variable">$b</span> <span class="token operator">+</span> 4 <span class="token operator">*</span> <span class="token variable">$c</span> <span class="token operator">+</span> 6 <span class="token operator">*</span> <span class="token variable">$d</span> <span class="token operator">+</span> <span class="token variable">$N</span><span class="token punctuation">)</span> <span class="token operator">%</span> 7
+
+    <span class="token comment"># Historical corrections for April 26 and 25</span>
+    <span class="token keyword">if</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token variable">$d</span> <span class="token operator">-eq</span> 29 <span class="token operator">-and</span> <span class="token variable">$e</span> <span class="token operator">-eq</span> 6<span class="token punctuation">)</span> <span class="token operator">-or</span> <span class="token punctuation">(</span><span class="token variable">$d</span> <span class="token operator">-eq</span> 28 <span class="token operator">-and</span> <span class="token variable">$e</span> <span class="token operator">-eq</span> 6 <span class="token operator">-and</span> <span class="token variable">$a</span> <span class="token operator">-gt</span> 10<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token variable">$e</span> = <span class="token operator">-</span>1
+    <span class="token punctuation">}</span>
+
+    <span class="token comment"># Determination of the correct month for Easter</span>
+    <span class="token keyword">if</span><span class="token punctuation">(</span>22 <span class="token operator">+</span> <span class="token variable">$d</span> <span class="token operator">+</span> <span class="token variable">$e</span> <span class="token operator">-gt</span> 31<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token string">"April "</span> <span class="token operator">+</span> <span class="token punctuation">(</span><span class="token variable">$d</span> <span class="token operator">+</span> <span class="token variable">$e</span> <span class="token operator">-</span> 9<span class="token punctuation">)</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">else</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token string">"March "</span> <span class="token operator">+</span> <span class="token punctuation">(</span>22 <span class="token operator">+</span> <span class="token variable">$d</span> <span class="token operator">+</span> <span class="token variable">$e</span><span class="token punctuation">)</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+
+<span class="token comment"># Here, we will output the date of the Paschal full moon</span>
+<span class="token comment"># (using Servois notation), and Easter for 2020-2030</span>
+
+<span class="token function">Write-Host</span> <span class="token string">"The following are the dates of the Paschal full moon (using Servois"</span><span class="token punctuation">,</span>
+           <span class="token string">"notation) and the date of Easter for 2020-2030 AD:"</span>
+<span class="token function">Write-Host</span> <span class="token string">"Year`tServois number`tEaster"</span>
+<span class="token keyword">foreach</span><span class="token punctuation">(</span><span class="token variable">$year</span> in 2020<span class="token punctuation">.</span><span class="token punctuation">.</span>2030<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token function">Write-Host</span> <span class="token string">"<span class="token variable">$year</span>`t<span class="token function">$<span class="token punctuation">(</span>Calculate-Computus <span class="token variable">$year</span> <span class="token operator">-</span>Servois<span class="token punctuation">)</span></span>`t`t<span class="token function">$<span class="token punctuation">(</span>Calculate-Computus <span class="token variable">$year</span><span class="token punctuation">)</span></span>"</span>
+<span class="token punctuation">}</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="c" data-name="C"><pre class="language-"><code class="lang-c"><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
+
+<span class="token keyword">char</span> <span class="token operator">*</span><span class="token function">computus</span><span class="token punctuation">(</span><span class="token keyword">int</span> year<span class="token punctuation">,</span> <span class="token keyword">int</span> servois<span class="token punctuation">,</span> <span class="token keyword">char</span> <span class="token operator">*</span>out<span class="token punctuation">,</span> <span class="token class-name">size_t</span> out_size<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token comment">// Year's position on the 19 year metonic cycle</span>
+    <span class="token keyword">int</span> a <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">19</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// Century index</span>
+    <span class="token keyword">int</span> k <span class="token operator">=</span> year <span class="token operator">/</span> <span class="token number">100</span><span class="token punctuation">;</span>
+
+    <span class="token comment">//Shift of metonic cycle, add a day offset every 300 years</span>
+    <span class="token keyword">int</span> p <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">13</span> <span class="token operator">+</span> <span class="token number">8</span> <span class="token operator">*</span> k<span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token number">25</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// Correction for non-observed leap days</span>
+    <span class="token keyword">int</span> q <span class="token operator">=</span> k <span class="token operator">/</span> <span class="token number">4</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// Correction to starting point of calculation each century</span>
+    <span class="token keyword">int</span> M <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">15</span> <span class="token operator">-</span> p <span class="token operator">+</span> k <span class="token operator">-</span> q<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">30</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// Number of days from March 21st until the full moon</span>
+    <span class="token keyword">int</span> d <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">19</span> <span class="token operator">*</span> a <span class="token operator">+</span> M<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">30</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// Returning if user wants value for Servois' table</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>servois<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">snprintf</span><span class="token punctuation">(</span>out<span class="token punctuation">,</span> out_size<span class="token punctuation">,</span> <span class="token string">"%d"</span><span class="token punctuation">,</span><span class="token punctuation">(</span><span class="token number">21</span> <span class="token operator">+</span> d<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">31</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> out<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// Finding the next Sunday</span>
+    <span class="token comment">// Century-based offset in weekly calculation</span>
+    <span class="token keyword">int</span> N <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">4</span> <span class="token operator">+</span> k <span class="token operator">-</span> q<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">7</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// Correction for leap days</span>
+    <span class="token keyword">int</span> b <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">4</span><span class="token punctuation">;</span>
+    <span class="token keyword">int</span> c <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">7</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// Days from d to next Sunday</span>
+    <span class="token keyword">int</span> e <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">2</span> <span class="token operator">*</span> b <span class="token operator">+</span> <span class="token number">4</span> <span class="token operator">*</span> c <span class="token operator">+</span> <span class="token number">6</span> <span class="token operator">*</span> d <span class="token operator">+</span> N<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">7</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// Historical corrections for April 26 and 25</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>d <span class="token operator">==</span> <span class="token number">29</span> <span class="token operator">&amp;&amp;</span> e <span class="token operator">==</span> <span class="token number">6</span><span class="token punctuation">)</span> <span class="token operator">||</span> <span class="token punctuation">(</span>d <span class="token operator">==</span> <span class="token number">28</span> <span class="token operator">&amp;&amp;</span> e <span class="token operator">==</span> <span class="token number">6</span> <span class="token operator">&amp;&amp;</span> a <span class="token operator">&gt;</span> <span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        e <span class="token operator">=</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">22</span> <span class="token operator">+</span> d <span class="token operator">+</span> e<span class="token punctuation">)</span> <span class="token operator">&gt;</span> <span class="token number">31</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">snprintf</span><span class="token punctuation">(</span>out<span class="token punctuation">,</span> out_size<span class="token punctuation">,</span> <span class="token string">"April %d"</span><span class="token punctuation">,</span> d <span class="token operator">+</span> e <span class="token operator">-</span> <span class="token number">9</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+        <span class="token function">snprintf</span><span class="token punctuation">(</span>out<span class="token punctuation">,</span> out_size<span class="token punctuation">,</span> <span class="token string">"March %d"</span><span class="token punctuation">,</span> <span class="token number">22</span> <span class="token operator">+</span> d <span class="token operator">+</span> e<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">return</span> out<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">char</span> tmp1<span class="token punctuation">[</span><span class="token number">9</span><span class="token punctuation">]</span><span class="token punctuation">,</span> tmp2<span class="token punctuation">[</span><span class="token number">9</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"The following are the dates of the Paschal full moon (using "</span>
+           <span class="token string">"Servois notation) and the date of Easter for 2020-2030 AD:\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Year\tServois number\tEaster\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">int</span> year <span class="token operator">=</span> <span class="token number">2020</span><span class="token punctuation">;</span> year <span class="token operator">&lt;=</span> <span class="token number">2030</span><span class="token punctuation">;</span> year<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%d\t\t%s\t%s\n"</span><span class="token punctuation">,</span> year<span class="token punctuation">,</span> <span class="token function">computus</span><span class="token punctuation">(</span>year<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> tmp1<span class="token punctuation">,</span> <span class="token number">9</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+               <span class="token function">computus</span><span class="token punctuation">(</span>year<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> tmp2<span class="token punctuation">,</span> <span class="token number">9</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="cpp" data-name="C++"><pre class="language-"><code class="lang-cpp"><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;iostream&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;string&gt;</span></span>
+
+std<span class="token double-colon punctuation">::</span>string <span class="token function">computus</span><span class="token punctuation">(</span><span class="token keyword">int</span> year<span class="token punctuation">,</span> <span class="token keyword">bool</span> servois <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token comment">// Year's position on the 19 year metonic cycle</span>
+  <span class="token keyword">int</span> a <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">19</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Century index</span>
+  <span class="token keyword">int</span> k <span class="token operator">=</span> year <span class="token operator">/</span> <span class="token number">100</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Shift of metonic cycle, add a day offset every 300 years</span>
+  <span class="token keyword">int</span> p <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">13</span> <span class="token operator">+</span> <span class="token number">8</span> <span class="token operator">*</span> k<span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token number">25</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Correction for non-observed leap days</span>
+  <span class="token keyword">int</span> q <span class="token operator">=</span> k <span class="token operator">/</span> <span class="token number">4</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Correction to starting point of calculation each century</span>
+  <span class="token keyword">int</span> M <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">15</span> <span class="token operator">-</span> p <span class="token operator">+</span> k <span class="token operator">-</span> q<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">30</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Number of days from March 21st until the full moon</span>
+  <span class="token keyword">int</span> d <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">19</span> <span class="token operator">*</span> a <span class="token operator">+</span> M<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">30</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Returning if user wants value for Servois' table</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>servois<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> std<span class="token double-colon punctuation">::</span><span class="token function">to_string</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">21</span> <span class="token operator">+</span> d<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">31</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token comment">// Finding the next Sunday</span>
+  <span class="token comment">// Century-based offset in weekly calculation</span>
+  <span class="token keyword">int</span> N <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">4</span> <span class="token operator">+</span> k <span class="token operator">-</span> q<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">7</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Correction for leap days</span>
+  <span class="token keyword">int</span> b <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">4</span><span class="token punctuation">;</span>
+  <span class="token keyword">int</span> c <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">7</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Days from d to next Sunday</span>
+  <span class="token keyword">int</span> e <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">2</span> <span class="token operator">*</span> b <span class="token operator">+</span> <span class="token number">4</span> <span class="token operator">*</span> c <span class="token operator">+</span> <span class="token number">6</span> <span class="token operator">*</span> d <span class="token operator">+</span> N<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">7</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Historical corrections for April 26 and 25</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>d <span class="token operator">==</span> <span class="token number">29</span> <span class="token operator">&amp;&amp;</span> e <span class="token operator">==</span> <span class="token number">6</span><span class="token punctuation">)</span> <span class="token operator">||</span> <span class="token punctuation">(</span>d <span class="token operator">==</span> <span class="token number">28</span> <span class="token operator">&amp;&amp;</span> e <span class="token operator">==</span> <span class="token number">6</span> <span class="token operator">&amp;&amp;</span> a <span class="token operator">&gt;</span> <span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    e <span class="token operator">=</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token comment">// Determination of the correct month for Easter</span>
+  <span class="token keyword">return</span> <span class="token number">22</span> <span class="token operator">+</span> d <span class="token operator">+</span> e <span class="token operator">&gt;</span> <span class="token number">31</span> <span class="token operator">?</span> <span class="token string">"April "</span> <span class="token operator">+</span> std<span class="token double-colon punctuation">::</span><span class="token function">to_string</span><span class="token punctuation">(</span>d <span class="token operator">+</span> e <span class="token operator">-</span> <span class="token number">9</span><span class="token punctuation">)</span>
+                         <span class="token operator">:</span> <span class="token string">"March "</span> <span class="token operator">+</span> std<span class="token double-colon punctuation">::</span><span class="token function">to_string</span><span class="token punctuation">(</span><span class="token number">22</span> <span class="token operator">+</span> d <span class="token operator">+</span> e<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// Here, we will output the date of the Paschal full moon (using Servois</span>
+<span class="token comment">// notation), and Easter for 2020-2030</span>
+<span class="token keyword">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  std<span class="token double-colon punctuation">::</span>cout <span class="token operator">&lt;&lt;</span> <span class="token string">"The following are the dates of the Paschal full moon (using "</span>
+               <span class="token string">"Servois notation) and the date of Easter for 2020-2030 AD:\n"</span>
+               <span class="token string">"Year\tServois number\tEaster\n"</span><span class="token punctuation">;</span>
+
+  <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">int</span> year <span class="token operator">=</span> <span class="token number">2020</span><span class="token punctuation">;</span> year <span class="token operator">&lt;=</span> <span class="token number">2030</span><span class="token punctuation">;</span> year<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    std<span class="token double-colon punctuation">::</span>cout <span class="token operator">&lt;&lt;</span> year <span class="token operator">&lt;&lt;</span> <span class="token string">"\t\t"</span> <span class="token operator">&lt;&lt;</span> <span class="token function">computus</span><span class="token punctuation">(</span>year<span class="token punctuation">,</span> <span class="token boolean">true</span><span class="token punctuation">)</span> <span class="token operator">&lt;&lt;</span> <span class="token char">'\t'</span>
+              <span class="token operator">&lt;&lt;</span> <span class="token function">computus</span><span class="token punctuation">(</span>year<span class="token punctuation">)</span> <span class="token operator">&lt;&lt;</span> std<span class="token double-colon punctuation">::</span>endl<span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="lisp" data-name="Common Lisp"><pre class="language-"><code class="lang-lisp"><span class="token heading comment title">;;;; Gauss's Easter algorithm implementation</span>
+
+<span class="token punctuation">(</span><span class="token defun"><span class="token keyword">defun</span> <span class="token function">computus</span> <span class="token punctuation">(</span><span class="token arguments"><span class="token argument variable">year</span> <span class="token other-marker-vars"><span class="token lisp-marker">&amp;optional</span> <span class="token varform"><span class="token punctuation">(</span><span class="token car">servois</span> <span class="token boolean">nil</span><span class="token punctuation">)</span></span></span></span><span class="token punctuation">)</span></span>
+  <span class="token string">"Calculates the day of Easter for a given year and optionally its Servois number"</span>
+  <span class="token punctuation">(</span><span class="token keyword">let*</span>
+    <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token car">a</span> <span class="token punctuation">(</span><span class="token car">mod</span> year <span class="token number">19</span><span class="token punctuation">)</span><span class="token punctuation">)</span>                  <span class="token comment">; year's position on the 19 year metonic cycle</span>
+      <span class="token punctuation">(</span><span class="token car">k</span> <span class="token punctuation">(</span><span class="token car">floor</span> year <span class="token number">100</span><span class="token punctuation">)</span><span class="token punctuation">)</span>              <span class="token comment">; century index</span>
+      <span class="token punctuation">(</span><span class="token car">p</span> <span class="token punctuation">(</span><span class="token car">floor</span> <span class="token punctuation">(</span><span class="token car">+</span> <span class="token number">13</span> <span class="token punctuation">(</span><span class="token car">*</span> <span class="token number">8</span> k<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token number">25</span><span class="token punctuation">)</span><span class="token punctuation">)</span>     <span class="token comment">; shift of metonic cycle, add a day offset every 300 years</span>
+      <span class="token punctuation">(</span><span class="token car">q</span> <span class="token punctuation">(</span><span class="token car">floor</span> k <span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">)</span>                   <span class="token comment">; correction for non-observed leap days</span>
+      <span class="token punctuation">(</span><span class="token car">m</span> <span class="token punctuation">(</span><span class="token car">mod</span> <span class="token punctuation">(</span><span class="token car">+</span> <span class="token number">15</span> <span class="token punctuation">(</span><span class="token car">-</span> p<span class="token punctuation">)</span> k <span class="token punctuation">(</span><span class="token car">-</span> q<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token number">30</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token comment">; correction to starting point of calculation each century</span>
+      <span class="token punctuation">(</span><span class="token car">d</span> <span class="token punctuation">(</span><span class="token car">mod</span> <span class="token punctuation">(</span><span class="token car">+</span> <span class="token punctuation">(</span><span class="token car">*</span> <span class="token number">19</span> a<span class="token punctuation">)</span> m<span class="token punctuation">)</span> <span class="token number">30</span><span class="token punctuation">)</span><span class="token punctuation">)</span>       <span class="token comment">; number of days from March 21st until the full moon</span>
+      <span class="token punctuation">(</span><span class="token car">n</span> <span class="token punctuation">(</span><span class="token car">mod</span> <span class="token punctuation">(</span><span class="token car">+</span> <span class="token number">4</span> k <span class="token punctuation">(</span><span class="token car">-</span> q<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token number">7</span><span class="token punctuation">)</span><span class="token punctuation">)</span>         <span class="token comment">; century-based offset in weekly calculation</span>
+      <span class="token punctuation">(</span><span class="token car">b</span> <span class="token punctuation">(</span><span class="token car">mod</span> year <span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">)</span>                  <span class="token comment">; correction for leap days</span>
+      <span class="token punctuation">(</span><span class="token car">c</span> <span class="token punctuation">(</span><span class="token car">mod</span> year <span class="token number">7</span><span class="token punctuation">)</span><span class="token punctuation">)</span>                  <span class="token comment">; also a correction for leap days</span>
+      <span class="token comment">;; days from d to next Sunday</span>
+      <span class="token punctuation">(</span><span class="token car">e</span> <span class="token punctuation">(</span><span class="token car">mod</span> <span class="token punctuation">(</span><span class="token car">+</span> <span class="token punctuation">(</span><span class="token car">*</span> <span class="token number">2</span> b<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token car">*</span> <span class="token number">4</span> c<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token car">*</span> <span class="token number">6</span> d<span class="token punctuation">)</span> n<span class="token punctuation">)</span> <span class="token number">7</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token comment">;; historical corrections for April 26 and 25</span>
+    <span class="token punctuation">(</span><span class="token keyword">when</span> <span class="token punctuation">(</span><span class="token keyword">or</span> <span class="token punctuation">(</span><span class="token keyword">and</span> <span class="token punctuation">(</span><span class="token car">eql</span> d <span class="token number">29</span><span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token car">eql</span> e <span class="token number">6</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token keyword">and</span> <span class="token punctuation">(</span><span class="token car">eql</span> d <span class="token number">28</span><span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token car">eql</span> e <span class="token number">6</span><span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token car">&gt;</span> a <span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+      <span class="token punctuation">(</span><span class="token car">setf</span> e <span class="token number">-1</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token car">values</span>
+      <span class="token comment">;; determination of the correct month for Easter</span>
+      <span class="token punctuation">(</span><span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token car">&gt;</span> <span class="token punctuation">(</span><span class="token car">+</span> <span class="token number">22</span> d e<span class="token punctuation">)</span> <span class="token number">31</span><span class="token punctuation">)</span>
+          <span class="token punctuation">(</span><span class="token car">format</span> <span class="token boolean">nil</span> <span class="token string">"April ~a"</span> <span class="token punctuation">(</span><span class="token car">+</span> d e <span class="token number">-9</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+          <span class="token punctuation">(</span><span class="token car">format</span> <span class="token boolean">nil</span> <span class="token string">"March ~a"</span> <span class="token punctuation">(</span><span class="token car">+</span> <span class="token number">22</span> d e<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+      <span class="token comment">;; optionally return a value for the Servois' table</span>
+      <span class="token punctuation">(</span><span class="token keyword">if</span> servois <span class="token punctuation">(</span><span class="token car">mod</span> <span class="token punctuation">(</span><span class="token car">+</span> <span class="token number">21</span> d<span class="token punctuation">)</span> <span class="token number">31</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token punctuation">(</span><span class="token car">format</span> <span class="token boolean">t</span> <span class="token string">"~{~a~%~}"</span>
+  <span class="token punctuation">'(</span><span class="token string">"The following are the dates of the Paschal full moon (using Servois"</span>
+     <span class="token string">"notation) and the date of Easter for 2020-2030 AD:~%"</span>
+     <span class="token string">"Year    Servois number    Easter"</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token punctuation">(</span><span class="token car">loop</span> for year from <span class="token number">2020</span> to <span class="token number">2030</span> do
+  <span class="token punctuation">(</span><span class="token car">multiple-value-bind</span> <span class="token punctuation">(</span><span class="token car">easter</span> servois<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token car">computus</span> year <span class="token boolean">t</span><span class="token punctuation">)</span>
+    <span class="token punctuation">(</span><span class="token car">format</span> <span class="token boolean">t</span> <span class="token string">"~8a~18a~a~%"</span> year servois easter<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="nim" data-name="Nim"><pre class="language-"><code class="lang-nim"><span class="token keyword">import</span> strformat
+
+<span class="token keyword">func</span> <span class="token function">computus</span><span class="token punctuation">(</span>year<span class="token operator">:</span> int<span class="token punctuation">,</span> servois<span class="token operator">:</span> bool <span class="token operator">=</span> false<span class="token punctuation">)</span><span class="token operator">:</span> string <span class="token operator">=</span>
+  <span class="token keyword">let</span>
+    <span class="token comment"># Year's position on the 19 year metonic cycle</span>
+    a <span class="token operator">=</span> year <span class="token operator">mod</span> <span class="token number">19</span>
+    <span class="token comment"># Century index</span>
+    k <span class="token operator">=</span> year <span class="token operator">div</span> <span class="token number">100</span>
+    <span class="token comment"># Shift of metonic cycle, add a day offset every 300 years</span>
+    p <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">13</span> <span class="token operator">+</span> <span class="token number">8</span> <span class="token operator">*</span> k<span class="token punctuation">)</span> <span class="token operator">div</span> <span class="token number">25</span>
+    <span class="token comment"># Correction for non-observed leap days</span>
+    q <span class="token operator">=</span> k <span class="token operator">div</span> <span class="token number">4</span>
+    <span class="token comment"># Correction to starting point of calculation each century</span>
+    m <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">15</span> <span class="token operator">-</span> p <span class="token operator">+</span> k <span class="token operator">-</span> q<span class="token punctuation">)</span> <span class="token operator">mod</span> <span class="token number">30</span>
+    <span class="token comment"># Number of days from March 21st until the full moon</span>
+    d <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">19</span> <span class="token operator">*</span> a <span class="token operator">+</span> m<span class="token punctuation">)</span> <span class="token operator">mod</span> <span class="token number">30</span>
+  <span class="token comment"># Returning of user wants value for Servois' table</span>
+  <span class="token keyword">if</span> servois<span class="token operator">:</span>
+    <span class="token keyword">return</span> <span class="token operator">$</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">21</span> <span class="token operator">+</span> d<span class="token punctuation">)</span> <span class="token operator">mod</span> <span class="token number">31</span><span class="token punctuation">)</span>
+  <span class="token keyword">let</span>
+    <span class="token comment"># Find the next Sunday</span>
+    <span class="token comment"># Century-based offset in weekly calculation</span>
+    n <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">4</span> <span class="token operator">+</span> k <span class="token operator">-</span> q<span class="token punctuation">)</span> <span class="token operator">mod</span> <span class="token number">7</span>
+    <span class="token comment"># Correction for leap days</span>
+    b <span class="token operator">=</span> year <span class="token operator">mod</span> <span class="token number">4</span>
+    c <span class="token operator">=</span> year <span class="token operator">mod</span> <span class="token number">7</span>
+    <span class="token comment"># Days from d to next Sunday</span>
+    temp_e <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">2</span> <span class="token operator">*</span> b <span class="token operator">+</span> <span class="token number">4</span> <span class="token operator">*</span> c <span class="token operator">+</span> <span class="token number">6</span> <span class="token operator">*</span> d <span class="token operator">+</span> n<span class="token punctuation">)</span> <span class="token operator">mod</span> <span class="token number">7</span>
+    <span class="token comment"># Historical corrections for April 26 and 25</span>
+    e <span class="token operator">=</span> <span class="token function">if</span> <span class="token punctuation">(</span>d <span class="token operator">==</span> <span class="token number">29</span> <span class="token operator">and</span> temp_e <span class="token operator">==</span> <span class="token number">6</span><span class="token punctuation">)</span> <span class="token function">or</span> <span class="token punctuation">(</span>d <span class="token operator">==</span> <span class="token number">28</span> <span class="token operator">and</span> temp_e <span class="token operator">==</span> <span class="token number">6</span> <span class="token operator">and</span> a <span class="token operator">&gt;</span> <span class="token number">10</span><span class="token punctuation">)</span><span class="token operator">:</span>
+          <span class="token operator">-</span><span class="token number">1</span>
+        <span class="token keyword">else</span><span class="token operator">:</span>
+          temp_e
+  <span class="token comment"># Determination of the correct month for Easter</span>
+  <span class="token function">if</span> <span class="token punctuation">(</span><span class="token number">22</span> <span class="token operator">+</span> d <span class="token operator">+</span> e<span class="token punctuation">)</span> <span class="token operator">&gt;</span> <span class="token number">31</span><span class="token operator">:</span>
+    result <span class="token operator">=</span> <span class="token string">"April {d + e - 9}"</span><span class="token operator">.</span>fmt
+  <span class="token keyword">else</span><span class="token operator">:</span>
+    result <span class="token operator">=</span> <span class="token string">"March {22 + d + e}"</span><span class="token operator">.</span>fmt
+
+<span class="token keyword">when</span> isMainModule<span class="token operator">:</span>
+  echo <span class="token string">"The following are the dates of the Paschal full moon (using Servois "</span>
+  echo <span class="token string">"notation) and the date of Easter for 2020-2030 AD:"</span>
+  echo <span class="token string">"Year Servois number Easter"</span>
+  <span class="token keyword">for</span> year <span class="token operator">in</span> <span class="token number">2020</span><span class="token operator">..</span><span class="token number">2030</span><span class="token operator">:</span>
+    echo <span class="token string">"{year} {computus(year, true):14} {computus(year, false):6}"</span><span class="token operator">.</span>fmt
+</code></pre>
+</div><div class="code-method-sample" data-lang="scala" data-name="Scala"><pre class="language-"><code class="lang-scala"><span class="token keyword">object</span> GaussEaster <span class="token punctuation">{</span>
+  <span class="token keyword">def</span> computus<span class="token punctuation">(</span>year <span class="token operator">:</span> <span class="token builtin">Int</span><span class="token punctuation">,</span> servois<span class="token operator">:</span> <span class="token builtin">Boolean</span> <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">)</span><span class="token operator">:</span> <span class="token builtin">String</span> <span class="token operator">=</span> <span class="token punctuation">{</span>
+
+    <span class="token comment">// Year's position on the 19 year metonic cycle</span>
+    <span class="token keyword">val</span> a <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">19</span>
+
+    <span class="token comment">// Century index</span>
+    <span class="token keyword">val</span> k <span class="token operator">=</span> <span class="token punctuation">(</span>year <span class="token operator">/</span> <span class="token number">100</span><span class="token punctuation">)</span><span class="token punctuation">.</span>toInt
+
+    <span class="token comment">// Shift of metonic cycle, add a day offset every 300 years</span>
+    <span class="token keyword">val</span> p <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">13</span> <span class="token operator">+</span> <span class="token number">8</span> <span class="token operator">*</span> k<span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token number">25</span><span class="token punctuation">)</span><span class="token punctuation">.</span>toInt
+
+    <span class="token comment">// Correction for non-observed leap days</span>
+    <span class="token keyword">val</span> q <span class="token operator">=</span> <span class="token punctuation">(</span>k <span class="token operator">/</span> <span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">.</span>toInt
+
+    <span class="token comment">// Correction to starting point of calculation each century</span>
+    <span class="token keyword">val</span> M <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">15</span> <span class="token operator">-</span> p <span class="token operator">+</span> k <span class="token operator">-</span> q<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">30</span>
+
+    <span class="token comment">// Number of days from March 21st until the full moon</span>
+    <span class="token keyword">val</span> d <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">19</span> <span class="token operator">*</span> a <span class="token operator">+</span> M<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">30</span>
+
+    <span class="token comment">// Returning if user wants value for Servois' table</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>servois<span class="token punctuation">)</span> 
+      <span class="token keyword">return</span> <span class="token string-interpolation"><span class="token id function">s</span><span class="token string">"</span><span class="token interpolation"><span class="token punctuation">${</span><span class="token expression"><span class="token punctuation">(</span><span class="token number">21</span> <span class="token operator">+</span> d<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">31</span></span><span class="token punctuation">}</span></span><span class="token string">"</span></span>
+
+    <span class="token comment">// Finding the next Sunday</span>
+    <span class="token comment">// Century-based offset in weekly calculation</span>
+    <span class="token keyword">val</span> N <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">4</span> <span class="token operator">+</span> k <span class="token operator">-</span> q<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">7</span>
+
+    <span class="token comment">// Correction for leap days</span>
+    <span class="token keyword">val</span> b <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">4</span>
+    <span class="token keyword">val</span> c <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">7</span>
+
+    <span class="token comment">// Days from d to next Sunday</span>
+    <span class="token keyword">var</span> e <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">2</span> <span class="token operator">*</span> b <span class="token operator">+</span> <span class="token number">4</span> <span class="token operator">*</span> c <span class="token operator">+</span> <span class="token number">6</span> <span class="token operator">*</span> d <span class="token operator">+</span> N<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">7</span>
+
+    <span class="token comment">// Historical corrections for April 26 and 25</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>d <span class="token operator">==</span> <span class="token number">29</span> <span class="token operator">&amp;&amp;</span> e <span class="token operator">==</span> <span class="token number">6</span><span class="token punctuation">)</span> <span class="token operator">||</span> <span class="token punctuation">(</span>d <span class="token operator">==</span> <span class="token number">28</span> <span class="token operator">&amp;&amp;</span> e <span class="token operator">==</span> <span class="token number">6</span> <span class="token operator">&amp;&amp;</span> a <span class="token operator">&gt;</span> <span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      e <span class="token operator">=</span> <span class="token operator">-</span><span class="token number">1</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// Determination of the correct month for Easter</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token number">22</span> <span class="token operator">+</span> d <span class="token operator">+</span> e <span class="token operator">&gt;</span> <span class="token number">31</span><span class="token punctuation">)</span> 
+      <span class="token string-interpolation"><span class="token id function">s</span><span class="token string">"April </span><span class="token interpolation"><span class="token punctuation">${</span><span class="token expression">d <span class="token operator">+</span> e <span class="token operator">-</span> <span class="token number">9</span></span><span class="token punctuation">}</span></span><span class="token string">"</span></span>
+    <span class="token keyword">else</span>                 
+      <span class="token string-interpolation"><span class="token id function">s</span><span class="token string">"March </span><span class="token interpolation"><span class="token punctuation">${</span><span class="token expression"><span class="token number">22</span> <span class="token operator">+</span> d <span class="token operator">+</span> e</span><span class="token punctuation">}</span></span><span class="token string">"</span></span>
+  <span class="token punctuation">}</span>
+
+  <span class="token keyword">def</span> main<span class="token punctuation">(</span>args<span class="token operator">:</span> Array<span class="token punctuation">[</span><span class="token builtin">String</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token operator">:</span> <span class="token builtin">Unit</span> <span class="token operator">=</span> <span class="token punctuation">{</span>
+    println<span class="token punctuation">(</span><span class="token string">"The following are the dates of the Paschal full moon (using "</span> <span class="token operator">+</span> 
+            <span class="token string">"Servois notation) and the date of Easter for 2020-2030 AD:\n"</span> <span class="token operator">+</span>
+            <span class="token string">"Year\tServois number\tEaster\n"</span><span class="token punctuation">)</span>
+
+    <span class="token keyword">for</span><span class="token punctuation">(</span> year <span class="token keyword">&lt;-</span> <span class="token number">2020</span> to <span class="token number">2030</span><span class="token punctuation">)</span><span class="token punctuation">{</span>
+      println<span class="token punctuation">(</span><span class="token string-interpolation"><span class="token id function">s</span><span class="token string">"</span><span class="token interpolation"><span class="token punctuation">$</span><span class="token expression">year</span></span><span class="token string"> \t\t </span><span class="token interpolation"><span class="token punctuation">${</span><span class="token expression">computus<span class="token punctuation">(</span>year<span class="token punctuation">,</span> <span class="token boolean">true</span><span class="token punctuation">)</span></span><span class="token punctuation">}</span></span><span class="token string"> \t</span><span class="token interpolation"><span class="token punctuation">${</span><span class="token expression">computus<span class="token punctuation">(</span>year<span class="token punctuation">)</span></span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span> 
+    <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="dart" data-name="Dart"><pre class="language-"><code class="lang-dart"><span class="token class-name">String</span> <span class="token function">computus</span><span class="token punctuation">(</span>int year<span class="token punctuation">,</span> <span class="token punctuation">{</span>bool servois <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">}</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token comment">// Year's position in metonic cycle</span>
+  <span class="token keyword">final</span> a <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">19</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Century index</span>
+  <span class="token keyword">final</span> k <span class="token operator">=</span> <span class="token punctuation">(</span>year <span class="token operator">/</span> <span class="token number">100</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">floor</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Shift of metonic cycle, add a day offset every 300 years</span>
+  <span class="token keyword">final</span> p <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">13</span> <span class="token operator">+</span> <span class="token number">8</span> <span class="token operator">*</span> k<span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token number">25</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">floor</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Correction for non-observed leap days</span>
+  <span class="token keyword">final</span> q <span class="token operator">=</span> <span class="token punctuation">(</span>k <span class="token operator">/</span> <span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">floor</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Correction to starting point of calculation each century</span>
+  <span class="token keyword">final</span> <span class="token class-name">M</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">15</span> <span class="token operator">-</span> p <span class="token operator">+</span> k <span class="token operator">-</span> q<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">30</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Number of days from March 21st until the full moon</span>
+  <span class="token keyword">final</span> d <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">19</span> <span class="token operator">*</span> a <span class="token operator">+</span> <span class="token class-name">M</span><span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">30</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Returning if user wants value for Servois' table</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>servois<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">21</span> <span class="token operator">+</span> d<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">31</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token comment">// Finding the next Sunday</span>
+  <span class="token comment">// Century-based offset in weekly calculation</span>
+  <span class="token keyword">final</span> <span class="token class-name">N</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">4</span> <span class="token operator">+</span> k <span class="token operator">-</span> q<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">7</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Correction for leap days</span>
+  <span class="token keyword">final</span> b <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">4</span><span class="token punctuation">;</span>
+  <span class="token keyword">final</span> c <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">7</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Days from d to next Sunday</span>
+  <span class="token keyword">var</span> e <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">2</span> <span class="token operator">*</span> b <span class="token operator">+</span> <span class="token number">4</span> <span class="token operator">*</span> c <span class="token operator">+</span> <span class="token number">6</span> <span class="token operator">*</span> d <span class="token operator">+</span> <span class="token class-name">N</span><span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">7</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Historical corrections for April 26 and 25</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>e <span class="token operator">==</span> <span class="token number">6</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>d <span class="token operator">==</span> <span class="token number">29</span> <span class="token operator">||</span> <span class="token punctuation">(</span>d <span class="token operator">==</span> <span class="token number">28</span> <span class="token operator">&amp;&amp;</span> a <span class="token operator">&gt;</span> <span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      e <span class="token operator">=</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token comment">// Determination of the correct month for Easter</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token number">22</span> <span class="token operator">+</span> d <span class="token operator">+</span> e <span class="token operator">&gt;</span> <span class="token number">31</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token string-literal"><span class="token string">'April </span><span class="token interpolation"><span class="token punctuation">${</span><span class="token expression">d <span class="token operator">+</span> e <span class="token operator">-</span> <span class="token number">9</span></span><span class="token punctuation">}</span></span><span class="token string">'</span></span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token string-literal"><span class="token string">'March </span><span class="token interpolation"><span class="token punctuation">${</span><span class="token expression"><span class="token number">22</span> <span class="token operator">+</span> d <span class="token operator">+</span> e</span><span class="token punctuation">}</span></span><span class="token string">'</span></span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">void</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token function">print</span><span class="token punctuation">(</span><span class="token string-literal"><span class="token string">"The following are the dates of the Paschal full moon (using Servois "</span></span> <span class="token operator">+</span>
+      <span class="token string-literal"><span class="token string">"notation) and the date of Easter for 2020-2030 AD:"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token function">print</span><span class="token punctuation">(</span><span class="token string-literal"><span class="token string">"Year\tServois number\tEaster"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">var</span> year <span class="token operator">=</span> <span class="token number">2020</span><span class="token punctuation">;</span> year <span class="token operator">&lt;=</span> <span class="token number">2030</span><span class="token punctuation">;</span> year<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">final</span> servoisNumber <span class="token operator">=</span> <span class="token function">computus</span><span class="token punctuation">(</span>year<span class="token punctuation">,</span> servois<span class="token punctuation">:</span> <span class="token boolean">true</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">final</span> easterDate <span class="token operator">=</span> <span class="token function">computus</span><span class="token punctuation">(</span>year<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">print</span><span class="token punctuation">(</span><span class="token string-literal"><span class="token string">'</span><span class="token interpolation"><span class="token punctuation">$</span><span class="token expression">year</span></span><span class="token string">\t</span><span class="token interpolation"><span class="token punctuation">$</span><span class="token expression">servoisNumber</span></span><span class="token string">\t\t</span><span class="token interpolation"><span class="token punctuation">$</span><span class="token expression">easterDate</span></span><span class="token string">'</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="javascript" data-name="JavaScript"><pre class="language-"><code class="lang-javascript"><span class="token comment">/**
+ * In this code, the modulus operator is used.
+ * However, this operator in javascript/typescript doesn't support negative numbers.
+ * So, where there may be negative numbers, the function mod is used.
+ * This function gives the modulo of any relative number a
+ */</span>
+
+<span class="token comment">/**
+ * @param {number} a
+ * @param {number} b
+ * @returns {number}
+ */</span>
+<span class="token keyword">function</span> <span class="token function">mod</span><span class="token punctuation">(</span><span class="token parameter">a<span class="token punctuation">,</span> b</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>a <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token keyword">return</span> <span class="token function">mod</span><span class="token punctuation">(</span>a <span class="token operator">+</span> b<span class="token punctuation">,</span> b<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">else</span> <span class="token keyword">return</span> a <span class="token operator">%</span> b<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">/**
+ * @param {number} year
+ * @param {boolean} [servois=false]
+ * @returns {string}
+ */</span>
+<span class="token keyword">function</span> <span class="token function">computus</span><span class="token punctuation">(</span><span class="token parameter">year<span class="token punctuation">,</span> servois <span class="token operator">=</span> <span class="token boolean">false</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token comment">// Year's position in metonic cycle</span>
+  <span class="token keyword">const</span> a <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">19</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Century index</span>
+  <span class="token keyword">const</span> k <span class="token operator">=</span> Math<span class="token punctuation">.</span><span class="token function">floor</span><span class="token punctuation">(</span>year <span class="token operator">/</span> <span class="token number">100</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Shift of metonic cycle, add a day offset every 300 years</span>
+  <span class="token keyword">const</span> p <span class="token operator">=</span> Math<span class="token punctuation">.</span><span class="token function">floor</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">13</span> <span class="token operator">+</span> <span class="token number">8</span> <span class="token operator">*</span> k<span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token number">25</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Correction for non-observed leap days</span>
+  <span class="token keyword">const</span> q <span class="token operator">=</span> Math<span class="token punctuation">.</span><span class="token function">floor</span><span class="token punctuation">(</span>k <span class="token operator">/</span> <span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Correction to starting point of calculation each century</span>
+  <span class="token keyword">const</span> <span class="token constant">M</span> <span class="token operator">=</span> <span class="token function">mod</span><span class="token punctuation">(</span><span class="token number">15</span> <span class="token operator">-</span> p <span class="token operator">+</span> k <span class="token operator">-</span> q<span class="token punctuation">,</span> <span class="token number">30</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Number of days from March 21st until the full moon</span>
+  <span class="token keyword">const</span> d <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">19</span> <span class="token operator">*</span> a <span class="token operator">+</span> <span class="token constant">M</span><span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">30</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Returning if user wants value for Servois' table</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>servois<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">21</span> <span class="token operator">+</span> d<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">31</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token comment">// Finding the next Sunday</span>
+  <span class="token comment">// Century-based offset in weekly calculation</span>
+  <span class="token keyword">const</span> <span class="token constant">N</span> <span class="token operator">=</span> <span class="token function">mod</span><span class="token punctuation">(</span><span class="token number">4</span> <span class="token operator">+</span> k <span class="token operator">-</span> q<span class="token punctuation">,</span> <span class="token number">7</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Correction for leap days</span>
+  <span class="token keyword">const</span> b <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">4</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> c <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">7</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Days from d to next Sunday</span>
+  <span class="token keyword">let</span> e <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">2</span> <span class="token operator">*</span> b <span class="token operator">+</span> <span class="token number">4</span> <span class="token operator">*</span> c <span class="token operator">+</span> <span class="token number">6</span> <span class="token operator">*</span> d <span class="token operator">+</span> <span class="token constant">N</span><span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">7</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Historical corrections for April 26 and 25</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>e <span class="token operator">===</span> <span class="token number">6</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>d <span class="token operator">===</span> <span class="token number">29</span> <span class="token operator">||</span> <span class="token punctuation">(</span>d <span class="token operator">===</span> <span class="token number">28</span> <span class="token operator">&amp;&amp;</span> a <span class="token operator">&gt;</span> <span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      e <span class="token operator">=</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token comment">// Determination of the correct month for Easter</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token number">22</span> <span class="token operator">+</span> d <span class="token operator">+</span> e <span class="token operator">&gt;</span> <span class="token number">31</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">April </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>d <span class="token operator">+</span> e <span class="token operator">-</span> <span class="token number">9</span><span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">March </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token number">22</span> <span class="token operator">+</span> d <span class="token operator">+</span> e<span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+console<span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>
+  <span class="token string">"The following are the dates of the Paschal full moon (using Servois "</span> <span class="token operator">+</span>
+    <span class="token string">"notation) and the date of Easter for 2020-2030 AD:"</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword">const</span> values <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+<span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> year <span class="token operator">=</span> <span class="token number">2020</span><span class="token punctuation">;</span> year <span class="token operator">&lt;=</span> <span class="token number">2030</span><span class="token punctuation">;</span> year<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> servoisNumber <span class="token operator">=</span> <span class="token function">computus</span><span class="token punctuation">(</span>year<span class="token punctuation">,</span> <span class="token boolean">true</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> easterDate <span class="token operator">=</span> <span class="token function">computus</span><span class="token punctuation">(</span>year<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Creation of an object to be displayed as a line in the output table</span>
+  values<span class="token punctuation">[</span>year<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token string-property property">"servois number"</span><span class="token operator">:</span> <span class="token operator">+</span>servoisNumber<span class="token punctuation">,</span>
+    <span class="token literal-property property">easter</span><span class="token operator">:</span> easterDate<span class="token punctuation">,</span>
+  <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+console<span class="token punctuation">.</span><span class="token function">table</span><span class="token punctuation">(</span>values<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre>
+</div><div class="code-method-sample" data-lang="typescript" data-name="TypeScript"><pre class="language-"><code class="lang-typescript"><span class="token comment">/**
+ * In this code, the modulus operator is used.
+ * However, this operator in javascript/typescript doesn't support negative numbers.
+ * So, where there may be negative numbers, the function mod is used.
+ * This function gives the modulo of any relative number a
+ */</span>
+
+<span class="token keyword">function</span> <span class="token function">mod</span><span class="token punctuation">(</span>a<span class="token operator">:</span> <span class="token builtin">number</span><span class="token punctuation">,</span> b<span class="token operator">:</span> <span class="token builtin">number</span><span class="token punctuation">)</span><span class="token operator">:</span> <span class="token builtin">number</span> <span class="token punctuation">{</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>a <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token function">mod</span><span class="token punctuation">(</span>a <span class="token operator">+</span> b<span class="token punctuation">,</span> b<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> a <span class="token operator">%</span> b<span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+<span class="token keyword">function</span> <span class="token function">computus</span><span class="token punctuation">(</span>year<span class="token operator">:</span> <span class="token builtin">number</span><span class="token punctuation">,</span> servois<span class="token operator">:</span> <span class="token builtin">boolean</span> <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">)</span><span class="token operator">:</span> <span class="token builtin">string</span> <span class="token punctuation">{</span>
+  <span class="token comment">// Year's position in metonic cycle</span>
+  <span class="token keyword">const</span> a<span class="token operator">:</span> <span class="token builtin">number</span> <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">19</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Century index</span>
+  <span class="token keyword">const</span> k<span class="token operator">:</span> <span class="token builtin">number</span> <span class="token operator">=</span> Math<span class="token punctuation">.</span><span class="token function">floor</span><span class="token punctuation">(</span>year <span class="token operator">/</span> <span class="token number">100</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Shift of metonic cycle, add a day offset every 300 years</span>
+  <span class="token keyword">const</span> p<span class="token operator">:</span> <span class="token builtin">number</span> <span class="token operator">=</span> Math<span class="token punctuation">.</span><span class="token function">floor</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">13</span> <span class="token operator">+</span> <span class="token number">8</span> <span class="token operator">*</span> k<span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token number">25</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Correction for non-observed leap days</span>
+  <span class="token keyword">const</span> q<span class="token operator">:</span> <span class="token builtin">number</span> <span class="token operator">=</span> Math<span class="token punctuation">.</span><span class="token function">floor</span><span class="token punctuation">(</span>k <span class="token operator">/</span> <span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Correction to starting point of calculation each century</span>
+  <span class="token keyword">const</span> <span class="token constant">M</span><span class="token operator">:</span> <span class="token builtin">number</span> <span class="token operator">=</span> <span class="token function">mod</span><span class="token punctuation">(</span><span class="token number">15</span> <span class="token operator">-</span> p <span class="token operator">+</span> k <span class="token operator">-</span> q<span class="token punctuation">,</span> <span class="token number">30</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Number of days from March 21st until the full moon</span>
+  <span class="token keyword">const</span> d<span class="token operator">:</span> <span class="token builtin">number</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">19</span> <span class="token operator">*</span> a <span class="token operator">+</span> <span class="token constant">M</span><span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">30</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Returning if user wants value for Servois' table</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>servois<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token number">21</span> <span class="token operator">+</span> d<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">31</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">toString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token comment">// Finding the next Sunday</span>
+  <span class="token comment">// Century-based offset in weekly calculation</span>
+  <span class="token keyword">const</span> <span class="token constant">N</span><span class="token operator">:</span> <span class="token builtin">number</span> <span class="token operator">=</span> <span class="token function">mod</span><span class="token punctuation">(</span><span class="token number">4</span> <span class="token operator">+</span> k <span class="token operator">-</span> q<span class="token punctuation">,</span> <span class="token number">7</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Correction for leap days</span>
+  <span class="token keyword">const</span> b<span class="token operator">:</span> <span class="token builtin">number</span> <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">4</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> c<span class="token operator">:</span> <span class="token builtin">number</span> <span class="token operator">=</span> year <span class="token operator">%</span> <span class="token number">7</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Days from d to next Sunday</span>
+  <span class="token keyword">let</span> e<span class="token operator">:</span> <span class="token builtin">number</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">2</span> <span class="token operator">*</span> b <span class="token operator">+</span> <span class="token number">4</span> <span class="token operator">*</span> c <span class="token operator">+</span> <span class="token number">6</span> <span class="token operator">*</span> d <span class="token operator">+</span> <span class="token constant">N</span><span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">7</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Historical corrections for April 26 and 25</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span>e <span class="token operator">===</span> <span class="token number">6</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>d <span class="token operator">===</span> <span class="token number">29</span> <span class="token operator">||</span> <span class="token punctuation">(</span>d <span class="token operator">===</span> <span class="token number">28</span> <span class="token operator">&amp;&amp;</span> a <span class="token operator">&gt;</span> <span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+      e <span class="token operator">=</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token comment">// Determination of the correct month for Easter</span>
+  <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token number">22</span> <span class="token operator">+</span> d <span class="token operator">+</span> e <span class="token operator">&gt;</span> <span class="token number">31</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">April </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>d <span class="token operator">+</span> e <span class="token operator">-</span> <span class="token number">9</span><span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">March </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token number">22</span> <span class="token operator">+</span> d <span class="token operator">+</span> e<span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token builtin">console</span><span class="token punctuation">.</span><span class="token function">log</span><span class="token punctuation">(</span>
+  <span class="token string">"The following are the dates of the Paschal full moon (using Servois "</span> <span class="token operator">+</span>
+    <span class="token string">"notation) and the date of Easter for 2020-2030 AD:"</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// Type of a line in the output table</span>
+<span class="token keyword">interface</span> <span class="token class-name">IOutputLine</span> <span class="token punctuation">{</span>
+  <span class="token string-property property">"servois number"</span><span class="token operator">:</span> <span class="token builtin">number</span><span class="token punctuation">;</span>
+  easter<span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">const</span> values<span class="token operator">:</span> IOutputLine<span class="token punctuation">[</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+<span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">let</span> year <span class="token operator">=</span> <span class="token number">2020</span><span class="token punctuation">;</span> year <span class="token operator">&lt;=</span> <span class="token number">2030</span><span class="token punctuation">;</span> year<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token keyword">const</span> servoisNumber<span class="token operator">:</span> <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token function">computus</span><span class="token punctuation">(</span>year<span class="token punctuation">,</span> <span class="token boolean">true</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">const</span> easterDate<span class="token operator">:</span> <span class="token builtin">string</span> <span class="token operator">=</span> <span class="token function">computus</span><span class="token punctuation">(</span>year<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token comment">// Creation of an object to be displayed as a line in the output table</span>
+  <span class="token keyword">const</span> line<span class="token operator">:</span> IOutputLine <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token string-property property">"servois number"</span><span class="token operator">:</span> <span class="token operator">+</span>servoisNumber<span class="token punctuation">,</span>
+    easter<span class="token operator">:</span> easterDate<span class="token punctuation">,</span>
+  <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+  values<span class="token punctuation">[</span>year<span class="token punctuation">]</span> <span class="token operator">=</span> line<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token builtin">console</span><span class="token punctuation">.</span><span class="token function">table</span><span class="token punctuation">(</span>values<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre>
+</div></div></div>
+
+
+<h3 id="bibliography">Bibliography</h3>
+<p/><div class="references"><div class="citation"><div class="citation-number" id="cite-1">1.</div><div class="citation-text">Venerabilis, Beda and others, Bede, the Reckoning of Time, <i>Liverpool University Press</i>, 1999.</div></div><div class="citation"><div class="citation-number" id="cite-2">2.</div><div class="citation-text"><a href="https://www.merriam-webster.com/dictionary/computus" target="_blank">Dictionary.com definition of computus</a>, 2020.</div></div><div class="citation"><div class="citation-number" id="cite-3">3.</div><div class="citation-text">Bien, Reinhold, Gauss and beyond: The making of Easter algorithms, <i>Springer</i>, 2004.</div></div><div class="citation"><div class="citation-number" id="cite-4">4.</div><div class="citation-text">unknown, To find Easter: a new York correspondent sends us the following, 1876.</div></div><div class="citation"><div class="citation-number" id="cite-5">5.</div><div class="citation-text">Servois, M, 84 Calendrier, <i>Annales de Mathématiques pures et appliquées</i>.</div></div><div class="citation"><div class="citation-number" id="cite-6">6.</div><div class="citation-text">Standish, EM, The astronomical unit now, <i>Cambridge University Press</i>, 2004.</div></div><div class="citation"><div class="citation-number" id="cite-7">7.</div><div class="citation-text"><a href="https://en.wikipedia.org/wiki/Lunar_month" target="_blank">Wikipedia: Lunar Month</a>, 2020.</div></div></div>
+<script>
+MathJax.Hub.Queue(["Typeset",MathJax.Hub]);
+</script>
+
+<h2 id="license">License</h2>
+<h5 id="code-examples">Code Examples</h5>
+<p>The code examples are licensed under the MIT license (found in <a href="https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md" target="_blank">LICENSE.md</a>).</p>
+<h5 id="text">Text</h5>
+<p>The text of this chapter was written by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+<p><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank"><p><img class="center" src="../Images/c7782818305d7cc32e33f74558a972b7.png" data-original-src="https://www.algorithm-archive.org/contents/cc/CC-BY-SA_icon.svg"/></p></a></p>
+<h5 id="imagesgraphics">Images/Graphics</h5>
+<ul>
+<li>The image "<a href="res/servois_1800.png">Servois 1800 Colored Table</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The image "<a href="res/orbit.svg">Relative Orbits</a>" was created by <a href="https://github.com/lockcmpxchg8beax" target="_blank">Xadisten</a> and was provided during a discussion on Twitch. It is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank">Creative Commons Attribution 4.0 International License</a>.</li>
+<li>The image "<a href="res/synodic_half_year.png">Synodic Half Year</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The image "<a href="res/metonic.png">Metonic shadows</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The image "<a href="res/orbit.png">Full Year Orbit</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+<li>The image "<a href="res/servois_2000.png">Servois 2000 Colored Table</a>" was created by <a href="https://github.com/leios" target="_blank">James Schloss</a> and is licensed under the <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</li>
+</ul>
+
+                                
+                                    
+</body>
+</html>
