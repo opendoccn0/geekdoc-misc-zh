@@ -1,4 +1,4 @@
-# 神秘算法档案
+# 算法神秘档案
 
 > 原文：[`www.algorithm-archive.org/`](https://www.algorithm-archive.org/)
 

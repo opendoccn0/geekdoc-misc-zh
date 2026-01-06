@@ -2,6 +2,7 @@
 +   [97 件每位程序员都应该知道的事情](docs/97thing-prog-shld-know/README.md)
 +   [抽象解释](docs/abs-interp/README.md)
 +   [Android 101 实验](docs/andr-101lab/README.md)
++   [算法神秘档案](docs/arcn-algo-arc/README.md)
 +   [从零开始构建一个 Node.js 项目](docs/bd-node-proj-scr/README.md)
 +   [编程与编程语言](docs/brown-prog-lang/README.md)
 +   [cpp 最佳实践](docs/cpp-bst-prac/README.md)
