@@ -1,0 +1,299 @@
+- en: Simulating an Interpreter by Hand
+  id: totrans-0
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 手动模拟解释器
+- en: Since we have decided to write an interpreter, let’s start by understanding
+    whatwe are trying to get it to do, before we start to investigate how we will
+    make it do it.
+  id: totrans-1
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 由于我们已经决定编写一个解释器，让我们首先了解我们想要让它做什么，然后再去研究我们将如何让它做到这一点。
+- en: 'Let’s consider the following program:'
+  id: totrans-2
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 让我们考虑以下程序：
+- en: '[PRE0]'
+  id: totrans-3
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE0]'
+- en: What does it produce? We can all guess that it produces `3`. Now suppose we’re
+    asked, whydoes it produce `3`? What might you say?
+  id: totrans-4
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 它会产生什么？我们都可以猜到它会产生 `3`。现在假设我们被问及，为什么它会产生 `3`？你可能会说什么？
+- en: 'There’s a good chance you’ll say that it’s because x gets replaced with 2 in
+    the body of f, then we compute the body, and that’s the answer:'
+  id: totrans-5
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 有很大可能性你会说这是因为 x 在 f 的主体中被替换成了 2，然后我们计算主体，这就是答案：
+- en: → `(f 2)`
+  id: totrans-6
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(f 2)`
+- en: → `(+ x 1)`where `x`is replaced by `2`
+  id: totrans-7
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(+ x 1)`其中 `x` 被替换为 `2`
+- en: → `(+ 2 1)`
+  id: totrans-8
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(+ 2 1)`
+- en: → `3`
+  id: totrans-9
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `3`
+- en: 'These programs are written in Racket. You can put these programs into DrRacket
+    in an early student language level (like Beginning Student) and watch them run,
+    step-by-step, using the Step button in the menu bar:'
+  id: totrans-10
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这些程序是用 Racket 编写的。你可以将这些程序放入 DrRacket 的早期学生语言级别（如 Beginning Student）中，并使用菜单栏中的
+    Step 按钮逐步运行它们：
+- en: '![](image21.png)'
+  id: totrans-11
+  prefs: []
+  type: TYPE_IMG
+  zh: '![](image21.png)'
+- en: 'Now let’s look at an extended version of the program:'
+  id: totrans-12
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 现在让我们看看程序的扩展版本：
+- en: '[PRE1]'
+  id: totrans-13
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE1]'
+- en: 'We can use the same process:'
+  id: totrans-14
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 我们可以使用相同的过程：
+- en: → `(g 5)`
+  id: totrans-15
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(g 5)`
+- en: → (`f (+ z 4))`where `z`is replaced by `5`
+  id: totrans-16
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(f (+ z 4))`其中 `z` 被替换为 `5`
+- en: → `(f (+ 5 4))`
+  id: totrans-17
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(f (+ 5 4))`
+- en: → `(f 9)`
+  id: totrans-18
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(f 9)`
+- en: → `(+ x 1)`where `x`is replaced by `9`
+  id: totrans-19
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(+ x 1)`其中 `x` 被替换为 `9`
+- en: → `(+ 9 1)`
+  id: totrans-20
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(+ 9 1)`
+- en: → `10`
+  id: totrans-21
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `10`
+- en: Terminology:We call the variables in the function header the formal parametersand
+    the expressions in the function call the actual parameters. So in `f`, `x`is the
+    formal parameter, while `9`is an actual parameter. Some people also use argumentin
+    place of parameter, but there’s no real difference between these terms.
+  id: totrans-22
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 术语：我们称函数头中的变量为形式参数，函数调用中的表达式为实际参数。所以，在 `f` 中，`x` 是形式参数，而 `9` 是实际参数。有些人也用 argument（论元）代替
+    parameter（参数），但这些术语之间没有真正的区别。
+- en: 'Observe that we had a choice: we could have gone either'
+  id: totrans-23
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 注意我们有一个选择：我们可以选择
+- en: → `(f (+ 5 4))`
+  id: totrans-24
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(f (+ 5 4))`
+- en: → `(f 9)`
+  id: totrans-25
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(f 9)`
+- en: or
+  id: totrans-26
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 或者
+- en: → `(f (+ 5 4))`
+  id: totrans-27
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(f (+ 5 4))`
+- en: → `(+ x 1)`where `x`is replaced by `(+ 5 4)`
+  id: totrans-28
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(+ x 1)`其中 `x` 被替换为 `(+ 5 4)`
+- en: For now, both will produce the same answer, but this is actually a very consequential
+    decision! It is in fact one of the most profound choices in programming language
+    design.
+  id: totrans-29
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 目前，这两个都会产生相同的答案，但这实际上是一个非常重要的决定！这实际上是在编程语言设计中最重要的选择之一。
+- en: 'Terminology:The former choice is called eagerevaluation: think of it as “eagerly”
+    reducing the actual parameter to a value before starting the function call. The
+    latter choice is called lazy evaluation: think of it as not rushing to perform
+    the evaluation.'
+  id: totrans-30
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 术语：前者被称为 eager evaluation（急切求值）：把它想象成在开始函数调用之前“急切”地将实际参数减少到值。后者被称为 lazy evaluation（惰性求值）：把它想象成不急于执行评估。
+- en: SMoL is eager. There are good reasons for this, which we will explore later
+    [[👉](PLAIVersion3.2.2_split_151.html#h.9cpi3w9pvb34)].
+  id: totrans-31
+  prefs: []
+  type: TYPE_NORMAL
+  zh: SMoL 是 eager（急切）。这有很好的理由，我们将在后面探讨 [[👉](PLAIVersion3.2.2_split_151.html#h.9cpi3w9pvb34)]。
+- en: 'Okay, so back to evaluation. Let’s do one more step:'
+  id: totrans-32
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 好的，所以回到评估。让我们再走一步：
+- en: '[PRE2]'
+  id: totrans-33
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE2]'
+- en: 'Once again, we can look at the steps:'
+  id: totrans-34
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 再次，我们可以看看这些步骤：
+- en: → `(h 6 7)`
+  id: totrans-35
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(h 6 7)`
+- en: → (+ `(g z) (g w))`where `z`is replaced by `6`and `w`is replaced by `7`
+  id: totrans-36
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(+ (g z) (g w))`其中 `z` 被替换为 `6` 和 `w` 被替换为 `7`
+- en: → `(+ (g 6) (g 7))`
+  id: totrans-37
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(+ (g 6) (g 7))`
+- en: → `(+ (f (+ y 4)) (g 7))`where `y`is replaced by `6`
+  id: totrans-38
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(+ (f (+ y 4)) (g 7))`其中 `y` 被替换为 `6`
+- en: → `(+ (f (+ 6 4)) (g 7))`
+  id: totrans-39
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(+ (f (+ 6 4)) (g 7))`
+- en: → `(+ (f 10) (g 7))`
+  id: totrans-40
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(+ (f 10) (g 7))`
+- en: → `(+ (+ x 1) (g 7))`where `x`is replaced by `10`
+  id: totrans-41
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(+ (+ x 1) (g 7))`其中 `x` 被替换为 `10`
+- en: → `(+ (+ 10 1) (g 7))`
+  id: totrans-42
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(+ (+ 10 1) (g 7))`
+- en: → `(+ 11 (g 7))`
+  id: totrans-43
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(+ 11 (g 7))`
+- en: → `(+ 11 (f (+ y 4)))`where `y`is replaced by `7`
+  id: totrans-44
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(+ 11 (f (+ y 4)))`其中 `y` 被替换为 `7`
+- en: → `(+ 11 (f (+ 7 4)))`
+  id: totrans-45
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(+ 11 (f (+ 7 4)))`
+- en: → `(+ 11 (f 11))`
+  id: totrans-46
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(+ 11 (f 11))`
+- en: → `(+ 11 (+ x 1))`where `x`is replaced by `11`
+  id: totrans-47
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(+ 11 (+ x 1))`其中 `x` 被替换为 `11`
+- en: → `(+ 11 (+ 11 1))`
+  id: totrans-48
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(+ 11 (+ 11 1))`
+- en: → `(+ 11 12)`
+  id: totrans-49
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `(+ 11 12)`
+- en: → `23`
+  id: totrans-50
+  prefs: []
+  type: TYPE_NORMAL
+  zh: → `23`
+- en: 'Observe that we again had some choices:'
+  id: totrans-51
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 注意我们再次有一些选择：
+- en: Do we replace both calls at once, or do one at a time?
+  id: totrans-52
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 我们是一次替换两个调用，还是逐个替换？
+- en: If the latter, do we do the left or the right one first?
+  id: totrans-53
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 如果是后者，我们是先做左边的还是右边的？
+- en: 'Languages have to make decisions about these, too! Above, we’ve again done
+    what SMoL does: it finishes one call before starting the other, which makes SMoL
+    sequential. Had we replaced both calls at once, we’d be exploring a parallel language.
+    Conventionally, most languages choose a left-to-right order, so that’s what we
+    choose in SMoL.'
+  id: totrans-54
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 语言也需要在这些方面做出决定！上面，我们又做了SMoL所做的事情：在开始下一个调用之前完成一个调用，这使得SMoL是顺序的。如果我们同时替换这两个调用，我们就会探索一种并行语言。传统上，大多数语言选择从左到右的顺序，因此我们在SMoL中也选择了这种顺序。

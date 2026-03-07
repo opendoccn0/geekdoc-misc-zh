@@ -1,0 +1,1472 @@
+- en: 🏠Blockout
+  id: totrans-0
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: 🏠Blockout
+- en: 原文：[https://book.leveldesignbook.com/process/blockout](https://book.leveldesignbook.com/process/blockout)
+  id: totrans-1
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 原文：[https://book.leveldesignbook.com/process/blockout](https://book.leveldesignbook.com/process/blockout)
+- en: Why build a blockout?
+  id: totrans-2
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 为什么要构建Blockout？
+- en: A **blockout** (also **blockmesh** or **graybox**) is a 3D rough draft level
+    built with simple 3D shapes, but without any details or polished art assets.
+  id: totrans-3
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**Blockout**（也称为**blockmesh**或**graybox**）是用简单的3D形状构建的3D粗略草图关卡，但没有任何细节或精炼的艺术资产。'
+- en: The goal is to prototype, test, and adjust the foundational shapes of the level.
+  id: totrans-4
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 目标是原型设计、测试和调整关卡的基础形状。
+- en: In the image below, notice the differences between the blockout version and
+    the final shipped version. A shape might start as a gray block -- then after months
+    of [playtesting](/process/blockout/playtesting) and [art passing](/process/env-art),
+    the block becomes a stack of barrels... or maybe gets deleted entirely.
+  id: totrans-5
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在下面的图片中，注意Blockout版本和最终发行版本之间的差异。一个形状可能最初是一个灰色方块——然后经过数月的[测试](/process/blockout/playtesting)和[艺术作品通过](/process/env-art)，这个方块变成了一个桶堆...或者可能完全被删除。
+- en: <picture class="relative">![](../Images/59bd5787478a5f7af58326314cff104c.png)
+  id: totrans-6
+  prefs: []
+  type: TYPE_NORMAL
+  zh: <picture class="relative">![](../Images/59bd5787478a5f7af58326314cff104c.png)
+- en: 'comparison of blockout vs final art-pass for "Docks" in Call of Duty: Modern
+    Warfare (2019) [by Brian Baker](https://twitter.com/JrBakerChee/status/1182384066881916928
+    )</picture>'
+  id: totrans-7
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 'Call of Duty: Modern Warfare (2019)中“Docks”的Blockout与最终艺术作品对比 [由Brian Baker提供](https://twitter.com/JrBakerChee/status/1182384066881916928
+    )</picture>'
+- en: Blockouts **support experimentation**.
+  id: totrans-8
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**Blockouts** 支持实验。'
+- en: It is "cheap" to delete or rebuild some rough blockout geometry, but throwing
+    away finalized [art passed](/process/env-art) work is "expensive" and wasteful.
+  id: totrans-9
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 删除或重建一些粗糙的Blockout几何形状是“便宜”的，但丢弃最终完成的[艺术作品](/process/env-art)是“昂贵”且浪费的。
+- en: When you are not confident about the level structure, it is best to keep it
+    "cheap" until it is ready to become "expensive."
+  id: totrans-10
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 当你对关卡结构没有信心时，最好保持它“便宜”，直到它准备好变成“昂贵”。
+- en: You can't playtest a design document or a layout sketch, **but you can playtest
+    a blockout** and evaluate its [flow](/process/layout/flow), [balance](/process/combat/balance),
+    [encounter design](/process/combat/encounter), and [metrics](/process/blockout/metrics).
+    This is the design phase when you finally start to discover whether the ideas
+    will work or not. The blockout is just the beginning.
+  id: totrans-11
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 你不能测试设计文档或布局草图，**但你可以在Blockout上进行测试，并评估其[流程](/process/layout/flow)、[平衡](/process/combat/balance)、[遭遇设计](/process/combat/encounter)和[指标](/process/blockout/metrics)**。这是设计阶段，你最终开始发现这些想法是否可行。Blockout只是开始。
+- en: '*"... If we consider that [Neon White] shipped with over 100 levels, the team
+    made “double” that amount in scrapped levels, and [the level] Smackdown alone
+    had more than 50 changes made to it, we’re faced with thousands of tweaks and
+    redesigns throughout the entire game. [...] Three years later, Smackdown is complete."*'
+  id: totrans-12
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '*“如果我们考虑到[霓虹白]发行时超过100个关卡，团队制作了“双倍”数量的废弃关卡，而[关卡]Smackdown本身就有超过50次修改，整个游戏中有数千次的调整和重新设计。[...]
+    三年后，Smackdown完成了。”*'
+- en: ''
+  id: totrans-13
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: '*-- from* [*How A Neon White Level Is Made*](https://www.gameinformer.com/feature/2022/11/25/how-a-neon-white-level-is-made)
+    *by Blake Hester, Game Informer #350*'
+  id: totrans-14
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '*-- 来自 *[*How A Neon White Level Is Made*](https://www.gameinformer.com/feature/2022/11/25/how-a-neon-white-level-is-made)
+    *by Blake Hester, Game Informer #350*'
+- en: <picture class="relative">![](../Images/369e7647c1903ed154e7c62f07ac3001.png)
+  id: totrans-15
+  prefs: []
+  type: TYPE_NORMAL
+  zh: <picture class="relative">![](../Images/369e7647c1903ed154e7c62f07ac3001.png)
+- en: early blockout of "Smackdown" in Neon White (2022) by Ben Esposito, Russell
+    Honor, and Carter Piccollo [(via Game Informer)](https://www.gameinformer.com/feature/2022/11/25/how-a-neon-white-level-is-made)</picture>
+  id: totrans-16
+  prefs: []
+  type: TYPE_NORMAL
+  zh: Neon White (2022)中Ben Esposito、Russell Honor和Carter Piccollo的早期“Smackdown”草图
+    [(via Game Informer)](https://www.gameinformer.com/feature/2022/11/25/how-a-neon-white-level-is-made)</picture>
+- en: Key concepts
+  id: totrans-17
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 关键概念
+- en: 'When blocking out, consider these aspects:'
+  id: totrans-18
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在进行Blockout时，考虑以下方面：
+- en: '[**Massing**](/process/blockout/massing) is the general sense of volume and
+    weight conveyed by the shapes.'
+  id: totrans-19
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '[**积聚**](/process/blockout/massing)是形状传达的体积和重量的总体感觉。'
+- en: '*Is this structure thick / heavy, or thin / light? What kind of place is this?*'
+  id: totrans-20
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '*这个结构是厚重/沉重，还是轻薄/轻巧？这是一个什么样的地方？*'
+- en: '[Landscapes](/process/blockout/massing/landscape) need special consideration.'
+  id: totrans-21
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '[景观](/process/blockout/massing/landscape)需要特别考虑。'
+- en: '[Composition](/process/blockout/massing/composition) is currently over-emphasized
+    in level design culture today.'
+  id: totrans-22
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '[构图](/process/blockout/massing/composition)在今天的关卡设计文化中被过分强调。'
+- en: '[**Metrics**](/process/blockout/metrics) are the general scale, dimensions,
+    and proportions of the level.'
+  id: totrans-23
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '[**指标**](/process/blockout/metrics)是关卡的一般规模、尺寸和比例。'
+- en: '*Is this area too big or small? Can the player fit in this room?*'
+  id: totrans-24
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '*这个区域太大或太小了吗？玩家能进入这个房间吗？*'
+- en: 'examples of useful measurements: [Doom metrics](/process/blockout/metrics/doom),
+    [Quake metrics](/process/blockout/metrics/quake)'
+  id: totrans-25
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 有用的测量示例：[Doom度量](/process/blockout/metrics/doom)，[Quake度量](/process/blockout/metrics/quake)
+- en: '[**Wayfinding**](/process/blockout/wayfinding) is the player''s navigation
+    process for learning the map structure.'
+  id: totrans-26
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '[**寻路**](/process/blockout/wayfinding) 是玩家学习地图结构的导航过程。'
+- en: '*How to help the player find the* [*critical path*](/process/layout/flow#critical-path)
+    */ level exit? Does the player feel too lost?*'
+  id: totrans-27
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '*如何帮助玩家找到* [*关键路径*](/process/layout/flow#critical-path) */关卡出口？玩家是否感到过于迷茫？*'
+- en: '[**Playtesting**](/process/blockout/playtesting) is when you run an experiment
+    to see if the level meets its design goals.'
+  id: totrans-28
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '[**测试游戏**](/process/blockout/playtesting) 是当你运行一个实验来查看关卡是否达到其设计目标时。'
+- en: '*Can most players complete the level? Do the* [*encounters*](/process/combat/encounter)
+    *work? Is it* [*balanced*](/process/combat/balance)*?*'
+  id: totrans-29
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '*大多数玩家能完成关卡吗？* [*遭遇战*](/process/combat/encounter) *是否有效？是否* [*平衡*](/process/combat/balance)*？*'
+- en: Playtesting is really important. This is the whole point of making a blockout.
+  id: totrans-30
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 测试游戏非常重要。这就是制作遮挡的原意所在。
+- en: '<picture class="relative mx-auto page-width-wide:mx-0 w-full decoration-primary/6
+    max-w-3xl print:break-inside-avoid page-width-wide:max-w-full page-api-block:ml-0">example
+    blockout video - ["Uncharted: The Lost Legacy - Train Level Early Prototype"](https://www.youtube.com/watch?v=5Cv30vCgPso)
+    by Matthew Gallant'
+  id: totrans-31
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '<picture class="relative mx-auto page-width-wide:mx-0 w-full decoration-primary/6
+    max-w-3xl print:break-inside-avoid page-width-wide:max-w-full page-api-block:ml-0">示例遮挡视频
+    - ["Uncharted: The Lost Legacy - Train Level Early Prototype"](https://www.youtube.com/watch?v=5Cv30vCgPso)
+    by Matthew Gallant'
+- en: Construction methods
+  id: totrans-32
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 构建方法
+- en: 'There are five common 3D level construction methods in games:'
+  id: totrans-33
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 游戏中有五种常见的3D关卡构建方法：
+- en: '**Primitives:** arrange simple basic shapes like cubes and boxes.'
+  id: totrans-34
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**原语:** 安排像立方体和盒子这样的简单基本形状。'
+- en: '**Brushes / modeling:** construct 3D shapes in the level editor.'
+  id: totrans-35
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**刷子/建模:** 在关卡编辑器中构建3D形状。'
+- en: '**Modular kit:** connect pre-made pieces together, like Lego.'
+  id: totrans-36
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**模块化套件:** 将预制件连接在一起，就像乐高积木一样。'
+- en: '**Sculpting:** "paint" organic 3D shapes, useful for landscapes.'
+  id: totrans-37
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**雕刻:** “绘制”有机3D形状，适用于景观。'
+- en: '**Splines:** create math curves that procedurally generate geometry'
+  id: totrans-38
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**样条曲线:** 创建通过程序生成几何形状的数学曲线'
+- en: '[](#primitives)Primitives'
+  id: totrans-39
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '[](#primitives)原语'
+- en: '**Primitives** are simple 3D shapes, like the default gray cubes and boxes
+    built into a game editor.'
+  id: totrans-40
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**原语** 是简单的3D形状，如游戏编辑器中内置的默认灰色立方体和盒子。'
+- en: Move / rotate / scale the shapes. Arrange them together, stack them on top of
+    each other, make more complex groups of shapes.
+  id: totrans-41
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 移动/旋转/缩放形状。将它们排列在一起，堆叠在彼此之上，制作更复杂的形状组合。
+- en: This is a surprisingly powerful blockout method. You can always use this method
+    in any 3D engine or tool, but you'll hit limitations with blocking out anything
+    beyond simple boxy buildings.
+  id: totrans-42
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这是一个出人意料强大的遮挡方法。你可以在任何3D引擎或工具中使用这种方法，但如果你要遮挡任何超出简单箱形建筑的物体，你会遇到限制。
+- en: <details id="advice-for-blocking-out-with-primitives" class="scroll-mt-(--content-scroll-margin)
+    mx-auto page-width-wide:mx-0 w-full decoration-primary/6 max-w-3xl print:break-inside-avoid
+    page-api-block:ml-0 group/expandable bg-tint-base border border-b-0 border-tint-subtle
+    mt-0! first:mt-5! first:rounded-t-lg [:not(&amp;)_+&amp;]:mt-5! [:not(&amp;)_+&amp;]:rounded-t-lg
+    [&amp;:not(:has(+_&amp;))]:mb-5 [&amp;:not(:has(+_&amp;))]:rounded-b-lg [&amp;:not(:has(+_&amp;))]:border-b"><summary
+    class="cursor-pointer px-4 pr-10 py-4 relative list-none select-none transition-colors
+    text-tint group-hover/expandable:text-tint-strong group-open/expandable:text-tint-strong
+    [&amp;::-webkit-details-marker]:hidden">Advice for blocking out with primitives...[](#advice-for-blocking-out-with-primitives)</summary>
+  id: totrans-43
+  prefs: []
+  type: TYPE_NORMAL
+  zh: <details id="advice-for-blocking-out-with-primitives" class="scroll-mt-(--content-scroll-margin)
+    mx-auto page-width-wide:mx-0 w-full decoration-primary/6 max-w-3xl print:break-inside-avoid
+    page-api-block:ml-0 group/expandable bg-tint-base border border-b-0 border-tint-subtle
+    mt-0! first:mt-5! first:rounded-t-lg [:not(&amp;)_+&amp;]:mt-5! [:not(&amp;)_+&amp;]:rounded-t-lg
+    [&amp;:not(:has(+_&amp;))]:mb-5 [&amp;:not(:has(+_&amp;))]:rounded-b-lg [&amp;:not(:has(+_&amp;))]:border-b"><summary
+    class="cursor-pointer px-4 pr-10 py-4 relative list-none select-none transition-colors
+    text-tint group-hover/expandable:text-tint-strong group-open/expandable:text-tint-strong
+    [&amp;::-webkit-details-marker]:hidden">使用原语进行遮挡的建议...[](#advice-for-blocking-out-with-primitives)</summary>
+- en: Pay attention to [**metrics**](/process/blockout/metrics)**,** establishing
+    scale is tricky.
+  id: totrans-44
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 注意[**度量**](/process/blockout/metrics)**，**建立比例尺度是棘手的。
+- en: 'To make a **ramp**: make a long wide thin cube, then rotate to slope downward.
+    To make **stairs**: avoid suffering and just make a ramp instead'
+  id: totrans-45
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 要制作**斜坡**：制作一个长而窄的立方体，然后旋转使其向下倾斜。要制作**楼梯**：避免痛苦，直接制作斜坡即可
+- en: To make a **doorway:** leave a gap between two walls, no door frame. To make
+    a **window:** make doorway-like gap, then fill in with a short waist-height wall</details>
+    <picture class="relative">![](../Images/9a4dc049aded6b38143dbc839de13902.png)
+  id: totrans-46
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 要制作**门廊**：在两面墙之间留出间隙，没有门框。要制作**窗户**：制作类似门廊的间隙，然后用矮墙填充</details> <picture class="relative">![](../Images/9a4dc049aded6b38143dbc839de13902.png)
+- en: 'dimensional massing diagram by Francis Ching, from "Architecture: Form, Space,
+    and Order"</picture>'
+  id: totrans-47
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 弗朗西斯·金（Francis Ching）的尺寸质量图，来自《建筑：形式、空间与秩序》</picture>
+- en: '[](#brushes-modeling)Brushes / modeling'
+  id: totrans-48
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '[](#brushes-modeling)刷子/建模'
+- en: '**Brushes** are simple low polygon 3D shapes modeled in the level editor.'
+  id: totrans-49
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**刷子**是在关卡编辑器中建模的简单低多边形3D形状。'
+- en: This was the main level construction method across the industry from 1990s-2000s.
+  id: totrans-50
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这是从20世纪90年代到2000年代整个行业的主要级别构建方法。
+- en: We strongly recommend this method because it offers the most control and handmade
+    feel, but unfortunately most modern game engines often have poor brush modeling
+    tools. It can be tricky to figure out a workflow here.
+  id: totrans-51
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 我们强烈推荐这种方法，因为它提供了最大的控制和手工感，但遗憾的是，大多数现代游戏引擎通常具有较差的刷子建模工具。在这里确定工作流程可能会很棘手。
+- en: <details id="advice-for-blocking-out-with-brushes-low-poly" class="scroll-mt-(--content-scroll-margin)
+    mx-auto page-width-wide:mx-0 w-full decoration-primary/6 max-w-3xl print:break-inside-avoid
+    page-api-block:ml-0 group/expandable bg-tint-base border border-b-0 border-tint-subtle
+    mt-0! first:mt-5! first:rounded-t-lg [:not(&amp;)_+&amp;]:mt-5! [:not(&amp;)_+&amp;]:rounded-t-lg
+    [&amp;:not(:has(+_&amp;))]:mb-5 [&amp;:not(:has(+_&amp;))]:rounded-b-lg [&amp;:not(:has(+_&amp;))]:border-b"><summary
+    class="cursor-pointer px-4 pr-10 py-4 relative list-none select-none transition-colors
+    text-tint group-hover/expandable:text-tint-strong group-open/expandable:text-tint-strong
+    [&amp;::-webkit-details-marker]:hidden">Advice for blocking out with brushes /
+    low poly...[](#advice-for-blocking-out-with-brushes-low-poly)</summary>
+  id: totrans-52
+  prefs: []
+  type: TYPE_NORMAL
+  zh: <details id="advice-for-blocking-out-with-brushes-low-poly" class="scroll-mt-(--content-scroll-margin)
+    mx-auto page-width-wide:mx-0 w-full decoration-primary/6 max-w-3xl print:break-inside-avoid
+    page-api-block:ml-0 group/expandable bg-tint-base border border-b-0 border-tint-subtle
+    mt-0! first:mt-5! first:rounded-t-lg [:not(&amp;)_+&amp;]:mt-5! [:not(&amp;)_+&amp;]:rounded-t-lg
+    [&amp;:not(:has(+_&amp;))]:mb-5 [&amp;:not(:has(+_&amp;))]:rounded-b-lg [&amp;:not(:has(+_&amp;))]:border-b"><summary
+    class="cursor-pointer px-4 pr-10 py-4 relative list-none select-none transition-colors
+    text-tint group-hover/expandable:text-tint-strong group-open/expandable:text-tint-strong
+    [&amp;::-webkit-details-marker]:hidden">使用刷子/低多边形进行阻拦的建议...[](#advice-for-blocking-out-with-brushes-low-poly)</summary>
+- en: Use a **3D modeling tool** that emphasizes low poly geometry.
+  id: totrans-53
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 使用强调低多边形几何形状的**3D建模工具**。
+- en: 'Unity: [ProBuilder](https://unity.com/features/probuilder) is OK, but [SabreCSG](https://assetstore.unity.com/packages/tools/modeling/sabrecsg-level-design-tools-47418)
+    / [RealtimeCSG](https://realtimecsg.com/) are more focused'
+  id: totrans-54
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: Unity：[ProBuilder](https://unity.com/features/probuilder)是可行的，但[SabreCSG](https://assetstore.unity.com/packages/tools/modeling/sabrecsg-level-design-tools-47418)
+    / [实时CSG](https://realtimecsg.com/)更专注于
+- en: 'Unreal: use [CubeGrid](https://docs.unrealengine.com/5.3/en-US/cubegrid-tool-in-unreal-engine/)
+    + [Modeling Tools](https://docs.unrealengine.com/5.3/en-US/modeling-tools-in-unreal-engine/)
+    (or [Mesh Tool](https://www.unrealengine.com/marketplace/en-US/product/mesh-tool))'
+  id: totrans-55
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: Unreal：使用[CubeGrid](https://docs.unrealengine.com/5.3/en-US/cubegrid-tool-in-unreal-engine/)
+    + [建模工具](https://docs.unrealengine.com/5.3/en-US/modeling-tools-in-unreal-engine/)（或[网格工具](https://www.unrealengine.com/marketplace/en-US/product/mesh-tool)）
+- en: if the engine can use .MAP or .BSP files, use [TrenchBroom](/appendix/tools/trenchbroom)
+  id: totrans-56
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 如果引擎可以使用.MAP或.BSP文件，请使用[TrenchBroom](/appendix/tools/trenchbroom)
+- en: Use a **big coarse grid size** based on [metrics](/process/blockout/metrics),
+    specifically *player width.*
+  id: totrans-57
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 根据指标[metrics](/process/blockout/metrics)，特别是**玩家宽度**，使用**大粗糙网格尺寸**。
+- en: '[Doom](/process/blockout/metrics/doom) or [Quake](/process/blockout/metrics/quake):
+    32u wide player = set grid to 32 or 64'
+  id: totrans-58
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '[Doom](/process/blockout/metrics/doom) 或 [Quake](/process/blockout/metrics/quake)：32u宽的玩家
+    = 设置网格为32或64'
+- en: 'Unity: 1m wide player = set grid to 1 or 2'
+  id: totrans-59
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: Unity：1米宽的玩家 = 设置网格为1或2
+- en: 'Unreal: 60uu wide player = set grid to 50 / 100, or 64 / 128</details> <picture
+    class="relative">![](../Images/68c29963a6adae786adb15f9c325b836.png)'
+  id: totrans-60
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: Unreal：60uu宽的玩家 = 设置网格为50 / 100，或64 / 128</details> <picture class="relative">![](../Images/68c29963a6adae786adb15f9c325b836.png)
+- en: simple 3D modeling with "brushes" in [TrenchBroom](/appendix/tools/trenchbroom);
+    GIF demonstration by [Benoit "Bal" Stordeur](https://www.artstation.com/bal)</picture>
+  id: totrans-61
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在[TrenchBroom](/appendix/tools/trenchbroom)中使用“刷子”进行简单的3D建模；由[Benoit "Bal" Stordeur](https://www.artstation.com/bal)提供的GIF演示
+- en: '[](#modular-kit)Modular kit'
+  id: totrans-62
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '[](#modular-kit)模块化套装'
+- en: Snap together pre-made pieces of architecture from a kit of **modular parts**.
+  id: totrans-63
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 从**模块化部件**套装中拼接预先制作的建筑部件。
+- en: However, if the kit is badly designed or poorly configured, it'll be hard to
+    use. If you're a beginner, you probably shouldn't try to make your own kit --
+    just download one instead.
+  id: totrans-64
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 然而，如果套件设计不良或配置不当，使用起来会很困难。如果你是初学者，你可能不应该尝试制作自己的套件——直接下载一个即可。
+- en: '*For more on planning, measuring, and constructing modular kits, see* [*Modular
+    kit design*](/process/blockout/metrics/modular)*.*'
+  id: totrans-65
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '*有关规划、测量和构建模块化套件的更多信息，请参阅* [*模块化套件设计*](/process/blockout/metrics/modular)*.*'
+- en: '*For links to download free modular prototyping kits, see* [*Resources.*](/appendix/resources)'
+  id: totrans-66
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '*有关下载免费模块化原型套件的链接，请参阅* [*资源*](/appendix/resources)'
+- en: <details id="advice-for-blocking-out-with-modular-kit" class="scroll-mt-(--content-scroll-margin)
+    mx-auto page-width-wide:mx-0 w-full decoration-primary/6 max-w-3xl print:break-inside-avoid
+    page-api-block:ml-0 group/expandable bg-tint-base border border-b-0 border-tint-subtle
+    mt-0! first:mt-5! first:rounded-t-lg [:not(&amp;)_+&amp;]:mt-5! [:not(&amp;)_+&amp;]:rounded-t-lg
+    [&amp;:not(:has(+_&amp;))]:mb-5 [&amp;:not(:has(+_&amp;))]:rounded-b-lg [&amp;:not(:has(+_&amp;))]:border-b"><summary
+    class="cursor-pointer px-4 pr-10 py-4 relative list-none select-none transition-colors
+    text-tint group-hover/expandable:text-tint-strong group-open/expandable:text-tint-strong
+    [&amp;::-webkit-details-marker]:hidden">Advice for blocking out with modular kit...[](#advice-for-blocking-out-with-modular-kit)</summary>
+  id: totrans-67
+  prefs: []
+  type: TYPE_NORMAL
+  zh: <details id="advice-for-blocking-out-with-modular-kit" class="scroll-mt-(--content-scroll-margin)
+    mx-auto page-width-wide:mx-0 w-full decoration-primary/6 max-w-3xl print:break-inside-avoid
+    page-api-block:ml-0 group/expandable bg-tint-base border border-b-0 border-tint-subtle
+    mt-0! first:mt-5! first:rounded-t-lg [:not(&amp;)_+&amp;]:mt-5! [:not(&amp;)_+&amp;]:rounded-t-lg
+    [&amp;:not(:has(+_&amp;))]:mb-5 [&amp;:not(:has(+_&amp;))]:rounded-b-lg [&amp;:not(:has(+_&amp;))]:border-b"><summary
+    class="cursor-pointer px-4 pr-10 py-4 relative list-none select-none transition-colors
+    text-tint group-hover/expandable:text-tint-strong group-open/expandable:text-tint-strong
+    [&amp;::-webkit-details-marker]:hidden">使用模块化套件进行布局的建议...[](#advice-for-blocking-out-with-modular-kit)</summary>
+- en: '**Configure the Grid and turn on Grid Snapping** (how-to: [Unity](https://docs.unity3d.com/Manual/GridSnapping.html),
+    [Unreal](https://docs.unrealengine.com/4.27/en-US/BuildingWorlds/LevelEditor/Viewports/ViewportToolbar/))'
+  id: totrans-68
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**配置网格并开启网格捕捉**（如何操作：[Unity](https://docs.unity3d.com/Manual/GridSnapping.html)，[Unreal](https://docs.unrealengine.com/4.27/en-US/BuildingWorlds/LevelEditor/Viewports/ViewportToolbar/))'
+- en: use a large coarse grid based on module size
+  id: totrans-69
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 使用基于模块尺寸的大粗网格
+- en: e.g. if wall modules are 5m wide, then set grid to 5
+  id: totrans-70
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 例如，如果墙壁模块宽度为5米，则将网格设置为5
+- en: '**Use vertex snapping** to align modules precisely (how-to: [Unity](https://docs.unity3d.com/Manual/PositioningGameObjects.html),
+    [Unreal](https://docs.unrealengine.com/4.26/en-US/Basics/Actors/Transform/))'
+  id: totrans-71
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**使用顶点捕捉**来精确对齐模块（如何操作：[Unity](https://docs.unity3d.com/Manual/PositioningGameObjects.html)，[Unreal](https://docs.unrealengine.com/4.26/en-US/Basics/Actors/Transform/))'
+- en: Just **download a pre-made kit.**</details> <picture class="relative">![](../Images/77a15ae778936ee1632982dc4dde186d.png)
+  id: totrans-72
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 只需**下载一个预制的套件**。</details> <picture class="relative">![](../Images/77a15ae778936ee1632982dc4dde186d.png)
+- en: '"graybox" blockout modular kit used for prototyping levels in Skyrim, [image
+    by Joel Burgess](http://blog.joelburgess.com/2013/04/skyrims-modular-level-design-gdc-2013.html)</picture>'
+  id: totrans-73
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '"graybox"模块化布局套件用于Skyrim中的关卡原型设计，[图片由Joel Burgess提供](http://blog.joelburgess.com/2013/04/skyrims-modular-level-design-gdc-2013.html)</picture>'
+- en: '[](#sculpting)Sculpting'
+  id: totrans-74
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '[](#sculpting)雕刻'
+- en: Most modern engines have a **sculpting tool** that lets you paint and deform
+    a flat plane.
+  id: totrans-75
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 大多数现代引擎都有一个**雕刻工具**，允许您在平面上绘制和变形。
+- en: We use this only for making big smooth shapes like terrain and landscapes; it's
+    bad for hard surfaces like buildings.
+  id: totrans-76
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 我们只使用它来制作像地形和景观这样的大平滑形状；对于像建筑这样的硬表面来说，这是不合适的。
+- en: But if landscapes are central to a project, there's no way to avoid sculpting.
+  id: totrans-77
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 但如果景观是项目中的核心，则无法避免雕刻。
+- en: '*For more on sculpting and designing terrain, see* [*Landscape*](/process/blockout/massing/landscape)*.*'
+  id: totrans-78
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '*有关雕刻和地形设计的更多信息，请参阅* [*景观*](/process/blockout/massing/landscape)*.*'
+- en: <details id="advice-for-blocking-out-with-a-sculpt" class="scroll-mt-(--content-scroll-margin)
+    mx-auto page-width-wide:mx-0 w-full decoration-primary/6 max-w-3xl print:break-inside-avoid
+    page-api-block:ml-0 group/expandable bg-tint-base border border-b-0 border-tint-subtle
+    mt-0! first:mt-5! first:rounded-t-lg [:not(&amp;)_+&amp;]:mt-5! [:not(&amp;)_+&amp;]:rounded-t-lg
+    [&amp;:not(:has(+_&amp;))]:mb-5 [&amp;:not(:has(+_&amp;))]:rounded-b-lg [&amp;:not(:has(+_&amp;))]:border-b"><summary
+    class="cursor-pointer px-4 pr-10 py-4 relative list-none select-none transition-colors
+    text-tint group-hover/expandable:text-tint-strong group-open/expandable:text-tint-strong
+    [&amp;::-webkit-details-marker]:hidden">Advice for blocking out with a sculpt...[](#advice-for-blocking-out-with-a-sculpt)</summary>
+  id: totrans-79
+  prefs: []
+  type: TYPE_NORMAL
+  zh: <details id="advice-for-blocking-out-with-a-sculpt" class="scroll-mt-(--content-scroll-margin)
+    mx-auto page-width-wide:mx-0 w-full decoration-primary/6 max-w-3xl print:break-inside-avoid
+    page-api-block:ml-0 group/expandable bg-tint-base border border-b-0 border-tint-subtle
+    mt-0! first:mt-5! first:rounded-t-lg [:not(&amp;)_+&amp;]:mt-5! [:not(&amp;)_+&amp;]:rounded-t-lg
+    [&amp;:not(:has(+_&amp;))]:mb-5 [&amp;:not(:has(+_&amp;))]:rounded-b-lg [&amp;:not(:has(+_&amp;))]:border-b"><summary
+    class="cursor-pointer px-4 pr-10 py-4 relative list-none select-none transition-colors
+    text-tint group-hover/expandable:text-tint-strong group-open/expandable:text-tint-strong
+    [&amp;::-webkit-details-marker]:hidden">关于使用雕塑进行轮廓的建议...[](#advice-for-blocking-out-with-a-sculpt)</summary>
+- en: '**Sculpting is often a distraction for beginners.** Making a mountain with
+    a single click is so fun and empowering that you''ll forget to do any level design.
+    Be careful! Don''t let sculpting tools seduce you!'
+  id: totrans-80
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**雕塑对于初学者来说往往是一种干扰。** 用一键制作山脉非常有趣且令人兴奋，以至于你会忘记进行任何级别的设计。小心！不要让雕塑工具诱惑你！'
+- en: '**Use a large brush size** and focus on big core shapes first.'
+  id: totrans-81
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**使用大刷子尺寸**并首先关注大的核心形状。'
+- en: '**Define ground planes** with the [Set Height (Unity)](https://docs.unity3d.com/Manual/terrain-SetHeight.html)
+    or [Flatten Target (Unreal)](https://docs.unrealengine.com/en-US/Engine/Landscape/Editing/SculptMode/Flatten/index.html)
+    brush'
+  id: totrans-82
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**使用[设置高度（Unity）](https://docs.unity3d.com/Manual/terrain-SetHeight.html)或[平坦目标（Unreal）](https://docs.unrealengine.com/en-US/Engine/Landscape/Editing/SculptMode/Flatten/index.html)刷子**定义地面平面'
+- en: '**Sculpt slopes as stepped terraces** to define the gradient, then smooth it.'
+  id: totrans-83
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**将斜坡雕塑成阶梯状梯田**以定义梯度，然后将其平滑。'
+- en: '**Avoid erosion / auto-generator tools,** you need control over the design.</details>
+    <picture class="relative">![](../Images/63de545302c3708d14d22006c6c02bbd.png)'
+  id: totrans-84
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**避免侵蚀/自动生成工具**，你需要对设计有控制权。</details> <picture class="relative">![](../Images/63de545302c3708d14d22006c6c02bbd.png)'
+- en: 'sculpting landscapes for the "Nagrand" region in World of Warcraft: Legion</picture>'
+  id: totrans-85
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 为《魔兽世界：军团》中的“纳格兰”地区雕塑景观</picture>
+- en: '[](#splines)Splines'
+  id: totrans-86
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '[](#splines)样条'
+- en: '**Splines** are invisible curves that generate geometry along the path.'
+  id: totrans-87
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**样条**是沿路径生成几何形状的无形曲线。'
+- en: These curves are also *non-destructive*; you can adjust a spline at any point
+    and regenerate its geometry.
+  id: totrans-88
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这些曲线也是*非破坏性的*；你可以在任何点调整样条，并重新生成其几何形状。
+- en: A spline is ideal for blocking out curvy linear forms like roads or rivers,
+    where it can also automatically deform the surrounding landscape.
+  id: totrans-89
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 样条非常适合绘制曲线线性形状，如道路或河流，它还可以自动变形周围的地形。
+- en: It's also possible to generate non-linear areas and buildings with splines too,
+    but this type of workflow isn't common and usually requires custom tooling.
+  id: totrans-90
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 使用样条也可以生成非线性区域和建筑，但这种工作流程并不常见，通常需要定制工具。
+- en: <details id="advice-for-blocking-out-with-splines" class="scroll-mt-(--content-scroll-margin)
+    mx-auto page-width-wide:mx-0 w-full decoration-primary/6 max-w-3xl print:break-inside-avoid
+    page-api-block:ml-0 group/expandable bg-tint-base border border-b-0 border-tint-subtle
+    mt-0! first:mt-5! first:rounded-t-lg [:not(&amp;)_+&amp;]:mt-5! [:not(&amp;)_+&amp;]:rounded-t-lg
+    [&amp;:not(:has(+_&amp;))]:mb-5 [&amp;:not(:has(+_&amp;))]:rounded-b-lg [&amp;:not(:has(+_&amp;))]:border-b"><summary
+    class="cursor-pointer px-4 pr-10 py-4 relative list-none select-none transition-colors
+    text-tint group-hover/expandable:text-tint-strong group-open/expandable:text-tint-strong
+    [&amp;::-webkit-details-marker]:hidden">Advice for blocking out with splines...[](#advice-for-blocking-out-with-splines)</summary>
+  id: totrans-91
+  prefs: []
+  type: TYPE_NORMAL
+  zh: <details id="advice-for-blocking-out-with-splines" class="scroll-mt-(--content-scroll-margin)
+    mx-auto page-width-wide:mx-0 w-full decoration-primary/6 max-w-3xl print:break-inside-avoid
+    page-api-block:ml-0 group/expandable bg-tint-base border border-b-0 border-tint-subtle
+    mt-0! first:mt-5! first:rounded-t-lg [:not(&amp;)_+&amp;]:mt-5! [:not(&amp;)_+&amp;]:rounded-t-lg
+    [&amp;:not(:has(+_&amp;))]:mb-5 [&amp;:not(:has(+_&amp;))]:rounded-b-lg [&amp;:not(:has(+_&amp;))]:border-b"><summary
+    class="cursor-pointer px-4 pr-10 py-4 relative list-none select-none transition-colors
+    text-tint group-hover/expandable:text-tint-strong group-open/expandable:text-tint-strong
+    [&amp;::-webkit-details-marker]:hidden">关于使用样条进行轮廓的建议...[](#advice-for-blocking-out-with-splines)</summary>
+- en: Like sculpting, **splines are often a distraction for beginners.** Playing with
+    splines is so fun that you'll forget to do any level design. Don't let splines
+    seduce you!
+  id: totrans-92
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 就像雕塑一样，**样条对于初学者来说往往是一种干扰。**玩弄样条很有趣，以至于你会忘记进行任何关卡设计。不要让样条诱惑你！
+- en: '**Spline tooling varies.** They became common only in the mid 2010s. Unreal
+    has excellent built-in support for [Blueprint Splines](https://dev.epicgames.com/community/learning/tutorials/39/populating-meshes-along-a-spline-with-blueprints).
+    Unity users are less lucky and have to try various plugins like [SplineMesh](https://github.com/methusalah/SplineMesh)
+    or [code your own splines](https://catlikecoding.com/unity/tutorials/curves-and-splines/).'
+  id: totrans-93
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**样条工具种类繁多。**它们仅在2010年代中期变得普遍。虚幻引擎内置了对[蓝图样条](https://dev.epicgames.com/community/learning/tutorials/39/populating-meshes-along-a-spline-with-blueprints)的优秀支持。Unity用户则不太幸运，不得不尝试各种插件，如[SplineMesh](https://github.com/methusalah/SplineMesh)或[编写自己的样条](https://catlikecoding.com/unity/tutorials/curves-and-splines/)。'
+- en: '**Splines aren''t magic.** If you want to make anything more complicated than
+    roads, rivers, or bridges, it will usually require custom tooling and a lot of
+    art support.</details> <picture class="relative">![](../Images/07db291bf4827d8c7bf7a511de04a2a7.png)'
+  id: totrans-94
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**样条并非魔法。**如果你想要制作比道路、河流或桥梁更复杂的东西，通常需要定制工具和大量的艺术支持。</details> <picture class="relative">![](../Images/07db291bf4827d8c7bf7a511de04a2a7.png)'
+- en: animated GIF of a procedurally generated bridge defined with a spline in Unreal
+    Engine 4; [by Peter Severud (via Artstation)](https://www.artstation.com/artwork/eKwwX)</picture>
+  id: totrans-95
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 使用虚幻引擎4中定义的样条生成的动画GIF桥梁；[由Peter Severud（通过Artstation）提供](https://www.artstation.com/artwork/eKwwX)</picture>
+- en: '**Why not use a 3D art tool like Blender, Maya, Max, or SketchUp to blockout?**'
+  id: totrans-96
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**为什么不使用像Blender、Maya、Max或SketchUp这样的3D艺术工具进行布局呢？**'
+- en: 'People debate this**.** Here''s our take: 3D art tools don''t let you tune
+    gameplay, collision, encounters, or items. Playtests become slower and less frequent.'
+  id: totrans-97
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 人们对此**有争议**。这是我们的看法：3D艺术工具不允许你调整游戏玩法、碰撞、遭遇或物品。测试变得缓慢且不频繁。
+- en: '*Example: on an unnamed AAA game, moving a rock requires a multi-step hour-long
+    process: (1) load debug build, (2) find which file has the object, (3) open Maya,
+    (4) edit file, (5) recompile game, (6) load debug build again to confirm change.*'
+  id: totrans-98
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '*示例：在一个未命名的AAA游戏中，移动一块石头需要经过一个多步骤、耗时一个小时的流程：(1) 加载调试版本，(2) 找到包含该对象的文件，(3) 打开Maya，(4)
+    编辑文件，(5) 重新编译游戏，(6) 再次加载调试版本以确认更改。*'
+- en: How to blockout
+  id: totrans-99
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 如何进行布局
+- en: Here's a general process. If you're a beginner, or you're at the start of a
+    new project, try to do everything. You will gradually personalize your own process
+    and style.
+  id: totrans-100
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这是一个一般的过程。如果你是初学者，或者你处于新项目的开始阶段，尽量做所有的事情。你将逐渐个性化自己的过程和风格。
+- en: '**Sketch layout**'
+  id: totrans-101
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: '**绘制布局**'
+- en: '**Add ground plane, scale figures, walls**'
+  id: totrans-102
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: '**添加地面平面、缩放角色和墙壁**'
+- en: '**Playtest**'
+  id: totrans-103
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: '**测试**'
+- en: '**Diverge, iterate, and playtest again**'
+  id: totrans-104
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: '**发散、迭代，再次进行测试**'
+- en: '**Repeat step 4 until done**'
+  id: totrans-105
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: '**重复步骤4，直到完成**'
+- en: '[](#id-1.-sketch-layout)**1\. S**ketch [layout](/process/layout)'
+  id: totrans-106
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '[](#id-1.-sketch-layout)**1. 绘制**[布局](/process/layout)'
+- en: It can be difficult to blockout without any plan, especially for beginners.
+    Even a simple scribble can help a lot.
+  id: totrans-107
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 没有任何计划的情况下进行布局可能很困难，尤其是对于初学者。即使是简单的草图也能有很大帮助。
+- en: Look at the layout sketches below. The left sketch emphasizes the scale of each
+    space, the middle sketch focuses on the relationships between the areas, while
+    the right sketch is a more detailed floor plan drawing. Any of these sketches
+    can work, any of them can help you plan a blockout.
+  id: totrans-108
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 观察下面的布局草图。左边的草图强调每个空间的尺度，中间的草图侧重于区域之间的关系，而右边的草图是一个更详细的平面图。任何这些草图都可以工作，任何这些都可以帮助你规划布局。
+- en: Just draw something!
+  id: totrans-109
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 只需画点什么！
+- en: <picture class="relative">![](../Images/e48d94aa52a03e68abef1cf4738e93fe.png)
+  id: totrans-110
+  prefs: []
+  type: TYPE_NORMAL
+  zh: <picture class="relative">![](../Images/e48d94aa52a03e68abef1cf4738e93fe.png)
+- en: 'example: three similar but different layout drawing styles that can maybe help
+    you plan the blockout... any of these are fine to get you started, JUST DRAW SOMETHING</picture>'
+  id: totrans-111
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 示例：三种可能有助于你规划布局的不同布局绘图风格...任何这些都可以让你开始，只管画点什么</picture>
+- en: '[](#id-2.-add-ground-plane-scale-figures-and-walls)2\. Add ground plane, scale
+    figures, and walls'
+  id: totrans-112
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '[](#id-2.-add-ground-plane-scale-figures-and-walls)2. 添加地面平面、缩放角色和墙壁'
+- en: '**Create a ground plane** (or a big flat cube) near the center of the 3D space
+    (0, 0, 0).'
+  id: totrans-113
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**创建一个地面平面**（或一个大平面立方体），位于3D空间的中心（0, 0, 0）附近。'
+- en: Use a light-colored gridded prototyping texture so that you can visually estimate
+    sizes and scales. This floor object will help "ground" the rest of the level geometry,
+    providing a horizon line and context for everything else to rest upon.
+  id: totrans-114
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 使用浅色网格原型纹理，这样你可以直观地估计尺寸和比例。这个地面物体将帮助“定位”其余级别的几何形状，为其他所有东西提供一个地平线和背景。
+- en: '**Add a player-humanoid scale figure** to help establish scale.'
+  id: totrans-115
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**添加一个玩家人形比例模型**以帮助建立比例。'
+- en: If you don't have any humanoid assets, create a roughly human-shaped block to
+    serve as a placeholder. The scale figure helps establish consistency and clearance
+    for the player.
+  id: totrans-116
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如果你没有任何人形资产，创建一个大致人形的方块作为占位符。比例模型有助于建立一致性并为玩家提供空间。
+- en: '*For more on common hallway / wall sizes and humanoid dimensions, see* [*Metrics*](/process/blockout/metrics)*.*'
+  id: totrans-117
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '*有关常见走廊/墙体尺寸和人形尺寸的更多信息，请参阅* [*度量*](/process/blockout/metrics)*.*'
+- en: '*For links to free prototyping and blockout textures, see* [*Resources*](/appendix/resources#prototyping-blockout-textures)*.*'
+  id: totrans-118
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '*有关免费原型和块状纹理的链接，请参阅* [*资源*](/appendix/resources#prototyping-blockout-textures)*.*'
+- en: <picture class="relative">![](../Images/e8b5bfda25d803b2b847142deea7fd76.png)
+  id: totrans-119
+  prefs: []
+  type: TYPE_NORMAL
+  zh: <picture class="relative">![](../Images/e8b5bfda25d803b2b847142deea7fd76.png)
+- en: 'example: a gray ground plane with a yellow scale figure standing on it</picture>'
+  id: totrans-120
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 示例：一个灰色地面平面，上面有一个黄色比例模型站立</picture>
+- en: '**Build a wall segment** that''s approximately **150-200% as tall as the scale
+    figure**.'
+  id: totrans-121
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**构建一个与比例模型高度大约为** **150-200%** **的墙体段**。'
+- en: If you're working in a modern game engine, sizes don't have to be exact -- the
+    sense of proportion is most important to establish here.
+  id: totrans-122
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如果你在一个现代游戏引擎中工作，尺寸不必非常精确——在这里，比例感最为重要。
+- en: If you are blocking out with a [modular kit](/process/blockout/metrics/modular),
+    just place a standard wall module next to the figure.
+  id: totrans-123
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如果你使用[模块化套件](/process/blockout/metrics/modular)进行块状布局，只需将标准墙体模块放置在模型旁边。
+- en: '**Texture the wall with a different color** from the ground plane. Color and
+    brightness provide important context for understanding what the space is made
+    of, and how these various floor and wall planes relate to each other. If you are
+    afraid of colors affecting your blockout too much, then at least use textures
+    with different shades of gray.'
+  id: totrans-124
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**用与地面平面不同的颜色**对墙体进行纹理处理。颜色和亮度提供了理解空间由什么构成以及这些不同的地面和墙体平面如何相互关联的重要背景信息。如果你担心颜色会过多地影响你的块状布局，那么至少使用不同灰度的纹理。'
+- en: <picture class="relative">![](../Images/ad06e400cb09ce09e67c7c9470bf7a78.png)
+  id: totrans-125
+  prefs: []
+  type: TYPE_NORMAL
+  zh: <picture class="relative">![](../Images/ad06e400cb09ce09e67c7c9470bf7a78.png)
+- en: 'example: added a white wall segment that''s twice the height of the scale figure</picture>'
+  id: totrans-126
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 示例：添加了一个高度是比例模型两倍的白色墙体段</picture>
+- en: '**Copy & paste wall segments** to build up more space until you have at least
+    one room or hallway. Some tools feature special "duplicate" or "clone" commands:
+    in Hammer, hold Shift and drag the brush; in UE4, hold Ctrl+Shift and drag the
+    wall object.'
+  id: totrans-127
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**复制粘贴墙体段**来构建更多空间，直到你至少有一个房间或走廊。一些工具具有特殊的“复制”或“克隆”命令：在Hammer中，按住Shift并拖动刷子；在UE4中，按住Ctrl+Shift并拖动墙体对象。'
+- en: Intersections are OK. Messy is OK.
+  id: totrans-128
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 交叉点是可以的。杂乱无章也是可以的。
+- en: To make a doorway or window, just leave a gap between wall segments, and fill
+    it in later. Entryways and hallways should be at least twice as wide as the scale
+    figure.
+  id: totrans-129
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 要制作门或窗户，只需在墙体段之间留出间隙，稍后再填充。入口和走廊的宽度至少应该是比例模型的二倍。
+- en: <picture class="relative">![](../Images/f5433746249fbfd41ae2d536586eb043.png)
+  id: totrans-130
+  prefs: []
+  type: TYPE_NORMAL
+  zh: <picture class="relative">![](../Images/f5433746249fbfd41ae2d536586eb043.png)
+- en: 'example: copy-and-pasted / duplicated more wall segments, based on the first
+    wall</picture>'
+  id: totrans-131
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 示例：基于第一个墙体段复制粘贴/复制更多墙体段</picture>
+- en: '[](#id-3.-playtest)3\. Playtest'
+  id: totrans-132
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '[](#id-3.-playtest)3. 演示测试'
+- en: '**Do a simple self-playtest:** **walk around the space, within the game engine,
+    with full player gravity, collision, and speed.**'
+  id: totrans-133
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**进行简单的自我演示测试**：**在游戏引擎内，以全玩家重力、碰撞和速度在空间内行走**。'
+- en: The purpose of the blockout is to experiment. To verify the results of the experiment,
+    you must test the prototype. *Do NOT just fly around in the editor view,* that
+    won't help you imagine the player experience.
+  id: totrans-134
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 块状布局的目的是实验。为了验证实验结果，你必须测试原型。*不要只是在编辑器视图中飞来飞去，那不会帮助你想象玩家的体验*。
+- en: '[**Massing**](/process/blockout/massing)**.** Do the level''s shapes make sense?
+    Is it confusing to look at?'
+  id: totrans-135
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '[**体积建模**](/process/blockout/massing)**。** 级别的形状是否合理？看起来是否令人困惑？'
+- en: '[**Metrics**](/process/blockout/metrics)**.** Does the player fit through every
+    door and passage? Do the stairs / ramps work? Can the player jump where they''re
+    supposed to jump?'
+  id: totrans-136
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '[**指标**](/process/blockout/metrics)**.** 玩家能否通过每一个门和通道？楼梯/坡道是否工作？玩家能否跳到他们应该跳的地方？'
+- en: '[**Flow**](/process/layout/flow)**.** Does movement feel slow or fast, smooth
+    or complex? What type of movement is ideal for your intended design goals?'
+  id: totrans-137
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '[**流程**](/process/layout/flow)**.** 移动感觉是慢还是快，顺畅还是复杂？哪种类型的移动最适合你的设计目标？'
+- en: <picture class="relative">![](../Images/c7437a806979aab2909299e4c64f1561.png)
+  id: totrans-138
+  prefs: []
+  type: TYPE_NORMAL
+  zh: <picture class="relative">![](../Images/c7437a806979aab2909299e4c64f1561.png)
+- en: 'example GIF: walking around the half-built space in the game engine, playtesting
+    as soon as possible</picture>'
+  id: totrans-139
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 示例 GIF：在游戏引擎中绕着半建成的空间走动，尽快进行测试</picture>
+- en: '[](#id-4.-diverge-and-iterate)4\. Diverge and iterate'
+  id: totrans-140
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '[](#id-4.-diverge-and-iterate)4. 偏离并迭代'
+- en: '**Diverge from original plans and respond to the playtest.**'
+  id: totrans-141
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**偏离原始计划并响应测试。**'
+- en: 99% of the time, your blockout will not survive a playtest. Rooms will feel
+    awkward, doorways too narrow, the layout too confusing. But this is exactly why
+    we blockout!
+  id: totrans-142
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 99% 的时间，你的块状图在测试中不会幸存。房间会感觉不自然，门道太窄，布局太复杂。但这就是我们做块状图的原因！
+- en: Want to rebuild huge sections of your blockout? *Go for it.* Want to delete
+    an entire room? *Do it.* Need to split a courtyard into two smaller areas? *You
+    have permission.*
+  id: totrans-143
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 想要重建块状图的大块区域？*去做吧。* 想要删除一个整个房间？*去做吧。* 需要将庭院分成两个更小的区域？*你有权限。*
+- en: <picture class="relative">![](../Images/55ec669321dc87da15f509f2df6a46cc.png)
+  id: totrans-144
+  prefs: []
+  type: TYPE_NORMAL
+  zh: <picture class="relative">![](../Images/55ec669321dc87da15f509f2df6a46cc.png)
+- en: 'example: following a layout sketch, more areas blocked out with more scale
+    figures</picture>'
+  id: totrans-145
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 示例：遵循布局草图，用更多比例模型阻塞更多区域</picture>
+- en: Keep an open mind about what your playtests and walkarounds are telling you.
+  id: totrans-146
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 对你的测试和巡游所告诉你的保持开放的心态。
+- en: '**Continue adding new scale figures, walls, and floors.**'
+  id: totrans-147
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**继续添加新的比例模型、墙壁和地板。**'
+- en: '**Then playtest again.**'
+  id: totrans-148
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**然后再次进行测试。**'
+- en: <picture class="relative">![](../Images/77b5d8da91dedfbc8d98e572bf3c86ed.png)
+  id: totrans-149
+  prefs: []
+  type: TYPE_NORMAL
+  zh: <picture class="relative">![](../Images/77b5d8da91dedfbc8d98e572bf3c86ed.png)
+- en: 'example GIF: the original blockout felt too cramped, so what if we widened
+    the space and deleted the walls?</picture>'
+  id: totrans-150
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 示例 GIF：原始块状图感觉太拥挤，那么如果我们拓宽空间并删除墙壁会怎样？</picture>
+- en: '[](#id-5.-continue-iterating)5\. Continue iterating'
+  id: totrans-151
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '[](#id-5.-continue-iterating)5. 继续迭代'
+- en: Keep an open mind and continue this cycle of modification + playtesting. Continue
+    developing the blockout. Build, then walk around in it, then modify, then playtest
+    again... and repeat. This design process is called **iteration**, because we are
+    making new *iterations* that build off of the strengths of the previous version.
+  id: totrans-152
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 保持开放的心态，并继续修改+测试的循环。继续开发块状图。构建，然后在里面走动，然后修改，然后再次进行测试...然后重复。这个过程被称为 **迭代**，因为我们正在制作新的
+    *迭代*，这些迭代建立在先前版本的优势之上。
+- en: As you gradually build more and more of the level, it may surprise you how much
+    it changes over time. Let the map surprise you.
+  id: totrans-153
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 随着你逐渐构建更多关卡，可能会让你惊讶它在时间上的变化有多大。让地图给你惊喜。
+- en: '![](../Images/c12eecff17b6111eb675f8f7f28ca41e.png)'
+  id: totrans-154
+  prefs: []
+  type: TYPE_IMG
+  zh: '![](../Images/c12eecff17b6111eb675f8f7f28ca41e.png)'
+- en: Common blockout problems
+  id: totrans-155
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 常见块状图问题
+- en: '**(most common) My blockout feels too small / too big.**'
+  id: totrans-156
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**（最常见）我的块状图感觉太小/太大。**'
+- en: Use more scale figures during construction.
+  id: totrans-157
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 在施工期间使用更多比例模型。
+- en: Playtest more often and catch scaling problems sooner.
+  id: totrans-158
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 更频繁地进行测试，更早地发现缩放问题。
+- en: Too big? Delete unnecessary rooms and compress what's left.
+  id: totrans-159
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 太大？删除不必要的房间并压缩剩余的部分。
+- en: Too small? Expand outermost walls, then expand the center to fill up the new
+    space.
+  id: totrans-160
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 太小？扩展最外围的墙壁，然后扩展中心以填充新空间。
+- en: Or delete everything and rebuild. It's just a blockout.
+  id: totrans-161
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 或者删除一切并重新构建。这只是块状图。
+- en: '**I have anxiety and stare at the empty level editor screen without making
+    anything.**'
+  id: totrans-162
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**我感到焦虑，盯着空白的关卡编辑器屏幕，却什么都没做。**'
+- en: Sketch a layout drawing, and then try to follow that plan.
+  id: totrans-163
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 绘制一个布局草图，然后尝试遵循那个计划。
+- en: Just blockout one simple room. You can always delete it later. The point is
+    to get rid of the blank page. In drawing, this is "activating the canvas"; in
+    writing, this is a ["shitty first draft."](https://wrd.as.uky.edu/sites/default/files/1-Shitty%20First%20Drafts.pdf)
+  id: totrans-164
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 只画一个简单的房间。你总是可以稍后删除它。重点是摆脱空白页面。在绘画中，这被称为“激活画布”；在写作中，这被称为一个 ["糟糕的第一稿。"](https://wrd.as.uky.edu/sites/default/files/1-Shitty%20First%20Drafts.pdf)
+- en: Do something else and return to the blockout later.
+  id: totrans-165
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 做些别的事情，稍后再回到块状图。
+- en: Example blockouts
+  id: totrans-166
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 示例块状图
+- en: '[](#castle-for-dirty-bomb-splash-damage)"Castle" for Dirty Bomb (Splash Damage)'
+  id: totrans-167
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '[城堡用于脏弹溅射伤害](#castle-for-dirty-bomb-splash-damage)'
+- en: <picture class="relative">![](../Images/3b7fd23d3652e9430f0ffeeb82fb5782.png)
+  id: totrans-168
+  prefs: []
+  type: TYPE_NORMAL
+  zh: <picture class="relative">![](../Images/3b7fd23d3652e9430f0ffeeb82fb5782.png)
+- en: 'layout, blockout, and final version of Castle for Dirty Bomb, by Splash Damage
+    (["Blocktober: Dirty Bomb"](https://www.splashdamage.com/news/blocktober-dirty-bomb/))</picture>'
+  id: totrans-169
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '《脏弹》的城堡布局、草图和最终版本，由Splash Damage设计（["Blocktober: Dirty Bomb"](https://www.splashdamage.com/news/blocktober-dirty-bomb/)）</picture>'
+- en: 'Splash Damage level designer Anthony "MassE" Massey designed the map Castle
+    for the competitive multiplayer team shooter Dirty Bomb. Massey took inspiration
+    from twisting medieval streets and typology of the real-life Tower of London,
+    and conceptualized the initial layout drawing (above, left). But note how the
+    resulting blockout (above, center) differs from the layout with fewer curves,
+    more 90 degree angles, and chunkier areas. The layout was just an initial guide.
+    Because this is a multiplayer shooter map, the design team playtested the blockout
+    with a focus on movement and combat [metrics](/process/blockout/metrics):'
+  id: totrans-170
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 溅射伤害级别设计师安东尼“MassE”马斯西为竞争性多人团队射击游戏《脏弹》设计了地图“城堡”。马斯西从扭曲的中世纪街道和现实生活中的伦敦塔的类型学中汲取灵感，并构思了初始布局草图（上图，左）。但请注意，最终的草图（上图，中）与曲线较少、90度角更多、区域更厚重的布局不同。布局只是一个初始指南。因为这是一个多人射击地图，设计团队在关注移动和战斗[指标](/process/blockout/metrics)时对草图进行了测试：
+- en: “The scale of maps is always the hardest aspect to get right. It’s important
+    to plot your main paths and measure these distances; we’re looking for anything
+    between 8 and 12 seconds from spawning to an objective. [...] Anything longer
+    than that and players get frustrated when they respawn and have to run back. On
+    the other hand, if the time is shorter it risks the map feeling too small for
+    8v8 matches, and can lead to chaotic gameplay. [...] This stage is crucial to
+    map development, but our team operated by a simple rule of thumb; if it feels
+    long, it’s too long."
+  id: totrans-171
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: “地图的比例尺总是最难把握的方面。重要的是要规划你的主要路径并测量这些距离；我们寻找的是从出生点到目标点之间8到12秒的时间。 [...] 如果时间超过这个范围，玩家在重生后不得不跑回来时会感到沮丧。另一方面，如果时间太短，则可能导致8v8比赛感觉地图太小，并可能导致混乱的游戏。
+    [...] 这个阶段对地图开发至关重要，但我们的团队遵循一个简单的经验法则；如果感觉时间太长，那么它就太长了。”
+- en: ''
+  id: totrans-172
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: '"Considering [player classes] is the next step. We had to look at combat ranges
+    to allows our entire arsenal to function, [...] while also ensuring variety in
+    combat spaces to allow [different abilities] to be viable (like [an airstrike
+    ability]). In real terms, this means considering the ratio between outdoor and
+    indoor areas, ensuring [characters with outdoor-focused abilities] were viable."'
+  id: totrans-173
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: “考虑[玩家类别]是下一步。我们必须查看战斗范围，以便让我们的整个武器库都能发挥作用， [...] 同时确保战斗空间的多样性，以便[不同的能力]可行（如[空中打击能力]）。在实际情况中，这意味着考虑户外和室内区域的比率，确保[专注于户外的角色]可行。”
+- en: ''
+  id: totrans-174
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: '-- from ["Blocktober: Dirty Bomb" Splash Damage blog post](https://www.splashdamage.com/news/blocktober-dirty-bomb/)'
+  id: totrans-175
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '-- 来自 ["Blocktober: Dirty Bomb" 溅射伤害博客文章](https://www.splashdamage.com/news/blocktober-dirty-bomb/)'
+- en: '[](#worlds-edge-for-apex-legends-respawn)"World''s Edge" for Apex Legends (Respawn)'
+  id: totrans-176
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '[世界边缘用于Apex英雄（重生）](#worlds-edge-for-apex-legends-respawn)'
+- en: <picture class="relative">![](../Images/0a63d681bed45bc200352e13b97e3cf0.png)
+  id: totrans-177
+  prefs: []
+  type: TYPE_NORMAL
+  zh: <picture class="relative">![](../Images/0a63d681bed45bc200352e13b97e3cf0.png)
+- en: final detailed blockout (left) and final art pass (right) for "World's Edge"
+    map in Apex Legends; [blockout by Rodney Reece](https://twitter.com/RodneyReece7/status/1336783331711623168)</picture>
+  id: totrans-178
+  prefs: []
+  type: TYPE_NORMAL
+  zh: “世界边缘”地图在《Apex英雄》中的最终详细草图（左）和最终艺术处理（右）；[由罗德尼·里奇绘制](https://twitter.com/RodneyReece7/status/1336783331711623168)</picture>
+- en: Respawn level designer Rodney Reece built the blockout for "World's Edge", a
+    large competitive multiplayer map for first person battle royale game Apex Legends.
+    Notice how the map changed drastically from blockout (left) to art pass (right)
+    in not only theme but also layout and composition.
+  id: totrans-179
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 重生级别设计师罗德尼·里奇为“世界边缘”构建了草图，这是一张大型多人竞技地图，用于第一人称战斗皇家游戏《Apex英雄》。注意地图从草图（左）到艺术处理（右）在主题、布局和构图上发生了巨大变化。
+- en: '"Originally the idea was the map was snowy. But art wanted to bring green into
+    the map, and in one of the meetings, Robert Taube suggested what if the Epicenter
+    (then called Frozen Explosion) caused the snow.'
+  id: totrans-180
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '"最初的想法是地图上覆盖着雪。但艺术团队希望将绿色融入地图，在一次会议上，罗伯特·陶布提出了这样一个问题：如果震中（当时称为冻结爆炸）导致了雪。'
+- en: ''
+  id: totrans-181
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: A key to being a good designer is being flexible to new ideas. For instance,
+    the Art team came up with The Dome. In my blockmesh, it was a volcano. They pitched
+    it and I adjusted to incorporate the idea. I had to create a new layout for it,
+    but it made it better.
+  id: totrans-182
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 成为优秀设计师的关键是对新想法的灵活性。例如，艺术团队提出了The Dome。在我的块状网格中，它是一座火山。他们提出了这个想法，我调整了它以纳入这个想法。我必须为它创建一个新的布局，但它使它变得更好。
+- en: ''
+  id: totrans-183
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: But other times, certain [points of interest] are fun from the beginning. In
+    those situations, I am more stubborn about what can change. Sorting Factory is
+    a good example of that. It's important to identify what's precious and what's
+    flexible in terms of layout. Because it takes a team!"
+  id: totrans-184
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 但在其他时候，某些[兴趣点]从一开始就很有趣。在这种情况下，我更固执于什么可以改变。Sorting Factory就是这样一个很好的例子。在布局方面，重要的是要确定什么是宝贵的，什么是灵活的。因为需要团队！
+- en: ''
+  id: totrans-185
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: -- [remarks by Rodney Reece (@RodneyReece7)](https://twitter.com/RodneyReece7/status/1336783331711623168)
+  id: totrans-186
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: -- [罗德尼·里奇（@RodneyReece7）的评论](https://twitter.com/RodneyReece7/status/1336783331711623168)
+- en: Against blockouts?
+  id: totrans-187
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 反对原型制作？
+- en: For some projects, the traditional blockout might be less helpful. The experience
+    may depend less on spatial design and more on the [art pass](/process/env-art).
+    Blockouts can't validate a concept dependent on art or other assets.
+  id: totrans-188
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 对于某些项目，传统的原型可能不太有帮助。体验可能更多地取决于空间设计，而不是[艺术处理](/process/env-art)。原型无法验证依赖于艺术或其他资产的概念。
+- en: '[](#vertical-slice-for-firewatch-campo-santo)Vertical slice for "Firewatch"
+    (Campo Santo)'
+  id: totrans-189
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '[Firewatch的垂直切片](#vertical-slice-for-firewatch-campo-santo) "Firewatch" (Campo
+    Santo)'
+- en: For the first person narrative exploration game Firewatch (2016), developer
+    Campo Santo wanted to focus on mechanics like walking and talking; the main appeal
+    of the game concept was looking at art passed scenery and listening to voice acted
+    dialogue. Following typical best practices, they first built a blockout to test
+    the viability of these mechanics. However, the blockout did not help them answer
+    any questions about the player experience because the game pacing was fundamentally
+    a narrative design and environment art issue, not so much a level design issue.
+    The traditional blockout process wasn't working.
+  id: totrans-190
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 对于第一人称叙事探索游戏Firewatch（2016），开发商Campo Santo希望专注于行走和交谈等机制；游戏概念的主要吸引力在于欣赏经过的艺术风景和聆听配音对话。遵循典型的最佳实践，他们首先构建了一个原型来测试这些机制的可行性。然而，这个原型并没有帮助他们回答关于玩家体验的任何问题，因为游戏的节奏基本上是叙事设计和环境艺术问题，而不是那么多的关卡设计问题。传统的原型制作过程不起作用。
+- en: According to environment artist Jane Ng's account, it wasn't clear whether Firewatch
+    would "work" as an experience until they *skipped the blockout process* and instead
+    completed a vertical slice prototype with an art passed environment and near-final
+    dialogue.
+  id: totrans-191
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 根据环境艺术家Jane Ng的描述，在他们跳过原型制作过程，而是完成了一个带有艺术处理环境和接近最终对话的垂直切片原型之前，他们并不清楚Firewatch是否会“工作”作为一个体验。
+- en: <picture class="relative">![](../Images/6f17f686973b3f08bdf51849ce1ebab0.png)
+  id: totrans-192
+  prefs: []
+  type: TYPE_NORMAL
+  zh: <picture class="relative">![](../Images/6f17f686973b3f08bdf51849ce1ebab0.png)
+- en: '"Greyboxing did not answer any of the important questions" and other slides
+    from "Making the World of Firewatch" by Jane Ng at GDC 2016</picture>'
+  id: totrans-193
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '"灰色盒子没有回答任何重要问题"以及Jane Ng在GDC 2016年“制作Firewatch的世界”中的其他幻灯片</picture>'
+- en: '[](#location-scouting-for-untitled-goose-game-house-house)Location scouting
+    for "Untitled Goose Game" (House House)'
+  id: totrans-194
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '[未命名鹅游戏的位置侦察](#location-scouting-for-untitled-goose-game-house-house)'
+- en: For the top-down third person stealth puzzle game Untitled Goose Game, developer
+    House House sought to create an authentic-feeling British village in 3D. Level
+    designer Jake Strasser had never been in the UK, so blocked out the initial level
+    with occasional use of photo reference. However, this blockout-first approach
+    required Strasser to fill-in gaps from his imagination -- and because he didn't
+    have a British imagination, these gaps often felt implausible or inauthentic in
+    subtle ways, counter to their intent. The traditional blockout process wasn't
+    working.
+  id: totrans-195
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 对于俯视第三人称潜行解谜游戏Untitled Goose Game，开发商House House寻求在3D中创造一个感觉真实的英国村庄。关卡设计师Jake
+    Strasser从未去过英国，因此偶尔使用照片参考来绘制初始关卡。然而，这种以原型制作为先的方法要求Strasser从他的想象中填补空白--因为他没有英国人的想象力，这些空白往往在微妙的方式上显得不切实际或不真实，与他们的意图相反。传统的原型制作过程不起作用。
+- en: So instead, Strasser tried a [research](/process/preproduction/research)-first
+    "location scouting" approach. He went on an exhaustive virtual tour of various
+    UK villages, taking lots of photos from Google Street View. After recreating several
+    village streets in-game, Strasser finally pin-pointed what type of structure suited
+    the game's needs, and settled on an unusual side street layout based on [Pump
+    Street in the village of Orford](https://goo.gl/maps/WAkqYmNRARyAEimi9). Here,
+    blockout was less about building a space, and more about discovering a space.
+  id: totrans-196
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 因此，Strasser尝试了一种“先研究”的“地点侦察”方法。他进行了详尽的虚拟游览，参观了各种英国村庄，并从谷歌街景中拍摄了大量照片。在游戏中重建了几条村庄街道后，Strasser最终确定了适合游戏需求的结构类型，并基于[奥福德村的Pump
+    Street](https://goo.gl/maps/WAkqYmNRARyAEimi9)选择了不寻常的侧街布局。在这里，blockout与其说是构建空间，不如说是发现空间。
+- en: <picture class="relative">![](../Images/782b37f50632a7f9f3d6134a5ca84cd1.png)
+  id: totrans-197
+  prefs: []
+  type: TYPE_NORMAL
+  zh: <picture class="relative">![](../Images/782b37f50632a7f9f3d6134a5ca84cd1.png)
+- en: '"It started feeling more like a unique place with its own quirks and history"...
+    from ["Google Maps, Not Grayboxes: Digital Location Scouting for Untitled Goose
+    Game"](https://www.youtube.com/watch?v=cCsMz5tUXmc) for GDC 2021 by Jake Strasser</picture>'
+  id: totrans-198
+  prefs: []
+  type: TYPE_NORMAL
+  zh: “它开始感觉更像是一个具有自己怪癖和历史的地方”...来自[“谷歌地图，而非灰色盒子：未标题的鹅游戏数字地点侦察”（https://www.youtube.com/watch?v=cCsMz5tUXmc）](https://www.youtube.com/watch?v=cCsMz5tUXmc)的GDC
+    2021，Jake Strasser
+- en: To review
+  id: totrans-199
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 要回顾
+- en: A **blockout** is a simple but playable "rough draft" level with minimal detail.
+    We keep it simple and blocky so that we can easily change it.
+  id: totrans-200
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**blockout**是一个简单但可玩“草稿”关卡，细节最少。我们保持简单和块状，这样我们就可以轻松地更改它。'
+- en: You can build a blockout with **primitives**, **brushes**, **modular kit**,
+    **sculpting**, or **splines**. The best technique will depend on your engine and
+    project, or you can combine multiple techniques.
+  id: totrans-201
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 您可以使用**原语**、**画笔**、**模块化套件**、**雕刻**或**样条曲线**来构建blockouts。最佳技术将取决于您的引擎和项目，或者您可以结合多种技术。
+- en: 'How to blockout:'
+  id: totrans-202
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如何进行blockouts：
+- en: '**Sketch a** [**layout**](/process/layout), even a simple one'
+  id: totrans-203
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: '**绘制**[**布局**](/process/layout)，即使是一个简单的布局'
+- en: Add a **ground plane,** **scale figures,** and **walls**.
+  id: totrans-204
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 添加**地面平面**、**比例人物**和**墙壁**。
+- en: '**Playtest** immediately; does it feel OK to walk around? You need to know
+    now.'
+  id: totrans-205
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: '**立即试玩**；在周围走动是否感觉良好？您现在就需要知道。'
+- en: '**Diverge** from your original plan, **iterate and playtest again**'
+  id: totrans-206
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: '**偏离**您的原始计划，**迭代并再次试玩**'
+- en: '**Repeat step 4.**'
+  id: totrans-207
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: '**重复步骤4**。'
+- en: '**The most common problem is scale**, especially for beginners. Playtesting
+    the blockout in-game is the best way to know if it feels too big or too small.'
+  id: totrans-208
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**最常见的问题是比例**，尤其是对于初学者来说。在游戏中试玩blockouts是了解它是否太大或太小的最佳方式。'
+- en: Blockouts might be less helpful for some projects like single player art-dependent
+    narrative levels.
+  id: totrans-209
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 对于一些项目，如单玩家艺术依赖叙事关卡，blockouts可能不太有帮助。
+- en: Now what?
+  id: totrans-210
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 现在怎么办？
+- en: Review[**key concepts** for blockouts](/process/blockout#key-concepts) like
+    massing, metrics, wayfinding, and playtesting.
+  id: totrans-211
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 复习[**blockouts的关键概念**](/process/blockout#key-concepts)如体量、度量、寻路和试玩。
+- en: Once you're built and tested a blockout, do a [**scripting**](/process/scripting)
+    pass or a [**lighting**](/process/lighting)pass.
+  id: totrans-212
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 一旦您构建并测试了blockouts，请进行一次[**脚本编写**](/process/scripting)或[**照明**](/process/lighting)遍历。
+- en: '[](#more-about-blockouts)More about blockouts'
+  id: totrans-213
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '[](#更多关于blockouts)更多关于blockouts'
+- en: '[GDC 2018: "Invisible Intuition: Blockmesh and Lighting Tips to Guide the Player
+    and Set the Mood"](https://www.youtube.com/watch?v=09r1B9cVEQY) by David Shaver
+    and Robert Yang is probably the most up-to-date industry-standard blockout talk,
+    showing blockout examples from Shaver''s work on Naughty Dog games alongside distilled
+    examples prototyped in Unity. However, it''s actually more concerned with [composition](/process/blockout/massing/composition)
+    and [wayfinding](/process/blockout/wayfinding) than construction.'
+  id: totrans-214
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '[GDC 2018：“无形直觉：Blockmesh和照明技巧以引导玩家和设定氛围”](https://www.youtube.com/watch?v=09r1B9cVEQY)由David
+    Shaver和Robert Yang，可能是最新的行业标准blockout讨论，展示了Shaver在Naughty Dog游戏中的blockout示例，以及Unity中原型化的精炼示例。然而，它实际上更关注[构图](/process/blockout/massing/composition)和[寻路](/process/blockout/wayfinding)而不是构建。'
+- en: '["Quake Mapping Tips: Building Layouts" (5 min) video by Michael Markie](https://www.youtube.com/watch?v=G4tWWiuaF7g)
+    starts with a very simple one room blockout in Quake 1, then gradually elaborates
+    on it and makes it more compelling to play. Note the frequent playtesting and
+    design iteration. A great example of an improvised blockout process with little
+    pre-planning.</picture>'
+  id: totrans-215
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '[“地震地图绘制技巧：建筑布局” (5分钟) 视频由Michael Markie制作](https://www.youtube.com/watch?v=G4tWWiuaF7g)
+    从Quake 1中一个非常简单的单室布局开始，然后逐渐对其进行详细阐述，使其更具游戏性。注意频繁的试玩和设计迭代。这是一个即兴布局过程的好例子，几乎没有任何预先规划。</picture>'

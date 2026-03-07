@@ -1,0 +1,3770 @@
+- en: 'Prologue: How to Program🔗'
+  id: totrans-0
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: 前言：如何编程🔗
+- en: 原文：[https://htdp.org/2024-11-6/Book/part_prologue.html](https://htdp.org/2024-11-6/Book/part_prologue.html)
+  id: totrans-1
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 原文：[https://htdp.org/2024-11-6/Book/part_prologue.html](https://htdp.org/2024-11-6/Book/part_prologue.html)
+- en: '|     [Arithmetic and Arithmetic](#%28part._arithmetic-pro%29) |'
+  id: totrans-2
+  prefs: []
+  type: TYPE_TB
+  zh: '|     [算术和算术](#%28part._arithmetic-pro%29) |'
+- en: '|     [Inputs and Output](#%28part._some-i%2Fo%29) |'
+  id: totrans-3
+  prefs: []
+  type: TYPE_TB
+  zh: '|     [输入和输出](#%28part._some-i%2Fo%29) |'
+- en: '|     [Many Ways to Compute](#%28part._pro-cond%29) |'
+  id: totrans-4
+  prefs: []
+  type: TYPE_TB
+  zh: '|     [多种计算方式](#%28part._pro-cond%29) |'
+- en: '|     [One Program, Many Definitions](#%28part._pro-many-def%29) |'
+  id: totrans-5
+  prefs: []
+  type: TYPE_TB
+  zh: '|     [一个程序，多个定义](#%28part._pro-many-def%29) |'
+- en: '|     [One More Definition](#%28part._more-def%29) |'
+  id: totrans-6
+  prefs: []
+  type: TYPE_TB
+  zh: '|     [更多定义](#%28part._more-def%29) |'
+- en: '|     [You Are a Programmer Now](#%28part._program-now%29) |'
+  id: totrans-7
+  prefs: []
+  type: TYPE_TB
+  zh: '|     [你现在是一名程序员了](#%28part._program-now%29) |'
+- en: '|     [Not!](#%28part._sec~3anot%29) |'
+  id: totrans-8
+  prefs: []
+  type: TYPE_TB
+  zh: '|     [非！](#%28part._sec~3anot%29) |'
+- en: 'When you were a small child, your parents taught you to count andConsider a
+    quick look at [On Teaching Part I](../notes/note_teaching.html). perform simple
+    calculations with your fingers: “1 + 1 is 2”; “1 + 2 is 3”; and so on. Then they
+    would ask “what’s 3 + 2?” and you would count off the fingers of one hand. They
+    programmed, and you computed. And in some way, that’s really all there is to programming
+    and computing.'
+  id: totrans-9
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 当你还是一个小孩的时候，你的父母教你用手指计数和进行简单的计算：“1 + 1 等于 2”；“1 + 2 等于 3”；等等。然后他们会问“3 + 2 是多少？”你会数出一只手的手指。他们编写程序，你进行计算。以某种方式，这就是编程和计算的全部。
+- en: Download DrRacket from [its web site](https://download.racket-lang.org/).
+  id: totrans-10
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 从[其网站](https://download.racket-lang.org/)下载 DrRacket。
+- en: Now it is time to switch roles. Start DrRacket. Doing so brings up the window
+    of [figure 3](#%28counter._%28figure._fig~3adrracket%29%29). Select “Choose language”
+    from the “Language” menu, which opens a dialog listing “Teaching Languages” for
+    “How to Design Programs.” Choose “Beginning Student” (the Beginning Student Language,
+    or BSL) and click OK to set up DrRacket. With this task completed, you can program,
+    and the DrRacket software becomes the child. Start with the simplest of all calculations.
+    You type
+  id: totrans-11
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 现在是时候转换角色了。启动 DrRacket。这样做会弹出[图 3](#%28counter._%28figure._fig~3adrracket%29%29)的窗口。从“语言”菜单中选择“选择语言”，这将打开一个对话框，列出“如何设计程序”的“教学语言”。选择“初学者”（初学者语言，或
+    BSL）并点击确定来设置 DrRacket。完成此任务后，你就可以编程了，DrRacket 软件变成了孩子。从所有计算中最简单的开始。你输入
+- en: ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) 1 1)
+  id: totrans-12
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) 1 1)
+- en: into the top part of DrRacket, click RUN, and a 2 shows up in the bottom.
+  id: totrans-13
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 将其输入到 DrRacket 的上半部分，点击 RUN，底部就会出现一个 2。
+- en: '![](../Images/8e221db06711f916a48620239e9a4016.png)'
+  id: totrans-14
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_IMG
+  zh: '![](../Images/8e221db06711f916a48620239e9a4016.png)'
+- en: ''
+  id: totrans-15
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: '![](../Images/278cce6a770948ff316946b01fa568fe.png)'
+  id: totrans-16
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_IMG
+  zh: '![](../Images/278cce6a770948ff316946b01fa568fe.png)'
+- en: ''
+  id: totrans-17
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: 'Figure 3: Meet DrRacket (using menu-based (top) and racket-#lang (bottom) teaching
+    languages)'
+  id: totrans-18
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 图 3：认识 DrRacket（使用基于菜单的（顶部）和 racket-#lang（底部）教学语言）
+- en: 'That’s how simple programming is. You ask questions as if DrRacket were a child,
+    and DrRacket computes for you. You can also ask DrRacket to process several requests
+    at once:'
+  id: totrans-19
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这就是编程的简单之处。你就像对 DrRacket 这个孩子提问一样提问，DrRacket 会为你计算。你也可以让 DrRacket 同时处理多个请求：
+- en: '| ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) 2 2)
+    |'
+  id: totrans-20
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) 2 2)
+    |'
+- en: '| ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29) 3 3)
+    |'
+  id: totrans-21
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29) 3 3)
+    |'
+- en: '| ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) 4 2)
+    |'
+  id: totrans-22
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) 4 2)
+    |'
+- en: '| ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) 6 2)
+    |'
+  id: totrans-23
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) 6 2)
+    |'
+- en: 'After you click RUN, you see 4  9  2  3 in the bottom half of DrRacket, which
+    are the expected results.Let’s slow down for a moment and introduce some words:'
+  id: totrans-24
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 点击 RUN 后，你会在 DrRacket 的下半部分看到 4 9 2 3，这是预期的结果。让我们放慢速度，介绍一些词汇：
+- en: The top half of DrRacket is called the definitions area. In this area, you create
+    the programs, which is called editing. As soon as you add a word or change something
+    in the definitions area, the SAVE button shows up in the top-left corner. When
+    you click SAVE for the first time, DrRacket asks you for the name of a file so
+    that it can store your program for good. Once your definitions area is associated
+    with a file, clicking SAVE ensures that the content of the definitions area is
+    stored safely in the file.
+  id: totrans-25
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: DrRacket的上半部分被称为定义区域。在这个区域中，你创建程序，这被称为编辑。一旦你在定义区域中添加一个单词或更改某些内容，顶部左角就会出现保存按钮。当你第一次点击保存时，DrRacket会要求你输入一个文件名，以便它可以永久存储你的程序。一旦你的定义区域与一个文件关联，点击保存将确保定义区域的内容安全地存储在文件中。
+- en: Programs consist of expressions. You have seen expressions in mathematics. For
+    now, an expression is either a plain number or something that starts with a left
+    parenthesis “(” and ends in a matching right parenthesis “)”—<wbr>which DrRacket
+    rewards by shading the area between the pair of parentheses.
+  id: totrans-26
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 程序由表达式组成。你在数学中已经见过表达式。目前，一个表达式要么是一个普通的数字，要么是以左括号“（”开头并以匹配的右括号“）”结束的东西——DrRacket会通过为这对括号之间的区域着色来奖励你。
+- en: 'When you click RUN, DrRacket evaluates the expressions in the definitions area
+    and shows their result in the interactions area. Then, DrRacket, your faithful
+    servant, awaits your commands at the prompt (>). The appearance of the prompt
+    signals that DrRacket is waiting for you to enter additional expressions, which
+    it then evaluates like those in the definitions area:'
+  id: totrans-27
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 当你点击运行时，DrRacket会评估定义区域中的表达式，并在交互区域显示其结果。然后，DrRacket，你的忠实仆人，在提示符（>）处等待你的命令。提示符的出现表明DrRacket正在等待你输入额外的表达式，然后它会像评估定义区域中的表达式那样评估它们：
+- en: '| > ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) 1 1)
+    |'
+  id: totrans-28
+  prefs:
+  - PREF_IND
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) 1 1)
+    |'
+- en: '| 2 |'
+  id: totrans-29
+  prefs:
+  - PREF_IND
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| 2 |'
+- en: 'Enter an expression at the prompt, hit the “return” or “enter” key on your
+    keyboard, and watch how DrRacket responds with the result. You can do so as often
+    as you wish:'
+  id: totrans-30
+  prefs:
+  - PREF_IND
+  type: TYPE_NORMAL
+  zh: 在提示符处输入一个表达式，按键盘上的“return”或“enter”键，然后观察DrRacket如何响应并显示结果。你可以根据需要多次这样做：
+- en: '| > ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) 2 2)
+    |'
+  id: totrans-31
+  prefs:
+  - PREF_IND
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) 2 2)
+    |'
+- en: '| 4 |'
+  id: totrans-32
+  prefs:
+  - PREF_IND
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| 4 |'
+- en: '| > ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29) 3 3)
+    |'
+  id: totrans-33
+  prefs:
+  - PREF_IND
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29) 3 3)
+    |'
+- en: '| 9 |'
+  id: totrans-34
+  prefs:
+  - PREF_IND
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| 9 |'
+- en: '| > ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) 4 2)
+    |'
+  id: totrans-35
+  prefs:
+  - PREF_IND
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) 4 2)
+    |'
+- en: '| 2 |'
+  id: totrans-36
+  prefs:
+  - PREF_IND
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| 2 |'
+- en: '| > ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) 6 2)
+    |'
+  id: totrans-37
+  prefs:
+  - PREF_IND
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) 6 2)
+    |'
+- en: '| 3 |'
+  id: totrans-38
+  prefs:
+  - PREF_IND
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| 3 |'
+- en: '| > ([sqr](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._sqr%29%29) 3)
+    |'
+  id: totrans-39
+  prefs:
+  - PREF_IND
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([sqr](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._sqr%29%29) 3)
+    |'
+- en: '| 9 |'
+  id: totrans-40
+  prefs:
+  - PREF_IND
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| 9 |'
+- en: '| > ([expt](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._expt%29%29) 2 3)
+    |'
+  id: totrans-41
+  prefs:
+  - PREF_IND
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([expt](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._expt%29%29) 2 3)
+    |'
+- en: '| 8 |'
+  id: totrans-42
+  prefs:
+  - PREF_IND
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| 8 |'
+- en: '| > ([sin](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._sin%29%29) 0)
+    |'
+  id: totrans-43
+  prefs:
+  - PREF_IND
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([sin](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._sin%29%29) 0)
+    |'
+- en: '| 0 |'
+  id: totrans-44
+  prefs:
+  - PREF_IND
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| 0 |'
+- en: '| > ([cos](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cos%29%29) [pi](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._pi%29%29))
+    |'
+  id: totrans-45
+  prefs:
+  - PREF_IND
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([cos](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cos%29%29) [pi](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._pi%29%29))
+    |'
+- en: '| #i-1.0 |'
+  id: totrans-46
+  prefs:
+  - PREF_IND
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| #i-1.0 |'
+- en: 'Take a close look at the last number. Its “#i” prefix is short for “I don’t
+    really know the precise number so take that for now” or an inexact number. Unlike
+    your calculator or other programming systems, DrRacket is honest. When it doesn’t
+    know the exact number, it warns you with this special prefix. Later, we will show
+    you really strange facts about “computer numbers,” and you will then truly appreciate
+    that DrRacket issues such warnings.By now you might be wondering whether DrRacket
+    can add more than two numbers at once, and yes, it can! As a matter of fact, it
+    can do it in two different ways:'
+  id: totrans-47
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 仔细观察最后一个数字。它的“#i”前缀代表“我并不真的知道确切的数字，所以先这样用”或者一个不精确的数字。与你的计算器或其他编程系统不同，DrRacket是诚实的。当它不知道确切的数字时，它会用这个特殊前缀来警告你。稍后，我们将向你展示关于“计算机数字”的真正奇怪的事实，那时你将真正感激DrRacket发出这样的警告。到目前为止，你可能想知道DrRacket能否一次添加超过两个数字，答案是肯定的！事实上，它可以用两种不同的方式来做这件事：
+- en: '| > ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) 2 ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) 3 4))
+    |'
+  id: totrans-48
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) 2 ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) 3 4))
+    |'
+- en: '| 9 |'
+  id: totrans-49
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| 9 |'
+- en: '| > ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) 2 3 4)
+    |'
+  id: totrans-50
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) 2 3 4)
+    |'
+- en: '| 9 |'
+  id: totrans-51
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| 9 |'
+- en: The first one is nested arithmetic, as you know it from school. The second one
+    is BSL arithmetic; and the latter is natural, because in this notation you always
+    use parentheses to group operations and numbers together.In BSL,This book does
+    not teach you Racket, even if the editor is called DrRacket. See the Preface,
+    especially the section on DrRacket and the Teaching Languages for details on the
+    choice to develop our own language. every time you want to use a “calculator operation,”
+    you write down an opening parenthesis, the operation you wish to perform, say
+    [+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29),
+    the numbers on which the operation should work (separated by spaces or even line
+    breaks), and, finally, a closing parenthesis. The items following the operation
+    are called the operands. Nested arithmetic means that you can use an expression
+    for an operand, which is why
+  id: totrans-52
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 第一个是你从学校学到的嵌套算术。第二个是BSL算术；后者是自然的，因为在这个表示法中，你总是使用括号来组合操作和数字。在BSL中，这本书不会教你Racket，即使编辑器叫做DrRacket。详见序言，特别是关于DrRacket和教学语言的章节，了解我们选择开发自己语言的选择细节。每次你想使用“计算器操作”时，你写下开括号，你想要执行的操作，比如[+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29)，操作应该作用其上的数字（用空格或甚至换行符分隔），最后，一个闭括号。操作之后的项被称为操作数。嵌套算术意味着你可以用一个表达式作为操作数，这就是为什么
+- en: '| > ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) 2 ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) 3 4))
+    |'
+  id: totrans-53
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) 2 ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) 3 4))
+    |'
+- en: '| 9 |'
+  id: totrans-54
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| 9 |'
+- en: 'is a fine program. You can do this as often as you wish:'
+  id: totrans-55
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 是一个很好的程序。你可以随心所欲地这样做：
+- en: '| > ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) 2 ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29) 3 3) 4))
+    |'
+  id: totrans-56
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) 2 ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29) 3 3) 4))
+    |'
+- en: '| 15 |'
+  id: totrans-57
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| 15 |'
+- en: '| > ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) 2 ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29) 3 ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) 12 4)) 4))
+    |'
+  id: totrans-58
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29)
+    2 ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29)
+    ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29)
+    3 ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29)
+    12 4)) 4)) |'
+- en: '| 15 |'
+  id: totrans-59
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| 15 |'
+- en: '| > ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29) 5 5) ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29) 3 ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) 12 4)) 4))
+    |'
+  id: totrans-60
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29)
+    ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29)
+    5 5) ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29)
+    ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29)
+    3 ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29)
+    12 4)) 4)) |'
+- en: '| 38 |'
+  id: totrans-61
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| 38 |'
+- en: There are no limits to nesting, except for your patience.
+  id: totrans-62
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 嵌套没有限制，除非是你的耐心有限。
+- en: Naturally, when DrRacket calculates for you, it uses the rules that you know
+    and love from math. Like you, it can determine the result of an addition only
+    when all the operands are plain numbers. If an operand is a parenthesized operator
+    expression—<wbr>something that starts with a “(” and an operation—<wbr>it determines
+    the result of that nested expression first. Unlike you, it never needs to ponder
+    which expression to calculate first—<wbr>because this first rule is the only rule
+    there is.
+  id: totrans-63
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 自然地，当 DrRacket 为你计算时，它使用你熟悉和喜爱的数学规则。就像你一样，它只能在所有操作数都是普通数字时确定加法的结果。如果一个操作数是括号内的运算表达式——<wbr>以“（”开头并包含一个运算——<wbr>它首先确定嵌套表达式的结果。与你不相同的是，它永远不需要思考先计算哪个表达式——<wbr>因为这是唯一的规则。
+- en: 'The price for DrRacket’s convenience is that parentheses have meaning. You
+    must enter all these parentheses, and you may not enter too many. For example,
+    while extra parentheses are acceptable to your math teacher, this is not the case
+    for BSL. The expression ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29)  (1)  (2))
+    contains way too many parentheses, and DrRacket lets you know in no uncertain
+    terms:'
+  id: totrans-64
+  prefs: []
+  type: TYPE_NORMAL
+  zh: DrRacket 方便的代价是括号有含义。你必须输入所有这些括号，而且不能输入太多。例如，虽然额外的括号可能被你的数学老师接受，但在 BSL 中并非如此。表达式
+    ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29)
+    (1) (2)) 包含了太多的括号，DrRacket 会明确地告诉你：
+- en: '| > ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) (1) (2))
+    |'
+  id: totrans-65
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29)
+    (1) (2)) |'
+- en: '| function call:expected a function after the open parenthesis, found a number
+    |'
+  id: totrans-66
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| 函数调用：在开括号后期望一个函数，但找到一个数字 |'
+- en: 'Once you get used to BSL programming, though, you will see that it isn’t a
+    price at all. First, you get to use operations on several operands at once, if
+    it is natural to do so:'
+  id: totrans-67
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 一旦你习惯了 BSL 编程，你就会发现这根本不是什么代价。首先，如果你这样做很自然，你可以一次性对多个操作数进行操作：
+- en: '| > ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) 1 2 3 4 5 6 7 8 9 0)
+    |'
+  id: totrans-68
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29)
+    1 2 3 4 5 6 7 8 9 0) |'
+- en: '| 45 |'
+  id: totrans-69
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| 45 |'
+- en: '| > ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29) 1 2 3 4 5 6 7 8 9 0)
+    |'
+  id: totrans-70
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29) 1 2 3 4 5 6 7 8 9 0)
+    |'
+- en: '| 0 |'
+  id: totrans-71
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| 0 |'
+- en: 'If you don’t know what an operation does for several operands, enter an example
+    into the interactions area and hit “return”; DrRacket lets you know whether and
+    how it works. Or use HelpDesk to read the documentation.If you are using the standard
+    BSL option, click “Check Syntax” and notice that the names are now hyper-linked
+    to the documentation in HelpDesk. If you are using #lang htdp/bsl, the names of
+    operations are always linked. Right-click on any name, say [+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29),
+    and choose “View Documentation ...” from the pop-up menu. This action will open
+    a browser window to the appropriate documentation entry. Second, when you read
+    programs that others write, you will never have to wonder which expressions are
+    evaluated first. The parentheses and the nesting will immediately tell you.'
+  id: totrans-72
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如果你不知道一个操作对多个操作数做了什么，可以将一个示例输入到交互区域并按“回车”；DrRacket会告诉你它是否以及如何工作。或者使用HelpDesk阅读文档。如果你使用的是标准BSL选项，点击“检查语法”并注意名称现在已超链接到HelpDesk中的文档。如果你使用#lang
+    htdp/bsl，操作名称始终是超链接的。右键单击任何名称，例如 [+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29)，然后从弹出菜单中选择“查看文档...”。这个操作将打开一个浏览器窗口，显示相应的文档条目。其次，当你阅读其他人编写的程序时，你永远不必
+    wonder 哪些表达式先被评估。括号和嵌套会立即告诉你。
+- en: In this context, to program is to write down comprehensible arithmetic expressions,
+    and to compute is to determine their value. With DrRacket, it is easy to explore
+    this kind of programming and computing.
+  id: totrans-73
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在这种情况下，编程就是写下可理解的算术表达式，计算就是确定它们的值。使用DrRacket，很容易探索这种编程和计算。
+- en: Arithmetic and Arithmetic[🔗](#(part._arithmetic-pro) "Link to here")
+  id: totrans-74
+  prefs:
+  - PREF_H4
+  type: TYPE_NORMAL
+  zh: 算术和算术[🔗](#(part._arithmetic-pro) "链接到这里")
+- en: 'If programming were just about numbers and arithmetic, it would be as boring
+    as mathematics. Fortunately, there is much more to programming than numbers: text,
+    truths, images, and a great deal more.Just kidding: mathematics is a fascinating
+    subject, but you won’t need much of it for now.'
+  id: totrans-75
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如果编程仅仅是关于数字和算术，那它就会像数学一样无聊。幸运的是，编程比数字多得多：文本、真理、图像等等。只是开个玩笑：数学是一个迷人的主题，但现在你不需要太多数学知识。
+- en: 'The first thing you need to know is that in BSL, text is any sequence of keyboard
+    characters enclosed in double quotes ("). We call it a string. Thus, "hello world"
+    is a perfectly fine string; and when DrRacket evaluates this string, it just echoes
+    it back in the interactions area, like a number:'
+  id: totrans-76
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 你需要知道的第一件事是，在BSL中，文本是任何被双引号（")包围的键盘字符序列。我们称之为字符串。因此，"hello world"是一个完美的字符串；当DrRacket评估这个字符串时，它只是在交互区域回显它，就像一个数字：
+- en: '| > "hello world" |'
+  id: totrans-77
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > "hello world" |'
+- en: '| "hello world" |'
+  id: totrans-78
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| "hello world" |'
+- en: 'Indeed, many people’s first program is one that displays exactly this string.Otherwise,
+    you need to know that in addition to an arithmetic of numbers, DrRacket also knows
+    about an arithmetic of strings. So here are two interactions that illustrate this
+    form of arithmetic:'
+  id: totrans-79
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 的确，很多人的第一个程序就是显示这个字符串的程序。否则，你需要知道除了数字的算术之外，DrRacket还了解字符串的算术。所以这里有两次交互，展示了这种算术形式：
+- en: '| > ([string-append](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-append%29%29) "hello" "world")
+    |'
+  id: totrans-80
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([string-append](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-append%29%29) "hello" "world")
+    |'
+- en: '| "helloworld" |'
+  id: totrans-81
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| "helloworld" |'
+- en: '| > ([string-append](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-append%29%29) "hello
+    " "world") |'
+  id: totrans-82
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([string-append](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-append%29%29) "hello
+    " "world") |'
+- en: '| "hello world" |'
+  id: totrans-83
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| "hello world" |'
+- en: 'Just like [+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29),
+    [string-append](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-append%29%29)
+    is an operation; it makes a string by adding the second to the end of the first.
+    As the first interaction shows, it does this literally, without adding anything
+    between the two strings: no blank space, no comma, nothing. Thus, if you want
+    to see the phrase "hello world", you really need to add a space to one of these
+    words somewhere; that’s what the second interaction shows. Of course, the most
+    natural way to create this phrase from the two words is to enter'
+  id: totrans-84
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 就像 [+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29)
+    一样，[string-append](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-append%29%29)
+    也是一个操作；它通过将第二个字符串添加到第一个字符串的末尾来创建一个新的字符串。正如第一个交互所示，它这样做是字面上的，两个字符串之间没有任何添加：没有空格，没有逗号，什么都没有。因此，如果你想看到“hello
+    world”这个短语，你真的需要在其中一个单词中添加一个空格；这就是第二个交互所展示的。当然，从两个单词创建这个短语最自然的方式是将它们输入
+- en: ([string-append](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-append%29%29) "hello" "
+    " "world")
+  id: totrans-85
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: ([string-append](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-append%29%29) "hello" "
+    " "world")
+- en: because [string-append](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-append%29%29),
+    like [+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29),
+    can handle as many operands as desired.
+  id: totrans-86
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 因为 [string-append](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-append%29%29)，就像
+    [+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29)
+    一样，可以处理任意数量的操作数。
+- en: You can do more with strings than append them. You can extract pieces from a
+    string, reverse them, render all letters uppercase (or lowercase), strip blank
+    spaces from the left and right, and so on. And best of all, you don’t have to
+    memorize any of that. If you need to know what you can do with strings, look up
+    the term in HelpDesk.Use F1 or the drop-down menu on the right to open HelpDesk.
+    Look at the manuals for BSL and its section on pre-defined operations, especially
+    those for strings.
+  id: totrans-87
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 你可以对字符串做更多的事情，而不仅仅是连接它们。你可以从字符串中提取片段，反转它们，将所有字母转换为大写（或小写），从左右两侧去除空白，等等。而且最好的是，你不需要记住任何这些。如果你需要知道可以对字符串做什么，请在HelpDesk中查找该术语。使用F1键或右侧的下拉菜单打开HelpDesk。查看BSL手册及其关于预定义操作的章节，特别是那些关于字符串的操作。
+- en: 'If you looked up the primitive operations of BSL, you saw that primitive (sometimes
+    called pre-defined or built-in) operations can consume strings and produce numbers:'
+  id: totrans-88
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如果你查看了BSL的原生操作，你会看到原生操作（有时称为预定义或内置操作）可以消耗字符串并产生数字：
+- en: '| > ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) ([string-length](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-length%29%29) "hello
+    world") 20) |'
+  id: totrans-89
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) ([string-length](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-length%29%29) "hello
+    world") 20) |'
+- en: '| 31 |'
+  id: totrans-90
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| 31 |'
+- en: '| > ([number->string](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._number-~3estring%29%29) 42)
+    |'
+  id: totrans-91
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([number->string](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._number-~3estring%29%29) 42)
+    |'
+- en: '| "42" |'
+  id: totrans-92
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| "42" |'
+- en: 'There is also an operation that converts strings into numbers:'
+  id: totrans-93
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 还有一个将字符串转换为数字的操作：
+- en: '| > ([string->number](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-~3enumber%29%29) "42")
+    |'
+  id: totrans-94
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([string->number](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-~3enumber%29%29) "42")
+    |'
+- en: '| 42 |'
+  id: totrans-95
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| 42 |'
+- en: 'If you expected “forty-two” or something clever along those lines, sorry, that’s
+    really not what you want from a string calculator.The last expression raises a
+    question, though. What if someone uses [string->number](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-~3enumber%29%29)
+    with a string that is not a number wrapped within string quotes? In that case,
+    the operation produces a different kind of result:'
+  id: totrans-96
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如果你期待得到“forty-two”或类似的聪明答案，抱歉，这并不是字符串计算器所能提供的。最后一个表达式提出了一个问题。如果有人使用 [string->number](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-~3enumber%29%29)
+    与一个不是数字的字符串（被字符串引号包围）呢？在这种情况下，操作会产生不同类型的结果：
+- en: '| > ([string->number](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-~3enumber%29%29) "hello
+    world") |'
+  id: totrans-97
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([string->number](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-~3enumber%29%29)
+    "hello world") |'
+- en: '| #false |'
+  id: totrans-98
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| #false |'
+- en: 'This is neither a number nor a string; it is a Boolean. Unlike numbers and
+    strings, Boolean values come in only two varieties: #true and #false. The first
+    is truth, the second falsehood. Even so, DrRacket has several operations for combining
+    Boolean values:'
+  id: totrans-99
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '这既不是一个数字也不是一个字符串；它是一个布尔值。与数字和字符串不同，布尔值只有两种类型：#true 和 #false。前者是真，后者是假。即便如此，DrRacket
+    有几个操作用于组合布尔值：'
+- en: '| > ([and](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._and%29%29) #true #true)
+    |'
+  id: totrans-100
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([and](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._and%29%29)
+    #true #true) |'
+- en: '| #true |'
+  id: totrans-101
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| #true |'
+- en: '| > ([and](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._and%29%29) #true #false)
+    |'
+  id: totrans-102
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([and](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._and%29%29)
+    #true #false) |'
+- en: '| #false |'
+  id: totrans-103
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| #false |'
+- en: '| > ([or](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._or%29%29) #true #false)
+    |'
+  id: totrans-104
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([or](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._or%29%29)
+    #true #false) |'
+- en: '| #true |'
+  id: totrans-105
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| #true |'
+- en: '| > ([or](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._or%29%29) #false #false)
+    |'
+  id: totrans-106
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([or](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._or%29%29)
+    #false #false) |'
+- en: '| #false |'
+  id: totrans-107
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| #false |'
+- en: '| > ([not](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._not%29%29) #false)
+    |'
+  id: totrans-108
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([not](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._not%29%29)
+    #false) |'
+- en: '| #true |'
+  id: totrans-109
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| #true |'
+- en: 'and you get the results that the name of the operation suggests. (Don’t know
+    what [and](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._and%29%29),
+    [or](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._or%29%29),
+    and [not](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._not%29%29)
+    compute? Easy: ([and](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._and%29%29)  x  y)
+    is true if x and y are true; ([or](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._or%29%29)  x  y)
+    is true if either x or y or both are true; and ([not](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._not%29%29)  x)
+    results in #true precisely when x is #false.)It is also useful to “convert” two
+    numbers into a Boolean:'
+  id: totrans-110
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '你会得到操作名称所暗示的结果。（不知道 [and](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._and%29%29)、[or](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._or%29%29)
+    和 [not](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._not%29%29)
+    的计算方式？简单：([and](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._and%29%29)
+    x y) 只有当 x 和 y 都为真时才为真；([or](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._or%29%29)
+    x y) 只要 x 或 y 或两者都为真时才为真；而 ([not](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._not%29%29)
+    x) 当且仅当 x 为 #false 时结果为 #true。）将两个数字“转换为”布尔值也是有用的：'
+- en: '| > ([>](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3e%29%29) 10 9)
+    |'
+  id: totrans-111
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([>](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3e%29%29)
+    10 9) |'
+- en: '| #true |'
+  id: totrans-112
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| #true |'
+- en: '| > ([<](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3c%29%29) -1 0)
+    |'
+  id: totrans-113
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([小于](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3c%29%29)
+    -1 0) |'
+- en: '| #true |'
+  id: totrans-114
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| #true |'
+- en: '| > ([=](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3d%29%29) 42 9)
+    |'
+  id: totrans-115
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([等于](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3d%29%29)
+    42 9) |'
+- en: '| #false |'
+  id: totrans-116
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| #false |'
+- en: 'Stop! Try the following three expressions: ([>=](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3e~3d%29%29)  10  10),
+    ([<=](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3c~3d%29%29)  -1  0),
+    and ([string=?](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string~3d~3f%29%29)  "design"  "tinker").
+    This last one is different again; but don’t worry, you can do it.With all these
+    new kinds of data—<wbr>yes, numbers, strings, and Boolean values are data—<wbr>and
+    operations floating around, it is easy to forget some basics, like nested arithmetic:'
+  id: totrans-117
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 停止！尝试以下三个表达式：([大于等于](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3e~3d%29%29)
+    10 10), ([小于等于](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3c~3d%29%29)
+    -1 0), 和 ([字符串等于](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string~3d~3f%29%29)
+    "design" "tinker"). 这个最后一个又不同了；但别担心，你可以做到的。有了所有这些新的数据类型——是的，数字、字符串和布尔值都是数据——以及周围漂浮的操作，很容易忘记一些基础知识，比如嵌套算术：
+- en: '| ([and](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._and%29%29) ([or](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._or%29%29) ([=](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3d%29%29) ([string-length](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-length%29%29) "hello
+    world") |'
+  id: totrans-118
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([并且](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._and%29%29)
+    ([或者](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._or%29%29)
+    ([等于](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3d%29%29)
+    （[字符串长度](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-length%29%29)
+    "hello world")） |'
+- en: '|             ([string->number](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-~3enumber%29%29) "11"))
+    |'
+  id: totrans-119
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[字符串转数字](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-~3enumber%29%29)
+    "11"） |'
+- en: '|          ([string=?](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string~3d~3f%29%29) "hello
+    world" "good morning")) |'
+  id: totrans-120
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[字符串等于](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string~3d~3f%29%29)
+    "hello world" "good morning"） |'
+- en: '|      ([>=](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3e~3d%29%29) ([+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29) ([string-length](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-length%29%29) "hello
+    world") 60) 80)) |'
+  id: totrans-121
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[大于等于](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3e~3d%29%29)
+    （[加](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29)
+    （[字符串长度](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-length%29%29)
+    "hello world") 60） 80） |'
+- en: 'What is the result of this expression? How did you figure it out? All by yourself?
+    Or did you just type it into DrRacket’s interactions area and hit the “return”
+    key? If you did the latter, do you think you would know how to do this on your
+    own? After all, if you can’t predict what DrRacket does for small expressions,
+    you may not want to trust it when you submit larger tasks than that for evaluation.Before
+    we show you how to do some “real” programming, let’s discuss one more kind of
+    data to spice things up: images.To insert images such as this rocket into DrRacket,
+    use the Insert menu. Or, copy and paste the image from your browser into DrRacket.
+    When you insert an image into the interactions area and hit “return” like this'
+  id: totrans-122
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这个表达式的结果是什么？你是怎么算出来的？完全靠自己吗？还是只是把它输入到DrRacket的交互区域并按下了“回车”键？如果你做了后者，你认为你会在自己一个人时知道如何做这件事吗？毕竟，如果你不能预测DrRacket对小型表达式会做什么，你可能不希望在提交比这更大的任务时依赖它。在我们向你展示如何进行一些“真实”的编程之前，让我们再讨论一种可以增加趣味性的数据类型：图像。要将此类火箭图像插入到DrRacket中，请使用“插入”菜单。或者，从浏览器复制并粘贴图像到DrRacket中。当你将图像插入到交互区域并按回车键时
+- en: '![](../Images/b927b276855f672434339692f24d7af2.png)'
+  id: totrans-123
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_IMG
+  zh: '![](../Images/b927b276855f672434339692f24d7af2.png)'
+- en: DrRacket replies with the image. In contrast to many other programming languages,
+    BSL understands images, and it supports an arithmetic of images just as it supports
+    an arithmetic of numbers or strings. In short, your programs can calculate with
+    images, and you can do so in the interactions area. Furthermore, BSL programmers—<wbr>like
+    the programmers for other programming languages—<wbr>create libraries that others
+    may find helpful. Using such libraries is just like expanding your vocabularies
+    with new words or your programming vocabulary with new primitives. We dub such
+    libraries teachpacks because they are helpful with teaching.
+  id: totrans-124
+  prefs: []
+  type: TYPE_NORMAL
+  zh: DrRacket会回复图像。与许多其他编程语言不同，BSL理解图像，并且它支持图像的算术运算，就像它支持数字或字符串的算术运算一样。简而言之，你的程序可以用图像进行计算，你可以在交互区域这样做。此外，BSL程序员——<wbr>就像其他编程语言的程序员一样——<wbr>创建其他人可能觉得有用的库。使用这样的库就像用新词或新原语扩展你的词汇量一样。我们称之为教学包，因为它们对教学很有帮助。
+- en: Add ([require](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._require%29%29)  2htdp/image)
+    to the definitions area, or select Add Teachpack from the Language menu and choose
+    image from the Preinstalled HtDP/2e Teachpack menu.
+  id: totrans-125
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '在定义区域添加([require](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._require%29%29)  2htdp/image)，或者从语言菜单中选择添加教学包，并在预安装的HtDP/2e教学包菜单中选择图像。 '
+- en: 'One important teachpack—<wbr>2htdp/image—<wbr>supports operations for computing
+    the width and height of an image:'
+  id: totrans-126
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 一个重要的教学包——<wbr>2htdp/image——<wbr>支持计算图像的宽度和高度：
+- en: ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29) ([image-width](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-width%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png)) ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png)))
+  id: totrans-127
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29) ([image-width](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-width%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png)) ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png)))
+- en: 'Once your program includes the teachpack, clicking RUN gives you 1176 because
+    that’s the area of a 28 by 42 image.You don’t have to use Google to find images
+    and insert them in your DrRacket programs with the “Insert” menu. You can also
+    instruct DrRacket to create simple images from scratch:'
+  id: totrans-128
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 一旦你的程序包含了教学包，点击运行会得到1176，因为那是28乘以42图像的面积。你不必使用Google来查找图像，并通过“插入”菜单将它们插入到DrRacket程序中。你也可以指示DrRacket从头开始创建简单的图像：
+- en: '| > ([circle](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._circle%29%29) 10 "solid" "red")
+    |'
+  id: totrans-129
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([circle](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._circle%29%29) 10 "solid" "red")
+    |'
+- en: '| ![image](../Images/3f2c33d0d6eb73e21274a2854d252ebf.png) |'
+  id: totrans-130
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ![image](../Images/3f2c33d0d6eb73e21274a2854d252ebf.png) |'
+- en: '| > ([rectangle](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._rectangle%29%29) 30 20 "outline" "blue")
+    |'
+  id: totrans-131
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([rectangle](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._rectangle%29%29) 30 20 "outline" "blue")
+    |'
+- en: '| ![image](../Images/2101c9adfedf5228d6d43401fa72048d.png) |'
+  id: totrans-132
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ![image](../Images/2101c9adfedf5228d6d43401fa72048d.png) |'
+- en: 'When the result of an expression is an image, DrRacket draws it into the interactions
+    area. But otherwise, a BSL program deals with images as data that is just like
+    numbers. In particular, BSL has operations for combining images in the same way
+    that it has operations for adding numbers or appending strings:'
+  id: totrans-133
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 当一个表达式的结果是图像时，DrRacket 将其绘制到交互区域。但除此之外，BSL 程序将图像作为与数字类似的数据处理。特别是，BSL 有用于组合图像的操作，就像它有用于添加数字或连接字符串的操作一样：
+- en: '|'
+  id: totrans-134
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '|'
+- en: ''
+  id: totrans-135
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: '&#124; > ([overlay](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._overlay%29%29) ([circle](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._circle%29%29) 5 "solid" "red")
+    &#124;'
+  id: totrans-136
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '&#124; > ([overlay](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._overlay%29%29) ([circle](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._circle%29%29) 5 "solid" "red")
+    &#124;'
+- en: '&#124;            ([rectangle](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._rectangle%29%29) 20 20 "solid" "blue"))
+    &#124;'
+  id: totrans-137
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '&#124;            ([rectangle](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._rectangle%29%29) 20 20 "solid" "blue"))
+    &#124;'
+- en: ''
+  id: totrans-138
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: '|'
+  id: totrans-139
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '|'
+- en: '| ![image](../Images/d45da13cb5745f08ca075da4c86b8a0f.png) |'
+  id: totrans-140
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ![image](../Images/d45da13cb5745f08ca075da4c86b8a0f.png) |'
+- en: 'Overlaying these images in the opposite order produces a solid blue square:'
+  id: totrans-141
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 以相反的顺序叠加这些图像会产生一个实心蓝色正方形：
+- en: '|'
+  id: totrans-142
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '|'
+- en: ''
+  id: totrans-143
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: '&#124; > ([overlay](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._overlay%29%29) ([rectangle](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._rectangle%29%29) 20 20 "solid" "blue")
+    &#124;'
+  id: totrans-144
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '&#124; > ([overlay](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._overlay%29%29) ([rectangle](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._rectangle%29%29) 20 20 "solid" "blue")
+    &#124;'
+- en: '&#124;            ([circle](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._circle%29%29) 5 "solid" "red"))
+    &#124;'
+  id: totrans-145
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '&#124;            ([circle](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._circle%29%29) 5 "solid" "red"))
+    &#124;'
+- en: ''
+  id: totrans-146
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: '|'
+  id: totrans-147
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '|'
+- en: '| ![image](../Images/053f5a8892f4dafed0bbb9d706aeba73.png) |'
+  id: totrans-148
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ![image](../Images/053f5a8892f4dafed0bbb9d706aeba73.png) |'
+- en: 'Stop and reflect on this last result for a moment.As you can see, [overlay](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._overlay%29%29)
+    is more like [string-append](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-append%29%29)
+    than [+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29),
+    but it does “add” images just like [string-append](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-append%29%29)
+    “adds” strings and [+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29)
+    adds numbers. Here is another illustration of the idea:'
+  id: totrans-149
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 停下来，对最后一个结果进行一下反思。正如你所见，[overlay](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._overlay%29%29)
+    更像是 [string-append](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-append%29%29)
+    而不是 [+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29)，但它确实像
+    [string-append](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._string-append%29%29)
+    “添加”字符串和 [+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29)
+    添加数字一样“添加”图像。这里是对这个想法的另一个说明：
+- en: '| > ([image-width](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-width%29%29) ([square](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._square%29%29) 10 "solid" "red"))
+    |'
+  id: totrans-150
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([image-width](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-width%29%29) ([square](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._square%29%29) 10 "solid" "red"))
+    |'
+- en: '| 10 |'
+  id: totrans-151
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| 10 |'
+- en: '|'
+  id: totrans-152
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '|'
+- en: ''
+  id: totrans-153
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: '&#124; > ([image-width](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-width%29%29)
+    &#124;'
+  id: totrans-154
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '&#124; > ([image-width](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-width%29%29)
+    &#124;'
+- en: '&#124;     ([overlay](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._overlay%29%29) ([rectangle](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._rectangle%29%29) 20 20 "solid" "blue")
+    &#124;'
+  id: totrans-155
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '|            ([overlay](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._overlay%29%29) ([rectangle](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._rectangle%29%29) 20 20 "solid" "blue")
+    | '
+- en: '&#124;              ([circle](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._circle%29%29) 5 "solid" "red")))
+    &#124;'
+  id: totrans-156
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '|            ([circle](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._circle%29%29) 5 "solid" "red")))
+    | '
+- en: ''
+  id: totrans-157
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: '|'
+  id: totrans-158
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '|'
+- en: '| 20 |'
+  id: totrans-159
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| 20 |'
+- en: 'These interactions with DrRacket don’t draw anything at all; they really just
+    measure their width.Two more operations matter: [empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29)
+    and [place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29).
+    The first creates a scene, a special kind of rectangle. The second places an image
+    into such a scene:'
+  id: totrans-160
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这些与DrRacket的交互实际上并没有绘制任何东西；它们实际上只是测量它们的宽度。还有两个操作很重要：[empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29)
+    和 [place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29)。第一个创建了一个场景，一种特殊的矩形。第二个将一个图像放入这样的场景中：
+- en: '| ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ([circle](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._circle%29%29) 5 "solid" "green")
+    |'
+  id: totrans-161
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ([circle](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._circle%29%29) 5 "solid" "green")
+    | '
+- en: '|              50 80 |'
+  id: totrans-162
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|            50 80 |'
+- en: '|              ([empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) 100 100))
+    |'
+  id: totrans-163
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|            ([empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) 100 100))
+    |'
+- en: and you get this:Not quite. The image comes without a grid. We superimpose the
+    grid on the empty scene so that you can see where exactly the green dot is placed.
+  id: totrans-164
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 您会得到这个：不完全正确。图片没有网格。我们在空场景上叠加网格，这样您就可以看到绿色点确切放置的位置。
+- en: '![image](../Images/745527d2d8817fb19a06b8fb770904b1.png)'
+  id: totrans-165
+  prefs:
+  - PREF_BQ
+  type: TYPE_IMG
+  zh: '![图片](../Images/745527d2d8817fb19a06b8fb770904b1.png)'
+- en: 'As you can see from this image, the origin (or (0,0)) is in the upper-left
+    corner. Unlike in mathematics, the y-coordinate is measured downward, not upward.
+    Otherwise, the image shows what you should have expected: a solid green disk at
+    the coordinates (50,80) in a 100 by 100 empty rectangle.'
+  id: totrans-166
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如您从这张图片中可以看到，原点（或（0，0））位于左上角。与数学不同，y坐标是向下测量的，而不是向上。否则，图片显示了您应该预期的内容：在100x100的空矩形中，坐标（50，80）处有一个实心绿色圆盘。
+- en: Let’s summarize again. To program is to write down an arithmetic expression,
+    but you’re no longer restricted to boring numbers. In BSL, arithmetic is the arithmetic
+    of numbers, strings, Booleans, and even images. To compute, though, still means
+    to determine the value of an expression—<wbr>except that this value can be a string,
+    a number, a Boolean, or an image.
+  id: totrans-167
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 让我们再次总结。编程就是写下算术表达式，但您不再局限于无聊的数字。在BSL中，算术是数字、字符串、布尔值甚至图像的算术。然而，计算仍然意味着确定表达式的值——<wbr>只不过这个值可以是字符串、数字、布尔值或图像。
+- en: And now you’re ready to write programs that make rockets fly.
+  id: totrans-168
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 现在您已经准备好编写让火箭飞行的程序了。
+- en: Inputs and Output[🔗](#(part._some-i/o) "Link to here")
+  id: totrans-169
+  prefs:
+  - PREF_H4
+  type: TYPE_NORMAL
+  zh: 输入和输出[🔗](#(part._some-i/o) "链接至此")
+- en: The programs you have written so far are pretty boring. You write down an expression
+    or several expressions; you click RUN; you see some results. If you click RUN
+    again, you see the exact same results. As a matter of fact, you can click RUN
+    as often as you want, and the same results show up. In short, your programs really
+    are like calculations on a pocket calculator, except that DrRacket calculates
+    with all kinds of data, not just numbers.
+  id: totrans-170
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 您迄今为止编写的程序相当无聊。您写下了一个或几个表达式；您点击运行；您看到一些结果。如果您再次点击运行，您将看到完全相同的结果。事实上，您可以随时点击运行，并且会显示相同的结果。简而言之，您的程序实际上就像口袋计算器上的计算一样，只不过DrRacket使用各种数据来计算，而不仅仅是数字。
+- en: 'That’s good news and bad news. It is good because programming and computing
+    ought to be a natural generalization of using a calculator. It is bad because
+    the purpose of programming is to deal with lots of data and to get lots of different
+    results, with more or less the same calculations. (It should also compute these
+    results quickly, at least faster than we can.) That is, you need to learn more
+    still before you know how to program. No need to worry though: with all your knowledge
+    about arithmetic of numbers, strings, Boolean values, and images, you’re almost
+    ready to write a program that creates movies, not just some silly program for
+    displaying “hello world” somewhere. And that’s what we’re going to do next.'
+  id: totrans-171
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这是个好消息，也是个坏消息。好消息是，编程和计算应该是使用计算器的自然推广。坏消息是，编程的目的是处理大量数据，并得到许多不同的结果，这些结果在计算上或多或少是相同的。（它还应该快速计算这些结果，至少比我们快。）也就是说，在你学会编程之前，你还需要学习更多。不过，不用担心：凭借你对数字、字符串、布尔值和图像的算术知识，你几乎准备好编写一个创建电影的程序了，而不仅仅是显示“hello
+    world”的愚蠢程序。这正是我们接下来要做的。
+- en: 'Just in case you didn’t know, a movie is a sequence of images that are rapidly
+    displayed in order. If your algebra teachers had known about the “arithmetic of
+    images” that you saw in the preceding section, you could have produced movies
+    in algebra instead of boring number sequences. Well, here is one more such table:'
+  id: totrans-172
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 'Just in case you didn’t know, a movie is a sequence of images that are rapidly
+    displayed in order. If your algebra teachers had known about the “arithmetic of
+    images” that you saw in the preceding section, you could have produced movies
+    in algebra instead of boring number sequences. Well, here is one more such table:'
+- en: '| x = |  | 1 |  | 2 |  | 3 |  | 4 |  | 5 |  | 6 |  | 7 |  | 8 |  | 9 |  | 10
+    |'
+  id: totrans-173
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| x = |  | 1 |  | 2 |  | 3 |  | 4 |  | 5 |  | 6 |  | 7 |  | 8 |  | 9 |  | 10
+    |'
+- en: '|  |'
+  id: totrans-174
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|  |'
+- en: '| y = |  | 1 |  | 4 |  | 9 |  | 16 |  | 25 |  | 36 |  | 49 |  | 64 |  | 81
+    |  | ? |'
+  id: totrans-175
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| y = |  | 1 |  | 4 |  | 9 |  | 16 |  | 25 |  | 36 |  | 49 |  | 64 |  | 81
+    |  | ? |'
+- en: Your teachers would now ask you to fill in the blank, that is, replace the “?”
+    mark with a number.
+  id: totrans-176
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 你的老师现在会要求你填写空白，也就是说，用数字替换“？”标记。
+- en: 'It turns out that making a movie is no more complicated than completing a table
+    of numbers like that. Indeed, it is all about such tables:'
+  id: totrans-177
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 结果表明，制作一部电影并不比完成一个像那样的数字表格更复杂。事实上，这完全关乎这样的表格：
+- en: '| x = |  | 1 |  | 2 |  | 3 |  | 4 |'
+  id: totrans-178
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| x = |  | 1 |  | 2 |  | 3 |  | 4 |'
+- en: '|  |'
+  id: totrans-179
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|  |'
+- en: '| y = |  | ![image](../Images/7a989c6283fa16916c9f006e61068159.png) |  | ![image](../Images/3254f6527ef8c518b72cc79299833d16.png)
+    |  | ![image](../Images/d55c7b074bf95c28b538af5ac3db7743.png) |  | ![image](../Images/fa31758920ce646559f20f9c145c7a24.png)
+    |'
+  id: totrans-180
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| y = |  | ![image](../Images/7a989c6283fa16916c9f006e61068159.png) |  | ![image](../Images/3254f6527ef8c518b72cc79299833d16.png)
+    |  | ![image](../Images/d55c7b074bf95c28b538af5ac3db7743.png) |  | ![image](../Images/fa31758920ce646559f20f9c145c7a24.png)
+    |'
+- en: 'To be concrete, your teacher should ask you here to draw the fourth image,
+    the fifth, and the 1273rd one because a movie is just a lot of images, some 20
+    or 30 of them per second. So you need some 1200 to 1800 of them to make one minute’s
+    worth of it.You may also recall that your teacher not only asked for the fourth
+    or fifth number in some sequence but also for an expression that determines any
+    element of the sequence from a given x. In the numeric example, the teacher wants
+    to see something like this:'
+  id: totrans-181
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 具体来说，你的老师应该要求你在这里画出第四个图像，第五个，以及第1273个图像，因为一部电影就是很多图像的连续显示，每秒大约有20或30个图像。因此，你需要大约1200到1800个图像来制作一分钟的影片。你可能也记得，你的老师不仅要求你给出某个序列中的第四个或第五个数，还要求给出一个表达式，从给定的x值确定序列中的任何元素。在数字示例中，老师希望看到类似这样的东西：
+- en: '![image](../Images/dda81cf9d7353f0c2c5ea4e5d720c0dc.png)'
+  id: totrans-182
+  prefs:
+  - PREF_BQ
+  type: TYPE_IMG
+  zh: '![image](../Images/dda81cf9d7353f0c2c5ea4e5d720c0dc.png)'
+- en: If you plug in 1, 2, 3, and so on for x, you get 1, 4, 9, and so on for y—<wbr>just
+    as the table says. For the sequence of images, you could say something like
+  id: totrans-183
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如果你将1，2，3等依次代入x，你会得到y的值，如1，4，9等——正如表格所示。对于图像序列，你可以说
+- en: y = the image that contains a dot x2 pixels below the top.
+  id: totrans-184
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: y = 包含一个点x2像素低于顶部的图像。
+- en: 'The key is that these one-liners are not just expressions but functions.At
+    first glance, functions are like expressions, always with a y on the left, followed
+    by an = sign, and an expression. They aren’t expressions, however. And the notation
+    you often see in school for functions is utterly misleading. In DrRacket, you
+    therefore write functions a bit differently:'
+  id: totrans-185
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 关键在于这些一行代码不仅仅是表达式，而是函数。乍一看，函数就像表达式一样，总是左边有一个y，后面跟着一个等号，然后是一个表达式。然而，它们并不是表达式。而且，你在学校经常看到的函数的符号是完全误导人的。因此，在DrRacket中，你写函数的方式略有不同：
+- en: ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) (y x) ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29) x x))
+  id: totrans-186
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: ([定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) (y x) ([乘](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29) x x))
+- en: The [define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    says “consider y a function,” which, like an expression, computes a value. A function’s
+    value, though, depends on the value of something called the input, which we express
+    with (y  x). Since we don’t know what this input is, we use a name to represent
+    the input. Following the mathematical tradition, we use x here to stand in for
+    the unknown input; but pretty soon, we will use all kinds of names.
+  id: totrans-187
+  prefs: []
+  type: TYPE_NORMAL
+  zh: The [定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    says “consider y a function,” which, like an expression, computes a value. A function’s
+    value, though, depends on the value of something called the input, which we express
+    with (y  x). Since we don’t know what this input is, we use a name to represent
+    the input. Following the mathematical tradition, we use x here to stand in for
+    the unknown input; but pretty soon, we will use all kinds of names.
+- en: This second part means you must supply one number—<wbr>for x—<wbr>to determine
+    a specific value for y. When you do, DrRacket plugs the value for x into the expression
+    associated with the function. Here the expression is ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29)  x  x).
+    Once x is replaced with a value, say 1, DrRacket can compute the result of the
+    expressions, which is also called the output of the function.
+  id: totrans-188
+  prefs: []
+  type: TYPE_NORMAL
+  zh: This second part means you must supply one number—<wbr>for x—<wbr>to determine
+    a specific value for y. When you do, DrRacket plugs the value for x into the expression
+    associated with the function. Here the expression is ([乘](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29)  x  x).
+    Once x is replaced with a value, say 1, DrRacket can compute the result of the
+    expressions, which is also called the output of the function.
+- en: Click RUN and watch nothing happen. Nothing shows up in the interactions area.
+    Nothing seems to change anywhere else in DrRacket. It is as if you hadn’t accomplished
+    anything. But you did. You actually defined a function and informed DrRacket about
+    its existence. As a matter of fact, the latter is now ready for you to use the
+    function. Enter
+  id: totrans-189
+  prefs: []
+  type: TYPE_NORMAL
+  zh: Click RUN and watch nothing happen. Nothing shows up in the interactions area.
+    Nothing seems to change anywhere else in DrRacket. It is as if you hadn’t accomplished
+    anything. But you did. You actually defined a function and informed DrRacket about
+    its existence. As a matter of fact, the latter is now ready for you to use the
+    function. Enter
+- en: (y 1)
+  id: totrans-190
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: (y 1)
+- en: at the prompt in the interactions area and watch a 1 appear in response. The
+    (y  1) is called a function application in DrRacket.Mathematics also calls y(1)
+    a function application, but your teachers forgot to tell you. Try
+  id: totrans-191
+  prefs: []
+  type: TYPE_NORMAL
+  zh: at the prompt in the interactions area and watch a 1 appear in response. The
+    (y  1) is called a function application in DrRacket.Mathematics also calls y(1)
+    a function application, but your teachers forgot to tell you. Try
+- en: (y 2)
+  id: totrans-192
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: (y 2)
+- en: 'and see a 4 pop out. Of course, you can also enter all these expressions in
+    the definitions area and click RUN:'
+  id: totrans-193
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 'and see a 4 pop out. Of course, you can also enter all these expressions in
+    the definitions area and click RUN:'
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) (y x) ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29) x x))
+    |'
+  id: totrans-194
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) (y x) ([乘](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29) x x))
+    |'
+- en: '|   |'
+  id: totrans-195
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   |'
+- en: '| (y 1) |'
+  id: totrans-196
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| (y 1) |'
+- en: '| (y 2) |'
+  id: totrans-197
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| (y 2) |'
+- en: '| (y 3) |'
+  id: totrans-198
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| (y 3) |'
+- en: '| (y 4) |'
+  id: totrans-199
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| (y 4) |'
+- en: '| (y 5) |'
+  id: totrans-200
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| (y 5) |'
+- en: 'In response, DrRacket displays: 1  4  9  16  25, which are the numbers from
+    the table. Now determine the missing entry.What all this means for you is that
+    functions provide a rather economic way of computing lots of interesting values
+    with a single expression. Indeed, programs are functions; and once you understand
+    functions well, you know almost everything there is to know about programming.
+    Given their importance, let’s recap what we know about functions so far:'
+  id: totrans-201
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 'In response, DrRacket displays: 1  4  9  16  25, which are the numbers from
+    the table. Now determine the missing entry.What all this means for you is that
+    functions provide a rather economic way of computing lots of interesting values
+    with a single expression. Indeed, programs are functions; and once you understand
+    functions well, you know almost everything there is to know about programming.
+    Given their importance, let’s recap what we know about functions so far:'
+- en: First,
+  id: totrans-202
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: First,
+- en: ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)  (FunctionName  InputName)  BodyExpression)
+  id: totrans-203
+  prefs:
+  - PREF_IND
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: ([定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)  (FunctionName  InputName)  BodyExpression)
+- en: 'is a function definition. You recognize it as such because it starts with the
+    “[define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)”
+    keyword. It essentially consists of three pieces: two names and an expression.
+    The first name is the name of the function; you need it to apply the function
+    as often as you wish. The second name—<wbr>called a parameter—<wbr>represents
+    the input of the function, which is unknown until you apply the function. The
+    expression, dubbed body, computes the output of the function for a specific input.'
+  id: totrans-204
+  prefs:
+  - PREF_IND
+  type: TYPE_NORMAL
+  zh: 是一个函数定义。你可以通过它以“[define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)”关键字开头来识别它。它本质上由三部分组成：两个名称和一个表达式。第一个名称是函数的名称；你需要它来多次应用函数。第二个名称——<wbr>称为参数——<wbr>代表函数的输入，直到你应用函数之前它是未知的。表达式，称为主体，计算特定输入的函数输出。
+- en: Second,
+  id: totrans-205
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 第二，
+- en: (FunctionName  ArgumentExpression)
+  id: totrans-206
+  prefs:
+  - PREF_IND
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: (FunctionName  ArgumentExpression)
+- en: is a function application. The first part tells DrRacket which function you
+    wish to use. The second part is the input to which you want to apply the function.
+    If you were reading a Windows or a Mac manual, it might tell you that this expression
+    “launches” the “application” called FunctionName and that it is going to process
+    ArgumentExpression as the input. Like all expressions, the latter is possibly
+    a plain piece of data or a deeply nested expression.
+  id: totrans-207
+  prefs:
+  - PREF_IND
+  type: TYPE_NORMAL
+  zh: 是一个函数应用。第一部分告诉DrRacket你希望使用哪个函数。第二部分是你想要应用函数的输入。如果你正在阅读Windows或Mac手册，它可能会告诉你这个表达式“启动”了一个名为FunctionName的“应用程序”，并且它将处理ArgumentExpression作为输入。像所有表达式一样，后者可能是一段普通的数据或一个深度嵌套的表达式。
+- en: 'Functions can input more than numbers, and they can output all kinds of data,
+    too. Our next task is to create a function that simulates the second table—<wbr>the
+    one with images of a colored dot—<wbr>just like the first function simulated the
+    numeric table. Since the creation of images from expressions isn’t something you
+    know from high school, let’s start simply. Do you remember [empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29)?
+    We quickly mentioned it at the end of the previous section. When you type it into
+    the interactions area, like that:'
+  id: totrans-208
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 函数不仅可以输入数字，还可以输出各种类型的数据。我们的下一个任务是创建一个函数来模拟第二个表格——<wbr>包含彩色点图像的表格——<wbr>就像第一个函数模拟了数字表格一样。由于从高中开始，你并不了解如何从表达式创建图像，所以让我们从简单开始。你还记得[empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29)吗？我们在上一个部分的结尾简要提到了它。当你将它输入到交互区域时，就像这样：
+- en: '| > ([empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) 100 60)
+    |'
+  id: totrans-209
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) 100 60)
+    |'
+- en: '| ![image](../Images/3adf8ff1004486241d764ad8d18c6074.png) |'
+  id: totrans-210
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ![image](../Images/3adf8ff1004486241d764ad8d18c6074.png) |'
+- en: 'DrRacket produces an empty rectangle, also called a scene. You can add images
+    to a scene with [place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29):'
+  id: totrans-211
+  prefs: []
+  type: TYPE_NORMAL
+  zh: DrRacket会生成一个空矩形，也称为场景。你可以使用[place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29)将图像添加到场景中：
+- en: '| > ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ![image](../Images/f63d2d9544f9b6fbc078749642a3233b.png) 50 23 ([empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) 100 60))
+    |'
+  id: totrans-212
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ![image](../Images/f63d2d9544f9b6fbc078749642a3233b.png) 50 23 ([empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) 100 60))
+    |'
+- en: '| ![image](../Images/16b4b70974b76d51880eea991436e3bf.png) |'
+  id: totrans-213
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ![image](../Images/16b4b70974b76d51880eea991436e3bf.png) |'
+- en: 'Think of the rocket as an object that is like the dot in the above table from
+    your mathematics class. The difference is that a rocket is interesting.Next, you
+    should make the rocket descend, just like the dot in the above table. From the
+    preceding section, you know how to achieve this effect by increasing the y-coordinate
+    that is supplied to [place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29):'
+  id: totrans-214
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 将火箭想象成类似于你数学课上表格中的点的物体。不同之处在于火箭更有趣。接下来，你应该让火箭下降，就像上面表格中的点一样。从前一节中，你知道如何通过增加提供给
+    [place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29)
+    的 y 坐标来实现这种效果：
+- en: '| > ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ![image](../Images/cb743f6c5829c1ed6f748c068fa9aab3.png) 50 20 ([empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) 100 60))
+    |'
+  id: totrans-215
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([放置图像](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29)
+    ![image](../Images/cb743f6c5829c1ed6f748c068fa9aab3.png) 50 20 ([空场景](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29)
+    100 60)) |'
+- en: '| ![image](../Images/f01798015472173d7d6418d076711b39.png) |'
+  id: totrans-216
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ![image](../Images/f01798015472173d7d6418d076711b39.png) |'
+- en: '| > ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ![image](../Images/601c55dcbaa771e4aa0b2f7da3f28434.png) 50 30 ([empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) 100 60))
+    |'
+  id: totrans-217
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([放置图像](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29)
+    ![image](../Images/601c55dcbaa771e4aa0b2f7da3f28434.png) 50 30 ([空场景](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29)
+    100 60)）|'
+- en: '| ![image](../Images/7ec3e73e9de17e555aef3cdfb84f8f46.png) |'
+  id: totrans-218
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ![image](../Images/7ec3e73e9de17e555aef3cdfb84f8f46.png) |'
+- en: '| > ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ![image](../Images/1a5a4dc491d51c334ed82606e8fc0358.png) 50 40 ([empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) 100 60))
+    |'
+  id: totrans-219
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > ([放置图像](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29)
+    ![image](../Images/1a5a4dc491d51c334ed82606e8fc0358.png) 50 40 ([空场景](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29)
+    100 60)) |'
+- en: '| ![image](../Images/9868cd43def7cf1b62ee40b5df654f5b.png) |'
+  id: totrans-220
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ![image](../Images/9868cd43def7cf1b62ee40b5df654f5b.png) |'
+- en: All that’s needed now is to produce lots of these scenes easily and to display
+    all of them in rapid order.
+  id: totrans-221
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 现在需要的是轻松地生成大量这些场景，并以快速顺序显示它们。
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) (picture-of-rocket height)
+    |'
+  id: totrans-222
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    (火箭图片 高度) |'
+- en: '|   ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png) 50 height ([empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) 100 60)))
+    |'
+  id: totrans-223
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[放置图像](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29)
+    ![image](../Images/b927b276855f672434339692f24d7af2.png) 50 高度 ([空场景](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29)
+    100 60)）|'
+- en: ''
+  id: totrans-224
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: 'Figure 4: Landing a rocket (version 1)'
+  id: totrans-225
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 图4：火箭着陆（版本1）
+- en: 'The first goal can be achieved with a function, of course; see [figure 4](#%28counter._%28figure._fig~3apicture-of-rocket..v1%29%29).In
+    BSL, you can use all kinds of characters in names, including “-” and “.”. Yes,
+    this is a function definition. Instead of y, it uses the name picture-of-rocket,
+    a name that immediately tells you what the function outputs: a scene with a rocket.
+    Instead of x, the function definition uses height for the name of its parameter,
+    a name that suggests that it is a number and that it tells the function where
+    to place the rocket. The body expression of the function is exactly like the series
+    of expressions with which we just experimented, except that it uses height in
+    place of a number. And we can easily create all of those images with this one
+    function:'
+  id: totrans-226
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 当然，第一个目标可以通过一个函数来实现；参见[图4](#%28counter._%28figure._fig~3apicture-of-rocket..v1%29%29)。在BSL中，你可以在名称中使用所有类型的字符，包括“-”和“.”。是的，这是一个函数定义。它使用picture-of-rocket而不是y作为名称，这个名字立即告诉你函数的输出：一个火箭场景。它使用height而不是x作为其参数的名称，这个名字暗示它是一个数字，并且它告诉函数火箭放置的位置。函数的主体表达式与我们刚刚实验的一系列表达式完全一样，只是它使用height代替了数字。我们可以用这个函数轻松地创建所有这些图像：
+- en: '| (picture-of-rocket 0) |'
+  id: totrans-227
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| (picture-of-rocket 0) |'
+- en: '| (picture-of-rocket 10) |'
+  id: totrans-228
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| (picture-of-rocket 10) |'
+- en: '| (picture-of-rocket 20) |'
+  id: totrans-229
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| (picture-of-rocket 20) |'
+- en: '| (picture-of-rocket 30) |'
+  id: totrans-230
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| (picture-of-rocket 30) |'
+- en: 'Try this out in the definitions area or the interactions area; both create
+    the expected scenes.The second goal requires knowledge about a primitive operation
+    from another teachpack: 2htdp/universe: [animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29).'
+  id: totrans-231
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '在定义区域或交互区域尝试这个；两者都会创建预期的场景。第二个目标需要了解来自另一个教学包的原始操作：2htdp/universe: [animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29)。'
+- en: Add ([require](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._require%29%29)  2htdp/universe)
+    to the definitions area, or select Add Teachpack from the Language menu and choose
+    universe from the Preinstalled HtDP/2e Teachpack menu.
+  id: totrans-232
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 将([require](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._require%29%29)  2htdp/universe)添加到定义区域，或者从语言菜单中选择添加教学包，并在预安装的HtDP/2e教学包菜单中选择universe。
+- en: 'So, click RUN and enter the following expression:'
+  id: totrans-233
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 因此，点击运行并输入以下表达式：
+- en: ([animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29) picture-of-rocket)
+  id: totrans-234
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: ([animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29) picture-of-rocket)
+- en: Stop and note that the argument expression is a function. Don’t worry for now
+    about using functions as arguments; it works well with [animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29),
+    but don’t try to define functions like [animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29)
+    at home just yet.
+  id: totrans-235
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 停下来注意，参数表达式是一个函数。现在不必担心将函数用作参数；它与[animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29)一起工作得很好，但不要尝试在家中定义像[animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29)这样的函数。
+- en: As soon as you hit the “return” key, DrRacket evaluates the expression; but
+    it does not display a result, not even a prompt. It opens another window—<wbr>a
+    canvas—<wbr>and starts a clock that ticks 28 times per second. Every time the
+    clock ticks, DrRacket applies picture-of-rocket to the number of ticks passed
+    since this function call. The results of these function calls are displayed in
+    the canvas, and it produces the effect of an animated movie. The simulation runs
+    until you close the window. At that point, [animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29)
+    returns the number of ticks that have passed.
+  id: totrans-236
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 一旦按下“返回”键，DrRacket就会评估表达式；但它不会显示结果，甚至没有提示。它打开另一个窗口——<wbr>一个画布——<wbr>并开始一个每秒滴答28次的时钟。每当时钟滴答时，DrRacket都会将picture-of-rocket应用于自该函数调用以来经过的滴答次数。这些函数调用的结果会在画布上显示，并产生动画电影的效果。模拟运行直到你关闭窗口。到那时，[animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29)返回经过的滴答次数。
+- en: 'The question is where the images on the window come from. The short explanation
+    is that [animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29)
+    runs its operand on the numbers 0, 1, 2, and so on,[Exercise 298](part_three.html#%28counter._%28exercise._ex~3aanimate%29%29)
+    explains how to design [animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29).
+    and displays the resulting images. The long explanation is this:'
+  id: totrans-237
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 问题是窗口上的图像从哪里来。简短的解释是，[animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29)
+    在数字0、1、2等上运行其操作数，[练习298](part_three.html#%28counter._%28exercise._ex~3aanimate%29%29)
+    解释了如何设计 [animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29)，并显示结果图像。长解释如下：
+- en: '[animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29)
+    starts a clock and counts the number of ticks;'
+  id: totrans-238
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '[animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29)
+    开始计时并计算滴答声的数量；'
+- en: the clock ticks 28 times per second;
+  id: totrans-239
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 时钟每秒滴答28次；
+- en: every time the clock ticks, [animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29)
+    applies the function picture-of-rocket to the current clock tick; and
+  id: totrans-240
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 每当时钟滴答一次，[animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29)
+    就将函数 picture-of-rocket 应用到当前的时钟滴答上；并且
+- en: the scene that this application creates is displayed on the canvas.
+  id: totrans-241
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 该应用程序创建的场景将显示在画布上。
+- en: This means that the rocket first appears at height 0, then 1, then 2, and so
+    on, which explains why the rocket descends from the top of the canvas to the bottom.
+    That is, our three-line program creates some 100 pictures in about 3.5 seconds,
+    and displaying these pictures rapidly creates the effect of a rocket descending
+    to the ground.
+  id: totrans-242
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这意味着火箭最初出现在高度0，然后是1，然后是2，以此类推，这解释了为什么火箭从画布顶部下降到底部。也就是说，我们的三行程序在大约3.5秒内创建了一百多张图片，快速显示这些图片就产生了火箭下降到地面的效果。
+- en: So here is what you learned in this section. Functions are useful because they
+    can process lots of data in a short time. You can launch a function by hand on
+    a few select inputs to ensure that it produces the proper outputs. This is called
+    testing a function. Or, DrRacket can launch a function on lots of inputs with
+    the help of some teachpacks; when you do that, you are running the function. Naturally,
+    DrRacket can launch functions when you press a key on your keyboard or when you
+    manipulate the mouse of your computer. To find out how, keep reading. Whatever
+    triggers a function application isn’t important, but do keep in mind that (simple)
+    programs are functions.
+  id: totrans-243
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 所以，这就是你在本节中学到的内容。函数很有用，因为它们可以在短时间内处理大量数据。你可以手动在几个选定的输入上启动一个函数，以确保它产生正确的输出。这被称为测试一个函数。或者，DrRacket
+    可以在教具包的帮助下在许多输入上启动一个函数；当你这样做时，你就是在运行该函数。自然地，DrRacket 可以在你按下键盘上的键或操纵电脑鼠标时启动函数。要了解如何操作，请继续阅读。触发函数应用的东西并不重要，但请记住，（简单的）程序是函数。
+- en: Many Ways to Compute[🔗](#(part._pro-cond) "Link to here")
+  id: totrans-244
+  prefs:
+  - PREF_H4
+  type: TYPE_NORMAL
+  zh: 许多计算方式[🔗](#(part._pro-cond) "链接到这里")
+- en: When you evaluate ([animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29)  picture-of-rocket),
+    the rocket eventually disappears into the ground. As Venkat Pamulapati notes,
+    SpaceX has landed many rockets vertically since these words were written. That’s
+    plain silly. Rockets in old science fiction movies don’t sink into the ground;
+    they gracefully land on their bottoms, and the movie should end right there.
+  id: totrans-245
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 当你评估 ([animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29)
+    picture-of-rocket) 时，火箭最终会消失到地面。正如 Venkat Pamulapati 所说，SpaceX 自这些话被写下来以来已经垂直着陆了许多火箭。这显然很愚蠢。旧科幻电影中的火箭不会沉入地面；它们优雅地降落在底部，电影应该就在那里结束。
+- en: This idea suggests that computations should proceed differently, depending on
+    the situation. In our example, the picture-of-rocket program should work “as is”
+    while the rocket is in flight. When the rocket’s bottom touches the bottom of
+    the canvas, however, it should stop the rocket from descending any farther.
+  id: totrans-246
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这个想法表明，根据情况的不同，计算应该以不同的方式进行。在我们的例子中，火箭图片程序应该“按原样”工作，当火箭在飞行时。然而，当火箭的底部接触到画布底部时，它应该停止火箭进一步下降。
+- en: 'In a sense, the idea shouldn’t be new to you. Even your mathematics teachers
+    define functions that distinguish various situations:'
+  id: totrans-247
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在某种意义上，这个想法对你来说不应该陌生。即使你的数学老师也会定义函数来区分各种情况：
+- en: '![image](../Images/98e5bac58a3adf5cd5789bc8b4c1cc58.png)'
+  id: totrans-248
+  prefs:
+  - PREF_BQ
+  type: TYPE_IMG
+  zh: '![image](../Images/98e5bac58a3adf5cd5789bc8b4c1cc58.png)'
+- en: 'This sign function distinguishes three kinds of inputs: those numbers that
+    are larger than 0, those equal to 0, and those smaller than 0. Depending on the
+    input, the result of the function is +1, 0, or -1.You can define this function
+    in DrRacket without much ado using a [cond](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)itional
+    expression:'
+  id: totrans-249
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这个符号函数区分了三种输入类型：大于 0 的数、等于 0 的数和小于 0 的数。根据输入的不同，函数的结果是 +1、0 或 -1。你可以使用条件表达式在
+    DrRacket 中轻松定义这个函数：
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) (sign x)
+    |'
+  id: totrans-250
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) (sign x)）
+    |'
+- en: '|   ([cond](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)
+    |'
+  id: totrans-251
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[cond](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)）
+    |'
+- en: '|     [([>](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3e%29%29) x 0) 1]
+    |'
+  id: totrans-252
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[([>](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3e%29%29) x 0) 1]）
+    |'
+- en: '|     [([=](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3d%29%29) x 0) 0]
+    |'
+  id: totrans-253
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[([=](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3d%29%29) x 0) 0]）
+    |'
+- en: '|     [([<](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3c%29%29) x 0) -1]))
+    |'
+  id: totrans-254
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[([<](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3c%29%29) x 0) -1]））
+    |'
+- en: After you click RUN, you can interact with sign like any other function:Open
+    a new tab in DrRacket and start with a clean slate.
+  id: totrans-255
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 点击 RUN 后，你可以像使用其他函数一样与 sign 交互：在 DrRacket 中打开一个新标签页，并从一张白纸开始。
+- en: '| > (sign 10) |'
+  id: totrans-256
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > (sign 10) |'
+- en: '| 1 |'
+  id: totrans-257
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| 1 |'
+- en: '| > (sign -5) |'
+  id: totrans-258
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > (sign -5) |'
+- en: '| -1 |'
+  id: totrans-259
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| -1 |'
+- en: '| > (sign 0) |'
+  id: totrans-260
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > (sign 0) |'
+- en: '| 0 |'
+  id: totrans-261
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| 0 |'
+- en: This is a good time to explore what the STEP button does. Add (sign  -5) to
+    the definitions area and click STEP for the above sign program. When the new window
+    comes up, click the right and left arrows there.
+  id: totrans-262
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 这是个探索 STEP 按钮功能的好时机。在定义区域添加 (sign -5)，然后点击 STEP 来运行上面的符号程序。当新窗口出现时，点击左右箭头。
+- en: In general, a conditional expression has the shape
+  id: totrans-263
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 一般而言，条件表达式具有以下形状
+- en: '| ([cond](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)
+    |'
+  id: totrans-264
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[cond](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)）
+    |'
+- en: '|   [ConditionExpression1 ResultExpression1] |'
+  id: totrans-265
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[ConditionExpression1 ResultExpression1]） |'
+- en: '|   [ConditionExpression2 ResultExpression2] |'
+  id: totrans-266
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[ConditionExpression2 ResultExpression2]） |'
+- en: '|   ... |'
+  id: totrans-267
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （...） |'
+- en: '|   [ConditionExpressionN ResultExpressionN]) |'
+  id: totrans-268
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[ConditionExpressionN ResultExpressionN]） |'
+- en: 'That is, a [cond](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)itional
+    expression consists of as many conditional lines as needed. Each line contains
+    two expressions: the left one is often called condition, and the right one is
+    called result; occasionally we also use question and answer. To evaluate a [cond](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)
+    expression, DrRacket evaluates the first condition expression, ConditionExpression1.
+    If this yields #true, DrRacket replaces the [cond](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)
+    expression with ResultExpression1, evaluates it, and uses the value as the result
+    of the entire [cond](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)
+    expression. If the evaluation of ConditionExpression1 yields #false, DrRacket
+    drops the first line and starts over. In case all condition expressions evaluate
+    to #false, DrRacket signals an error.'
+  id: totrans-269
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 那就是说，一个[条件](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)表达式由所需数量的条件行组成。每一行包含两个表达式：左边的一个通常被称为条件，右边的一个被称为结果；偶尔我们也会使用问题和答案。为了评估一个[条件](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)表达式，DrRacket会评估第一个条件表达式，ConditionExpression1。如果这产生#true，DrRacket会将[条件](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)表达式替换为ResultExpression1，评估它，并使用该值作为整个[条件](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)表达式的结果。如果ConditionExpression1的评估产生#false，DrRacket会丢弃第一行并重新开始。如果所有条件表达式都评估为#false，DrRacket会发出错误信号。
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) (picture-of-rocket.v2 height)
+    |'
+  id: totrans-270
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) (picture-of-rocket.v2 高度)
+    |'
+- en: '|   ([cond](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)
+    |'
+  id: totrans-271
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([条件](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)
+    |'
+- en: '|     [([<=](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3c~3d%29%29) height 60)
+    |'
+  id: totrans-272
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|     ([小于等于](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3c~3d%29%29) 高度 60)
+    |'
+- en: '|      ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png) 50 height
+    |'
+  id: totrans-273
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|      ([放置图像](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png) 50 高度)
+    |'
+- en: '|                   ([empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) 100 60))]
+    |'
+  id: totrans-274
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|                   ([空场景](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) 100 60))]
+    |'
+- en: '|     [([>](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3e%29%29) height 60)
+    |'
+  id: totrans-275
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|     ([大于](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3e%29%29) 高度 60)
+    |'
+- en: '|      ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png) 50 60
+    |'
+  id: totrans-276
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|      ([放置图像](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png) 50 60
+    |'
+- en: '|                   ([empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) 100 60))]))
+    |'
+  id: totrans-277
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|                   ([空场景](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) 100 60))]))
+    |'
+- en: ''
+  id: totrans-278
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: 'Figure 5: Landing a rocket (version 2)'
+  id: totrans-279
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 图5：火箭着陆（版本2）
+- en: With this knowledge, you can now change the course of the simulation. The goal
+    is to not let the rocket descend below the ground level of a 100-by-60 scene.
+    Since the picture-of-rocket function consumes the height where it should place
+    the rocket in the scene, a simple test comparing the given height to the maximum
+    height appears to suffice.
+  id: totrans-280
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 带着这些知识，你现在可以改变模拟的进程。目标是不要让火箭下降到100x60场景的地面以下。由于picture-of-rocket函数消耗了它应该在场景中放置火箭的高度，因此将给定的高度与最大高度进行比较的简单测试似乎就足够了。
+- en: 'See [figure 5](#%28counter._%28figure._fig~3apicture-of-rocket..v2%29%29) for
+    the revised function definition. The definition uses the name picture-of-rocket.v2
+    to distinguish the two versions. Using distinct names also allows us to use both
+    functions in the interactions area and to compare the results. Here is how the
+    original version works:'
+  id: totrans-281
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 见 [图 5](#%28counter._%28figure._fig~3apicture-of-rocket..v2%29%29) 以查看修改后的函数定义。定义使用
+    picture-of-rocket.v2 名称来区分两个版本。使用不同的名称还允许我们在交互区域使用这两个函数并比较结果。以下是原始版本的工作方式：
+- en: '| > (picture-of-rocket 5555) |'
+  id: totrans-282
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > (picture-of-rocket 5555) |'
+- en: '| ![image](../Images/7014a336551547a935da9e329fc04e34.png) |'
+  id: totrans-283
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ![image](../Images/7014a336551547a935da9e329fc04e34.png) |'
+- en: 'And here is the second one:'
+  id: totrans-284
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这里还有第二个：
+- en: '| > (picture-of-rocket.v2 5555) |'
+  id: totrans-285
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| > (picture-of-rocket.v2 5555) |'
+- en: '| ![image](../Images/19166b8926203ed881869437cad8a7ad.png) |'
+  id: totrans-286
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ![image](../Images/19166b8926203ed881869437cad8a7ad.png) |'
+- en: No matter what number you give to picture-of-rocket.v2, if it is over 60, you
+    get the same scene. In particular, when you run
+  id: totrans-287
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 无论你给 picture-of-rocket.v2 提供什么数字，如果它超过 60，你都会得到相同的场景。特别是当你运行
+- en: ([animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29) picture-of-rocket.v2)
+  id: totrans-288
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: ([animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29) picture-of-rocket.v2)
+- en: the rocket descends and sinks halfway into the ground before it stops.
+  id: totrans-289
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 火箭下降并沉入地面一半后才停止。
+- en: Stop! What do you think we want to see?
+  id: totrans-290
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 停止！你认为我们想看到什么？
+- en: Landing the rocket this far down is ugly. Then again, you know how to fix this
+    aspect of the program. As you have seen, BSL knows an arithmetic of images. When
+    [place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29)
+    adds an image to a scene, it uses its center point as if it were the whole image,
+    even though the image has a real height and a real width. As you may recall, you
+    can measure the height of an image with the operation [image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29).
+    This function comes in handy here because you really want to fly the rocket only
+    until its bottom touches the ground.
+  id: totrans-291
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 将火箭降落到这么低的地方看起来很糟糕。然而，你知道如何修复这个程序的这个方面。正如你所见，BSL 理解图像的算术。当 [place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29)
+    将图像添加到场景中时，它使用其中心点作为整个图像，即使图像有实际的高度和宽度。你可能还记得，你可以使用 [image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29)
+    操作来测量图像的高度。这个函数在这里很有用，因为你真的只想让火箭飞到其底部触地。
+- en: Putting one and one together you can now figure out that
+  id: totrans-292
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 将一加一结合起来，你现在可以推断出
+- en: ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) 60 ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png)) 2))
+  id: totrans-293
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) 60 ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png)) 2))
+- en: 'is the point at which you want the rocket to stop its descent. You could figure
+    this out by playing with the program directly, or you can experiment in the interactions
+    area with your image arithmetic.Here is a first attempt:'
+  id: totrans-294
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 是你希望火箭停止下降的点。你可以通过直接玩程序来找出这一点，或者你可以在交互区域通过图像算术进行实验。这里是一个初步尝试：
+- en: '| ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png) 50 ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) 60 ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png)))
+    |'
+  id: totrans-295
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png) 50 ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) 60 ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png)))
+    |'
+- en: '|              ([empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) 100 60))
+    |'
+  id: totrans-296
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) 100 60))
+    |'
+- en: Now replace the third argument in the above application with
+  id: totrans-297
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 现在将上述应用中的第三个参数替换为
+- en: ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) 60 ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png)) 2))
+  id: totrans-298
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) 60 ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png)) 2))
+- en: Stop! Conduct the experiments. Which result do you like better?
+  id: totrans-299
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 停止！进行实验。你更喜欢哪个结果？
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) (picture-of-rocket.v3 height)
+    |'
+  id: totrans-300
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) (picture-of-rocket.v3 height)
+    |'
+- en: '|   ([cond](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)
+    |'
+  id: totrans-301
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([cond](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)
+    |'
+- en: '|     [([<=](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3c~3d%29%29) height ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) 60 ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png)) 2)))
+    |'
+  id: totrans-302
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   [([<=](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3c~3d%29%29) height ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) 60 ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png)) 2)))
+    |'
+- en: '|      ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png) 50 height
+    |'
+  id: totrans-303
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png) 50 height
+    |'
+- en: '|                   ([empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) 100 60))]
+    |'
+  id: totrans-304
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) 100 60))]
+    |'
+- en: '|     [([>](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3e%29%29) height ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) 60 ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png)) 2)))
+    |'
+  id: totrans-305
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   [([>](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3e%29%29) height ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) 60 ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png)) 2)))
+    |'
+- en: '|      ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png) 50 ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) 60 ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29) ![](../Images/b927b276855f672434339692f24d7af2.png)) 2))
+    |'
+  id: totrans-306
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29)
+    ![](../Images/b927b276855f672434339692f24d7af2.png) 50 （[-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29)
+    60 （[/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29)
+    （[image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29)
+    ![](../Images/b927b276855f672434339692f24d7af2.png) 2)））|'
+- en: '|                   ([empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) 100 60))]))
+    |'
+  id: totrans-307
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29)
+    100 60))）|'
+- en: ''
+  id: totrans-308
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: 'Figure 6: Landing a rocket (version 3)'
+  id: totrans-309
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 图6：火箭着陆（版本3）
+- en: When you think and experiment along these lines, you eventually get to the program
+    in [figure 6](#%28counter._%28figure._fig~3apicture-of-rocket..v3%29%29). Given
+    some number, which represents the height of the rocket, it first tests whether
+    the rocket’s bottom is above the ground. If it is, it places the rocket into the
+    scene as before. If it isn’t, it places the rocket’s image so that its bottom
+    touches the ground.
+  id: totrans-310
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 当你沿着这些思路思考和实验时，你最终会得到[图6](#%28counter._%28figure._fig~3apicture-of-rocket..v3%29%29)中的程序。给定一个数字，代表火箭的高度，它首先测试火箭的底部是否在地面之上。如果是，它就像以前一样将火箭放入场景中。如果不是，它将火箭的图像放置得使其底部接触地面。
+- en: One Program, Many Definitions[🔗](#(part._pro-many-def) "Link to here")
+  id: totrans-311
+  prefs:
+  - PREF_H4
+  type: TYPE_NORMAL
+  zh: 一个程序，许多定义[🔗](#(part._pro-many-def) "链接到这里")
+- en: Now suppose your friends watch the animation but don’t like the size of your
+    canvas. They might request a version that uses 200-by-400 scenes. This simple
+    request forces you to replace 60 with 400 in five places in the program and 100
+    with 200 in two other places—<wbr>not to speak of the occurrences of 50, which
+    really means “middle of the canvas.”
+  id: totrans-312
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 现在假设你的朋友们观看动画，但不喜欢你的画布大小。他们可能会要求一个使用200x400场景的版本。这个简单的请求迫使你将程序中的60替换为400五个地方，将100替换为200两个地方——更不用说50的出现，实际上意味着“画布的中间。”
+- en: Stop! Before you read on, try to do just that so that you get an idea of how
+    difficult it is to execute this request for a five-line program. As you read on,
+    keep in mind that programs in the world consist of 50,000 or 500,000 or even 5,000,000
+    or more lines of program code.
+  id: totrans-313
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 停止！在你继续阅读之前，试着做一下，这样你就能了解执行这个请求对五行程序有多困难。随着你继续阅读，请记住，世界上的程序由50,000行、500,000行甚至5,000,000行或更多的代码组成。
+- en: 'In the ideal program, a small request, such as changing the sizes of the canvas,
+    should require an equally small change. The tool to achieve this simplicity with
+    BSL is [define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29).
+    In addition to defining functions, you can also introduce constant definitions,
+    which assign some name to a constant. The general shape of a constant definition
+    is straightforward:'
+  id: totrans-314
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在理想的程序中，一个小小的请求，比如改变画布的大小，应该需要同样小的改变。在BSL中实现这种简单性的工具是[define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)。除了定义函数外，你还可以引入常量定义，将某个名称分配给常量。常量定义的一般形式很简单：
+- en: ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)  Name  Expression)
+  id: totrans-315
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)  Name  Expression)
+- en: Thus, for example, if you write down
+  id: totrans-316
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 因此，例如，如果你写下
+- en: ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) HEIGHT 60)
+  id: totrans-317
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    HEIGHT 60)
+- en: in your program, you are saying that HEIGHT always represents the number 60.
+    The meaning of such a definition is what you expect. Whenever DrRacket encounters
+    HEIGHT during its calculations, it uses 60 instead.
+  id: totrans-318
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在你的程序中，你是在说HEIGHT总是代表数字60。这种定义的意义正如你所期望的。每当DrRacket在计算过程中遇到HEIGHT时，它都会使用60代替。
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) (picture-of-rocket.v4 h)
+    |'
+  id: totrans-319
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) (picture-of-rocket.v4 h)
+    |'
+- en: '|   ([cond](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)
+    |'
+  id: totrans-320
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([cond](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)
+    |'
+- en: '|     [([<=](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3c~3d%29%29) h ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) HEIGHT ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29) ROCKET) 2)))
+    |'
+  id: totrans-321
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   [([<=](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3c~3d%29%29) h ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) HEIGHT ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29) ROCKET) 2)))
+    |'
+- en: '|      ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ROCKET 50 h ([empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) WIDTH HEIGHT))]
+    |'
+  id: totrans-322
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ROCKET 50 h ([empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) WIDTH HEIGHT))]
+    |'
+- en: '|     [([>](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3e%29%29) h ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) HEIGHT ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29) ROCKET) 2)))
+    |'
+  id: totrans-323
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   [([>](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3e%29%29) h ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) HEIGHT ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29) ROCKET) 2)))
+    |'
+- en: '|      ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ROCKET
+    |'
+  id: totrans-324
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ROCKET
+    |'
+- en: '|                   50 ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) HEIGHT ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29) ROCKET) 2))
+    |'
+  id: totrans-325
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   50 ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) HEIGHT ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29) ROCKET) 2))
+    |'
+- en: '|                   ([empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) WIDTH HEIGHT))]))
+    |'
+  id: totrans-326
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) WIDTH HEIGHT))]))
+    |'
+- en: '|   |'
+  id: totrans-327
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   |'
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) WIDTH 100)
+    |'
+  id: totrans-328
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) WIDTH 100)
+    |'
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) HEIGHT 60)
+    |'
+  id: totrans-329
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) HEIGHT 60)
+    |'
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) ROCKET ![](../Images/b927b276855f672434339692f24d7af2.png))
+    |'
+  id: totrans-330
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) ROCKET ![](../Images/b927b276855f672434339692f24d7af2.png))
+    |'
+- en: ''
+  id: totrans-331
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: 'Figure 7: Landing a rocket (version 4)'
+  id: totrans-332
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 图7：火箭着陆（版本4）
+- en: 'Now take a look at the code in [figure 7](#%28counter._%28figure._fig~3apicture-of-rocket..v4%29%29),
+    which implements this simple change and also names the image of the rocket. Copy
+    the program into DrRacket; and after clicking RUN, evaluate the following interaction:'
+  id: totrans-333
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 现在看看[图7](#%28counter._%28figure._fig~3apicture-of-rocket..v4%29%29)中的代码，它实现了这个简单的更改，并为火箭的图像命名。将程序复制到DrRacket中；点击运行后，评估以下交互：
+- en: ([animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29) picture-of-rocket.v4)
+  id: totrans-334
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: (`([animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29)
+    picture-of-rocket.v4`)
+- en: Confirm that the program still functions as before.
+  id: totrans-335
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 确认程序仍然按预期工作。
+- en: 'The program in [figure 7](#%28counter._%28figure._fig~3apicture-of-rocket..v4%29%29)
+    consists of four definitions: one function definition and three constant definitions.
+    The numbers 100 and 60 occur only twice—<wbr>once as the value of WIDTH and once
+    as the value of HEIGHT. You may also have noticed that it uses h instead of height
+    for the function parameter of picture-of-rocket.v4. Strictly speaking, this change
+    isn’t necessary because DrRacket doesn’t confuse height with HEIGHT, but we did
+    it to avoid confusing you.'
+  id: totrans-336
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[图7](#%28counter._%28figure._fig~3apicture-of-rocket..v4%29%29)中的程序由四个定义组成：一个函数定义和三个常量定义。数字100和60只出现两次——一次作为WIDTH的值，一次作为HEIGHT的值。你可能也注意到，它使用h而不是height作为picture-of-rocket.v4函数的参数。严格来说，这个改变并不是必要的，因为DrRacket不会混淆height和HEIGHT，但我们这样做是为了避免让你感到困惑。'
+- en: When DrRacket evaluates ([animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29)  picture-of-rocket.v4),
+    it replaces HEIGHT with 60, WIDTH with 100, and ROCKET with the image every time
+    it encounters these names. To experience the joys of real programmers, change
+    the 60 next to HEIGHT into a 400 and click RUN. You see a rocket descending and
+    landing in a 100 by 400 scene. One small change did it all.
+  id: totrans-337
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 当DrRacket评估`([animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29)
+    picture-of-rocket.v4)`时，它会将HEIGHT替换为60，WIDTH替换为100，每次遇到这些名称时都会用图像替换ROCKET。为了体验真正程序员的乐趣，将HEIGHT旁边的60改为400并点击运行。你会看到一个火箭在100x400的场景中下降并着陆。一个小小的改变就完成了所有的事情。
+- en: 'In modern parlance, you have just experienced your first program refactoring.
+    Every time you reorganize your program to prepare yourself for likely future change
+    requests, you refactor your program. Put it on your resume. It sounds good, and
+    your future employer probably enjoys reading such buzzwords, even if it doesn’t
+    make you a good programmer. What a good programmer would never live with, however,
+    is having a program contain the same expression three times:'
+  id: totrans-338
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 用现代的说法，你刚刚经历了你的第一次程序重构。每次你重新组织程序以准备应对可能出现的未来变更请求时，你就是在重构程序。把它写在你的简历上。听起来不错，你的未来雇主可能喜欢阅读这样的热门词汇，即使它并不能让你成为一个优秀的程序员。然而，一个优秀的程序员永远不会容忍程序中包含相同的表达式三次：
+- en: ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) HEIGHT ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29) ROCKET) 2))
+  id: totrans-339
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: (`(- HEIGHT (/ (image-height ROCKET) 2))` [链接](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29))
+- en: 'Every time your friends and colleagues read this program, they need to understand
+    what this expression computes, namely, the distance between the top of the canvas
+    and the center point of a rocket resting on the ground. Every time DrRacket computes
+    the value of the expressions, it has to perform three steps: (1) determine the
+    height of the image; (2) divide it by 2; and (3) subtract the result from HEIGHT.
+    And, every time, it comes up with the same number.This observation calls for the
+    introduction of one more definition:'
+  id: totrans-340
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 每次你的朋友和同事阅读这个程序时，他们都需要理解这个表达式计算的是什么，即画布顶部与地面上的火箭中心点之间的距离。每次DrRacket计算表达式的值时，它必须执行三个步骤：(1)
+    确定图像的高度；(2) 将其除以2；(3) 从HEIGHT中减去结果。而且，每次它都会得到相同的数字。这个观察结果要求引入一个额外的定义：
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) ROCKET-CENTER-TO-TOP
+    |'
+  id: totrans-341
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    ROCKET-CENTER-TO-TOP) |'
+- en: '|   ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) HEIGHT ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29) ROCKET) 2)))
+    |'
+  id: totrans-342
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([-(http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29)
+    HEIGHT ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29)
+    ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29)
+    ROCKET) 2))) |'
+- en: Now substitute ROCKET-CENTER-TO-TOP for the expression ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29)  HEIGHT  ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29)  ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29)  ROCKET)  2))
+    in the rest of the program. You may be wondering whether this definition should
+    be placed above or below the definition for HEIGHT. More generally, you should
+    be wondering whether the ordering of definitions matters. The answer is that for
+    constant definitions, the order matters; and for function definitions, it doesn’t.
+    As soon as DrRacket encounters a constant definition, it determines the value
+    of the expression and then associates the name with this value. For example,
+  id: totrans-343
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 现在将表达式 ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29)
+    HEIGHT ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29)
+    ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29)
+    ROCKET) 2)) 替换为程序其余部分的 ROCKET-CENTER-TO-TOP。你可能想知道这个定义应该放在 HEIGHT 定义之上还是之下。更普遍地，你应该思考定义的顺序是否重要。答案是，对于常量定义，顺序很重要；而对于函数定义，则不重要。一旦
+    DrRacket 遇到常量定义，它就会确定表达式的值，然后将名称与这个值关联起来。例如，
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) HEIGHT ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29) 2 CENTER))
+    |'
+  id: totrans-344
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    HEIGHT ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29)
+    2 CENTER)) |'
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) CENTER 100)
+    |'
+  id: totrans-345
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    CENTER 100) |'
+- en: causes DrRacket to complain that “CENTER is used before its definition,” when
+    it encounters the definition for HEIGHT. In contrast,
+  id: totrans-346
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 导致 DrRacket 在遇到 HEIGHT 的定义时抱怨“在定义之前使用了 CENTER”，而与之相反，
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) CENTER 100)
+    |'
+  id: totrans-347
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    CENTER 100) |'
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) HEIGHT ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29) 2 CENTER))
+    |'
+  id: totrans-348
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    HEIGHT ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29)
+    2 CENTER)) |'
+- en: works as expected. First, DrRacket associates CENTER with 100. Second, it evaluates
+    ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29)  2  CENTER),
+    which yields 200. Finally, DrRacket associates 200 with HEIGHT.
+  id: totrans-349
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 正如预期的那样工作。首先，DrRacket 将 CENTER 与 100 关联。其次，它评估 ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29)
+    2 CENTER)，得到 200。最后，DrRacket 将 200 与 HEIGHT 关联。
+- en: While the order of constant definitions matters, it does not matter where you
+    place constant definitions relative to function definitions. Indeed, if your program
+    consists of many function definitions, their order doesn’t matter either, though
+    it is good to introduce all constant definitions first, followed by the definitions
+    of functions in decreasing order of importance. When you start writing your own
+    multi-definition programs, you will see why this ordering matters.
+  id: totrans-350
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 虽然常量定义的顺序很重要，但常量定义相对于函数定义的位置并不重要。实际上，如果你的程序由许多函数定义组成，它们的顺序也不重要，尽管先介绍所有常量定义，然后按重要性递减的顺序定义函数是好的。当你开始编写自己的多定义程序时，你会看到这种排序为什么很重要。
+- en: '| ; constants |'
+  id: totrans-351
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ; 常量 |'
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) WIDTH  100)
+    |'
+  id: totrans-352
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    WIDTH 100） |'
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) HEIGHT  60)
+    |'
+  id: totrans-353
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    HEIGHT 60） |'
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) EMPTY  ([empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) WIDTH HEIGHT)) ; short
+    for empty scene |'
+  id: totrans-354
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    EMPTY ([空场景](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29)
+    WIDTH HEIGHT) ; 空场景的简称） |'
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) ROCKET ![](../Images/b927b276855f672434339692f24d7af2.png))
+    |'
+  id: totrans-355
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    ROCKET ![火箭图片](../Images/b927b276855f672434339692f24d7af2.png)） |'
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) ROCKET-CENTER-TO-TOP
+    |'
+  id: totrans-356
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    ROCKET-CENTER-TO-TOP） |'
+- en: '|   ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) HEIGHT ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29) ROCKET) 2)))
+    |'
+  id: totrans-357
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[高度](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29)
+    HEIGHT ([除以](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29)
+    ([图像高度](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29)
+    ROCKET) 2))) |'
+- en: '|   |'
+  id: totrans-358
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   |'
+- en: '| ; functions |'
+  id: totrans-359
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ; 函数 |'
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) (picture-of-rocket.v5 h)
+    |'
+  id: totrans-360
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    picture-of-rocket.v5 h） |'
+- en: '|   ([cond](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)
+    |'
+  id: totrans-361
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[条件](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)）
+    |'
+- en: '|     [([<=](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3c~3d%29%29) h ROCKET-CENTER-TO-TOP)
+    |'
+  id: totrans-362
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[如果小于等于](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3c~3d%29%29)
+    h ROCKET-CENTER-TO-TOP) |'
+- en: '|      ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ROCKET 50 h EMPTY)]
+    |'
+  id: totrans-363
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[放置图像](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29)
+    ROCKET 50 h EMPTY)] |'
+- en: '|     [([>](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3e%29%29) h ROCKET-CENTER-TO-TOP)
+    |'
+  id: totrans-364
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[如果大于](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3e%29%29)
+    h ROCKET-CENTER-TO-TOP) |'
+- en: '|      ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ROCKET 50 ROCKET-CENTER-TO-TOP EMPTY)]))
+    |'
+  id: totrans-365
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| （[放置图像](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29)
+    ROCKET 50 ROCKET-CENTER-TO-TOP EMPTY）)) |'
+- en: ''
+  id: totrans-366
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: 'Figure 8: Landing a rocket (version 5)'
+  id: totrans-367
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 图8：火箭着陆（版本5）
+- en: The program also contains two line comments, introduced with semicolons (“;”).
+    While DrRacket ignores such comments, people who read programs should not because
+    comments are intended for human readers. It is a “back channel” of communication
+    between the author of the program and all of its future readers to convey information
+    about the program.
+  id: totrans-368
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 程序还包含两条以分号（“;”）引入的行注释。虽然DrRacket会忽略这些注释，但阅读程序的人不应该忽略它们，因为注释是为了人类读者而设计的。它是程序作者与其所有未来读者之间沟通的“回声通道”，用于传达有关程序的信息。
+- en: Once you eliminate all repeated expressions, you get the program in [figure 8](#%28counter._%28figure._fig~3apicture-of-rocket..v5%29%29).
+    It consists of one function definition and five constant definitions. Beyond the
+    placement of the rocket’s center, these constant definitions also factor out the
+    image itself as well as the creation of the empty scene.
+  id: totrans-369
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 一旦消除了所有重复的表达式，你就能得到[图8](#%28counter._%28figure._fig~3apicture-of-rocket..v5%29%29)中的程序。它由一个函数定义和五个常量定义组成。除了火箭中心的放置外，这些常量定义还提取了图像本身以及创建空场景的过程。
+- en: 'Before you read on, ponder the following changes to your program:'
+  id: totrans-370
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在你继续阅读之前，思考一下你对程序所做的以下更改：
+- en: How would you change the program to create a 200-by-400 scene?
+  id: totrans-371
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 你会如何修改程序来创建一个200x400的场景？
+- en: 'How would you change the program so that it depicts the landing of a green
+    UFO (unidentified flying object)? Drawing the UFO is easy:'
+  id: totrans-372
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 你会如何修改程序，使其描绘一个绿色不明飞行物（UFO）的着陆？绘制UFO很容易：
+- en: '| ([overlay](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._overlay%29%29) ([circle](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._circle%29%29) 10 "solid" "green")
+    |'
+  id: totrans-373
+  prefs:
+  - PREF_IND
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([叠加](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._overlay%29%29)
+    ([圆形](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._circle%29%29)
+    10 "solid" "green")) |'
+- en: '|          ([rectangle](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._rectangle%29%29) 40 4 "solid" "green"))
+    |'
+  id: totrans-374
+  prefs:
+  - PREF_IND
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([矩形](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._rectangle%29%29)
+    40 4 "solid" "green")) |'
+- en: How would you change the program so that the background is always blue?
+  id: totrans-375
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 你会如何修改程序，使其背景始终为蓝色？
+- en: How would you change the program so that the rocket lands on a flat rock bed
+    that is 10 pixels higher than the bottom of the scene? Don’t forget to change
+    the scenery, too.
+  id: totrans-376
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 你会如何修改程序，使火箭降落在比场景底部高10像素的平坦岩石床上？别忘了也要更改风景。
+- en: Better than pondering is doing. It’s the only way to learn. So don’t let us
+    stop you. Just do it.
+  id: totrans-377
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 比冥想更好的是行动。这是学习的唯一途径。所以不要让我们阻止你。只管去做。
+- en: Magic Numbers Take another look at picture-of-rocket.v5. Because we eliminated
+    all repeated expressions, all but one number disappeared from this function definition.
+    In the world of programming, these numbers are called magic numbers, and nobody
+    likes them. Before you know it, you forget what role the number plays and what
+    changes are legitimate. It is best to name such numbers in a definition.
+  id: totrans-378
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 魔法数字再次看看picture-of-rocket.v5。因为我们消除了所有重复的表达式，除了一个数字外，这个函数定义中的所有数字都消失了。在编程的世界里，这些数字被称为魔法数字，没有人喜欢它们。在你意识到之前，你可能会忘记这些数字扮演的角色以及哪些更改是合法的。最好在定义中为这样的数字命名。
+- en: Here we actually know that 50 is our choice for an x-coordinate for the rocket.
+    Even though 50 doesn’t look like much of an expression, it really is a repeated
+    expression, too. Thus, we have two reasons to eliminate 50 from the function definition,
+    and we leave it to you to do so.
+  id: totrans-379
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 实际上，我们知道50是我们为火箭x坐标选择的一个值。尽管50看起来不是一个很好的表达式，但它实际上也是一个重复的表达式。因此，我们有两个理由从函数定义中消除50，我们将这个任务留给你来完成。
+- en: One More Definition[🔗](#(part._more-def) "Link to here")
+  id: totrans-380
+  prefs:
+  - PREF_H4
+  type: TYPE_NORMAL
+  zh: 另一个定义[🔗](#(part._more-def) "链接到此处")
+- en: 'Recall that [animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29)
+    actually applies its functions to the number of clock ticks that have passed since
+    it was first called. That is, the argument to picture-of-rocket isn’t a height
+    but a time. Our previous definitions of picture-of-rocket use the wrong name forDanger
+    ahead! This section introduces one piece of knowledge from physics. If physics
+    scares you, skip it on a first reading; programming doesn’t require physics knowledge.
+    the argument of the function; instead of h—<wbr>short for height—<wbr>it ought
+    to use t for time:'
+  id: totrans-381
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 回想一下[animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29)实际上将其函数应用于自首次调用以来经过的时钟滴答数。也就是说，picture-of-rocket的参数不是一个高度，而是一个时间。我们之前对picture-of-rocket的定义使用了错误的参数名称；而不是h（代表高度），它应该使用t（代表时间）：
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) (picture-of-rocket t)
+    |'
+  id: totrans-382
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    (picture-of-rocket t) |'
+- en: '|   ([cond](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)
+    |'
+  id: totrans-383
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|    ([条件](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)
+    |'
+- en: '|     [([<=](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3c~3d%29%29) t ROCKET-CENTER-TO-TOP)
+    |'
+  id: totrans-384
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|    ([小于等于](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3c~3d%29%29)
+    t 火箭中心到顶部) |'
+- en: '|      ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ROCKET 50 t EMPTY)]
+    |'
+  id: totrans-385
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|    ([放置图片](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29)
+    火箭 50 t 空白)] |'
+- en: '|     [([>](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3e%29%29) t ROCKET-CENTER-TO-TOP)
+    |'
+  id: totrans-386
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|    ([大于](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3e%29%29)
+    t 火箭中心到顶部) |'
+- en: '|      ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ROCKET
+    |'
+  id: totrans-387
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|    ([放置图片](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29)
+    火箭) |'
+- en: '|                   50 ROCKET-CENTER-TO-TOP |'
+  id: totrans-388
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|                 50 火箭中心到顶部 |'
+- en: '|                   EMPTY)])) |'
+  id: totrans-389
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|                 空白)])) |'
+- en: And this small change to the definition immediately clarifies that this program
+    uses time as if it were a distance. What a bad idea.
+  id: totrans-390
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这个定义的微小变化立即澄清了，这个程序使用时间就像它是一个距离。多么糟糕的想法。
+- en: Even if you have never taken a physics course, you know that a time is not a
+    distance. So somehow our program worked by accident. Don’t worry, though; it is
+    all easy to fix. All you need to know is a bit of rocket science, which people
+    like us call physics.
+  id: totrans-391
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 即使你从未上过物理课程，你也知道时间不是一个距离。所以我们的程序是偶然间工作的。不过，别担心；一切都很容易修复。你所需要知道的就是一点火箭科学，我们这样的人称之为物理。
+- en: 'Physics?!? Well, perhaps you have already forgotten what you learned in that
+    course. Or perhaps you have never taken a course on physics because you are way
+    too young or gentle. No worries. This happens to the best programmers all the
+    time because they need to help people with problems in music, economics, photography,
+    nursing, and all kinds of other disciplines. Obviously, not even programmers know
+    everything. So they look up what they need to know. Or they talk to the right
+    kind of people. And if you talk to a physicist, you will find out that the distance
+    traveled is proportional to the time:'
+  id: totrans-392
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 物理学？！？也许你已经忘记了你在那门课程中学到的东西。或者也许你从未上过物理课程，因为你太年轻或者太温和。不用担心。即使是最好的程序员也会经常遇到这种情况，因为他们需要帮助人们解决音乐、经济学、摄影、护理以及其他各种学科的问题。显然，即使是程序员也不可能知道一切。所以他们查找他们需要知道的东西。或者他们与正确的人交谈。如果你与一个物理学家交谈，你会发现所经过的距离与时间成正比：
+- en: '![image](../Images/a1d39bb9d9e6f1223d51592183e6c9c6.png)'
+  id: totrans-393
+  prefs:
+  - PREF_BQ
+  type: TYPE_IMG
+  zh: '![图片](../Images/a1d39bb9d9e6f1223d51592183e6c9c6.png)'
+- en: 'That is, if the velocity of an object is v, then the object travels d miles
+    (or meters or pixels or whatever) in t seconds.Of course, a teacher ought to show
+    you a proper function definition:'
+  id: totrans-394
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 也就是说，如果一个物体的速度是 v，那么这个物体在 t 秒内会行驶 d 英里（或米或像素，或任何其他单位）。当然，老师应该向你展示一个合适的函数定义：
+- en: '![image](../Images/eab6b8c551b4dad1afa649e5afd521e1.png)'
+  id: totrans-395
+  prefs:
+  - PREF_BQ
+  type: TYPE_IMG
+  zh: '![图片](../Images/eab6b8c551b4dad1afa649e5afd521e1.png)'
+- en: 'because this tells everyone immediately that the computation of d depends on
+    t and that v is a constant. A programmer goes even further and uses meaningful
+    names for these one-letter abbreviations:'
+  id: totrans-396
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 因为这立即让每个人都知道 d 的计算依赖于 t，而 v 是一个常量。程序员甚至更进一步，为这些单字母缩写使用有意义的名称：
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) V 3)
+    |'
+  id: totrans-397
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    V 3) |'
+- en: '|   |'
+  id: totrans-398
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   |   |'
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) (distance t)
+    |'
+  id: totrans-399
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    (距离 t)) |'
+- en: '|   ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29) V t))
+    |'
+  id: totrans-400
+  prefs:
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([乘以](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29)
+    V t)) |'
+- en: 'This program fragment consists of two definitions: a function distance that
+    computes the distance traveled by an object traveling at a constant velocity,
+    and a constant V that describes the velocity.'
+  id: totrans-401
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这个程序片段包含两个定义：一个名为 distance 的函数，用于计算以恒定速度移动的物体所行驶的距离，以及一个表示速度的常量 V。
+- en: You might wonder why V is 3 here. There is no special reason. We consider 3
+    pixels per clock tick a good velocity. You may not. Play with this number and
+    see what happens with the animation.
+  id: totrans-402
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 你可能会想知道为什么这里的 V 是 3。没有特殊的原因。我们考虑每个时钟周期 3 像素的速度是一个好的速度。你可能不这么认为。玩这个数字，看看动画会发生什么。
+- en: '| ; properties of the "world" and the descending rocket |'
+  id: totrans-403
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ; “世界”和下降火箭的性质 |'
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) WIDTH  100)
+    |'
+  id: totrans-404
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    宽度 100) |'
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) HEIGHT  60)
+    |'
+  id: totrans-405
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    高度 60) |'
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) V 3)
+    |'
+  id: totrans-406
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    V 3) |'
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) X 50)
+    |'
+  id: totrans-407
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    X 50) |'
+- en: '|   |'
+  id: totrans-408
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   |'
+- en: '| ; graphical constants |'
+  id: totrans-409
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ; 图形常量 |'
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) EMPTY  ([empty-scene](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29) WIDTH HEIGHT)) ; short
+    for empty scene |'
+  id: totrans-410
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    空场景 ([空场景](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._empty-scene%29%29)
+    宽度 高度)) ; 空场景的简称 |'
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) ROCKET ![](../Images/b927b276855f672434339692f24d7af2.png))
+    |'
+  id: totrans-411
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    火箭 ![图片](../Images/b927b276855f672434339692f24d7af2.png)) |'
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) ROCKET-CENTER-TO-TOP
+    |'
+  id: totrans-412
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    火箭中心到顶部) |'
+- en: '|   ([-](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._-%29%29) HEIGHT ([/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29) ([image-height](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29) ROCKET) 2)))
+    |'
+  id: totrans-413
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    高度 ([除以](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29)
+    ([图像高度](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._image-height%29%29)
+    火箭) 2))) |'
+- en: '|   |'
+  id: totrans-414
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   |   |'
+- en: '| ; functions |'
+  id: totrans-415
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ; 函数 |'
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) (picture-of-rocket.v6 t)
+    |'
+  id: totrans-416
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([定义](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29)
+    (火箭图片.v6 t)) |'
+- en: '|   ([cond](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)
+    |'
+  id: totrans-417
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([cond](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._cond%29%29)
+    |'
+- en: '|     [([<=](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3c~3d%29%29) (distance t) ROCKET-CENTER-TO-TOP)
+    |'
+  id: totrans-418
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|     [([<=](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3c~3d%29%29) (distance t) ROCKET-CENTER-TO-TOP)
+    |'
+- en: '|      ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ROCKET X (distance t) EMPTY)]
+    |'
+  id: totrans-419
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|      ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ROCKET X (distance t) EMPTY)]
+    |'
+- en: '|     [([>](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3e%29%29) (distance t) ROCKET-CENTER-TO-TOP)
+    |'
+  id: totrans-420
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|     [([>](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._~3e%29%29) (distance t) ROCKET-CENTER-TO-TOP)
+    |'
+- en: '|      ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ROCKET X ROCKET-CENTER-TO-TOP EMPTY)]))
+    |'
+  id: totrans-421
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|      ([place-image](http://docs.racket-lang.org/teachpack/2htdpimage.html#%28def._%28%28lib._2htdp%2Fimage..rkt%29._place-image%29%29) ROCKET X ROCKET-CENTER-TO-TOP EMPTY)]))
+    |'
+- en: '|   |'
+  id: totrans-422
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   |'
+- en: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) (distance t)
+    |'
+  id: totrans-423
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '| ([define](http://docs.racket-lang.org/htdp-langs/beginner.html#%28form._%28%28lib._lang%2Fhtdp-beginner..rkt%29._define%29%29) (distance t)
+    |'
+- en: '|   ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29) V t))
+    |'
+  id: totrans-424
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_TB
+  zh: '|   ([*](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2A%29%29) V t))
+    |'
+- en: ''
+  id: totrans-425
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: 'Figure 9: Landing a rocket (version 6)'
+  id: totrans-426
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 图 9：火箭着陆（版本 6）
+- en: 'Now we can fix picture-of-rocket again. Instead of comparing t with a height,
+    the function can use (distance  t) to calculate how far down the rocket is. The
+    final program is displayed in [figure 9](#%28counter._%28figure._fig~3apicture-of-rocket..v6%29%29).
+    It consists of two function definitions: picture-of-rocket.v6 and distance. The
+    remaining constant definitions make the function definitions readable and modifiable.
+    As always, you can run this program with [animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29):'
+  id: totrans-427
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 现在我们可以再次修复火箭图片。而不是将 t 与高度进行比较，函数可以使用 (distance t) 来计算火箭有多低。最终的程序显示在[图 9](#%28counter._%28figure._fig~3apicture-of-rocket..v6%29%29)。它由两个函数定义组成：picture-of-rocket.v6
+    和 distance。剩余的常量定义使函数定义可读且可修改。像往常一样，你可以使用 [animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29)
+    运行此程序：
+- en: ([animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29) picture-of-rocket.v6)
+  id: totrans-428
+  prefs:
+  - PREF_BQ
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: ([animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29) 火箭图片.v6)
+- en: In comparison to the previous versions of picture-of-rocket, this one shows
+    that a program may consist of several function definitions that refer to each
+    other. Then again, even the first version used [+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29)
+    and [/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29)—<wbr>it’s
+    just that you think of those as built into BSL.
+  id: totrans-429
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 与之前的火箭图片版本相比，这个版本显示一个程序可能由几个相互引用的函数定义组成。然而，即使是第一个版本也使用了 [+](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2B%29%29)
+    和 [/](http://docs.racket-lang.org/htdp-langs/beginner.html#%28def._htdp-beginner._%28%28lib._lang%2Fhtdp-beginner..rkt%29._%2F%29%29)—<wbr>只是你把它们视为内置在BSL中。
+- en: As you become a true-blue programmer, you will find out that programs consist
+    of many function definitions and many constant definitions. You will also see
+    that functions refer to each other all the time. What you really need to practice
+    is to organize them so that you can read them easily, even months after completion.
+    After all, an older version of you—<wbr>or someone else—<wbr>will want to make
+    changes to these programs; and if you cannot understand the program’s organization,
+    you will have a difficult time with even the smallest task. Otherwise, you mostly
+    know what there is to know.
+  id: totrans-430
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '|  |'
+- en: You Are a Programmer Now[🔗](#(part._program-now) "Link to here")
+  id: totrans-431
+  prefs:
+  - PREF_H4
+  type: TYPE_NORMAL
+  zh: '|  |'
+- en: The claim that you are a programmer may have come as a surprise to you at the
+    end of the preceding section, but it is true. You know all the mechanics that
+    there are to know about BSL. You know that programming uses the arithmetic of
+    numbers, strings, images, and whatever other data your chosen programming languages
+    support. You know that programs consist of function and constant definitions.
+    You know, because we have told you, that in the end, it’s all about organizing
+    these definitions properly. Last but not least, you know that DrRacket and the
+    teachpacks support lots of other functions and that DrRacket’s HelpDesk explains
+    what these functions do.
+  id: totrans-432
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '|  |'
+- en: You might think that you still don’t know enough to write programs that react
+    to keystrokes, mouse clicks, and so on. As it turns out, you do. In addition to
+    the [animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29)
+    function, the 2htdp/universe teachpack provides other functions that hook up your
+    programs to the keyboard, the mouse, the clock, and other moving parts in your
+    computer. Indeed, it even supports writing programs that connect your computer
+    with anybody else’s computer around the world. So this isn’t really a problem.
+  id: totrans-433
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '|  |'
+- en: In short, you have seen almost all the mechanics of putting together programs.
+    If you read up on all the functions that are available, you can write programs
+    that play interesting computer games, run simulations, or keep track of business
+    accounts. The question is whether this really means you are a programmer. Are
+    you?
+  id: totrans-434
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 停止！现在不要翻页。思考！
+- en: '|  |'
+  id: totrans-435
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-436
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-437
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-438
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-439
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-440
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-441
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-442
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-443
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-444
+  prefs: []
+  type: TYPE_TB
+  zh: 你在上一节结束时可能对“你是一名程序员”的说法感到惊讶，但这是真的。你了解有关BSL的所有机制。你知道编程使用数字、字符串、图像以及你选择的编程语言支持的其他任何数据。你知道程序由函数和常量定义组成。因为我们已经告诉过你，最终，这一切都是关于正确组织这些定义。最后但同样重要的是，你知道DrRacket和teachpack支持许多其他函数，而DrRacket的HelpDesk解释了这些函数的功能。
+- en: '|  |'
+  id: totrans-445
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-446
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-447
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-448
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-449
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-450
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-451
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-452
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-453
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-454
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-455
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: Stop! Don’t turn the page yet. Think!
+  id: totrans-456
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-457
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-458
+  prefs: []
+  type: TYPE_TB
+  zh: 随着你成为一名真正的程序员，你会发现程序由许多函数定义和许多常量定义组成。你也会看到函数总是在相互引用。真正需要练习的是将它们组织起来，以便你可以在完成数月后轻松阅读。毕竟，更早版本的你自己——或者其他人——会想要修改这些程序；如果你不能理解程序的组织结构，你甚至在进行最简单的任务时都会遇到困难。否则，你大多已经知道该知道的一切。
+- en: '|  |'
+  id: totrans-459
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-460
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-461
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-462
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-463
+  prefs: []
+  type: TYPE_TB
+  zh: 当你在任意一家书店的“编程”书架上浏览时，你会看到大量承诺让你立刻成为程序员的书籍。然而，在你完成了一些初步示例之后，你可能意识到这根本不可能发生。
+- en: '|  |'
+  id: totrans-464
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-465
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-466
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-467
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-468
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-469
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-470
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-471
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-472
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-473
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-474
+  prefs: []
+  type: TYPE_TB
+  zh: 你可能认为你仍然不知道足够多的东西来编写对按键、鼠标点击等做出反应的程序。但事实是，你确实知道。除了[animate](http://docs.racket-lang.org/teachpack/2htdpuniverse.html#%28def._%28%28lib._2htdp%2Funiverse..rkt%29._animate%29%29)函数之外，2htdp/universe
+    teachpack还提供了其他将你的程序连接到键盘、鼠标、时钟以及计算机中其他移动部件的函数。事实上，它甚至支持编写将你的计算机与世界上任何其他人的计算机连接起来的程序。所以这根本不是问题。
+- en: '|  |'
+  id: totrans-475
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-476
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |'
+- en: '|  |'
+  id: totrans-477
+  prefs: []
+  type: TYPE_TB
+  zh: 不![🔗](#(part._sec~3anot) "链接至此")
+- en: Not![🔗](#(part._sec~3anot) "Link to here")
+  id: totrans-478
+  prefs:
+  - PREF_H4
+  type: TYPE_NORMAL
+  zh: 你现在是一名程序员了[🔗](#(part._program-now) "链接至此")
+- en: When you look at the “programming” bookshelves in a random bookstore, you will
+    see loads of books that promise to turn you into a programmer on the spot. Now
+    that you have worked your way through some first examples, however, you probably
+    realize that this cannot possibly happen.
+  id: totrans-479
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 简而言之，你已经看到了几乎所有的将程序组合起来的机制。如果你阅读了所有可用的函数，你可以编写出玩有趣电脑游戏、运行模拟或跟踪商业账目的程序。问题是这真的意味着你是一名程序员吗？你是吗？
+- en: Acquiring the mechanical skills of programming—<wbr>learning to write expressions
+    that the computer understands, getting to know which functions and teachpacks
+    are available, and similar activities—<wbr>isn’t helping you all that much with
+    real programming. If it were, you could equally well learn a foreign language
+    by memorizing a thousand words from the dictionary and a few rules from a grammar
+    book.
+  id: totrans-480
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 掌握编程的机械技能——学习编写计算机能理解的表达式，了解哪些函数和教学包可用，以及类似的活动——在真正的编程中并没有对你帮助很大。如果这样的话，你同样可以通过记住词典中的千个单词和语法书中的几个规则来学习一门外语。
+- en: Good programming is far more than the mechanics of acquiring a language. Most
+    importantly, it is about keeping in mind that programmers create programs for
+    other people to read them in the future. A good program reflects the problem statements
+    and its important concepts. It comes with a concise self-description. Examples
+    illustrate this description and relate it back to the problem. The examples make
+    sure that the future reader knows why and how your code works. In short, good
+    programming is about solving problems systematically and conveying the system
+    within the code. Best of all, this approach to programming actually makes programming
+    accessible to everyone—<wbr>so it serves two masters at once.
+  id: totrans-481
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 良好的编程远不止是掌握一门语言的机械技巧。最重要的是，它关乎记住程序员编写程序是为了让其他人将来阅读。一个好的程序反映了问题陈述及其重要概念。它附带一个简洁的自我描述。示例说明了这一描述并将其与问题联系起来。这些示例确保未来的读者知道为什么以及你的代码是如何工作的。简而言之，良好的编程是关于系统地解决问题并在代码中传达系统。最好的是，这种编程方法实际上使编程对每个人来说都变得容易——因此它一次服务于两个主人。
+- en: The rest of this book is all about these things; very little of the book’s content
+    is actually about the mechanics of DrRacket, BSL, or teachpacks. The book shows
+    you how good programmers think about problems. And, you will even learn that this
+    way of solving problems applies to other situations in life, such as the work
+    of doctors, journalists, lawyers, and engineers.
+  id: totrans-482
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 本书其余部分都是关于这些内容的；本书的内容中关于DrRacket、BSL或教学包的机械内容非常少。本书展示了优秀程序员是如何思考问题的。而且，你甚至会发现这种解决问题的方法也适用于生活中的其他情况，比如医生、记者、律师和工程师的工作。
+- en: Oh, and by the way, the rest of the book uses a tone that is more appropriate
+    for a serious text than this Prologue. Enjoy!
+  id: totrans-483
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 哦，顺便说一下，本书的其余部分使用的语气比这个序言更严肃。请享受阅读！
+- en: 'Note on What This Book Is Not About Introductory books on programming tend
+    to contain lots of material about the authors’ favorite application discipline:
+    puzzles, mathematics, physics, music, and so on. Such material is natural because
+    programming is obviously useful in all these areas, but it also distracts from
+    the essential elements of programming. Hence, we have made every attempt to minimize
+    the use of knowledge from other areas so that we can focus on what computer science
+    can teach you about computational problem solving.'
+  id: totrans-484
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 关于本书不涉及的内容 编程入门书籍往往包含大量关于作者最喜欢的应用学科的内容：谜题、数学、物理、音乐等等。这样的材料是自然的，因为编程显然在这些所有领域都有用，但它也分散了对编程本质要素的注意力。因此，我们尽最大努力减少使用其他领域的知识，以便我们可以专注于计算机科学能教给你关于计算问题解决的知识。

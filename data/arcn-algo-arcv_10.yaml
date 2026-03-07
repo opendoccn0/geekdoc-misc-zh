@@ -1,0 +1,197 @@
+- en: Stacks and Queues
+  id: totrans-0
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: 栈和队列
+- en: 原文：[https://www.algorithm-archive.org/contents/stacks_and_queues/stacks_and_queues.html](https://www.algorithm-archive.org/contents/stacks_and_queues/stacks_and_queues.html)
+  id: totrans-1
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/stacks_and_queues/stacks_and_queues.html](https://www.algorithm-archive.org/contents/stacks_and_queues/stacks_and_queues.html)
+- en: Stacks and Queues are two sides of the same coin in computer science. They are
+    both simple data structures that hold multiple elements, but allow you to use
+    a single element at a time. The biggest difference between the two structures
+    is the order in which you can access the elements in the data structure.
+  id: totrans-2
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 栈和队列是计算机科学中同一枚硬币的两面。它们都是简单的数据结构，可以存储多个元素，但一次只能使用一个元素。这两种结构之间最大的区别是你可以在数据结构中访问元素的方式。
+- en: In *stacks*, data follows *Last In, First Out* (LIFO), which basically means
+    that whichever element you put in last will be the first element you take out.
+    It acts exactly like a stack in real life. If you put a book on a stack of other
+    books, the first book you will look at when sifting through the stack will be
+    the book you just put on the stack.
+  id: totrans-3
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在*栈*中，数据遵循*后进先出*（LIFO）原则，这基本上意味着你最后放入的元素将是第一个被取出的元素。它就像现实生活中的栈一样。如果你在一摞书上放一本书，当你翻看这摞书时，你最先看到的是你刚刚放上去的那本书。
+- en: In *Queues*, data follows *First In, First Out* (FIFO), which means that whichever
+    element you put in first will be the first element you take out. Imagine a queue
+    of people. It would be unfair if the first person in line for groceries were not
+    the first person to receive attention once the attendant finally shows up.
+  id: totrans-4
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在*队列*中，数据遵循*先进先出*（FIFO）原则，这意味着你最先放入的元素将是第一个被取出的元素。想象一下排队的人群。如果第一个排队买 groceries
+    的人不是第一个得到服务员注意的人，那就太不公平了。
+- en: 'For the most part, though, queues and stacks are treated the same way. There
+    must be a way to:'
+  id: totrans-5
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 然而，大多数情况下，队列和栈被同等对待。必须有一种方法：
+- en: look at the first element (`top()`)
+  id: totrans-6
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 查看第一个元素（`top()`）
+- en: to remove the first element (`pop()`)
+  id: totrans-7
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 移除第一个元素（`pop()`）
+- en: to push elements onto the data structure (`push()`)
+  id: totrans-8
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 向数据结构中推入元素（`push()`）
+- en: The notation for this depends on the language you are using. Queues, for example,
+    will often use `dequeue()` instead of `pop()` and `front()` instead of `top()`.
+    You will see the language-specific details in the source code under the algorithms
+    in this book, so for now it's simply important to know what stacks and queues
+    are and how to access elements held within them.
+  id: totrans-9
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这种表示法取决于你使用的语言。例如，队列通常会使用 `dequeue()` 而不是 `pop()`，以及 `front()` 而不是 `top()`。你将在本书算法的源代码中看到语言特定的细节，所以现在重要的是要知道栈和队列是什么，以及如何访问它们持有的元素。
+- en: Example Code
+  id: totrans-10
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 示例代码
+- en: 'Here is a simple implementation of a stack:'
+  id: totrans-11
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这里是一个栈的简单实现：
+- en: '[PRE0]'
+  id: totrans-12
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE0]'
+- en: '[PRE1]'
+  id: totrans-13
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE1]'
+- en: '[PRE2]'
+  id: totrans-14
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE2]'
+- en: '[PRE3]'
+  id: totrans-15
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE3]'
+- en: '[PRE4]'
+  id: totrans-16
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE4]'
+- en: 'Here is a simple implementation of a queue:'
+  id: totrans-17
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这里是一个队列的简单实现：
+- en: '[PRE5]'
+  id: totrans-18
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE5]'
+- en: '[PRE6]'
+  id: totrans-19
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE6]'
+- en: '[PRE7]'
+  id: totrans-20
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE7]'
+- en: '[PRE8]'
+  id: totrans-21
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE8]'
+- en: '[PRE9]'
+  id: totrans-22
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE9]'
+- en: License
+  id: totrans-23
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 许可证
+- en: Code Examples
+  id: totrans-24
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 代码示例
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-25
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 代码示例受 MIT 许可证（在 [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)
+    中找到）许可。
+- en: Text
+  id: totrans-26
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 文本
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-27
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 本章的文本由 [James Schloss](https://github.com/leios) 编写，并受 [Creative Commons Attribution-ShareAlike
+    4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode) 许可。
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-28
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-29
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: Pull Requests
+  id: totrans-30
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 拉取请求
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-31
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在初始许可后（[#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)），以下拉取请求已修改本章的文本或图形：
+- en: none
+  id: totrans-32
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: none

@@ -1,0 +1,237 @@
+- en: The Stable Marriage Problem
+  id: totrans-0
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: 稳定婚姻问题
+- en: 原文：[https://www.algorithm-archive.org/contents/stable_marriage_problem/stable_marriage_problem.html](https://www.algorithm-archive.org/contents/stable_marriage_problem/stable_marriage_problem.html)
+  id: totrans-1
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '[https://www.algorithm-archive.org/contents/stable_marriage_problem/stable_marriage_problem.html](https://www.algorithm-archive.org/contents/stable_marriage_problem/stable_marriage_problem.html)'
+- en: Imagine you have two groups, each of size . Each individual within a group has
+    an internal ranking associated with all members of the opposing group. The *Stable
+    Matching Problem* attempts to unite both groups into stable pairs. In this case,
+    a set of pairs is considered stable if there are no pairs that like each other
+    more than their current partners. This doesn't mean that everyone gets their top
+    choices, but if an individual prefers someone else who also prefers them back,
+    the set of pairs is not stable.
+  id: totrans-2
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 想象你有两组人，每组的大小为n。每组中的每个人都与对方组中的所有成员有一个内部排名。*稳定匹配问题*试图将两组人联合成稳定的配对。在这种情况下，如果不存在任何一对比他们当前伴侣更喜欢彼此的配对，则认为一组配对是稳定的。这并不意味着每个人都得到了他们的首选，但如果一个人更喜欢另一个人，而那个人也喜欢他们，那么这组配对就不是稳定的。
+- en: 'Now, this is often told as a story. One group is male, the other is female,
+    and everyone gets married, hence the name the *Stable Marriage Problem*. This
+    problem is solved by the Gale-Shapley algorithm, which can be simply described
+    as follows:'
+  id: totrans-3
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 现在，这通常被讲述成一个故事。一组是男性，另一组是女性，每个人都结婚了，因此得名*稳定婚姻问题*。这个问题通过Gale-Shapley算法解决，可以简单地描述如下：
+- en: All the men propose to their top choice of women.
+  id: totrans-4
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 所有男性都向他们首选的女性求婚。
+- en: The women become tentatively engaged to their top choice of the men who have
+    proposed to them.
+  id: totrans-5
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 女性会暂时与她们首选的求婚男性订婚。
+- en: All rejected men propose to their next choice, and the women again select whichever
+    man they prefer, possibly rejecting the one they were already engaged to.
+  id: totrans-6
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 所有被拒绝的男性都会向他们的下一个选择求婚，而女性则再次选择她们偏好的男性，可能拒绝她们已经订婚的那个人。
+- en: This process continues until all individuals are paired, which means that this
+    algorithm guarantees stable matching and also has a  runtime. To be clear, even
+    though this algorithm seems conceptually simple, it is rather tricky to implement
+    correctly. I do not at all claim that the code provided here is efficient and
+    we will definitely be coming back to this problem in the future when we have more
+    tools under our belt. I am incredibly interested to see what you guys do and how
+    you implement the algorithm.
+  id: totrans-7
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这个过程会一直持续到所有个体都被配对，这意味着这个算法保证了稳定的匹配，并且具有一个运行时间。为了清楚起见，尽管这个算法在概念上很简单，但正确实现它相当棘手。我绝不声称这里提供的代码是高效的，我们将来在有了更多工具后一定会回到这个问题上。我非常感兴趣地想看看你们会做什么，以及你们如何实现这个算法。
+- en: Video Explanation
+  id: totrans-8
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 视频解释
+- en: 'Here is a video describing the stable marriage problem:'
+  id: totrans-9
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 下面是一个描述稳定婚姻问题的视频：
+- en: '[https://www.youtube-nocookie.com/embed/A7xRZQAQU8s](https://www.youtube-nocookie.com/embed/A7xRZQAQU8s)'
+  id: totrans-10
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[https://www.youtube-nocookie.com/embed/A7xRZQAQU8s](https://www.youtube-nocookie.com/embed/A7xRZQAQU8s)'
+- en: Example Code
+  id: totrans-11
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 示例代码
+- en: '[PRE0]'
+  id: totrans-12
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE0]'
+- en: '[PRE1]'
+  id: totrans-13
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE1]'
+- en: '[PRE2]'
+  id: totrans-14
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE2]'
+- en: '[PRE3]'
+  id: totrans-15
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE3]'
+- en: '[PRE4]'
+  id: totrans-16
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE4]'
+- en: '[PRE5]'
+  id: totrans-17
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE5]'
+- en: '[PRE6]'
+  id: totrans-18
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE6]'
+- en: GaleShapleyAlgorithm.cs
+  id: totrans-19
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: GaleShapleyAlgorithm.cs
+- en: '[PRE7]'
+  id: totrans-20
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE7]'
+- en: Person.cs
+  id: totrans-21
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: Person.cs
+- en: '[PRE8]'
+  id: totrans-22
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE8]'
+- en: Program.cs
+  id: totrans-23
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: Program.cs
+- en: '[PRE9]'
+  id: totrans-24
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE9]'
+- en: ListExtensions.cs
+  id: totrans-25
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: ListExtensions.cs
+- en: '[PRE10]'
+  id: totrans-26
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE10]'
+- en: '[PRE11]'
+  id: totrans-27
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE11]'
+- en: '[PRE12]'
+  id: totrans-28
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE12]'
+- en: '[PRE13]'
+  id: totrans-29
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE13]'
+- en: License
+  id: totrans-30
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 许可证
+- en: Code Examples
+  id: totrans-31
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 代码示例
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-32
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 代码示例许可在MIT许可下（见[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)）。
+- en: Text
+  id: totrans-33
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 文本
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-34
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 本章的文本由[James Schloss](https://github.com/leios)编写，并许可在[Creative Commons Attribution-ShareAlike
+    4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)下使用。
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-35
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[]'
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-36
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: Pull Requests
+  id: totrans-37
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 提交的请求
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-38
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在初始许可([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560))之后，以下提交的请求已修改本章的文本或图形：
+- en: none
+  id: totrans-39
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 无

@@ -1,0 +1,513 @@
+- en: The Split-Operator Method
+  id: totrans-0
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: 分割算子法
+- en: 原文：[https://www.algorithm-archive.org/contents/split-operator_method/split-operator_method.html](https://www.algorithm-archive.org/contents/split-operator_method/split-operator_method.html)
+  id: totrans-1
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/split-operator_method/split-operator_method.html](https://www.algorithm-archive.org/contents/split-operator_method/split-operator_method.html)
+- en: 'The Split-Operator Method (also called the Split-Step Method), was actually
+    the primary method I used to solve the Schrödinger equation during my PhD. It
+    is one of the simplest and fastest methods for this purpose and is widely used
+    throughout modern quantum research in the area, in particular when dealing with
+    the Non-linear Schrödinger Equation (NLSE):'
+  id: totrans-2
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 分割算子法（也称为分割步法），实际上是我攻读博士学位期间解决薛定谔方程的主要方法。这是此目的中最简单和最快的方法之一，并且在现代量子研究领域的各个方面都得到了广泛应用，尤其是在处理非线性薛定谔方程（NLSE）时：
+- en: 'which follows from the notation provided in the [quantum systems](../quantum_systems/quantum_systems.html)
+    chapter:  is a quantum wave-function with spatial () and time () dependence,  is
+    a Laplacian, and  is a potential of some sort (like  or something). In this case,
+    we also add an interaction term  next to a nonlinear  term. This is the system
+    I studied for most of my PhD (granted, we played a few tricks with parallelization
+    and such, so it was *slightly* more complicated).'
+  id: totrans-3
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这是从 [量子系统](../quantum_systems/quantum_systems.html) 章节中提供的符号得出的： 是一个具有空间 ()
+    和时间 () 相关性的量子波函数， 是拉普拉斯算子， 是某种类型的势能（如  或类似的东西）。在这种情况下，我们还在非线性  项旁边添加了一个相互作用项  。这就是我在我的博士生涯的大部分时间里研究过的系统（当然，我们在并行化等方面玩了一些技巧，所以它
+    *稍微* 复杂一些）。
+- en: At its heart, the split-op method is nothing more than a pseudo-spectral differential
+    equation solver... That is to say, it solves the Schrödinger equation with [FFTs](../cooley_tukey/cooley_tukey.html).
+    In fact, there is a large class of spectral and pseudo-spectral methods used to
+    solve a number of different physical systems, and we'll definitely be covering
+    those in the future. As mentioned in the [quantum systems](../quantum_systems/quantum_systems.html)
+    section, we can represent a quantum wavefunction in momentum space, which is parameterized
+    with the wavevector . In the Hamiltonian shown above, we can split our system
+    into position space components, , and momentum space components, . I'll be honest,
+    I didn't know what notation to use for  because  is used to describe momentum.
+    I settled on  for *real space*, but that is somewhat notationally ambiguous. In
+    addition,  will indicate momentum space because it is a sum of all wavevectors,
+    typically notated as . Bad notation aside, let's continue.
+  id: totrans-4
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在本质上，分割算子法不过是一个伪谱微分方程求解器...也就是说，它使用 [FFT](../cooley_tukey/cooley_tukey.html)
+    求解薛定谔方程。实际上，有一大类谱和伪谱方法用于解决许多不同的物理系统，我们肯定会在未来涵盖这些内容。如 [量子系统](../quantum_systems/quantum_systems.html)
+    部分所述，我们可以在动量空间中表示量子波函数，它由波矢 . 参数化。在上面的哈密顿量中，我们可以将我们的系统分割为位置空间分量 ，和动量空间分量 。坦白说，我不知道该用什么符号来表示
+    ，因为 用来描述动量。我决定用  表示 *实空间*，但这在符号上有些模糊。此外，  将表示动量空间，因为它是由所有波矢量的和组成的，通常表示为 。抛开糟糕的符号不谈，让我们继续。
+- en: 'If we assume a somewhat general solution to our quantum system:'
+  id: totrans-5
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如果我们假设我们的量子系统有一个相对一般的解：
+- en: 'and assume we are simulating our system by a series of small timesteps (),
+    we can perform similar splitting by using the Baker-Campbell-Housdorff formula:'
+  id: totrans-6
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 并假设我们通过一系列小时间步长 () 来模拟我们的系统，我们可以通过使用 Baker-Campbell-Housdorff 公式执行类似的分割：
+- en: 'This accrues a small amount of error () related to the commutation of the real
+    and momentum-space components of the Hamiltonian. This is a relatively large error
+    and that''s not okay. In order to change the  error to , we can split the system
+    by performing a half-step in position space before doing a full-step in momentum
+    space, through a process called *Strang Splitting* like so:'
+  id: totrans-7
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这种方法会导致与哈密顿量的实部和动量空间分量交换相关的一小部分误差（）。这是一个相对较大的误差，这是不可接受的。为了将误差从 变为 ，我们可以通过在动量空间中执行一步半的步骤之前在位置空间中执行一步完整的步骤，通过称为
+    *Strang 分割* 的过程来实现：
+- en: 'We can then address each part of this solution in chunks, first in position
+    space, then in momentum space, then in position space again by using [Fourier
+    Transforms](../cooley_tukey/cooley_tukey.html). Which looks something like this:'
+  id: totrans-8
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 然后，我们可以通过使用 [傅里叶变换](../cooley_tukey/cooley_tukey.html) 来分块处理这个解的每一部分，首先在位置空间中，然后在动量空间中，最后再次在位置空间中。这看起来像这样：
+- en: 'where , , and  and  indicate forward and inverse Fourier Transforms. Here''s
+    a flowchart of what we are looking for every timestep:'
+  id: totrans-9
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 其中， , 和  以及  和  表示正向和逆傅里叶变换。以下是我们每一步都在寻找的流程图：
+- en: '![](../Images/787cab6ed14385940554d842bc8bef64.png)'
+  id: totrans-10
+  prefs: []
+  type: TYPE_IMG
+  zh: '![](../Images/787cab6ed14385940554d842bc8bef64.png)'
+- en: 'For the most part, that''s it:'
+  id: totrans-11
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 大部分就是这样：
+- en: Multiply the wavefunction in real space with the real-space operator.
+  id: totrans-12
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 将实空间中的波函数与实空间算子相乘。
+- en: Flip to momentum space with a Fourier transform.
+  id: totrans-13
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 使用傅里叶变换将波函数转换为动量空间。
+- en: Multiply the momentum-space wavefunction by the momentum-space operator.
+  id: totrans-14
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 将动量空间波函数乘以动量空间算子。
+- en: Flip to position space with an inverse Fourier transform.
+  id: totrans-15
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 使用逆傅里叶变换将波函数转换为位置空间。
+- en: Repeat 1-4 until satisfied.
+  id: totrans-16
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 重复 1-4 直到满意。
+- en: 'If we guess that our initial wavefunction is Gaussian-like and is slightly
+    offset from the center or the trap, this should allow us to see our wavefunction
+    "sloshing" back and forth in our trap, like so:'
+  id: totrans-17
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如果我们猜测我们的初始波函数类似于高斯函数，并且稍微偏离中心或陷阱，这将允许我们看到我们的波函数在我们的陷阱中“荡漾”来去，如下所示：
+- en: '![](../Images/38624b487f33fb67b76b24b67efb3035.png)'
+  id: totrans-18
+  prefs: []
+  type: TYPE_IMG
+  zh: '![](../Images/38624b487f33fb67b76b24b67efb3035.png)'
+- en: As a small concession, using this method enforces periodic boundary conditions,
+    where the wavefunction will simply slide from one side of your simulation box
+    to the other, but that's fine for most cases. In fact, for many cases (such as
+    large-scale turbulence models) it's ideal.
+  id: totrans-19
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 作为一个小小的让步，使用这种方法强制执行周期性边界条件，其中波函数将简单地从模拟盒的一侧滑到另一侧，但对于大多数情况来说这没问题。事实上，对于许多情况（如大规模湍流模型）来说，这是理想的。
+- en: 'That said, there is more to the story. As we mentioned in the [quantum systems](../quantum_systems/quantum_systems.html)
+    section, many simulations of quantum systems desire to find the ground state of
+    our system. The split-operator method can be used for that too! If we run this
+    simulation in *imaginary time*, by simply setting  and stepping through  instead
+    of , we will no longer see an "real-world" example of how the atoms should behave,
+    but will instead see an exponential decay of higher-energy states. If we run the
+    simulation for long enough with a small enough timestep, all higher energy states
+    will vanish. This means that we can find the ground state of our system by running
+    the simulation in imaginary time, which is an incredibly useful feature! If we
+    run the same simulation as above in imaginary time, we should see our wavefunction
+    smoothly move to the center of our trap (the lowest energy position), like so:'
+  id: totrans-20
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 话虽如此，这个故事还有更多内容。正如我们在[量子系统](../quantum_systems/quantum_systems.html)部分提到的，许多量子系统的模拟都希望找到我们系统的基态。分裂算子方法也可以用于此！如果我们以**虚时间**运行这个模拟，只需简单地设置  并通过  步进，而不是
+    ，我们就不会再看到原子应该如何行为的“现实世界”例子，而会看到高能态的指数衰减。如果我们以足够长的时间步长运行模拟，所有高能态都将消失。这意味着我们可以通过在虚时间下运行模拟来找到我们系统的基态，这是一个极其有用的功能！如果我们以虚时间运行上述相同的模拟，我们应该看到我们的波函数平滑地移动到我们的陷阱中心（最低能量位置），如下所示：
+- en: '![](../Images/0b2e1a00ca67a274eb997d07d4e785dc.png)'
+  id: totrans-21
+  prefs: []
+  type: TYPE_IMG
+  zh: '![](../Images/0b2e1a00ca67a274eb997d07d4e785dc.png)'
+- en: The Algorithm
+  id: totrans-22
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 算法
+- en: Luckily, the code in this case is pretty straightforward. As a note before starting,
+    we will be using normalized units in this simulation where . These units are often
+    called *natural* units. Many of you (*cough* experimentalists *cough*) will probably
+    think that these units are completely unphysical, and they are; however, they
+    allow us to output fractions and whole numbers. For example, if we are trying
+    to find the energy of the ground state of atoms in a simple harmonic oscillator,
+    we know it should be , where  is the coefficient in front of the  term known as
+    the *frequency* of the trap. If we were to calculate the energy in real units,
+    our simulation would output , which is hard to interpret. By instead using natural
+    units, we get precisely  and we know that those are in units of . There is no
+    doubt that it makes the simulation easier to understand (albeit a little misleading
+    in the end).
+  id: totrans-23
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 幸运的是，在这个案例中，代码相当简单。在开始之前，请注意，我们将在这个模拟中使用归一化单位，其中 。这些单位通常被称为**自然**单位。你们中的许多人（*咳嗽*实验学家*咳嗽*）可能会认为这些单位完全不物理，它们确实是；然而，它们允许我们输出分数和整数。例如，如果我们试图找到简单谐振子中原子基态的能量，我们知道它应该是
+    ，其中  是 项前面的系数，称为陷阱的**频率**。如果我们用实际单位计算能量，我们的模拟将输出 ，这很难解释。通过使用自然单位，我们得到精确的  ，并且我们知道这些单位是
+    。毫无疑问，这使得模拟更容易理解（尽管最终有点误导）。
+- en: 'Regardless, we first need to set all the initial parameters, including the
+    initial grids in real and momentum space:'
+  id: totrans-24
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 不论如何，我们首先需要设置所有初始参数，包括实空间和动量空间的初始网格：
+- en: '[PRE0]'
+  id: totrans-25
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE0]'
+- en: '[PRE1]'
+  id: totrans-26
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE1]'
+- en: '[PRE2]'
+  id: totrans-27
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE2]'
+- en: '[PRE3]'
+  id: totrans-28
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE3]'
+- en: '[PRE4]'
+  id: totrans-29
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE4]'
+- en: '[PRE5]'
+  id: totrans-30
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE5]'
+- en: '[PRE6]'
+  id: totrans-31
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE6]'
+- en: 'As a note, when we generate our grid in momentum space `k`, we need to split
+    the grid into two lines, one that is going from `0` to `-kmax` and is then discontinuous
+    and goes from `kmax` to `0`. This is simply because the FFT will naturally assume
+    that the `0` in our grid is at the left side of the simulation, so we shift k-space
+    to match this expectation. Also, for this code we will be using notation to what
+    we used above: `opr.R` will be the real space operators and `opr.K` will be the
+    momentum space operators. There is another Boolean value here called `im_time`,
+    which is for imaginary time evolution.'
+  id: totrans-32
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 作为备注，当我们生成动量空间 `k` 的网格时，我们需要将网格分成两行，一行从 `0` 到 `-kmax`，然后是不连续的，从 `kmax` 到 `0`。这仅仅是因为FFT会自然地假设我们网格中的
+    `0` 在模拟的左侧，因此我们将k空间调整以匹配这种期望。此外，对于这段代码，我们将使用与上面相同的符号：`opr.R` 将是实空间算子，而 `opr.K`
+    将是动量空间算子。这里还有一个布尔值，称为 `im_time`，用于虚时间演化。
+- en: 'Afterwards, we turn them into operators:'
+  id: totrans-33
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 之后，我们将它们转换为算子：
+- en: '[PRE7]'
+  id: totrans-34
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE7]'
+- en: '[PRE8]'
+  id: totrans-35
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE8]'
+- en: '[PRE9]'
+  id: totrans-36
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE9]'
+- en: '[PRE10]'
+  id: totrans-37
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE10]'
+- en: '[PRE11]'
+  id: totrans-38
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE11]'
+- en: '[PRE12]'
+  id: totrans-39
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE12]'
+- en: '[PRE13]'
+  id: totrans-40
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE13]'
+- en: Here, we use a standard harmonic potential for the atoms to sit in and a Gaussian
+    distribution for an initial guess for the probability distribution. If we give
+    either the trap or the atoms a slight offset (so the Gaussian distribution of
+    atoms does not *quite* rest at the bottom of the  potential, we can see the atoms
+    moving back and forth in the potential as we move the simulation forward in time.
+    This means that we can easily see the dynamics of our quantum system! If we run
+    the simulation in imaginary time, we will see the Gaussian distribution of atoms
+    move towards the center of the potential, which is the location with the lowest
+    energy. Both of these have been shown in the figures above.
+  id: totrans-41
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这里，我们使用标准谐振势让原子处于其中，并使用高斯分布作为概率分布的初始猜测。如果我们对陷阱或原子进行轻微偏移（这样原子的高斯分布就不会完全位于势能的底部），当我们向前推进模拟时间时，我们可以看到原子在势能中来回移动。这意味着我们可以轻松地看到我们的量子系统的动力学！如果我们用虚时间运行模拟，我们会看到原子的高斯分布向势能中心移动，这是能量最低的位置。上述两种情况都在上面的图中展示过。
+- en: The final step is to do the iteration, itself.
+  id: totrans-42
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 最后一步是进行迭代本身。
+- en: '[PRE14]'
+  id: totrans-43
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE14]'
+- en: '[PRE15]'
+  id: totrans-44
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE15]'
+- en: '[PRE16]'
+  id: totrans-45
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE16]'
+- en: '[PRE17]'
+  id: totrans-46
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE17]'
+- en: '[PRE18]'
+  id: totrans-47
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE18]'
+- en: '[PRE19]'
+  id: totrans-48
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE19]'
+- en: And that's it.
+  id: totrans-49
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 就这样。
+- en: There is something a bit odd about the simulation in imaginary time, though.
+    Basically, in imaginary time, we see an exponential decay of all the higher energy
+    states, which means we are technically losing a large amount of our wavefunction
+    density every timestep! To solve this issue, we *renormalize* by enforcing that
+    . As you can see from the code, this involves summing the density, multiplying
+    that sum by `dx`, and then dividing each element in the wavefunction by the `sqrt()`
+    of that value.
+  id: totrans-50
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 虚时间模拟中有一点有点奇怪。基本上，在虚时间中，我们看到所有高能态的指数衰减，这意味着我们在每个时间步长实际上丢失了大量波函数密度！为了解决这个问题，我们通过强制执行来
+    *重整化*。正如您从代码中看到的，这涉及到求和密度，将这个和乘以 `dx`，然后除以波函数中的每个元素的 `sqrt()` 值。
+- en: The Split-Operator method is one of the most commonly used quantum simulation
+    algorithms because of how straightforward it is to code and how quickly you can
+    start really digging into the physics of the simulation results!
+  id: totrans-51
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 分割算子法是量子模拟中最常用的算法之一，因为它编码简单，可以快速开始深入研究模拟结果中的物理现象！
+- en: Video Explanation
+  id: totrans-52
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 视频解释
+- en: 'Here is a video describing the split-operator method:'
+  id: totrans-53
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 下面是一个描述分割算子法的视频：
+- en: '[https://www.youtube-nocookie.com/embed/BBt8EugN03Q](https://www.youtube-nocookie.com/embed/BBt8EugN03Q)'
+  id: totrans-54
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[https://www.youtube-nocookie.com/embed/BBt8EugN03Q](https://www.youtube-nocookie.com/embed/BBt8EugN03Q)'
+- en: Example Code
+  id: totrans-55
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 示例代码
+- en: This example code is a simulation of a Gaussian distribution of atoms slightly
+    offset in a harmonic trap in imaginary time. So long as the code is written appropriately,
+    this means that the atoms should move towards the center of the trap and the energy
+    should decay to , which will be simply  in this simulation. Checking to make sure
+    your code can output the correct energy for a harmonic trap is a good test to
+    make sure it is all working under-the-hood before simulating systems with more
+    complicated Hamiltonians.
+  id: totrans-56
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这个示例代码是原子在虚时间中略微偏移的高斯分布的模拟。只要代码编写得当，这意味着原子应该向陷阱中心移动，能量应该衰减到，在这个模拟中将是简单的。检查你的代码是否可以输出谐波陷阱的正确能量是一个很好的测试，以确保在模拟更复杂的哈密顿量系统之前，所有内部工作都正常。
+- en: '[PRE20]'
+  id: totrans-57
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE20]'
+- en: '[PRE21]'
+  id: totrans-58
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE21]'
+- en: '[PRE22]'
+  id: totrans-59
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE22]'
+- en: '[PRE23]'
+  id: totrans-60
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE23]'
+- en: '[PRE24]'
+  id: totrans-61
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE24]'
+- en: '[PRE25]'
+  id: totrans-62
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE25]'
+- en: License
+  id: totrans-63
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 许可证
+- en: Code Examples
+  id: totrans-64
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 代码示例
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-65
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 代码示例授权于MIT许可协议（可在[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)中找到）。
+- en: Text
+  id: totrans-66
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 文本
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-67
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 本章的文本由[James Schloss](https://github.com/leios)编写，并授权于[Creative Commons Attribution-ShareAlike
+    4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-68
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-69
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: Images/Graphics
+  id: totrans-70
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 图片/图形
+- en: The image "[split_op_method](res/split_op_method.svg)" was created by [Julian
+    Schacher](https://github.com/julianschacher) and is licensed under the [Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-71
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 图片"[split_op_method](res/split_op_method.svg)"由[Julian Schacher](https://github.com/julianschacher)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The animation "[realsplitop](res/real_time.gif)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-72
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 动画"[realsplitop](res/real_time.gif)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The animation "[imaginarysplitop](res/imaginary_time.gif)" was created by [James
+    Schloss](https://github.com/leios) and is licensed under the [Creative Commons
+    Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-73
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 动画"[imaginarysplitop](res/imaginary_time.gif)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: Pull Requests
+  id: totrans-74
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 提交的请求
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-75
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在初始授权([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560))之后，以下提交的请求已修改了本章的文本或图形：
+- en: none
+  id: totrans-76
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 无

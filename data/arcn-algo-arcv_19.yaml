@@ -1,0 +1,360 @@
+- en: Convolutions on Images
+  id: totrans-0
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: 图像上的卷积
+- en: 原文：[https://www.algorithm-archive.org/contents/convolutions/2d/2d.html](https://www.algorithm-archive.org/contents/convolutions/2d/2d.html)
+  id: totrans-1
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/convolutions/2d/2d.html](https://www.algorithm-archive.org/contents/convolutions/2d/2d.html)
+- en: For this section, we will no longer be focusing on signals, but instead images
+    (arrays filled with elements of red, green, and blue values). That said, for the
+    code examples, greyscale images may be used such that each array element is composed
+    of some floating-point value instead of color. In addition, we will not be discussing
+    boundary conditions too much in this chapter and will instead be using the simple
+    boundaries introduced in the section on [one-dimensional convolutions](../1d/1d.html).
+  id: totrans-2
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 对于本节，我们将不再关注信号，而是关注图像（填充有红色、绿色和蓝色值的元素数组）。也就是说，对于代码示例，可能会使用灰度图像，这样每个数组元素由某些浮点值组成，而不是颜色。此外，在本章中，我们不会过多地讨论边界条件，而将使用[一维卷积](../1d/1d.html)部分中引入的简单边界。
+- en: 'The extension of one-dimensional convolutions to two dimensions requires a
+    little thought about indexing and the like, but is ultimately the same operation.
+    Here is an animation of a convolution for a two-dimensional image:'
+  id: totrans-3
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 将一维卷积扩展到二维需要考虑索引等问题，但最终是相同的操作。以下是二维图像卷积的动画：
+- en: <../res/2d.mp4>
+  id: totrans-4
+  prefs: []
+  type: TYPE_NORMAL
+  zh: <../res/2d.mp4>
+- en: Your browser does not support the video tag.
+  id: totrans-5
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 您的浏览器不支持视频标签。
+- en: 'In this case, we convolved the image with a 3x3 square filter, all filled with
+    values of . This created a simple blurring effect, which is somewhat expected
+    from the discussion in the previous section. In code, a two-dimensional convolution
+    might look like this:'
+  id: totrans-6
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在这种情况下，我们使用一个3x3的正方形滤波器与图像卷积，所有值都为。这产生了一个简单的模糊效果，这在上一节的讨论中是预期的。在代码中，二维卷积可能看起来像这样：
+- en: '[PRE0]'
+  id: totrans-7
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE0]'
+- en: '[PRE1]'
+  id: totrans-8
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE1]'
+- en: This is very similar to what we have shown in previous sections; however, it
+    essentially requires four iterable dimensions because we need to iterate through
+    each axis of the output domain *and* the filter.
+  id: totrans-9
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这与我们之前章节中展示的非常相似；然而，它本质上需要四个可迭代的维度，因为我们需要遍历输出域的每个轴*以及*滤波器。
+- en: At this stage, it is worth highlighting common filters used for convolutions
+    of images. In particular, we will further discuss the Gaussian filter introduced
+    in the [previous section](../1d/1d.html), and then introduce another set of kernels
+    known as Sobel operators, which are used for naïve edge detection or image derivatives.
+  id: totrans-10
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在这个阶段，突出显示用于图像卷积的常见过滤器是值得的。特别是，我们将进一步讨论在[上一节](../1d/1d.html)中引入的高斯滤波器，然后介绍另一组称为Sobel算子的核，这些核用于简单的边缘检测或图像导数。
+- en: The Gaussian kernel
+  id: totrans-11
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 高斯核
+- en: The Gaussian kernel serves as an effective *blurring* operation for images.
+    As a reminder, the formula for any Gaussian distribution is
+  id: totrans-12
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 高斯核作为图像的有效*模糊*操作。提醒一下，任何高斯分布的公式是
+- en: where  is the standard deviation and is a measure of the width of the Gaussian.
+    A larger  means a larger Gaussian; however, remember that the Gaussian must fit
+    onto the filter, otherwise it will be cut off! For example, if you are using a  filter,
+    you should not be using . Some definitions of  allow users to have a separate
+    deviation in  and  to create an ellipsoid Gaussian, but for the purposes of this
+    chapter, we will assume . As a general rule of thumb, the larger the filter and
+    standard deviation, the more "smeared" the final convolution will be.
+  id: totrans-13
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 其中，σ是标准差，是高斯宽度的一个度量。σ越大，高斯越大；然而，记住高斯必须适合滤波器，否则它将被截断！例如，如果你使用一个σ为3的滤波器，你不应该使用σ为5。一些σ的定义允许用户在σx和σy上有不同的偏差来创建椭球高斯，但为了本章的目的，我们将假设σx=σy。一般来说，滤波器和标准差越大，最终的卷积越“模糊”。
+- en: At this stage, it is important to write some code, so we will generate a simple
+    function that returns a Gaussian kernel with a specified standard deviation and
+    filter size.
+  id: totrans-14
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在这个阶段，编写一些代码是很重要的，因此我们将生成一个简单的函数，该函数返回具有指定标准差和滤波器大小的高斯核。
+- en: '[PRE2]'
+  id: totrans-15
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE2]'
+- en: '[PRE3]'
+  id: totrans-16
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE3]'
+- en: Though it is entirely possible to create a Gaussian kernel whose standard deviation
+    is independent on the kernel size, we have decided to enforce a relation between
+    the two in this chapter. As always, we encourage you to play with the code and
+    create your own Gaussian kernels any way you want! As a note, all the kernels
+    will be scaled (normalized) at the end by the sum of all internal elements. This
+    ensures that the output of the convolution will not have an obnoxious scale factor
+    associated with it.
+  id: totrans-17
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 虽然完全有可能创建一个标准差与核大小无关的高斯核，但我们决定在本章中强制这两个量之间的关系。一如既往，我们鼓励你玩转代码，以任何你想要的方式创建自己的高斯核！作为备注，所有核将在最后通过所有内部元素的总和进行缩放（归一化）。这确保了卷积的输出不会有一个令人讨厌的缩放因子与之相关。
+- en: Below are a few images generated by applying a kernel generated with the code
+    above to a black and white image of a circle.
+  id: totrans-18
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 下面是一些通过使用上述代码生成的核对圆形黑白图像应用后生成的图像。
+- en: '![](../Images/9acf4ce5205a57030092d41644e3da9d.png)'
+  id: totrans-19
+  prefs: []
+  type: TYPE_IMG
+  zh: '![](../Images/9acf4ce5205a57030092d41644e3da9d.png)'
+- en: In (a), we show the original image, which is just a white circle at the center
+    of a  grid. In (b), we show the image after convolution with a  kernel. In (c),
+    we show the image after convolution with a  kernel. Here, we see that (c) is significantly
+    fuzzier than (b), which is a direct consequence of the kernel size.
+  id: totrans-20
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在 (a) 中，我们展示了原始图像，它只是一个位于  网格中心的白色圆圈。在 (b) 中，我们展示了使用  核卷积后的图像。在 (c) 中，我们展示了使用  核卷积后的图像。在这里，我们可以看到
+    (c) 比起 (b) 来要模糊得多，这是核大小的直接后果。
+- en: 'There is a lot more that we could talk about, but now is a good time to move
+    on to a slightly more complicated convolutional method: the Sobel operator.'
+  id: totrans-21
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 我们还有很多可以讨论的内容，但现在是一个很好的时机，转向一个稍微复杂一点的卷积方法：Sobel算子。
+- en: The Sobel operator
+  id: totrans-22
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: Sobel算子
+- en: 'The Sobel operator effectively performs a gradient operation on an image by
+    highlighting areas where a large change has been made. In essence, this means
+    that this operation can be thought of as a naïve edge detector. Essentially, the
+    -dimensional Sobel operator is composed of  separate gradient convolutions (one
+    for each dimension) that are then combined together into a final output array.
+    Again, for the purposes of this chapter, we will stick to two dimensions, which
+    will be composed of two separate gradients along the  and  directions. Each gradient
+    will be created by convolving our image with their corresponding Sobel operator:'
+  id: totrans-23
+  prefs: []
+  type: TYPE_NORMAL
+  zh: Sobel算子通过突出显示发生较大变化的部分，有效地在图像上执行梯度操作。本质上，这意味着这个操作可以被看作是一个简单的边缘检测器。本质上，-维度的Sobel算子由  个独立的梯度卷积（每个维度一个）组成，然后组合成一个最终的输出数组。再次强调，为了本章的目的，我们将坚持使用二维，它将由沿  和  方向的两个单独的梯度组成。每个梯度将通过使用相应的Sobel算子卷积我们的图像来创建：
+- en: 'The gradients can then be found with a convolution, such that:'
+  id: totrans-24
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 梯度可以通过卷积找到，如下所示：
+- en: 'Here,  is the input array or image. Finally, these gradients can be summed
+    in quadrature to find the total Sobel operator or image gradient:'
+  id: totrans-25
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这里，  是输入数组或图像。最后，这些梯度可以通过平方和来求和，以找到总Sobel算子或图像梯度：
+- en: 'So let us now show what it does in practice:'
+  id: totrans-26
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 因此，现在让我们展示它在实际中的表现：
+- en: '![](../Images/08ef44232c5fdf042fc15fd943c566b4.png)'
+  id: totrans-27
+  prefs: []
+  type: TYPE_IMG
+  zh: '![](../Images/08ef44232c5fdf042fc15fd943c566b4.png)'
+- en: In this diagram, we start with the circle image on the right, and then convolve
+    it with the  and  operators to find the gradients along  and  before summing them
+    in quadrature to get the final image gradient. Here, we see that the edges of
+    our input image have been highlighted, showing outline of our circle. This is
+    why the Sobel operator is also known as naïve edge detection and is an integral
+    component to many more sophisticated edge detection methods like one proposed
+    by Canny [[1]](#cite-1).
+  id: totrans-28
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在这个图中，我们从右边的圆形图像开始，然后使用  和  算子卷积它，以找到沿  和  的梯度，然后再将它们进行平方和以获得最终的图像梯度。在这里，我们可以看到我们输入图像的边缘被突出显示，显示了圆的轮廓。这就是为什么Sobel算子也被称为简单的边缘检测，并且是许多更复杂的边缘检测方法（如Canny提出的方法）的一个基本组成部分[[1]](#cite-1)。
+- en: 'In code, the Sobel operator involves first finding the operators in  and  and
+    then applying them with a traditional convolution:'
+  id: totrans-29
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在代码中，Sobel算子首先涉及找到  和  中的算子，然后通过传统的卷积应用它们：
+- en: '[PRE4]'
+  id: totrans-30
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE4]'
+- en: '[PRE5]'
+  id: totrans-31
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE5]'
+- en: With that, I believe we are at a good place to stop discussions on two-dimensional
+    convolutions. We will definitely return to this topic in the future as new algorithms
+    require more information.
+  id: totrans-32
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这样，我相信我们已经到了讨论二维卷积的好地方。我们肯定会在这个话题上回来，因为新的算法需要更多信息。
+- en: Example Code
+  id: totrans-33
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 示例代码
+- en: For the code in this section, we have modified the visualizations from the [one-dimensional
+    convolution chapter](../1d/1d.html) to add a two-dimensional variant for blurring
+    an image of random white noise. We have also added code to create the Gaussian
+    kernel and Sobel operator and apply it to the circle, as shown in the text.
+  id: totrans-34
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 对于本节中的代码，我们对[一维卷积章节](../1d/1d.html)中的可视化进行了修改，以添加一个二维变体，用于模糊随机白噪声图像。我们还添加了创建高斯核和Sobel算子，并将其应用于圆的代码，如文本所示。
+- en: '[PRE6]'
+  id: totrans-35
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE6]'
+- en: '[PRE7]'
+  id: totrans-36
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE7]'
+- en: Bibliography
+  id: totrans-37
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: Bibliography
+- en: 1.Canny, John, A computational approach to edge detection, *Ieee*, 1986.
+  id: totrans-38
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 1.Canny, John, A computational approach to edge detection, *Ieee*, 1986.
+- en: License
+  id: totrans-39
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: License
+- en: Code Examples
+  id: totrans-40
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: Code Examples
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-41
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 代码示例授权于MIT许可（可在[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)中找到）。
+- en: Images/Graphics
+  id: totrans-42
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: Images/Graphics
+- en: The image "[8bit Heart](../res/heart_8bit.png)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-43
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 图片"[8bit Heart](../res/heart_8bit.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The image "[Circle Blur](../res/circle_blur.png)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-44
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 图片"[Circle Blur](../res/circle_blur.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The image "[Sobel Filters](../res/sobel_filters.png)" was created by [James
+    Schloss](https://github.com/leios) and is licensed under the [Creative Commons
+    Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-45
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 图片"[Sobel Filters](../res/sobel_filters.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The video "[2D Convolution](../res/2d.mp4)" was created by [James Schloss](https://github.com/leios)
+    and [Grant Sanderson](https://github.com/3b1b) and is licensed under the [Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-46
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 视频"[2D Convolution](../res/2d.mp4)"由[James Schloss](https://github.com/leios)和[Grant
+    Sanderson](https://github.com/3b1b)创建，并授权于[Creative Commons Attribution-ShareAlike
+    4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: Text
+  id: totrans-47
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: Text
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-48
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 本章的文本由[James Schloss](https://github.com/leios)编写，并授权于[Creative Commons Attribution-ShareAlike
+    4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-49
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-50
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: Pull Requests
+  id: totrans-51
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: Pull Requests
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-52
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在初始授权([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560))之后，以下pull
+    requests修改了本章的文本或图形：
+- en: none
+  id: totrans-53
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: none

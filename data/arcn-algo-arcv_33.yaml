@@ -1,0 +1,204 @@
+- en: Jarvis March
+  id: totrans-0
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: Jarvis March
+- en: 原文：[https://www.algorithm-archive.org/contents/jarvis_march/jarvis_march.html](https://www.algorithm-archive.org/contents/jarvis_march/jarvis_march.html)
+  id: totrans-1
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/jarvis_march/jarvis_march.html](https://www.algorithm-archive.org/contents/jarvis_march/jarvis_march.html)
+- en: The first two-dimensional convex hull algorithm was originally developed by
+    R. A. Jarvis in 1973 [[1]](#cite-1). Though other convex hull algorithms exist,
+    this algorithm is often called *the* gift-wrapping algorithm.
+  id: totrans-2
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 第一维二维凸包算法最初由R. A. Jarvis于1973年开发 [[1]](#cite-1)。尽管存在其他凸包算法，但这个算法通常被称为*礼物包装算法*。
+- en: The idea behind this algorithm is simple. If we start with a random distribution
+    of points, we can find the convex hull by first starting with the left-most point
+    and using the origin to calculate an angle between every other point in the simulation.
+    As a note, the "angle" can be roughly approximated with a cross-product or a dot
+    product, which is common for some implementations here. Whichever point has the
+    largest interior angle is chosen as the next point in the convex hull and we draw
+    a line between the two points. From there, we use the two known points to again
+    calculate the angle between all other points in the simulation. We then choose
+    the point with the largest interior angle and move the simulation forward. We
+    keep repeating this process until we have returned to our original point. The
+    set of points chosen in this simulation will be the convex hull.
+  id: totrans-3
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 该算法背后的思想很简单。如果我们从一个随机的点分布开始，我们可以通过首先从最左边的点开始，并使用原点来计算模拟中每个其他点之间的角度来找到凸包。作为备注，"角度"可以用叉积或点积来大致近似，这在某些实现中很常见。具有最大内角的那一点被选为凸包中的下一个点，我们在这两点之间画一条线。从那里，我们使用已知的两个点再次计算模拟中所有其他点之间的角度。然后我们选择具有最大内角的那一点，并将模拟向前推进。我们重复这个过程，直到回到我们的原始点。在这个模拟中选择的点集将是凸包。
+- en: As we might expect, this algorithm is not incredibly efficient and has a runtime
+    of , where  is the number of points and  is the size of the hull. As a note, the
+    Jarvis March can be generalized to higher dimensions. Since this algorithm, there
+    have been many other algorithms that have advanced the field of two-dimensional
+    gift-wrapping forward, including the Graham Scan and Chan's Algorithm, which will
+    be discussed in due time.
+  id: totrans-4
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如我们所预期，这个算法并不特别高效，其运行时间为 ，其中  是点的数量，  是凸包的大小。作为备注，Jarvis March可以推广到更高维度。自那时以来，已经有许多其他算法推动了二维礼物包装算法领域的发展，包括Graham扫描和Chan算法，这些将在适当的时候讨论。
+- en: Bibliography
+  id: totrans-5
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: 参考文献列表
+- en: 1.Jarvis, Ray A, On the identification of the convex hull of a finite set of
+    points in the plane, *Elsevier*, 1973.
+  id: totrans-6
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 1. Jarvis, Ray A, On the identification of the convex hull of a finite set of
+    points in the plane, *Elsevier*, 1973.
+- en: Example Code
+  id: totrans-7
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 示例代码
+- en: JarvisMarch.cs
+  id: totrans-8
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: JarvisMarch.cs
+- en: '[PRE0]'
+  id: totrans-9
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE0]'
+- en: Program.cs
+  id: totrans-10
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: Program.cs
+- en: '[PRE1]'
+  id: totrans-11
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE1]'
+- en: '[PRE2]'
+  id: totrans-12
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE2]'
+- en: '[PRE3]'
+  id: totrans-13
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE3]'
+- en: '[PRE4]'
+  id: totrans-14
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE4]'
+- en: '[PRE5]'
+  id: totrans-15
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE5]'
+- en: '[PRE6]'
+  id: totrans-16
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE6]'
+- en: '[PRE7]'
+  id: totrans-17
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE7]'
+- en: '[PRE8]'
+  id: totrans-18
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE8]'
+- en: '[PRE9]'
+  id: totrans-19
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE9]'
+- en: '[PRE10]'
+  id: totrans-20
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE10]'
+- en: '[PRE11]'
+  id: totrans-21
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE11]'
+- en: '[PRE12]'
+  id: totrans-22
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE12]'
+- en: '[PRE13]'
+  id: totrans-23
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE13]'
+- en: License
+  id: totrans-24
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 许可证
+- en: Code Examples
+  id: totrans-25
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 代码示例
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-26
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 代码示例授权于MIT许可（见[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)）。
+- en: Text
+  id: totrans-27
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 文本
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-28
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 本章的文本由[James Schloss](https://github.com/leios)编写，并授权于[Creative Commons Attribution-ShareAlike
+    4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-29
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-30
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: Pull Requests
+  id: totrans-31
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 拉取请求
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-32
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在初始许可([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560))之后，以下拉请求已修改本章的文本或图形：
+- en: none
+  id: totrans-33
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 无

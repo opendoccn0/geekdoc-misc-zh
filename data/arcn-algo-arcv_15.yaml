@@ -1,0 +1,153 @@
+- en: Taylor Series Expansion
+  id: totrans-0
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: 泰勒级数展开
+- en: 原文：[https://www.algorithm-archive.org/contents/taylor_series_expansion/taylor_series_expansion.html](https://www.algorithm-archive.org/contents/taylor_series_expansion/taylor_series_expansion.html)
+  id: totrans-1
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/taylor_series_expansion/taylor_series_expansion.html](https://www.algorithm-archive.org/contents/taylor_series_expansion/taylor_series_expansion.html)
+- en: 'NOTE: Incomplete!'
+  id: totrans-2
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 'NOTE: Incomplete!'
+- en: I have been formally trained as a physicist. In my mind, there are several mathematical
+    topics that blur the boundary between mathematics and physics. Taylor Series Expansions
+    are one of those topics.
+  id: totrans-3
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 我受过物理学的正式训练。在我的脑海中，有几个数学主题模糊了数学和物理之间的界限。泰勒级数展开就是其中之一。
+- en: 'On the one hand, I can see how the expansion could be considered purely mathematical.
+    I mean, here is the definition:'
+  id: totrans-4
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 一方面，我可以看到这种展开如何被看作是纯粹数学的。我的意思是，这里是有定义：
+- en: 'where  is some function along real or complex space,  is the point that we
+    are expanding from, and  denotes the  derivative of . From this perspective, the
+    expansion just looks like a bunch of derivatives strung together! Where''s the
+    physics? Well, let''s expand this series for the first few derivatives:'
+  id: totrans-5
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 其中  是沿实数或复数空间上的某个函数，  是我们展开的点，而  表示  的  阶导数。从这个角度来看，展开看起来就像是一系列导数连在一起！物理在哪里？好吧，让我们展开这个级数的前几个导数：
+- en: If we substitute the derivatives for their physical quantities with , expanding
+    from 0, and set
+  id: totrans-6
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如果我们将导数替换为它们的物理量，从0开始展开，并设置
+- en: The Taylor series expansion turns into one of the most common formulas in classical
+    physics, the *kinematic equation*!
+  id: totrans-7
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 泰勒级数展开变成了经典物理学中最常见的公式之一，即*运动方程*！
+- en: Note that here, we assume the acceleration to be constant, but it could technically
+    have higher order terms.
+  id: totrans-8
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 注意，在这里，我们假设加速度是恒定的，但技术上可能有更高阶的项。
+- en: Truth be told, the Taylor Series Expansion can be found in the most unusual
+    places and is used as the foundation of many different algorithms throughout this
+    book. At first, it might not seem obvious why, but we can approximate almost any
+    smooth function with a Taylor Series Expansion, and the more terms we include,
+    the better our approximation becomes! For example, take Figure 1\. Any function
+    can be approximated as a sum of all the derivatives for that function. If we evaluate
+    these derivatives at any point, we closely approximate the actual function.
+  id: totrans-9
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 事实上，泰勒级数展开可以在最不寻常的地方找到，并且作为本书中许多不同算法的基础。起初，可能不明显为什么，但我们几乎可以用泰勒级数展开来近似任何光滑函数，并且我们包含的项越多，我们的近似就越好！例如，看图1。任何函数都可以近似为该函数所有导数的和。如果我们评估这些导数在任意点，我们就可以非常接近实际函数。
+- en: '![](../Images/d2acf5f3234277f2aa5c3b5a67e05988.png)'
+  id: totrans-10
+  prefs: []
+  type: TYPE_IMG
+  zh: '![](../Images/d2acf5f3234277f2aa5c3b5a67e05988.png)'
+- en: This shows the true power of the Taylor Series Expansion. It allows us to more
+    easily tackle complicated functions by approximating them as functions we can
+    actually use and imagine!
+  id: totrans-11
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这展示了泰勒级数展开的真正力量。它使我们能够通过将复杂函数近似为我们可以实际使用和想象的函数来更容易地处理它们！
+- en: License
+  id: totrans-12
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 许可证
+- en: Code Examples
+  id: totrans-13
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 代码示例
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-14
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 代码示例受MIT许可协议（见[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)）许可。
+- en: Text
+  id: totrans-15
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 文本
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-16
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 本章的文本由[James Schloss](https://github.com/leios)编写，并受[Creative Commons Attribution-ShareAlike
+    4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)许可。
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-17
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-18
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: Images/Graphics
+  id: totrans-19
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 图片/图形
+- en: The image "[Taylor Approximation](res/function_sum.png)" was created by [James
+    Schloss](https://github.com/leios) and is licensed under the [Creative Commons
+    Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-20
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 图片"[Taylor Approximation](res/function_sum.png)"由[James Schloss](https://github.com/leios)创建，并受[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)许可。
+- en: Pull Requests
+  id: totrans-21
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 提交请求
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-22
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在初始许可([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560))之后，以下拉取请求已修改了本章的文本或图形：
+- en: none
+  id: totrans-23
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: none

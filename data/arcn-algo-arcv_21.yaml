@@ -1,0 +1,550 @@
+- en: The Box—Muller Transform
+  id: totrans-0
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: Box-Muller 变换
+- en: 原文：[https://www.algorithm-archive.org/contents/box_muller/box_muller.html](https://www.algorithm-archive.org/contents/box_muller/box_muller.html)
+  id: totrans-1
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/box_muller/box_muller.html](https://www.algorithm-archive.org/contents/box_muller/box_muller.html)
+- en: The Box—Muller transform holds a special place in my heart as it was the first
+    method I ever had to implement for my own research.
+  id: totrans-2
+  prefs: []
+  type: TYPE_NORMAL
+  zh: Box-Muller 变换在我心中占有特殊位置，因为它是我为自己的研究首次实现的方法。
+- en: The purpose of this transformation is simple. It takes a uniform (probably random)
+    distribution and turns it into a Gaussian one.
+  id: totrans-3
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这种变换的目的很简单。它将一个均匀（可能是随机的）分布转换为高斯分布。
+- en: '![](../Images/90853d36ce06426132add7f62db3696c.png)'
+  id: totrans-4
+  prefs: []
+  type: TYPE_IMG
+  zh: '![](../Images/90853d36ce06426132add7f62db3696c.png)'
+- en: That's it.
+  id: totrans-5
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 就这样。
+- en: 'It was originally developed by George Box (yes, Box is his last name) and Mervin
+    Muller in 1958 and is one of the most common methods to create a random, Gaussian
+    distribution of points [[1]](#cite-1). It''s particularly useful when initializing
+    a set of particles for a physical, N-body simulation. This chapter will be divided
+    into a few subsections:'
+  id: totrans-6
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 它最初由 George Box（是的，Box 是他的姓）和 Mervin Muller 在 1958 年开发，是创建随机高斯点分布的最常见方法之一 [[1]](#cite-1)。它在初始化物理
+    N 体模拟的粒子集时特别有用。本章将分为几个小节：
+- en: How to initialize the Box—Muller transform
+  id: totrans-7
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 如何初始化 Box-Muller 变换
+- en: How to use the Box—Muller transform in Cartesian coordinates [[2]](#cite-2).
+  id: totrans-8
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 如何在笛卡尔坐标中使用 Box-Muller 变换 [[2]](#cite-2)。
+- en: How to use the Box—Muller transform in Polar Coordinates, also called the Marsaglia
+    transform [[3]](#cite-3).
+  id: totrans-9
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 如何在极坐标中使用 Box-Muller 变换，也称为 Marsaglia 变换 [[3]](#cite-3)。
+- en: Of course, there will be full code examples at the bottom. So, let's get to
+    it!
+  id: totrans-10
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 当然，底部会有完整的代码示例。所以，让我们开始吧！
+- en: How to initialize the Box—Muller transform
+  id: totrans-11
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 如何初始化 Box-Muller 变换
+- en: 'The main thing to mention here is that the Box—Muller transform requires some
+    form of uniform distribution as its input. One obvious way to initialize a random
+    distribution of points is to start with a grid, like so:'
+  id: totrans-12
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这里要提到的主要事情是，Box-Muller 变换需要某种形式的均匀分布作为其输入。初始化点随机分布的一个明显方法是从一个网格开始，如下所示：
+- en: '[PRE0]'
+  id: totrans-13
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE0]'
+- en: 'This will create the following set of points for :'
+  id: totrans-14
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这将创建以下一系列点：
+- en: '![](../Images/db7f7f9d76025d6d90ae36acf98731e0.png)'
+  id: totrans-15
+  prefs: []
+  type: TYPE_IMG
+  zh: '![](../Images/db7f7f9d76025d6d90ae36acf98731e0.png)'
+- en: To be honest, there are a bunch of ways to generate this exact same distribution.
+    Here, we simply walked backwards half of the grid size, determined the step size,
+    and then placed a particle at each step. Note that there is an inherent limitation
+    with this method in that it only works for a square numbers. Because of this,
+    we decided to round  up to the nearest square to make a nice grid. It's not the
+    cleanest implementation, but the grid will mainly be used for debugging anyway,
+    so it's OK to be a *little* messy here.
+  id: totrans-16
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 说实话，有几种方法可以生成这种完全相同的分布。在这里，我们只是沿着网格的一半反向移动，确定步长，然后在每个步骤放置一个粒子。请注意，这种方法固有的局限性在于它只适用于平方数。因此，我们决定将其四舍五入到最近的平方数，以形成一个漂亮的网格。这不是最干净的实施方式，但网格主要用于调试，所以这里稍微乱一点是可以接受的。
+- en: 'The real star of the show is the uniform random distribution, which can be
+    generated like this:'
+  id: totrans-17
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 演示中的真正明星是均匀随机分布，它可以这样生成：
+- en: '[PRE1]'
+  id: totrans-18
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE1]'
+- en: 'This will create the following set of points for :'
+  id: totrans-19
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这将创建以下一系列点：
+- en: '![](../Images/b70d37b7cd51782d0425777644b1d009.png)'
+  id: totrans-20
+  prefs: []
+  type: TYPE_IMG
+  zh: '![](../Images/b70d37b7cd51782d0425777644b1d009.png)'
+- en: OK, but how do we know this is uniform? Good question!
+  id: totrans-21
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 好吧，但我们如何知道这是均匀的？好问题！
+- en: 'The easiest way is to plot a histogram of a super large number of points. If
+    the random distribution is uniform, then all the bins should be roughly the same
+    value. The more points we have, the smaller the percent difference between the
+    bins will be. Here is a set of images generated by `rand()` for , , and  all in
+    one dimension:'
+  id: totrans-22
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 最简单的方法是绘制大量点的直方图。如果随机分布是均匀的，那么所有桶的值应该大致相同。我们拥有的点越多，桶之间的百分比差异就越小。以下是由 `rand()`
+    生成的，用于生成单个维度上的 ， ， 和 的图像集：
+- en: '|  |  |  |'
+  id: totrans-23
+  prefs: []
+  type: TYPE_TB
+  zh: '|  |  |  |'
+- en: '| --- | --- | --- |'
+  id: totrans-24
+  prefs: []
+  type: TYPE_TB
+  zh: '| --- | --- | --- |'
+- en: '| ![100 points](../Images/904f0547e13301ac878808089f2c39f6.png) | ![1000 points](../Images/9d4863fd277a2323213225d350eeecec.png)
+    | ![10000 points](../Images/f88c194b9b3dcd5864f07f4a3be41e54.png) |'
+  id: totrans-25
+  prefs: []
+  type: TYPE_TB
+  zh: '| ![100 points](../Images/904f0547e13301ac878808089f2c39f6.png) | ![1000 points](../Images/9d4863fd277a2323213225d350eeecec.png)
+    | ![10000 points](../Images/f88c194b9b3dcd5864f07f4a3be41e54.png) |'
+- en: It is clear that the  case looks the most uniform. Note that for two dimensions,
+    the same logic applies, but we need to create separate histograms for the  and  coordinates.
+  id: totrans-26
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 很明显，  的情况看起来最均匀。注意，对于二维情况，相同的逻辑适用，但我们需要为  和  坐标创建单独的直方图。
+- en: 'Once this test is complete, we can be fairly sure that the function we are
+    using to generate the initial distribution is uniform and ready for the next step
+    of the process: actually using the Box—Muller transform!'
+  id: totrans-27
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 一旦这个测试完成，我们可以相当确信我们用来生成初始分布的函数是均匀的，并且可以进入下一个步骤：实际上使用Box—Muller变换！
+- en: How to use the Box—Muller transform in Cartesian coordinates
+  id: totrans-28
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 如何在笛卡尔坐标系中使用Box—Muller变换
+- en: The two dimensional Cartesian version of the Box—Muller transform starts with
+    two random input values ( and ), both of which come from their own uniform distributions
+    that are between  and . It then creates two output points ( and ). For this,  is
+    used to create a Gaussian distribution along some radial value , and  is used
+    to spin that around a circle with some angular component , such that
+  id: totrans-29
+  prefs: []
+  type: TYPE_NORMAL
+  zh: Box—Muller变换的二维笛卡尔版本从两个随机输入值（ 和 ）开始，这两个值都来自它们自己的均匀分布，分布在  和  之间。然后它创建两个输出点（
+    和 ）。为此，  用于在某个径向值  上创建高斯分布，而  用于围绕某个角分量  旋转，使得
+- en: Looking at these equations,  seems to make a decent amount of sense. After all,
+    angles typically vary from , and our input distribution varies from , so we can
+    get some value between  and  by multiplying  by one of our input values.
+  id: totrans-30
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 看着这些方程，  看起来相当合理。毕竟，角度通常从  变化，我们的输入分布从  变化，因此我们可以通过将  乘以我们的输入值之一来得到  和  之间的某个值。
+- en: So what about ? Well, remember that if we want  to be in a Gaussian form, then
+    we might say something like, , so if we solve this for , we get .
+  id: totrans-31
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 那么  呢？记住，如果我们想让  处于高斯形式，我们可能会说，  ，因此如果我们解这个方程得到  。
+- en: From these values, we can calculate our new  points as,
+  id: totrans-32
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 从这些值中，我们可以计算出新的  点，
+- en: 'Finally, in order to specify the size and shape of the generated Gaussian distribution,
+    we can use the standard deviation, , and the mean, , like so:'
+  id: totrans-33
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 最后，为了指定生成的高斯分布的大小和形状，我们可以使用标准差，  ，和均值，  ，如下所示：
+- en: 'In general, this can be written in code like so:'
+  id: totrans-34
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 通常，这可以写成代码如下：
+- en: '[PRE2]'
+  id: totrans-35
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE2]'
+- en: Which produces the following output
+  id: totrans-36
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这会产生以下输出
+- en: '![](../Images/90853d36ce06426132add7f62db3696c.png) ![](../Images/71f39a539bf297c615be43e7215bb0dd.png)'
+  id: totrans-37
+  prefs: []
+  type: TYPE_IMG
+  zh: '![](../Images/90853d36ce06426132add7f62db3696c.png) ![](../Images/71f39a539bf297c615be43e7215bb0dd.png)'
+- en: Note that we have written the code to work on a single set of input values,
+    but it could also be written to read in the entire distribution of points all
+    at once. As this particular technique is usually implemented in parallel, it's
+    up to you to decided which is the fastest for your own individual use-case.
+  id: totrans-38
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 注意，我们编写的代码是针对单一组输入值工作的，但它也可以编写为一次性读取整个点的分布。由于这种特定技术通常以并行方式实现，所以取决于你决定哪种方式对你自己的特定用例来说是最快的。
+- en: At this stage, we have a good idea of how the transform works, but some people
+    shy away from the Cartesian method in practice and instead opt for the polar form,
+    which will be discussed next!
+  id: totrans-39
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在这个阶段，我们已经对变换的工作原理有了很好的了解，但有些人实际上会避开笛卡尔方法，而选择极坐标形式，这将在下一节讨论！
+- en: How to use the Box—Muller transform in polar coordinates
+  id: totrans-40
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 如何在极坐标系中使用Box—Muller变换
+- en: 'The Cartesian form of the Box—Muller transform is relatively intuitive. The
+    polar method is essentially the same, but without the costly  and  operations.
+    In this case, we use the input values to create an initial radial point (to be
+    scaled later):'
+  id: totrans-41
+  prefs: []
+  type: TYPE_NORMAL
+  zh: Box—Muller变换的笛卡尔形式相对直观。极坐标方法本质上相同，但没有昂贵的  和  操作。在这种情况下，我们使用输入值来创建一个初始径向点（稍后进行缩放）：
+- en: This means that we are essentially trying to transform our set of  values into
+    a new input value . To do this, we need to start with a uniformly distributed
+    *circle*, so we must reject any values for  and  where  is either  or . This also
+    means that the initial distributions of  and  must range from .
+  id: totrans-42
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这意味着我们实际上是在尝试将我们的  值集转换成一个新的输入值 。为此，我们需要从一个均匀分布的 *圆* 开始，因此我们必须拒绝任何  和  的值，其中  要么是  要么是
+    。这也意味着  和  的初始分布必须从  范围内。
+- en: From here, we can use basic trigonometric identities to redefine the  and  to
+    be
+  id: totrans-43
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 从这里，我们可以使用基本的三角恒等式来重新定义  和  为
+- en: This changes the output equations to be
+  id: totrans-44
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这将改变输出方程为
+- en: 'Again, the final values are:'
+  id: totrans-45
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 再次，最终值是：
+- en: 'In code, it might look like this:'
+  id: totrans-46
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在代码中，它可能看起来像这样：
+- en: '[PRE3]'
+  id: totrans-47
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE3]'
+- en: 'This will produce the following output:'
+  id: totrans-48
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这将产生以下输出：
+- en: '![](../Images/e620861c4f38ee4300b933e86b2c561f.png) ![](../Images/6530493cc4990057079de5e0bd2191f5.png)'
+  id: totrans-49
+  prefs: []
+  type: TYPE_IMG
+  zh: '![](../Images/e620861c4f38ee4300b933e86b2c561f.png) ![](../Images/6530493cc4990057079de5e0bd2191f5.png)'
+- en: 'Again, this is ultimately the same as the Cartesian method, except that it:'
+  id: totrans-50
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 再次强调，这最终与笛卡尔方法相同，只是它：
+- en: Rejects points in the initial distribution that are outside of the unit circle
+    (also called rejection sampling)
+  id: totrans-51
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 拒绝初始分布中位于单位圆外的点（也称为拒绝采样）
+- en: Avoids costly  and  operations
+  id: totrans-52
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 避免昂贵和复杂的操作
+- en: Point 2 means that the polar method *should be* way faster than the Cartesian
+    one, but rejection sampling is somewhat interesting in it's own right, which we
+    have discussed in a [separate chapter](box_muller_rejection.html)
+  id: totrans-53
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 第二点意味着极坐标方法*应该*比笛卡尔方法快得多，但拒绝采样本身也很有趣，我们已在[单独的章节](box_muller_rejection.html)中讨论过。
+- en: Example Code
+  id: totrans-54
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 示例代码
+- en: 'The example code here is straightforward: we start with a uniform distribution
+    of points (both on a grid and a uniform random distribution) and then we preform
+    the Box—Muller transform to see how far off it is from the Gaussian we expect.'
+  id: totrans-55
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 此处的示例代码非常直接：我们从一个均匀分布的点集（既在网格上也在均匀随机分布上）开始，然后执行Box-Muller变换，以查看它与我们期望的高斯分布有多大的偏差。
+- en: '[PRE4]'
+  id: totrans-56
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE4]'
+- en: Bibliography
+  id: totrans-57
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: 参考文献列表
+- en: '1.Box, George EP, A note on the generation of random normal deviates, 1958.2.[Wikipedia:
+    Box-Muller Transform](https://en.wikipedia.org/wiki/Box%E2%80%93Muller_transform),
+    2022.3.[Wikipedia: Marsaglia Transform](https://en.wikipedia.org/wiki/Marsaglia_polar_method),
+    2022.'
+  id: totrans-58
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '1. Box, George EP, A note on the generation of random normal deviates, 1958.2.[Wikipedia:
+    Box-Muller Transform](https://en.wikipedia.org/wiki/Box%E2%80%93Muller_transform),
+    2022.3.[Wikipedia: Marsaglia Transform](https://en.wikipedia.org/wiki/Marsaglia_polar_method),
+    2022.'
+- en: License
+  id: totrans-59
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 许可协议
+- en: Code Examples
+  id: totrans-60
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 代码示例
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-61
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 代码示例受MIT许可协议保护（可在[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)中找到）。
+- en: Text
+  id: totrans-62
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 文本
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-63
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 本章的文本由[James Schloss](https://github.com/leios)编写，并授权于[Creative Commons Attribution-ShareAlike
+    4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-64
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-65
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: Images/Graphics
+  id: totrans-66
+  prefs:
+  - PREF_H4
+  type: TYPE_NORMAL
+  zh: 图片/图形
+- en: The image "[IFS triangle 1](../IFS/res/IFS_triangle_1.png)" was created by [James
+    Schloss](https://github.com/leios) and is licensed under the [Creative Commons
+    Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-67
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 图片"[IFS三角形 1](../IFS/res/IFS_triangle_1.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The image "[IFS square 3](../IFS/res/IFS_square_3.png)" was created by [James
+    Schloss](https://github.com/leios) and is licensed under the [Creative Commons
+    Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-68
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 图片"[IFS正方形 3](../IFS/res/IFS_square_3.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The image "[Simple Barnsley fern](res/full_fern.png)" was created by [James
+    Schloss](https://github.com/leios) and is licensed under the [Creative Commons
+    Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-69
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 图片"[简单的Barnsley蕨叶](res/full_fern.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The video "[Affine random transform 0](res/affine_rnd_0.mp4)" was created by
+    [James Schloss](https://github.com/leios) and is licensed under the [Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-70
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 视频文件"[仿射随机变换 0](res/affine_rnd_0.mp4)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The video "[Affine random transform 1](res/affine_rnd_1.mp4)" was created by
+    [James Schloss](https://github.com/leios) and is licensed under the [Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-71
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 视频文件"[仿射随机变换 1](res/affine_rnd_1.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The video "[Affine random transform 2](res/affine_rnd_2.mp4)" was created by
+    [James Schloss](https://github.com/leios) and is licensed under the [Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-72
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 视频文件"[仿射随机变换 2](res/affine_rnd_2.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The video "[Affine random transform 3](res/affine_rnd_3.mp4)" was created by
+    [James Schloss](https://github.com/leios) and is licensed under the [Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-73
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 视频文件"[仿射随机变换 3](res/affine_rnd_3.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The video "[Affine fern transform 0](res/affine_fern_0.mp4)" was created by
+    [James Schloss](https://github.com/leios) and is licensed under the [Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-74
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 视频文件"[仿射蕨变换 0](res/affine_fern_0.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The video "[Affine fern transform 1](res/affine_fern_1.mp4)" was created by
+    [James Schloss](https://github.com/leios) and is licensed under the [Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-75
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 视频文件"[仿射蕨变换 1](res/affine_fern_1.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The video "[Affine fern transform 2](res/affine_fern_2.mp4)" was created by
+    [James Schloss](https://github.com/leios) and is licensed under the [Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-76
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 视频文件"[仿射蕨变换 2](res/affine_fern_2.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The video "[Affine fern transform 3](res/affine_fern_3.mp4)" was created by
+    [James Schloss](https://github.com/leios) and is licensed under the [Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-77
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 视频文件"[仿射蕨变换 3](res/affine_fern_3.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The video "[Fern twiddle 0](res/fern_twiddle_0.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-78
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 视频文件"[蕨摆动 0](res/fern_twiddle_0.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The video "[Fern twiddle 1](res/fern_twiddle_1.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-79
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 视频文件"[蕨摆动 1](res/fern_twiddle_1.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The video "[Fern twiddle 2](res/fern_twiddle_2.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-80
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 视频文件"[蕨摆动 2](res/fern_twiddle_2.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The video "[Fern twiddle 3](res/fern_twiddle_3.mp4)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-81
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 视频文件"[蕨摆动 3](res/fern_twiddle_3.mp4)"由[James Schloss](https://github.com/leios)制作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。

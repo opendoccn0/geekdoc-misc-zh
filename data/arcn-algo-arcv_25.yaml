@@ -1,0 +1,826 @@
+- en: Euclidean Algorithm
+  id: totrans-0
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: 欧几里得算法
+- en: 原文：[https://www.algorithm-archive.org/contents/euclidean_algorithm/euclidean_algorithm.html](https://www.algorithm-archive.org/contents/euclidean_algorithm/euclidean_algorithm.html)
+  id: totrans-1
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/euclidean_algorithm/euclidean_algorithm.html](https://www.algorithm-archive.org/contents/euclidean_algorithm/euclidean_algorithm.html)
+- en: Computer science is (almost by definition) a science about computers -- a device
+    first conceptualized in the 1800's. Computers have become so revolutionary, that
+    it is difficult to think of our lives today without them. That said, *algorithms*
+    are much older and have existed in the world for millennia. Incredibly, a few
+    of the algorithms created before the Common Era (AD) are still in use today. One
+    such algorithm was first described in Euclid's *Elements* (~ 300 BC) and has come
+    to be known as the *Euclidean Algorithm*.
+  id: totrans-2
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 计算机科学（几乎可以说是）是一门关于计算机的科学——一个在19世纪首次被构想出来的设备。计算机已经变得如此革命性，以至于很难想象没有它们我们的生活。话虽如此，*算法*要古老得多，并且在世界上存在了数千年。令人难以置信的是，在公元纪元之前创建的一些算法至今仍在使用。其中一个算法首先在欧几里得的《几何原本》（约公元前300年）中描述，并被称为*欧几里得算法*。
+- en: 'The algorithm is a simple way to find the *greatest common divisor* (GCD) of
+    two numbers, which is useful for a number of different applications (like reducing
+    fractions). The first method (envisioned by Euclid) uses simple subtraction:'
+  id: totrans-3
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 该算法是一种简单的找到两个数*最大公约数*（GCD）的方法，这在许多不同的应用中很有用（如化简分数）。第一种方法（由欧几里得构想）使用简单的减法：
+- en: '[PRE0]'
+  id: totrans-4
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE0]'
+- en: '[PRE1]'
+  id: totrans-5
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE1]'
+- en: '[PRE2]'
+  id: totrans-6
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE2]'
+- en: '[PRE3]'
+  id: totrans-7
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE3]'
+- en: '[PRE4]'
+  id: totrans-8
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE4]'
+- en: '[PRE5]'
+  id: totrans-9
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE5]'
+- en: '[PRE6]'
+  id: totrans-10
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE6]'
+- en: '[PRE7]'
+  id: totrans-11
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE7]'
+- en: '[PRE8]'
+  id: totrans-12
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE8]'
+- en: '[PRE9]'
+  id: totrans-13
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE9]'
+- en: '[PRE10]'
+  id: totrans-14
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE10]'
+- en: '[PRE11]'
+  id: totrans-15
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE11]'
+- en: '[PRE12]'
+  id: totrans-16
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE12]'
+- en: '[PRE13]'
+  id: totrans-17
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE13]'
+- en: '[PRE14]'
+  id: totrans-18
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE14]'
+- en: '[PRE15]'
+  id: totrans-19
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE15]'
+- en: '[PRE16]'
+  id: totrans-20
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE16]'
+- en: '[PRE17]'
+  id: totrans-21
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE17]'
+- en: '[PRE18]'
+  id: totrans-22
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE18]'
+- en: '[PRE19]'
+  id: totrans-23
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE19]'
+- en: '[PRE20]'
+  id: totrans-24
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE20]'
+- en: '[PRE21]'
+  id: totrans-25
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE21]'
+- en: '[PRE22]'
+  id: totrans-26
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE22]'
+- en: '[PRE23]'
+  id: totrans-27
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE23]'
+- en: '[PRE24]'
+  id: totrans-28
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE24]'
+- en: '[PRE25]'
+  id: totrans-29
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE25]'
+- en: '[PRE26]'
+  id: totrans-30
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE26]'
+- en: '[PRE27]'
+  id: totrans-31
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE27]'
+- en: '[PRE28]'
+  id: totrans-32
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE28]'
+- en: '[PRE29]'
+  id: totrans-33
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE29]'
+- en: '[PRE30]'
+  id: totrans-34
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE30]'
+- en: '[PRE31]'
+  id: totrans-35
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE31]'
+- en: '![](../Images/f8df76746acffdcbd2dce6a703d5fdd0.png) ![](../Images/3819c150cd0ae12dc20ee62deeefd9d2.png)'
+  id: totrans-36
+  prefs:
+  - PREF_BQ
+  type: TYPE_IMG
+  zh: '![图片](../Images/f8df76746acffdcbd2dce6a703d5fdd0.png) ![图片](../Images/3819c150cd0ae12dc20ee62deeefd9d2.png)'
+- en: '[PRE32]'
+  id: totrans-37
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE32]'
+- en: '![](../Images/416a2b0dcb35866f88420df7d02a5192.png)'
+  id: totrans-38
+  prefs: []
+  type: TYPE_IMG
+  zh: '![图片](../Images/416a2b0dcb35866f88420df7d02a5192.png)'
+- en: 'leave one line empty:'
+  id: totrans-39
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: 留下一行空白：
+- en: '[PRE33]'
+  id: totrans-40
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE33]'
+- en: '[PRE34]'
+  id: totrans-41
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE34]'
+- en: 'Here, we simply line the two numbers up every step and subtract the lower value
+    from the higher one every timestep. Once the two values are equal, we call that
+    value the greatest common divisor. A graph of `a` and `b` as they change every
+    step would look something like this:'
+  id: totrans-42
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在这里，我们每一步只是简单地排列两个数，并在每个时间步长从较大的数中减去较小的数。一旦两个值相等，我们就称那个值为最大公约数。`a`和`b`随每一步变化而变化的图表看起来可能就像这样：
+- en: '![](../Images/9d304b4bf4b5cf09de0fd84cc6862836.png)'
+  id: totrans-43
+  prefs: []
+  type: TYPE_IMG
+  zh: '![图片](../Images/9d304b4bf4b5cf09de0fd84cc6862836.png)'
+- en: Modern implementations, though, often use the modulus operator (%) like so
+  id: totrans-44
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 现代实现通常使用模运算符（%）如下
+- en: '[PRE35]'
+  id: totrans-45
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE35]'
+- en: '[PRE36]'
+  id: totrans-46
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE36]'
+- en: '[PRE37]'
+  id: totrans-47
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE37]'
+- en: '[PRE38]'
+  id: totrans-48
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE38]'
+- en: '[PRE39]'
+  id: totrans-49
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE39]'
+- en: '[PRE40]'
+  id: totrans-50
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE40]'
+- en: '[PRE41]'
+  id: totrans-51
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE41]'
+- en: '[PRE42]'
+  id: totrans-52
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE42]'
+- en: '[PRE43]'
+  id: totrans-53
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE43]'
+- en: '[PRE44]'
+  id: totrans-54
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE44]'
+- en: '[PRE45]'
+  id: totrans-55
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE45]'
+- en: '[PRE46]'
+  id: totrans-56
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE46]'
+- en: '[PRE47]'
+  id: totrans-57
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE47]'
+- en: '[PRE48]'
+  id: totrans-58
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE48]'
+- en: '[PRE49]'
+  id: totrans-59
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE49]'
+- en: '[PRE50]'
+  id: totrans-60
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE50]'
+- en: '[PRE51]'
+  id: totrans-61
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE51]'
+- en: '[PRE52]'
+  id: totrans-62
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE52]'
+- en: '[PRE53]'
+  id: totrans-63
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE53]'
+- en: '[PRE54]'
+  id: totrans-64
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE54]'
+- en: '[PRE55]'
+  id: totrans-65
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE55]'
+- en: '[PRE56]'
+  id: totrans-66
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE56]'
+- en: '[PRE57]'
+  id: totrans-67
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE57]'
+- en: '[PRE58]'
+  id: totrans-68
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE58]'
+- en: '[PRE59]'
+  id: totrans-69
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE59]'
+- en: '[PRE60]'
+  id: totrans-70
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE60]'
+- en: '[PRE61]'
+  id: totrans-71
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE61]'
+- en: '[PRE62]'
+  id: totrans-72
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE62]'
+- en: '[PRE63]'
+  id: totrans-73
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE63]'
+- en: '[PRE64]'
+  id: totrans-74
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE64]'
+- en: '[PRE65]'
+  id: totrans-75
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE65]'
+- en: '[PRE66]'
+  id: totrans-76
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE66]'
+- en: '![](../Images/2a92d2c9f7eb19c43b967ff645e4a018.png) ![](../Images/3e236368658db5ab4e4c199d20492955.png)'
+  id: totrans-77
+  prefs:
+  - PREF_BQ
+  type: TYPE_IMG
+  zh: '![图片](../Images/2a92d2c9f7eb19c43b967ff645e4a018.png) ![图片](../Images/3e236368658db5ab4e4c199d20492955.png)'
+- en: '[PRE67]'
+  id: totrans-78
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE67]'
+- en: '![](../Images/7ca0aa110f6b6c1da0b5abc44a804450.png)'
+  id: totrans-79
+  prefs: []
+  type: TYPE_IMG
+  zh: '![图片](../Images/7ca0aa110f6b6c1da0b5abc44a804450.png)'
+- en: 'leave one line empty:'
+  id: totrans-80
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: 留下一行空白：
+- en: '[PRE68]'
+  id: totrans-81
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE68]'
+- en: '[PRE69]'
+  id: totrans-82
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE69]'
+- en: 'Here, we set `b` to be the remainder of `a%b` and `a` to be whatever `b` was
+    last timestep. Because of how the modulus operator works, this will provide the
+    same information as the subtraction-based implementation, but when we show `a`
+    and `b` as they change with time, we can see that it might take many fewer steps:'
+  id: totrans-83
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在这里，我们将`b`设置为`a%b`的余数，将`a`设置为上一步中`b`的值。由于模运算符的工作方式，这将提供与基于减法实现相同的信息，但当我们显示`a`和`b`随时间变化的情况时，我们可以看到它可能需要更少的步骤：
+- en: '![](../Images/09b99c32b842c142acf014c9c0aff63e.png)'
+  id: totrans-84
+  prefs: []
+  type: TYPE_IMG
+  zh: '![图片](../Images/09b99c32b842c142acf014c9c0aff63e.png)'
+- en: The Euclidean Algorithm is truly fundamental to many other algorithms throughout
+    the history of computer science and will definitely be used again later. At least
+    to me, it's amazing how such an ancient algorithm can still have modern use and
+    appeal. That said, there are still other algorithms out there that can find the
+    greatest common divisor of two numbers that are arguably better in certain cases
+    than the Euclidean algorithm, but the fact that we are discussing Euclid two millennia
+    after his death shows how timeless and universal mathematics truly is. I think
+    that's pretty cool.
+  id: totrans-85
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 欧几里得算法确实是计算机科学历史上许多其他算法的基础，并且肯定会在以后再次被使用。至少对我来说，这样一个古老的算法仍然具有现代的应用和吸引力是令人惊讶的。话虽如此，还有一些其他算法可以找到两个数的最大公约数，在某些情况下可能比欧几里得算法更好，但我们在他去世两千年后仍在讨论欧几里得的事实表明，真正的数学是永恒和普遍的。我认为这很酷。
+- en: Video Explanation
+  id: totrans-86
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 视频解释
+- en: 'Here''s a video on the Euclidean algorithm:'
+  id: totrans-87
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这里有一个关于欧几里得算法的视频：
+- en: '[https://www.youtube-nocookie.com/embed/h86RzlyHfUE](https://www.youtube-nocookie.com/embed/h86RzlyHfUE)'
+  id: totrans-88
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[https://www.youtube-nocookie.com/embed/h86RzlyHfUE](https://www.youtube-nocookie.com/embed/h86RzlyHfUE)'
+- en: Example Code
+  id: totrans-89
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 示例代码
+- en: '[PRE70]'
+  id: totrans-90
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE70]'
+- en: '[PRE71]'
+  id: totrans-91
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE71]'
+- en: EuclideanAlgorithm.cs
+  id: totrans-92
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: EuclideanAlgorithm.cs
+- en: '[PRE72]'
+  id: totrans-93
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE72]'
+- en: Program.cs
+  id: totrans-94
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: Program.cs
+- en: '[PRE73]'
+  id: totrans-95
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE73]'
+- en: '[PRE74]'
+  id: totrans-96
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE74]'
+- en: '[PRE75]'
+  id: totrans-97
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE75]'
+- en: '[PRE76]'
+  id: totrans-98
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE76]'
+- en: '[PRE77]'
+  id: totrans-99
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE77]'
+- en: '[PRE78]'
+  id: totrans-100
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE78]'
+- en: '[PRE79]'
+  id: totrans-101
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE79]'
+- en: '[PRE80]'
+  id: totrans-102
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE80]'
+- en: '[PRE81]'
+  id: totrans-103
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE81]'
+- en: '[PRE82]'
+  id: totrans-104
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE82]'
+- en: '[PRE83]'
+  id: totrans-105
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE83]'
+- en: '[PRE84]'
+  id: totrans-106
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE84]'
+- en: '[PRE85]'
+  id: totrans-107
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE85]'
+- en: '[PRE86]'
+  id: totrans-108
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE86]'
+- en: '[PRE87]'
+  id: totrans-109
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE87]'
+- en: '[PRE88]'
+  id: totrans-110
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE88]'
+- en: '[PRE89]'
+  id: totrans-111
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE89]'
+- en: '[PRE90]'
+  id: totrans-112
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE90]'
+- en: '[PRE91]'
+  id: totrans-113
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE91]'
+- en: '[PRE92]'
+  id: totrans-114
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE92]'
+- en: '[PRE93]'
+  id: totrans-115
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE93]'
+- en: 'Here is a readable version of the algorithms with comments. First, subtraction
+    method:'
+  id: totrans-116
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这里是带有注释的算法的可读版本。首先，减法方法：
+- en: '[PRE94]'
+  id: totrans-117
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE94]'
+- en: 'and modulo method:'
+  id: totrans-118
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 以及模数方法：
+- en: '[PRE95]'
+  id: totrans-119
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE95]'
+- en: '[PRE96]'
+  id: totrans-120
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE96]'
+- en: '[PRE97]'
+  id: totrans-121
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE97]'
+- en: '[PRE98]'
+  id: totrans-122
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE98]'
+- en: '[PRE99]'
+  id: totrans-123
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE99]'
+- en: '[PRE100]'
+  id: totrans-124
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE100]'
+- en: '[PRE101]'
+  id: totrans-125
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE101]'
+- en: '[PRE102]'
+  id: totrans-126
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE102]'
+- en: '[PRE103]'
+  id: totrans-127
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE103]'
+- en: A text version of the program is provided for both versions.
+  id: totrans-128
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 程序的文本版本为两个版本都提供。
+- en: Subtraction
+  id: totrans-129
+  prefs:
+  - PREF_H4
+  type: TYPE_NORMAL
+  zh: 减法
+- en: '![](../Images/f8df76746acffdcbd2dce6a703d5fdd0.png) ![](../Images/3819c150cd0ae12dc20ee62deeefd9d2.png)'
+  id: totrans-130
+  prefs:
+  - PREF_BQ
+  type: TYPE_IMG
+  zh: '![图片](../Images/f8df76746acffdcbd2dce6a703d5fdd0.png) ![图片](../Images/3819c150cd0ae12dc20ee62deeefd9d2.png)'
+- en: '[PRE104]'
+  id: totrans-131
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE104]'
+- en: Modulo
+  id: totrans-132
+  prefs:
+  - PREF_H4
+  type: TYPE_NORMAL
+  zh: 模数
+- en: '![](../Images/2a92d2c9f7eb19c43b967ff645e4a018.png) ![](../Images/3e236368658db5ab4e4c199d20492955.png)'
+  id: totrans-133
+  prefs:
+  - PREF_BQ
+  type: TYPE_IMG
+  zh: '![图片](../Images/2a92d2c9f7eb19c43b967ff645e4a018.png) ![图片](../Images/3e236368658db5ab4e4c199d20492955.png)'
+- en: '[PRE105]'
+  id: totrans-134
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE105]'
+- en: '[PRE106]'
+  id: totrans-135
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE106]'
+- en: The code snippets were taken from this [Scratch project](https://scratch.mit.edu/projects/278727055/)
+  id: totrans-136
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 代码片段取自这个 [Scratch 项目](https://scratch.mit.edu/projects/278727055/)
+- en: '![](../Images/5abb1090eca589fb26b19a5276b9652a.png)'
+  id: totrans-137
+  prefs: []
+  type: TYPE_IMG
+  zh: '![图片](../Images/5abb1090eca589fb26b19a5276b9652a.png)'
+- en: 'leave one line empty:'
+  id: totrans-138
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: 空一行：
+- en: '[PRE107]'
+  id: totrans-139
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE107]'
+- en: '[PRE108]'
+  id: totrans-140
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE108]'
+- en: License
+  id: totrans-141
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 许可证
+- en: Code Examples
+  id: totrans-142
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 代码示例
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-143
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 代码示例在 MIT 许可证下发布（见 [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)）。
+- en: Text
+  id: totrans-144
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 文本
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-145
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 本章的文本由 [James Schloss](https://github.com/leios) 编写，并授权于 [Creative Commons Attribution-ShareAlike
+    4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-146
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-147
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '![图片](../Images/c7782818305d7cc32e33f74558a972b7.png)[(https://creativecommons.org/licenses/by-sa/4.0/)]'
+- en: Images/Graphics
+  id: totrans-148
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 图片/图形
+- en: The image "[Euclidsub](res/subtraction.png)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-149
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 图片 "[Euclidsub](res/subtraction.png)" 由 [James Schloss](https://github.com/leios)
+    创建，并授权于 [Creative Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The image "[Euclidmod](res/modulus.png)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-150
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 图片 "[Euclidmod](res/modulus.png)" 由 [James Schloss](https://github.com/leios)
+    创建，并授权于 [Creative Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: Pull Requests
+  id: totrans-151
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 拉取请求
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-152
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在初始许可 ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560))
+    之后，以下拉请求已修改本章的文本或图形：
+- en: none
+  id: totrans-153
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 无

@@ -1,0 +1,311 @@
+- en: Code Reviewers
+  id: totrans-0
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: 代码审查者
+- en: 原文：[https://www.algorithm-archive.org/contents/code_reviews/code_reviewers.html](https://www.algorithm-archive.org/contents/code_reviews/code_reviewers.html)
+  id: totrans-1
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/code_reviews/code_reviewers.html](https://www.algorithm-archive.org/contents/code_reviews/code_reviewers.html)
+- en: 'If you are comfortable reviewing a language, please add yourself to the table
+    below:'
+  id: totrans-2
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如果你对审查某种语言感到舒适，请将你的名字添加到下表：
+- en: '| Language | Reviewers |'
+  id: totrans-3
+  prefs: []
+  type: TYPE_TB
+  zh: '| 语言 | 审查者 |'
+- en: '| --- | --- |'
+  id: totrans-4
+  prefs: []
+  type: TYPE_TB
+  zh: '| --- | --- |'
+- en: '| asm-x64 |  |'
+  id: totrans-5
+  prefs: []
+  type: TYPE_TB
+  zh: '| asm-x64 |  |'
+- en: '| bash |  |'
+  id: totrans-6
+  prefs: []
+  type: TYPE_TB
+  zh: '| bash |  |'
+- en: '| c | [@amaras](https://github.com/amaras) |'
+  id: totrans-7
+  prefs: []
+  type: TYPE_TB
+  zh: '| c | [@amaras](https://github.com/amaras) |'
+- en: '| c# |  |'
+  id: totrans-8
+  prefs: []
+  type: TYPE_TB
+  zh: '| c# |  |'
+- en: '| clojure |  |'
+  id: totrans-9
+  prefs: []
+  type: TYPE_TB
+  zh: '| clojure |  |'
+- en: '| coconut | [@amaras](https://github.com/amaras) |'
+  id: totrans-10
+  prefs: []
+  type: TYPE_TB
+  zh: '| coconut | [@amaras](https://github.com/amaras) |'
+- en: '| c++ | [@ShadowMitia](https://github.com/ShadowMitia) |'
+  id: totrans-11
+  prefs: []
+  type: TYPE_TB
+  zh: '| c++ | [@ShadowMitia](https://github.com/ShadowMitia) |'
+- en: '| crystal |  |'
+  id: totrans-12
+  prefs: []
+  type: TYPE_TB
+  zh: '| crystal |  |'
+- en: '| D |  |'
+  id: totrans-13
+  prefs: []
+  type: TYPE_TB
+  zh: '| D |  |'
+- en: '| dart |  |'
+  id: totrans-14
+  prefs: []
+  type: TYPE_TB
+  zh: '| dart |  |'
+- en: '| elm |  |'
+  id: totrans-15
+  prefs: []
+  type: TYPE_TB
+  zh: '| elm |  |'
+- en: '| emojicode |  |'
+  id: totrans-16
+  prefs: []
+  type: TYPE_TB
+  zh: '| emojicode |  |'
+- en: '| factor |  |'
+  id: totrans-17
+  prefs: []
+  type: TYPE_TB
+  zh: '| factor |  |'
+- en: '| fortran | [@leios](https://github.com/leios) |'
+  id: totrans-18
+  prefs: []
+  type: TYPE_TB
+  zh: '| fortran | [@leios](https://github.com/leios) |'
+- en: '| gnuplot | [@leios](https://github.com/leios) |'
+  id: totrans-19
+  prefs: []
+  type: TYPE_TB
+  zh: '| gnuplot | [@leios](https://github.com/leios) |'
+- en: '| go |  |'
+  id: totrans-20
+  prefs: []
+  type: TYPE_TB
+  zh: '| go |  |'
+- en: '| haskell |  |'
+  id: totrans-21
+  prefs: []
+  type: TYPE_TB
+  zh: '| haskell |  |'
+- en: '| java |  |'
+  id: totrans-22
+  prefs: []
+  type: TYPE_TB
+  zh: '| java |  |'
+- en: '| javascript | [@ntindle](https://github.com/ntindle),[@ShadowMitia](https://github.com/ShadowMitia)
+    |'
+  id: totrans-23
+  prefs: []
+  type: TYPE_TB
+  zh: '| javascript | [@ntindle](https://github.com/ntindle),[@ShadowMitia](https://github.com/ShadowMitia)
+    |'
+- en: '| julia | [@leios](https://github.com/leios) |'
+  id: totrans-24
+  prefs: []
+  type: TYPE_TB
+  zh: '| julia | [@leios](https://github.com/leios) |'
+- en: '| kotlin |  |'
+  id: totrans-25
+  prefs: []
+  type: TYPE_TB
+  zh: '| kotlin |  |'
+- en: '| labview |  |'
+  id: totrans-26
+  prefs: []
+  type: TYPE_TB
+  zh: '| labview |  |'
+- en: '| lolcode |  |'
+  id: totrans-27
+  prefs: []
+  type: TYPE_TB
+  zh: '| lolcode |  |'
+- en: '| lisp |  |'
+  id: totrans-28
+  prefs: []
+  type: TYPE_TB
+  zh: '| lisp |  |'
+- en: '| lua |  |'
+  id: totrans-29
+  prefs: []
+  type: TYPE_TB
+  zh: '| lua |  |'
+- en: '| matlab |  |'
+  id: totrans-30
+  prefs: []
+  type: TYPE_TB
+  zh: '| matlab |  |'
+- en: '| nim |  |'
+  id: totrans-31
+  prefs: []
+  type: TYPE_TB
+  zh: '| nim |  |'
+- en: '| ocaml | [@ShadowMitia](https://github.com/ShadowMitia) |'
+  id: totrans-32
+  prefs: []
+  type: TYPE_TB
+  zh: '| ocaml | [@ShadowMitia](https://github.com/ShadowMitia) |'
+- en: '| php |  |'
+  id: totrans-33
+  prefs: []
+  type: TYPE_TB
+  zh: '| php |  |'
+- en: '| piet |  |'
+  id: totrans-34
+  prefs: []
+  type: TYPE_TB
+  zh: '| piet |  |'
+- en: '| powershell |  |'
+  id: totrans-35
+  prefs: []
+  type: TYPE_TB
+  zh: '| powershell |  |'
+- en: '| python | [@ntindle](https://github.com/ntindle),[@ShadowMitia](https://github.com/ShadowMitia),[@amaras](https://github.com/amaras),[@PeanutbutterWarrior](https://github.com/PeanutbutterWarrior)
+    |'
+  id: totrans-36
+  prefs: []
+  type: TYPE_TB
+  zh: '| python | [@ntindle](https://github.com/ntindle),[@ShadowMitia](https://github.com/ShadowMitia),[@amaras](https://github.com/amaras),[@PeanutbutterWarrior](https://github.com/PeanutbutterWarrior)
+    |'
+- en: '| r |  |'
+  id: totrans-37
+  prefs: []
+  type: TYPE_TB
+  zh: '| r |  |'
+- en: '| racket |  |'
+  id: totrans-38
+  prefs: []
+  type: TYPE_TB
+  zh: '| racket |  |'
+- en: '| ruby |  |'
+  id: totrans-39
+  prefs: []
+  type: TYPE_TB
+  zh: '| ruby |  |'
+- en: '| rust | [@ShadowMitia](https://github.com/ShadowMitia),[@PeanutbutterWarrior](https://github.com/PeanutbutterWarrior)
+    |'
+  id: totrans-40
+  prefs: []
+  type: TYPE_TB
+  zh: '| rust | [@ShadowMitia](https://github.com/ShadowMitia),[@PeanutbutterWarrior](https://github.com/PeanutbutterWarrior)
+    |'
+- en: '| scala |  |'
+  id: totrans-41
+  prefs: []
+  type: TYPE_TB
+  zh: '| scala |  |'
+- en: '| scheme |  |'
+  id: totrans-42
+  prefs: []
+  type: TYPE_TB
+  zh: '| scheme |  |'
+- en: '| scratch | [@leios](https://github.com/leios) |'
+  id: totrans-43
+  prefs: []
+  type: TYPE_TB
+  zh: '| scratch | [@leios](https://github.com/leios) |'
+- en: '| smalltask |  |'
+  id: totrans-44
+  prefs: []
+  type: TYPE_TB
+  zh: '| 小任务 |  |'
+- en: '| swift |  |'
+  id: totrans-45
+  prefs: []
+  type: TYPE_TB
+  zh: '| swift |  |'
+- en: '| typescript | [@ntindle](https://github.com/ntindle) |'
+  id: totrans-46
+  prefs: []
+  type: TYPE_TB
+  zh: '| typescript | [@ntindle](https://github.com/ntindle) |'
+- en: '| v |  |'
+  id: totrans-47
+  prefs: []
+  type: TYPE_TB
+  zh: '| v |  |'
+- en: '| viml |  |'
+  id: totrans-48
+  prefs: []
+  type: TYPE_TB
+  zh: '| viml |  |'
+- en: '| whitespace |  |'
+  id: totrans-49
+  prefs: []
+  type: TYPE_TB
+  zh: '| whitespace |  |'
+- en: 'If you are comfortable reviewing a toolchain change, please add yourself to
+    the list below:'
+  id: totrans-50
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如果你熟悉审查工具链变更，请将你的名字添加到以下列表：
+- en: '| Feature | Reviewers |'
+  id: totrans-51
+  prefs: []
+  type: TYPE_TB
+  zh: '| 功能 | 审查者 |'
+- en: '| --- | --- |'
+  id: totrans-52
+  prefs: []
+  type: TYPE_TB
+  zh: '| --- | --- |'
+- en: '| Dev Container | [@ntindle](https://github.com/ntindle), [@ShadowMitia](https://github.com/ShadowMitia)
+    |'
+  id: totrans-53
+  prefs: []
+  type: TYPE_TB
+  zh: '| 开发容器 | [@ntindle](https://github.com/ntindle), [@ShadowMitia](https://github.com/ShadowMitia)
+    |'
+- en: '| Docker | [@ntindle](https://github.com/ntindle), [@ShadowMitia](https://github.com/ShadowMitia)
+    |'
+  id: totrans-54
+  prefs: []
+  type: TYPE_TB
+  zh: '| Docker | [@ntindle](https://github.com/ntindle), [@ShadowMitia](https://github.com/ShadowMitia)
+    |'
+- en: '| Github Actions | [@ntindle](https://github.com/ntindle) |'
+  id: totrans-55
+  prefs: []
+  type: TYPE_TB
+  zh: '| Github Actions | [@ntindle](https://github.com/ntindle) |'
+- en: '| Honkit |  |'
+  id: totrans-56
+  prefs: []
+  type: TYPE_TB
+  zh: '| Honkit |  |'
+- en: '| Scons | [@amaras](https://github.com/amaras),[@PeanutbutterWarrior](https://github.com/PeanutbutterWarrior)
+    |'
+  id: totrans-57
+  prefs: []
+  type: TYPE_TB
+  zh: '| Scons | [@amaras](https://github.com/amaras),[@PeanutbutterWarrior](https://github.com/PeanutbutterWarrior)
+    |'
+- en: '| Chapters | [@leios](https://github.com/leios) |'
+  id: totrans-58
+  prefs: []
+  type: TYPE_TB
+  zh: '| 章节 | [@leios](https://github.com/leios) |'

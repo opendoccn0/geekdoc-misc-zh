@@ -1,0 +1,343 @@
+- en: Just how costly is rejection sampling anyway?
+  id: totrans-0
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: 拒绝采样究竟有多耗时？
+- en: 原文：[https://www.algorithm-archive.org/contents/box_muller/box_muller_rejection.html](https://www.algorithm-archive.org/contents/box_muller/box_muller_rejection.html)
+  id: totrans-1
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/box_muller/box_muller_rejection.html](https://www.algorithm-archive.org/contents/box_muller/box_muller_rejection.html)
+- en: 'Let''s imagine we want to have a final Gaussian distribution with  particles
+    in it. With the Cartesian Box—Muller method, this is easy: start the initial distribution(s)
+    with  particles and then do the transform. Things *can* be just as easy with the
+    Polar Box—Muller method as well, so long as we start with a uniformly distributed
+    *circle* instead of a uniformly distributed *square*. That is to say, so long
+    as we do the rejection sampling before-hand, the Polar Box—Muller method will
+    always be more efficient. To be fair, there are methods to generate a uniform
+    distribution of points within a circle without rejection sampling, but let''s
+    assume that we require rejection sampling for this example'
+  id: totrans-2
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 让我们想象我们想要一个最终包含 \( n \) 个粒子的高斯分布。使用笛卡尔 Box-Muller 方法，这很简单：以 \( n \) 个粒子开始初始分布，然后进行转换。只要我们从一个均匀分布的**圆**而不是均匀分布的**正方形**开始，极坐标
+    Box-Muller 方法也可以同样简单。也就是说，只要我们在事先进行拒绝采样，极坐标 Box-Muller 方法就会始终更有效。公平地说，有一些方法可以在不进行拒绝采样的情况下生成圆内的均匀分布点，但让我们假设在这个例子中我们需要拒绝采样。
+- en: This means that someone somehow needs to do the rejection sampling for the Polar
+    method, which is sometimes a painful process. This also means that the Box—Muller
+    method can be used to teach some of the fundamentals of General-Purpose GPU computing.
+    Note that because of the specificity of this problem, all the code in this subsection
+    will be in Julia and using the package KernelAbstractions.jl, which allows us
+    to execute the same kernels on either CPU or GPU hardware depending on how we
+    configure things.
+  id: totrans-3
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这意味着有人需要为极坐标方法进行拒绝采样，这有时是一个痛苦的过程。这也意味着 Box-Muller 方法可以用来教授一些通用 GPU 计算的基本原理。请注意，由于这个问题的特殊性，本节的所有代码都将使用
+    Julia 编写，并使用 KernelAbstractions.jl 包，这使得我们可以在配置方式的基础上在 CPU 或 GPU 硬件上执行相同的内核。
+- en: 'Let''s first consider the case where we do the rejection sampling as a part
+    of the polar Box—Muller kernel instead of as a pre-processing step. In this case,
+    we can imagine 2 separate ways of writing our kernel:'
+  id: totrans-4
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 首先，让我们考虑这种情况：我们将拒绝采样作为极坐标 Box-Muller 内核的一部分，而不是作为预处理步骤。在这种情况下，我们可以想象有两种不同的方式来编写我们的内核：
+- en: 'With replacement: In this case, we *absolutely require* the final number of
+    points in our Gaussian distribution to be , so if we find a point outside of the
+    unit circle while running the kernel, we will "re-roll" again for a new point
+    that *is* within the circle.'
+  id: totrans-5
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 有放回：在这种情况下，我们**绝对需要**最终在高斯分布中的点数，因此如果我们运行内核时发现一个点在单位圆外，我们将“重新投掷”以获得一个**确实**在圆内的新点。
+- en: 'Without replacement: This means that we will start with a uniform distribution
+    of  points, but end with a Gaussian of  points. In this case, if we find a point
+    outside of the unit circle while running the kernel, we just ignore it by setting
+    the output values to NaNs (or something similar).'
+  id: totrans-6
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 无放回：这意味着我们将从一个均匀分布的点开始，但最终得到一个有 \( n \) 个点的正态分布。在这种情况下，如果我们运行内核时发现一个点在单位圆外，我们只需通过将输出值设置为
+    NaN（或类似值）来忽略它。
+- en: 'OK, so first with replacement:'
+  id: totrans-7
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 好吧，首先是有放回的情况：
+- en: '[PRE0]'
+  id: totrans-8
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE0]'
+- en: 'This is an awful idea for a number of reasons. Here are a few:'
+  id: totrans-9
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这个想法有很多原因是不好的。以下是一些原因：
+- en: If we find a point outside of the unit circle, we have to continually look for
+    new points until we *do* find one inside of the circle. Because we are running
+    this program in parallel, where each thread transforms one point at a time, some
+    threads might take literally forever to find a new point (if we are really unlucky).
+  id: totrans-10
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 如果我们找到一个点在单位圆外，我们必须不断地寻找新点，直到我们**确实**找到一个在圆内的点。因为我们是在并行运行这个程序，其中每个线程一次转换一个点，一些线程可能永远找不到新点（如果我们真的很不走运）。
+- en: To generate new points, we need to re-generate a uniform distribution, but what
+    if our uniform distribution is not random? What if it's a grid (or something similar)
+    instead? In this case, we really shouldn't look for a new point on the inside
+    of the circle as all those points have already been accounted for.
+  id: totrans-11
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 要生成新点，我们需要重新生成一个均匀分布，但如果我们均匀分布不是随机的怎么办？如果它是一个网格（或类似的东西）呢？在这种情况下，我们真的不应该在圆内寻找新点，因为所有这些点都已经计算在内了。
+- en: The `rand()` function is kinda tricky on some parallel platforms (like GPUs)
+    and might not work out of the box. In fact, the implementation shown above can
+    only be run on the CPU.
+  id: totrans-12
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 在一些并行平台（如GPU）上，`rand()`函数有点棘手，可能不会直接工作。事实上，上面显示的实现只能在CPU上运行。
+- en: 'OK, fine. I don''t think anyone expected a kernel with a `while` loop inside
+    of it to be fast. So what about a method without replacement? Surely there is
+    no problem if we just ignore the `while` loop altogether! Well, the problem with
+    this approach is a bit less straightforward, but first, code:'
+  id: totrans-13
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 好吧，好吧。我认为没有人会期望一个内部有`while`循环的核能快。那么，没有替换的方法怎么样？如果我们完全忽略`while`循环，肯定没问题！但是，这种方法的问题稍微不那么直接，首先，代码：
+- en: '[PRE1]'
+  id: totrans-14
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE1]'
+- en: 'To start discussing why a polar kernel without replacement is *also* a bad
+    idea, let''s go back to the [Monte Carlo chapter](../monte_carlo/monte_carlo.md),
+    where we calculated the value of  by embedding it into a circle. There, we found
+    that the probability of a randomly chosen point falling within the unit circle
+    to be , shown in the visual below:'
+  id: totrans-15
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 要开始讨论为什么没有替换的极化核也是一个糟糕的想法，让我们回到[蒙特卡洛章节](../monte_carlo/monte_carlo.md)，在那里我们将它嵌入到一个圆中，计算了其值。在那里，我们发现随机选择一个点落在单位圆内的概率为，如下面的视觉图中所示：
+- en: '![](../Images/89c9f51f3a2b57a4095e1f959e9c27fb.png)'
+  id: totrans-16
+  prefs: []
+  type: TYPE_IMG
+  zh: '![图片](../Images/89c9f51f3a2b57a4095e1f959e9c27fb.png)'
+- en: This means that a uniform distribution of points within a circle will reject  of
+    points on the square. This also means that if we have a specific  value we want
+    for the final distribution, we will need  more input values on average!
+  id: totrans-17
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这意味着在圆内的点均匀分布将拒绝正方形上的*点*。这也意味着如果我们有一个特定的最终分布值，我们平均需要更多的输入值！
+- en: No problem! In this hypothetical case, we don't need *exactly*  points, so we
+    can just start the initial distributions with  points, right?
+  id: totrans-18
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 没问题！在这个假设的情况下，我们不需要*正好*这么多点，所以我们可以从*点*开始初始分布，对吧？
+- en: Right. That will work well on parallel CPU hardware, but on the GPU this will
+    still have an issue.
+  id: totrans-19
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 对的。这将在并行CPU硬件上运行得很好，但在GPU上仍然会有问题。
+- en: 'On the GPU, computation is all done in parallel, but there is a minimum unit
+    of parallelism called a *warp*. The warp is the smallest number of threads that
+    can execute something in parallel and is usually about 32. This means that if
+    an operation is queued, all 32 threads will do it at the same time. If 16 threads
+    need to execute something and the other 16 threads need to execute something else,
+    this will lead to *warp divergence* where 2 actions need to be performed instead
+    of 1:'
+  id: totrans-20
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在GPU上，所有计算都是并行进行的，但有一个最小的并行单位，称为*warp*。warp是能够并行执行的最小线程数，通常约为32。这意味着如果有一个操作被队列化，所有32个线程将同时执行它。如果有16个线程需要执行某事，而其他16个线程需要执行其他事情，这将导致*warp发散*，需要执行两个动作而不是一个：
+- en: '![](../Images/a9dbaba2342dc4399148e466c87e8c58.png)'
+  id: totrans-21
+  prefs: []
+  type: TYPE_IMG
+  zh: '![图片](../Images/a9dbaba2342dc4399148e466c87e8c58.png)'
+- en: In this image, every odd thread needs to perform the pink action, while the
+    even threads need to perform the blue action. This means that 2 separate parallel
+    tasks will be performed, one for the even threads, another for the odd threads.
+    This means that if  separate operations are queued, it could take  as long for
+    all the threads to do their work! This is why `if` statements in a kernel can
+    be dangerous! If used improperly, they can cause certain threads in a warp to
+    do different things!
+  id: totrans-22
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在这个图像中，每个奇数线程都需要执行粉红色的动作，而偶数线程需要执行蓝色的动作。这意味着将执行两个独立的并行任务，一个用于偶数线程，另一个用于奇数线程。这意味着如果队列中有*个分离的操作，所有线程完成工作可能需要*那么长的时间！这就是为什么内核中的`if`语句可能很危险！如果使用不当，它们可能导致warp中的某些线程执行不同的操作！
+- en: So let's imagine that the above image is part of a larger array of values, such
+    that there are a bunch of warps with the same divergence issue. In this case,
+    we could sort the array before-hand so that all even elements come before all
+    odd elements. This would mean that the warps will almost certainly not diverge
+    because the elements queued will all be of the same type and require the same
+    operations. Unfortunately, this comes at the cost of a sorting operation which
+    is prohibitively expensive.
+  id: totrans-23
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 让我们想象上面的图像是更大数组的一部分，这样就有很多具有相同发散问题的warp。在这种情况下，我们可以在之前对数组进行排序，以便所有偶数元素都在所有奇数元素之前。这意味着warp几乎肯定不会发散，因为队列中的元素都将属于同一类型并需要相同的操作。不幸的是，这要以一个昂贵的排序操作为代价。
+- en: If we look at the above kernel, we are essentially asking  of our threads to
+    do something different than everyone else, and because we are usually inputting
+    a uniform random distribution, this means that *most* warps will have to queue
+    up 2 parallel actions instead of 1.
+  id: totrans-24
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如果我们查看上面的内核，我们实际上是在要求我们的线程做不同于其他人的事情，因为我们通常输入的是均匀随机分布，这意味着大多数warp将不得不排队进行2个并行操作而不是1个。
+- en: 'Essentially, we need to pick our poison:'
+  id: totrans-25
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 实际上，我们需要选择我们的“毒药”：
+- en: Slow  and  operations with the Cartesian method
+  id: totrans-26
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 使用笛卡尔方法进行缓慢和操作
+- en: Warp divergence with the Polar method
+  id: totrans-27
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 极坐标方法中的warp发散
+- en: 'The only way to know which is better is to perform benchmarks, which we will
+    show in a bit, but there is one final scenario we should consider: what about
+    doing the rejection sampling as a pre-processing step? This would mean that we
+    pre-initialize the polar kernel with a uniform distribution of points in the unit
+    circle. This means no warp divergence, so we can get the best of both worlds,
+    right?'
+  id: totrans-28
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 唯一知道哪种方法更好的方法是进行基准测试，我们将在稍后展示，但还有一个最终场景我们应该考虑：将拒绝采样作为预处理步骤会怎样？这意味着我们预先初始化极坐标核，使其在单位圆内具有均匀分布的点。这意味着没有warp发散，因此我们可以得到两者的最佳结合，对吧？
+- en: 'Well, not exactly. The polar Box—Muller method will definitely be faster, but
+    again: someone somewhere needed to do rejection sampling and if we include that
+    step into the process, things become complicated again. The truth is that this
+    pre-processing step is difficult to get right, so it might require a chapter in
+    it''s own right.'
+  id: totrans-29
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 嗯，其实不尽然。极坐标Box—Muller方法确实会更快，但再次强调：某处某人需要执行拒绝采样，如果我们把这一步骤包含到过程中，事情又会变得复杂起来。事实是，这个预处理步骤很难做对，可能需要单独的一章来详细说明。
+- en: In many cases, it's worth spending a little time before-hand to make sure subsequent
+    operations are fast, but in this case, we only have a single operation, not a
+    set of operations. The Box—Muller method will usually only be used once at the
+    start of the simulation, which means that the pre-processing step of rejection
+    sampling might end up being overkill.
+  id: totrans-30
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在许多情况下，在操作之前花点时间确保后续操作快速是值得的，但在这个案例中，我们只有一个操作，而不是一系列操作。Box—Muller方法通常只在模拟开始时使用一次，这意味着拒绝采样的预处理步骤可能过于冗余。
+- en: 'No matter the case, benchmarks will show the true nature of what we are dealing
+    with here:'
+  id: totrans-31
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 无论哪种情况，基准测试将展示我们在这里处理的真实情况：
+- en: '| Method | CPU | GPU |'
+  id: totrans-32
+  prefs: []
+  type: TYPE_TB
+  zh: '| 方法 | CPU | GPU |'
+- en: '| --- | --- | --- |'
+  id: totrans-33
+  prefs: []
+  type: TYPE_TB
+  zh: '| --- | --- | --- |'
+- en: '| Cartesian | ms | ms |'
+  id: totrans-34
+  prefs: []
+  type: TYPE_TB
+  zh: '| 笛卡尔 | ms | ms |'
+- en: '| Polar without replacement | ms | ms |'
+  id: totrans-35
+  prefs: []
+  type: TYPE_TB
+  zh: '| 极坐标不替换 | ms | ms |'
+- en: '| Polar with replacement | ms | NA |'
+  id: totrans-36
+  prefs: []
+  type: TYPE_TB
+  zh: '| 极坐标替换 | ms | NA |'
+- en: These were run with an Nvidia GTX 970 GPU and a Ryzen 3700X 16 core CPU. For
+    those interested, the code can be found below. For these benchmarks, we used Julia's
+    inbuilt benchmarking suite from `BenchmarkTools`, making sure to sync the GPU
+    kernels with `CUDA.@sync`. We also ran with  input points.
+  id: totrans-37
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这些基准测试是在Nvidia GTX 970 GPU和Ryzen 3700X 16核心CPU上运行的。对感兴趣的读者，代码可以在下面找到。对于这些基准测试，我们使用了Julia的内置基准测试套件`BenchmarkTools`，并确保使用`CUDA.@sync`同步GPU内核。我们还使用了输入点进行了测试。
+- en: 'Here, we see an interesting divergence in the results. On the CPU, the polar
+    method is *always* faster, but on the GPU, both methods are comparable. I believe
+    this is the most important lesson to be learned from the Box—Muller method: sometimes,
+    no matter how hard you try to optimize your code, different hardware can provide
+    radically different results! It''s incredibly important to benchmark code to make
+    sure it is actually is as performant as you think it is!'
+  id: totrans-38
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在这里，我们看到结果出现了有趣的分歧。在CPU上，极坐标方法总是更快，但在GPU上，两种方法相当。我相信这是从Box—Muller方法中可以学到的最重要的教训：有时候，无论你如何努力优化你的代码，不同的硬件可以提供截然不同的结果！确保代码的实际性能如你所想，进行基准测试是极其重要的！
+- en: Full Script
+  id: totrans-39
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 完整脚本
+- en: '[PRE2]'
+  id: totrans-40
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE2]'
+- en: License
+  id: totrans-41
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 许可证
+- en: Code Examples
+  id: totrans-42
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 代码示例
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-43
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 代码示例采用MIT许可协议（可在[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)中找到）。
+- en: Text
+  id: totrans-44
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 文本
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-45
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 本章的文本由[James Schloss](https://github.com/leios)编写，并采用[Creative Commons Attribution-ShareAlike
+    4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)许可协议。
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-46
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-47
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'

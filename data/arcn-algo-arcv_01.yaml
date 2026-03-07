@@ -1,0 +1,132 @@
+- en: The Arcane Algorithm Archive
+  id: totrans-0
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: 神秘算法档案
+- en: 原文：[https://www.algorithm-archive.org/](https://www.algorithm-archive.org/)
+  id: totrans-1
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/](https://www.algorithm-archive.org/)
+- en: The Arcane Algorithm Archive is a collaborative effort to create a guide for
+    all important algorithms in all languages. This goal is obviously too ambitious
+    for a book of any size, but it is a great project to learn from and work on and
+    will hopefully become an incredible resource for programmers in the future.
+  id: totrans-2
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 神秘算法档案是一个旨在为所有语言中的所有重要算法创建指南的协作项目。显然，这个目标对于任何规模的书籍来说都过于雄心勃勃，但它是一个很好的学习和工作项目，并有望成为未来程序员的宝贵资源。
+- en: 'To change the language, please use the UI at the top of the site:'
+  id: totrans-3
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 要更改语言，请使用网站顶部的UI：
+- en: '![](../Images/0f4ad2670ff6040dfc7d782b5a6e8fd6.png)'
+  id: totrans-4
+  prefs: []
+  type: TYPE_IMG
+  zh: '![](../Images/0f4ad2670ff6040dfc7d782b5a6e8fd6.png)'
+- en: 'Here are some essential links:'
+  id: totrans-5
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这里有一些重要的链接：
+- en: 'Book / website: [https://www.algorithm-archive.org/](https://www.algorithm-archive.org/)'
+  id: totrans-6
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 书籍/网站：[https://www.algorithm-archive.org/](https://www.algorithm-archive.org/)
+- en: 'GitHub repository: [https://github.com/algorithm-archivists/algorithm-archive](https://github.com/algorithm-archivists/algorithm-archive)'
+  id: totrans-7
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: GitHub仓库：[https://github.com/algorithm-archivists/algorithm-archive](https://github.com/algorithm-archivists/algorithm-archive)
+- en: 'YouTube channel (LeiosOS): [https://www.youtube.com/user/LeiosOS](https://www.youtube.com/user/LeiosOS)'
+  id: totrans-8
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: YouTube频道（LeiosOS）：[https://www.youtube.com/user/LeiosOS](https://www.youtube.com/user/LeiosOS)
+- en: 'Twitch livestream: [https://www.twitch.tv/leioslabs](https://www.twitch.tv/leioslabs)'
+  id: totrans-9
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: Twitch直播：[https://www.twitch.tv/leioslabs](https://www.twitch.tv/leioslabs)
+- en: 'Discord server: [https://discord.gg/Pr2E9S6](https://discord.gg/Pr2E9S6)'
+  id: totrans-10
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: Discord服务器：[https://discord.gg/Pr2E9S6](https://discord.gg/Pr2E9S6)
+- en: Note that this project is essentially a book about algorithms collaboratively
+    written by an online community. Fortunately, there are a lot of algorithms out
+    there, which means that there is a lot of content material available. Unfortunately,
+    this means that we will probably never cover every algorithm ever created and
+    instead need to focus on what the community sees as useful and necessary. That
+    said, we'll still cover a few algorithms for fun that have very little, if any
+    practical purpose.
+  id: totrans-11
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 注意，这个项目本质上是一本关于算法的书籍，由在线社区共同撰写。幸运的是，有很多算法，这意味着有大量的内容材料可用。不幸的是，这意味着我们可能永远无法涵盖所有创建过的算法，而需要专注于社区认为有用和必要的算法。话虽如此，我们仍会涵盖一些几乎没有任何实际用途的有趣算法。
+- en: If you would like to contribute, feel free to go to any chapter with code associated
+    with it and implement that algorithm in your favorite language, and then submit
+    the code via pull request. You can find help and instructions regarding the contribution
+    process in our [How to Contribute](https://github.com/algorithm-archivists/algorithm-archive/wiki/How-to-Contribute)
+    wiki entry.
+  id: totrans-12
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如果你想贡献，请随意访问任何带有代码的章节，并用你喜欢的语言实现该算法，然后通过pull request提交代码。你可以在我们的[如何贡献](https://github.com/algorithm-archivists/algorithm-archive/wiki/How-to-Contribute)wiki条目中找到有关贡献过程的帮助和说明。
+- en: Hopefully, this project will grow and allow individuals to learn about and try
+    their hand at implementing different algorithms for fun and (potentially) useful
+    projects. If nothing else, it will be an enjoyable adventure for our community.
+  id: totrans-13
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 希望这个项目能够成长起来，让个人能够了解并尝试实现不同的算法，用于娱乐和（可能）有用的项目。至少，这将是我们社区的一次愉快的冒险。
+- en: Thanks for reading and let me know if there's anything wrong or if you want
+    to see something implemented in the future!
+  id: totrans-14
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 感谢阅读，如果有什么不正确的地方或者你想看到未来实现的功能，请告诉我！
+- en: '* * *'
+  id: totrans-15
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '* * *'
+- en: License
+  id: totrans-16
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 许可证
+- en: The code examples for this project are licensed under the MIT license (found
+    in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/master/LICENSE.md)).
+    All text content is licensed under the [Creative Commons Attribution-ShareAlike
+    4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)
+    with attribution specified at the end of every chapter. All graphics are licensed
+    under the license stated at the end of every chapter. If no attribution is specified,
+    please attribute James Schloss.
+  id: totrans-17
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 本项目的代码示例遵循MIT许可协议（可在[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/master/LICENSE.md)中找到）。所有文本内容均遵循[Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)，并在每一章末尾指定归属。所有图形均遵循每一章末尾所述的许可协议。如果未指定归属，请将归属归功于James
+    Schloss。
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-18
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-19
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'

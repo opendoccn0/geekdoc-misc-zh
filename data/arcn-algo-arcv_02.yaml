@@ -1,0 +1,178 @@
+- en: Introduction
+  id: totrans-0
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: 简介
+- en: 原文：[https://www.algorithm-archive.org/contents/introduction/introduction.html](https://www.algorithm-archive.org/contents/introduction/introduction.html)
+  id: totrans-1
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/introduction/introduction.html](https://www.algorithm-archive.org/contents/introduction/introduction.html)
+- en: People learn differently, there's no doubt about that. I for one, have never
+    been able to follow a lecture. No matter how interesting the subject might be,
+    the teacher or professor either moves too slowly or too quickly, and in both cases
+    I lose the motivation to study and learn outside of class. Looking back at all
+    my past lectures, this is a bit of a shame. I genuinely love learning! In fact,
+    nowadays there's nothing I enjoy more than poring through the [ArXiv](https://arxiv.org/),
+    looking for the latest and greatest algorithms in physics and computer science.
+    Sure, I cannot *understand* them all, but sometimes it's nice to be completely
+    overwhelmed and chip away at problems one piece at a time. In the end, modern
+    research is a conglomeration of fun little (or big) puzzles to solve; however,
+    I find that many papers are too harsh for most people to tackle without a significant
+    background in computer science or physics. For this reason, they are ignored by
+    the public. We live in an era where nearly the entire sum of human knowledge is
+    available at our fingertips, and yet people are blissfully unaware of the unique
+    ideas and challenges that are pushing our understanding forward.
+  id: totrans-2
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 人们的学习方式各不相同，这一点毫无疑问。就我个人而言，我从未能够跟上讲座的节奏。无论主题多么有趣，老师或教授要么讲得太慢，要么讲得太快，在两种情况下，我都会失去课外学习和学习的动力。回顾我过去所有的讲座，这真是一件遗憾的事情。我真心热爱学习！事实上，如今没有什么比翻阅[ArXiv](https://arxiv.org/)，寻找物理学和计算机科学中最新的、最优秀的算法更让我感到快乐了。当然，我无法完全理解它们，但有时候，完全被压倒并一点一点地解决问题是件好事。最终，现代研究是一系列有趣的（或大或小）的谜题，等待我们去解决；然而，我发现许多论文对于大多数没有计算机科学或物理学背景的人来说太难了。正因为如此，它们被公众忽视了。我们生活在一个几乎整个人类知识都触手可及的时代，然而人们却对推动我们理解前进的独特思想和挑战毫无察觉。
+- en: I guess that is the point of this work. Throughout the past few years, I have
+    been collecting small morsels of knowledge that are hard to express in any meaningful
+    way through blog posts, YouTube, or twitch streaming. YouTube, for example, is
+    a great place to introduce the general idea of an algorithm; however, I personally
+    find it a poor choice to show a worked example. Twitch is great to show everything,
+    but spending 5 hours programming up an algorithm for the first time is generally
+    not everyone's idea of fun. Blog posts work well for this type of material; however,
+    they lack a comprehensive nature that I tend to enjoy. So what's left? Well, I
+    suppose that would be a book, which is an incredibly exciting prospect!
+  id: totrans-3
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 我想这就是这项工作的意义所在。在过去几年里，我一直在收集那些难以通过博客文章、YouTube或Twitch直播有意义地表达的知识碎片。例如，YouTube是一个介绍算法一般概念的绝佳地方；然而，我个人认为展示一个工作示例并不是一个好的选择。Twitch非常适合展示一切，但第一次编程一个算法需要花费5个小时，这通常不是每个人认为有趣的事情。博客文章对于这类材料来说效果很好；然而，它们缺乏我倾向于享受的全面性。那么，剩下的是什么？嗯，我想那可能就是一本书，这是一个非常令人兴奋的前景！
+- en: 'See, when I was younger, maybe around Jr. High School age, I really wanted
+    to become an author. I spent as much free time as I could manage writing fantastical
+    stories about heroes and villains creating their own worlds and redefining reality.
+    It was (and still is) an enjoyable hobby of mine. In many ways, my love of storytelling
+    is echoed in my love of science and mathematics. In my mind, every discovery is
+    its own story -- an adventure just waiting to be understood! It seems incredible
+    to me that I now have the chance to combine my two favorite hobbies: writing and
+    learning.'
+  id: totrans-4
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 看看吧，当我年轻的时候，可能是在初中时期，我非常想成为一名作家。我尽可能地利用空闲时间写关于英雄和恶棍创造自己的世界和重新定义现实的奇幻故事。这（现在仍然是）我的一项爱好。在许多方面，我对讲故事的热情体现在我对科学和数学的热爱上。在我的心中，每一个发现都是自己的故事——一个等待被理解的冒险！对我来说，现在有机会将我最喜欢的两个爱好结合起来：写作和学习，这真是太不可思议了。
+- en: Now, to be clear, I am not a master computer scientist. In fact, my degree is
+    in physics and at the time of writing, I am in a PhD program studying quantum
+    systems; however, I really, really love learning algorithms. About a year or two
+    ago, I started a Twitch stream focused on computational physics. Almost every
+    day, I would get up at 5:00AM and livecode something I had never coded before.
+    It was incredibly fun and through working with the community, we learned a lot.
+    In addition, I found my programming abilities improving significantly, and I learned
+    to see the power in a community of hobby programmers.
+  id: totrans-5
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 现在，为了明确起见，我并不是一个计算机科学大师。实际上，我的学位是物理学，在写作的时候，我正在攻读量子系统博士学位；然而，我真的非常喜欢学习算法。大约一年或两年前，我开始了一个专注于计算物理学的Twitch直播。几乎每天早上5点我都会起床，编写我之前从未编写过的代码。这非常有趣，通过与社区的合作，我们学到了很多。此外，我发现我的编程能力有了显著提高，并学会了看到业余程序员社区的力量。
+- en: This text is a natural extension of that idea -- a community effort to learn
+    as much as possible about as many algorithms as we can. Because of this, I feel
+    like I should be as honest as possible about the nature of this book. As mentioned,
+    I am not classically trained in computer science, so for the most part, I will
+    be learning right along with you, the reader. My hope is to advance my own understanding
+    of computer science while also providing a comprehensive guide for those wishing
+    to improve their own understanding as well.
+  id: totrans-6
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这本书是那个想法的自然延伸——一个社区努力尽可能多地了解尽可能多的算法。正因为如此，我觉得我应该尽可能诚实地介绍这本书的本质。如前所述，我在计算机科学方面没有接受过传统训练，所以大部分时间，我将会和读者一起学习。我的希望是在提高自己对计算机科学理解的同时，也为那些希望提高自己理解的人提供一份全面的指南。
+- en: For this reason, I hesitate to call this a work a "textbook" and would prefer
+    to think of it as a lab notebook of sorts. It will be an archive filled with cool
+    ideas in computer science and physics that I hope will be interesting in their
+    own right. My hope is that this book perfectly straddles the line between comprehensiveness
+    and pleasure and will be an enjoyable read for anyone at any stage on their hobby
+    programming journey.
+  id: totrans-7
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 因此，我犹豫着是否称这本书为“教科书”，更愿意将其视为一种类型的实验笔记。它将是一个充满计算机科学和物理学中酷炫想法的档案，我希望它们本身就很有趣。我的希望是这本书完美地平衡了全面性和乐趣，并且对于任何阶段的业余编程爱好者来说都是一本愉快的读物。
+- en: Keeping with the community theme, this book is freely available on [GitHub](https://github.com/algorithm-archivists/algorithm-archive)
+    and [GitHub pages](https://www.algorithm-archive.org). Please feel free to read
+    / browse the content available there. If you have any questions / comments / concerns,
+    please let me know. This book is a community project and will only work if there
+    is a community that works on it!
+  id: totrans-8
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 沿着社区的主题，这本书可以在[GitHub](https://github.com/algorithm-archivists/algorithm-archive)和[GitHub
+    pages](https://www.algorithm-archive.org)上免费获取。请随意阅读/浏览那里的内容。如果您有任何问题/评论/关注点，请告诉我。这本书是一个社区项目，只有当有社区一起工作时才能发挥作用！
+- en: As a final note before beginning the bulk text, I would like for this book to
+    be "language agnostic." This basically means that I would like to use pseudocode
+    in the main text, but provide source code in any language you could want in the
+    appendix. Though this may seem a little counter-intuitive, I think it offers the
+    greatest flexibility for myself as the author and for the community to develop
+    their own code in any way they please. In fact, if you feel inclined, please feel
+    free to implement your own version of any algorithm mentioned in this text. If
+    you submit it and it passes all my *ahem* rigorous tests, then I can throw it
+    at the end of each chapter with attribution to you!
+  id: totrans-9
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在开始大量正文之前，我想强调的是，我希望这本书是“语言无关的”。这基本上意味着我会在正文中使用伪代码，但在附录中提供任何您想要的源代码。虽然这听起来可能有些反直觉，但我认为这为作者和我以及社区以任何他们喜欢的方式开发自己的代码提供了最大的灵活性。事实上，如果您愿意，请随意实现文中提到的任何算法的自己的版本。如果您提交它并且它通过了我的*嗯*严格测试，那么我可以在每个章节的末尾添加您的贡献！
+- en: So I guess that's all for now. Because this book is freely available online,
+    I may be heavily modifying the content as we delve deeper into the archive of
+    arcane algorithms.
+  id: totrans-10
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 所以，我想现在就到这里吧。因为这本书可以在网上免费获取，随着我们深入挖掘古老的算法档案，我可能会对内容进行大量的修改。
+- en: License
+  id: totrans-11
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 许可证
+- en: Code Examples
+  id: totrans-12
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 代码示例
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-13
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 代码示例遵循MIT许可协议（可在[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)中找到）。
+- en: Text
+  id: totrans-14
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 文本
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-15
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 本章文本由[James Schloss](https://github.com/leios)编写，并遵循[Creative Commons Attribution-ShareAlike
+    4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-16
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-17
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: Pull Requests
+  id: totrans-18
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 拉取请求
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-19
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在初始许可([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560))之后，以下拉请求已修改本章的文本或图形：
+- en: none
+  id: totrans-20
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 无

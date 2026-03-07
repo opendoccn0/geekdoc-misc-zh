@@ -1,0 +1,297 @@
+- en: Graham Scan
+  id: totrans-0
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: Graham扫描
+- en: 原文：[https://www.algorithm-archive.org/contents/graham_scan/graham_scan.html](https://www.algorithm-archive.org/contents/graham_scan/graham_scan.html)
+  id: totrans-1
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/graham_scan/graham_scan.html](https://www.algorithm-archive.org/contents/graham_scan/graham_scan.html)
+- en: At around the same time of the [Jarvis March](../jarvis_march/jarvis_march.html),
+    R. L. Graham was also developing an algorithm to find the convex hull of a random
+    set of points [[1]](#cite-1). Unlike the Jarvis March, which is an  operation,
+    the Graham Scan is , where  is the number of points and  is the size for the hull.
+    This means that the complexity of the Graham Scan is not output-sensitive; moreover,
+    there are some cases where the Jarvis March is more optimal, depending on the
+    size of the hull and the number of points to wrap.
+  id: totrans-2
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 大约在Jarvis March([../jarvis_march/jarvis_march.html])的同时，R. L. Graham也在开发一个算法来找到一组随机点的凸包
+    [[1]](#cite-1)。与Jarvis March不同，它是一个O(n)操作，Graham Scan是O(n log n)，其中n是点的数量，n是凸包的大小。这意味着Graham
+    Scan的复杂度不是输出敏感的；此外，在某些情况下，Jarvis March可能更优，这取决于凸包的大小和要包裹的点数。
+- en: 'Rather than starting at the leftmost point like the Jarvis March, the Graham
+    scan starts at the bottom. We then sort the distribution of points based on the
+    angle between the bottom-most point, the origin, and each other point. After sorting,
+    we go through point-by-point, searching for points that are on the convex hull
+    and throwing out any other points. We do this by looking for counter-clockwise
+    rotations. If an angle between three points turns inward, the shape is obviously
+    not convex, so we can throw that result out. We can find whether a rotation is
+    counter-clockwise with trigonometric functions or by using a cross-product, like
+    so:'
+  id: totrans-3
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 与Jarvis March从最左端点开始不同，Graham scan从底部开始。然后我们根据底部点、原点和每个其他点之间的角度对点的分布进行排序。排序后，我们逐点检查，寻找凸包上的点，并丢弃任何其他点。我们通过寻找逆时针旋转来完成这项工作。如果三个点之间的角度向内转，则形状显然不是凸的，因此我们可以丢弃该结果。我们可以通过三角函数或使用叉积来找到旋转是否为逆时针，如下所示：
+- en: '[PRE0]'
+  id: totrans-4
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE0]'
+- en: '[PRE1]'
+  id: totrans-5
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE1]'
+- en: '[PRE2]'
+  id: totrans-6
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE2]'
+- en: '[PRE3]'
+  id: totrans-7
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE3]'
+- en: '[PRE4]'
+  id: totrans-8
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE4]'
+- en: '[PRE5]'
+  id: totrans-9
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE5]'
+- en: '[PRE6]'
+  id: totrans-10
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE6]'
+- en: '[PRE7]'
+  id: totrans-11
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE7]'
+- en: '[PRE8]'
+  id: totrans-12
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE8]'
+- en: '[PRE9]'
+  id: totrans-13
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE9]'
+- en: '[PRE10]'
+  id: totrans-14
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE10]'
+- en: If the output of this function is 0, the points are collinear. If the output
+    is positive, then the points form a counter-clockwise "left" turn. If the output
+    is negative, then the points form a clockwise "right" turn. We basically do not
+    want clockwise rotations, because this means we are at an interior angle.
+  id: totrans-15
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如果这个函数的输出是0，则点共线。如果输出为正，则点形成一个逆时针的“左”转。如果输出为负，则点形成一个顺时针的“右”转。我们基本上不希望有顺时针旋转，因为这意味着我们处于内角。
+- en: 'To save memory and expensive `append()` operations, we ultimately look for
+    points that should be on the hull and swap them with the first elements in the
+    array. If there are  elements on the hull, then the first  elements in our output
+    random distribution of points will be the hull. In the end, the code should look
+    something like this:'
+  id: totrans-16
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 为了节省内存和昂贵的`append()`操作，我们最终寻找应该在凸包上的点，并将它们与数组中的第一个元素交换。如果有n个元素在凸包上，那么我们输出随机分布的点中的前n个元素将是凸包。最后，代码应该看起来像这样：
+- en: '[PRE11]'
+  id: totrans-17
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE11]'
+- en: '[PRE12]'
+  id: totrans-18
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE12]'
+- en: '[PRE13]'
+  id: totrans-19
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE13]'
+- en: '[PRE14]'
+  id: totrans-20
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE14]'
+- en: '[PRE15]'
+  id: totrans-21
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE15]'
+- en: '[PRE16]'
+  id: totrans-22
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE16]'
+- en: '[PRE17]'
+  id: totrans-23
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE17]'
+- en: '[PRE18]'
+  id: totrans-24
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE18]'
+- en: '[PRE19]'
+  id: totrans-25
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE19]'
+- en: '[PRE20]'
+  id: totrans-26
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE20]'
+- en: '[PRE21]'
+  id: totrans-27
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE21]'
+- en: Bibliography
+  id: totrans-28
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: 参考文献
+- en: 1.Graham, Ronald L, An efficient algorithm for determining the convex hull of
+    a finite planar set, *Elsevier*, 1972.
+  id: totrans-29
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 1.Graham, Ronald L, 一种确定有限平面集合凸包的高效算法，*Elsevier*，1972。
+- en: Example Code
+  id: totrans-30
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 示例代码
+- en: '[PRE22]'
+  id: totrans-31
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE22]'
+- en: '[PRE23]'
+  id: totrans-32
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE23]'
+- en: '[PRE24]'
+  id: totrans-33
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE24]'
+- en: '[PRE25]'
+  id: totrans-34
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE25]'
+- en: '[PRE26]'
+  id: totrans-35
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE26]'
+- en: '[PRE27]'
+  id: totrans-36
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE27]'
+- en: '[PRE28]'
+  id: totrans-37
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE28]'
+- en: '[PRE29]'
+  id: totrans-38
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE29]'
+- en: '[PRE30]'
+  id: totrans-39
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE30]'
+- en: '[PRE31]'
+  id: totrans-40
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE31]'
+- en: '[PRE32]'
+  id: totrans-41
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE32]'
+- en: License
+  id: totrans-42
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 许可证
+- en: Code Examples
+  id: totrans-43
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 代码示例
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-44
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 代码示例受MIT许可协议（见[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)）许可。
+- en: Text
+  id: totrans-45
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 文本
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-46
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 本章的文本由[James Schloss](https://github.com/leios)编写，并受[Creative Commons Attribution-ShareAlike
+    4.0国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)许可。
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-47
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[(https://creativecommons.org/licenses/by-sa/4.0/)]'
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-48
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '![图片](../Images/c7782818305d7cc32e33f74558a972b7.png)[(https://creativecommons.org/licenses/by-sa/4.0/)]'
+- en: Pull Requests
+  id: totrans-49
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 提交的请求
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-50
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在初始许可([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560))之后，以下提交请求已修改本章的文本或图形：
+- en: none
+  id: totrans-51
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 无

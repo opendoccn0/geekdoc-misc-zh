@@ -1,0 +1,800 @@
+- en: The Easter Algorithm (Computus)
+  id: totrans-0
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: 复活节算法（Computus）
+- en: 原文：[https://www.algorithm-archive.org/contents/computus/computus.html](https://www.algorithm-archive.org/contents/computus/computus.html)
+  id: totrans-1
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/computus/computus.html](https://www.algorithm-archive.org/contents/computus/computus.html)
+- en: Though the word *Computus* can technically describe any sort of computation
+    [[1]](#cite-1) or else a set of medieval tables for calculating various astrological
+    events [[2]](#cite-2), it is also one of the most common historical names for
+    the calculation of the Christian holiday of Easter every year. Nominally, Easter
+    happens the Sunday after the first full moon after the spring equinox (roughly
+    March 21st). This particular full moon is known by a number of names, such as
+    the Pink (Strawberry) Moon, Hunter's Moon, or the Snow Moon, along with several
+    others. The most common name for it is the paschal full moon, which translates
+    to "Passover" in Greek and signifies an important Jewish festival.
+  id: totrans-2
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 虽然“Computus”这个词在技术上可以描述任何类型的计算 [[1]](#cite-1) 或者是一套用于计算各种占星事件的古代表格 [[2]](#cite-2)，但它也是每年计算基督教节日复活节最常见的名称之一。名义上，复活节发生在春分后的第一个满月之后的星期日（大约是3月21日）。这个特别的满月有多个名称，如粉红（草莓）月、猎人月或雪月，以及其他几个名称。其中最常见的是复活节满月，它在希腊语中意为“逾越节”，象征着重要的犹太节日。
+- en: For the first few centuries, the date of Easter each year was dictated by the
+    Pope; however, after the church grew, it was no longer straightforward to communicate
+    this date to all of Christendom. As such, the church did what it could to algorithmically
+    generate tables for clergy to determine the date of Easter each year. To this
+    day, the calculation of Easter still poses a problem, with western and eastern
+    (orthodox) churches celebrating on different dates approximately 50% of the time.
+  id: totrans-3
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在最初的几个世纪里，复活节的日期每年都是由教皇决定的；然而，随着教会的扩张，将这个日期传达给整个基督教世界变得不再简单。因此，教会尽可能地算法化地生成表格，供神职人员确定每年的复活节日期。时至今日，复活节的计算仍然是一个问题，西方和东方（正教）教会大约有50%的时间会在不同的日期庆祝。
+- en: I'll be honest, there is a lot of good, Christian drama surrounding the calculation
+    of this event and it's remarkably interesting to read about [[3]](#cite-3). Suffice
+    it to say that the date of Easter bamboozled many historical scholars, with at
+    least one algorithm appearing in the early archives of the now famous scientific
+    journal of *Nature* [[4]](#cite-4). The calculation was so complicated that even
+    Frederick Gauss had to try his hand at it (and failed before being corrected by
+    one of his students).
+  id: totrans-4
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 我得坦白，围绕这个事件的计算有很多很好的基督教戏剧，读起来非常有趣 [[3]](#cite-3)。简而言之，复活节的日期让许多历史学者感到困惑，至少有一个算法出现在现在著名的科学期刊《自然》的早期档案中
+    [[4]](#cite-4)。这个计算如此复杂，以至于连弗雷德里克·高斯也尝试过（并在被他的一个学生纠正之前失败了）。
+- en: Essentially, the date of Easter depends on both the lunar and solar cycles The
+    date of the paschal full moon, for example, is static in the lunar calendar, but
+    it is not in the solar calendar. In this way, computus is the act of mapping a
+    lunar cycle onto the Gregorian (solar) calendar everyone knows and loves. Because
+    many different calendar systems have existed throughout history, there was a natural
+    question as to *which* calendar system would be used to calculate the precise
+    date of Easter. The western churches chose the Gregorian calendar and the eastern
+    churches chosethe Julian one, and this is one reason why western and eastern churches
+    sometimes celebrate on different dates. That said, the Gregorian calendar more
+    accurately represents the true date of the paschal full moon, so the western church's
+    approach ended up being more precise.
+  id: totrans-5
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 实质上，复活节的日期取决于月和太阳的周期。例如，复活节满月的日期在农历中是固定的，但在阳历中则不是。因此，计算复活节就是将一个农历周期映射到大家所熟知和喜爱的格里高利（阳历）日历上的行为。由于历史上存在过许多不同的日历系统，自然会有人问起应该使用哪种日历系统来计算复活节的精确日期。西方教会选择了格里高利历，而东方教会选择了儒略历，这也是为什么西方和东方教会有时会在不同日期庆祝的原因之一。尽管如此，格里高利历更准确地代表了复活节满月的真实日期，因此西方教会的做法最终更加精确。
+- en: Though there are many methods to calculate Easter, for now, we will focus only
+    on Gauss's algorithm; however, we mayl certainly come back (in subsequent years)
+    to incorporate other Easter algorithms if there is demand. These algorithms are
+    some of my favorite gems in the history of algorithm design because of all the
+    drama surrounding the calculation of something that seems trivial! After all,
+    how hard could it be to calculate Easter?
+  id: totrans-6
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 尽管计算复活节的有很多方法，但现在我们只关注高斯算法；然而，如果需求的话，我们当然会在后续年份中回头加入其他复活节算法。这些算法是算法设计史上我最喜欢的瑰宝之一，因为它们围绕计算看似微不足道的事情所引发的种种戏剧性事件！毕竟，计算复活节能有多难呢？
+- en: Gauss's Easter algorithm history
+  id: totrans-7
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 高斯复活节算法的历史
+- en: 'Gauss is known for a lot of things: Gaussian elimination, the Cooley-Tukey
+    method before Cooley or Tukey even existed, Gauss''s Law for electromagnetism,
+    etc. One thing he is *not* particularly well known for is an algorithm he devised
+    in 1800, which was later corrected by his student Peter Paul Tittle in 1816. In
+    fact, there were a series of publications from Gauss in this era all relating
+    to the precise date of Easter. The legend goes that Gauss actually did not know
+    his real birthday in the Gregorian calendar and used this same algorithm to determine
+    it. Apparently, his mother only told him that he was born on a Wednesday 8 days
+    before Ascension Day in 1777, which corresponds to April 30th [[3]](#cite-3).'
+  id: totrans-8
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 高斯因许多事物而闻名：高斯消元法、在库利和图基之前就存在的库利-图基方法、电磁学的高斯定律等。但他并不特别知名的是他在1800年设计的一个算法，该算法后来在1816年由他的学生彼得·保罗·蒂特纠正。实际上，在这个时期，高斯发表了一系列与复活节确切日期相关的出版物。传说高斯实际上不知道自己公历的生日，并使用这个相同的算法来确定它。显然，他的母亲只告诉他，他在1777年升天节前8天出生，那天是星期三，对应4月30日
+    [[3]](#cite-3)。
+- en: Honestly, Gauss's Easter algorithm was the 19th century equivalent of undocumented
+    code. I could imagine Gauss grumpily "patching" his method when users complained
+    that it did not work on dates past 4200 or even certain dates within his own era!
+    When some of his compatriots (such as Johann Lambert and Jean Joseph Delambre)
+    expressed their concern over the method's performance, Gauss replied by saying,
+  id: totrans-9
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 实际上，高斯的复活节算法是19世纪的未文档化代码。我可以想象高斯不高兴地“修补”他的方法，当用户抱怨它无法处理4200年之后的日期，甚至是他自己时代的某些日期时！当一些他的同胞（如约翰·拉姆伯特和让·约瑟夫·德朗布尔）对这种方法的表现表示担忧时，高斯回答说，
+- en: The investigation by which the formula [...] is found is based on higher arithmetic,
+    for which I presumably cannot refer to any publication.
+  id: totrans-10
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 找到公式 [...] 的调查基于高等算术，我可能无法引用任何出版物。
+- en: Which was the 19th century equivalent of saying, "you are too dumb to understand
+    my genius." I have definitely met a few fledgling programmers who feel the same,
+    but none of them were anywhere near as prolific as Gauss.
+  id: totrans-11
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这在19世纪相当于说，“你太笨了，理解不了我的天才。”我确实遇到过一些初出茅庐的程序员有同样的感觉，但他们都没有像高斯那样多产。
+- en: 'One of the most important fans of Gauss''s work was Servois, who created a
+    calendar based on Gauss''s 1800 publication, shown below:'
+  id: totrans-12
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 高斯工作的最重要粉丝之一是塞尔沃斯，他根据高斯1800年的出版物创建了一个日历，如下所示：
+- en: '![Servois'' 1800 table](../Images/66bf92e9a149c267eab6db0cf12f079b.png)'
+  id: totrans-13
+  prefs: []
+  type: TYPE_IMG
+  zh: '![塞尔沃斯1800年的表格](../Images/66bf92e9a149c267eab6db0cf12f079b.png)'
+- en: This calendar shows the date the paschal full moon, indicating that Easter will
+    be the following Sunday [[5]](#cite-5). In this table, a value greater than 22
+    indicates the full moon will be on the presented number (date) in March and a
+    value less than 22 indicates the full moon will be on that date in April. The
+    -axis of this table indicates the decade and the -axis indicates the precise year.
+    Admittedly, the notation is a bit funky, but it was 1813. Times were different
+    then.
+  id: totrans-14
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这个日历显示了复活节满月的日子，表明复活节将在下一个星期日 [[5]](#cite-5)。在这个表中，大于22的值表示满月将在3月份的显示日期（日期），小于22的值表示满月将在4月份的该日期。这个表的-x轴表示十年，y轴表示精确的年份。诚然，这种表示法有点古怪，但那是1813年。那时的情况不同。
+- en: The task for this chapter will be to explain (to the best of my abilities) how
+    one would go about using Gauss's Easter algorithm to calculate the date of Easter
+    for any given year (within the limitations of the algorithm).
+  id: totrans-15
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 本章的任务将是（尽我所能）解释如何使用高斯的复活节算法来计算任何给定年份的复活节日期（在算法的限制范围内）。
+- en: Background
+  id: totrans-16
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 背景
+- en: Because Easter is the Sunday following the paschal full moon, which is the first
+    full moon of spring, Gauss's algorithm is tasked at finding a way to map the lunar
+    calendar to the Gregorian (solar) calendar. For this reason, before discussing
+    the algorithm, itself, we must first introduce both calendar systems. The Gregorian
+    (solar) calendar has been created to mark Earth's full revolution around the Sun,
+    which is approximately 365.2425 days. Unfortunately, days are based on the Earth's
+    rotation about its axis, not its revolution around the Sun, so the number of days
+    in a year is not an integer number (such as 365). This discrepancy has actually
+    lead to a large number of calendar systems, including one invented by Gauss, himself
+    [[6]](#cite-6). Before the Gregorian calendar, there was another correction made
+    from an old Roman calendar to set the days in a year to be 365.25 days. This was
+    called the Julian calendar. From there, the Julian calendar was further corrected
+    to the Gregorian calendar with 365.2425 days. Though there is only a small change
+    necessary to use Gauss's Easter algorithm for the Julian calendar, this will not
+    be covered here; however, if you want to see this, we can add it in upon request.
+  id: totrans-17
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 因为复活节是春分满月的下一个星期日，而春分满月是春季的第一个满月，高斯算法的任务就是找到一种将农历映射到公历（太阳历）的方法。因此，在讨论算法本身之前，我们首先必须介绍这两种日历系统。公历（太阳历）是为了标记地球围绕太阳的完整公转而创建的，大约是365.2425天。不幸的是，天数是基于地球围绕其轴的旋转，而不是围绕太阳的公转，所以一年中的天数不是一个整数（例如365）。这种差异实际上导致了大量日历系统的出现，包括高斯本人发明的一个
+    [[6]](#cite-6)。在公历之前，还有一个从古老的罗马历法中进行的修正，将一年中的天数设定为365.25天。这被称为儒略历。从那里，儒略历被进一步修正为365.2425天的公历。尽管使用高斯的复活节算法对儒略历进行修正只需要做很小的改变，但这在这里不会涉及；然而，如果你想看到这一点，我们可以根据要求添加。
+- en: To account for the non-integer nature of the Gregorian year, a leap day is celebrated
+    on February 29th every 4 years, with exception of when the year is a multiple
+    of 100, where no leap-day is observed; if the year is divisible by 400, however,
+    a leap day is still observed. This means that every 400 years, there are 97 leap
+    days. This is why a leap day was celebrated in 2020 and 2000, but was not in 1900.
+    If at this point, you feel like your favorite calendar system is held together
+    by duct tape and string, you would be right.
+  id: totrans-18
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 为了解决公历年的非整数性质，每4年庆祝一次闰日，2月29日，除非年份是100的倍数，这种情况下不观察闰日；然而，如果年份能被400整除，则仍然观察闰日。这意味着每400年就有97个闰日。这就是为什么在2020年和2000年庆祝了闰日，但在1900年没有庆祝。如果此时你觉得你最喜欢的日历系统就像是用胶带和线粘合在一起，那么你就对了。
+- en: 'In addition to the solar year, Gauss''s Easter algorithm also needs to keep
+    the lunar year into account. A lunar month corresponds to the time it takes the
+    Moon to complete one full revolution around the Earth. In most cases, this is
+    approximately 27.5 days [[7]](#cite-7). That said, space is complicated and the
+    Moon is not the only revolving body. Lunar phases are related to the time it takes
+    for the Moon to return to its location *in relation to* the line connecting the
+    Sun and Earth, as shown below:'
+  id: totrans-19
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 除了太阳年之外，高斯的复活节算法还需要考虑农历年。一个朔望月对应于月亮完成一次围绕地球的完整公转所需的时间。在大多数情况下，这大约是27.5天 [[7]](#cite-7)。也就是说，空间是复杂的，月亮不是唯一旋转的天体。月相与月亮返回到与太阳和地球连接的线相关的位置所需的时间有关，如下所示：
+- en: '![Synodic half year](../Images/b258863f50b64949d6d14949b2a9503e.png)'
+  id: totrans-20
+  prefs: []
+  type: TYPE_IMG
+  zh: '![会合半年的图像](../Images/b258863f50b64949d6d14949b2a9503e.png)'
+- en: 'This is called the synodic month and will be the approximation used for this
+    chapter. Below, we also show a snapshot of this simulation after 6 synodic months:'
+  id: totrans-21
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这被称为会合月，并将被用于本章的近似值。下面，我们还展示了这个模拟经过6个会合月后的快照：
+- en: '![Synodic half year](../Images/0d72597ac2806c12663e1dee24784e2f.png)'
+  id: totrans-22
+  prefs: []
+  type: TYPE_IMG
+  zh: '![会合半年的图像](../Images/0d72597ac2806c12663e1dee24784e2f.png)'
+- en: 'Here, we show an outline of the Earth and Moon in an arbitrary initial position,
+    each with an angle of  from the horizontal axis. In addition, we show the location
+    of the Moon and Earth again after 6 synodic months and additional outlines for
+    each intermediate synodic month. Red lines are drawn from the center of the sun
+    to the moon to indicate the positioning of the moon in relation to the sun and
+    earth. In all positions, the Moon is hidden behind the Earth, creating the full
+    moon phase. In this way, the synodic month is the time between two consecutive
+    phases, which is slightly longer than the time it takes to revolve around the
+    Earth and return to the same angle (here ). Each synodic month is approximately
+    29.5 days, so a synodic year of 12 lunar months is 354 days, which is 11 days
+    shorter than the normal 365 days in a Gregorian year. The following is a pictorial
+    representation of offset between a solar and lunar year:'
+  id: totrans-23
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在这里，我们以任意初始位置展示地球和月球的轮廓，每个都与水平轴形成一个角度。此外，我们还展示了月球和地球在6个太阴月后的位置，以及每个中间太阴月的轮廓。红色线条从太阳中心延伸到月亮，以指示月亮相对于太阳和地球的位置。在所有位置，月亮都隐藏在地球后面，形成满月相位。这样，太阴月是两个连续相位之间的时间，这比围绕地球旋转并返回到相同角度的时间略长（这里）。每个太阴月大约是29.5天，因此12个月亮的太阴年大约是354天，这比格里历年365天短11天。以下是一个阳历和阴历之间偏移的图示：
+- en: '![Full year](../Images/5b24753a92ea12101438126d0414da76.png)'
+  id: totrans-24
+  prefs: []
+  type: TYPE_IMG
+  zh: '![全年](../Images/5b24753a92ea12101438126d0414da76.png)'
+- en: Here, we see the Sun at the center, with the Earth and Moon starting the year
+    at an angle of  from the horizontal axis. The initial location of the Earth and
+    Moon are shown as an outline with the letter "A" at their center. After a full
+    synodic lunar year (12 lunar months), another outline of the Earth and Moon are
+    shown at position B, and after a full Gregorian year, they are shown in position
+    C. An arc is then drawn showing the difference of 11 days between the Earth's
+    position after a synodic year, and another arc is drawn to show the difference
+    between the Moon's position after a full Gregorian year.
+  id: totrans-25
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在这里，我们看到太阳位于中心，地球和月球在起始时与水平轴形成一个角度。地球和月球的初始位置以字母“A”为中心的轮廓表示。经过一个完整的太阴月（12个月亮月），地球和月球的另一个轮廓在位置B处显示，而在一个完整的格里历年后，它们在位置C处显示。接着画出一个弧线，显示地球在太阴年后位置的变化为11天，然后又画出一个弧线，显示月球在格里历年后的位置变化。
+- en: Because the synodic month and the solar year are not synchronized, the phase
+    of the Moon will be different on the same day of the Gregorian year. That said,
+    the lunar and solar calendars will re-synchronize roughly every 19 years. For
+    example, if there is a new moon on January 1st, 2020, there will not be a new
+    moon on January 1st, 2021; however, there *will* be a new moon on January 1st,
+    2039. This 19-year cycle where the Moon and Sun are waiting to re-synchronize
+    is known as the Metonic cycle and has been studied for centuries.
+  id: totrans-26
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 由于太阴月和太阳年没有同步，同一天格里历年中月亮的相位将不同。话虽如此，阴历和阳历大约每19年会重新同步。例如，如果2020年1月1日有新月，那么2021年1月1日将不会有新月；然而，2039年1月1日*将会有*新月。这个月亮和太阳等待重新同步的19年周期被称为梅冬周期，并且已经研究了几百年。
+- en: 'This cycle allows us to somewhat easily transition between solar and lunar
+    calendars. If we imagine any Gregorian date (let''s say January 1st again for
+    clarity), the moon could be in one of 19 different phases, as shown below:'
+  id: totrans-27
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这个周期使我们能够相对容易地在阳历和阴历之间转换。如果我们想象任何格里历日期（为了清晰起见，让我们再次假设是1月1日），月亮可能处于19种不同相位之一，如下所示：
+- en: '![Metonic cycle](../Images/fbb76dd11b7857e35450ef0968d68301.png)'
+  id: totrans-28
+  prefs: []
+  type: TYPE_IMG
+  zh: '![梅冬周期](../Images/fbb76dd11b7857e35450ef0968d68301.png)'
+- en: Here, we show each possible phase of the moon as an outline, but the actual
+    phase as a grey circle. Essentially, by knowing what year we are on in the Metonic
+    cycle, we can single out which phase of the moon we will see on any given date.
+    This is powerful and will allow us to find the next full moon by looking ahead
+    a few days.
+  id: totrans-29
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在这里，我们以轮廓的形式展示月亮的每个可能相位，但实际相位以灰色圆圈表示。基本上，通过知道我们在梅冬周期的哪一年，我们可以确定在给定日期将看到月亮的哪个相位。这是强大的，并允许我们通过向前看几天来找到下一个满月。
+- en: As a final note, there is a small offset in the Metonic cycle of 1 hour and
+    45 minutes every 19 years, so in 2500 years, it will be 8 days off, but that's
+    a problem for people in 2500. For now, we should be able to start discussing the
+    algorithm, itself.
+  id: totrans-30
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 最后一点，梅冬历每19年有一个1小时45分钟的微小偏移，所以在2500年后，它将偏离8天，但这将是2500年后人们的问题。现在，我们应该能够开始讨论算法本身了。
+- en: The algorithm
+  id: totrans-31
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 算法
+- en: As alluded to in Gauss's quote above, the Easter algorithm is closer to a set
+    of formulas than a method used to compute anything on a modern computer. This
+    is partially because of bad software engineering by Gauss and partially because
+    computers did not really exist at that point. Considering this method was literally
+    called *Computus*, there probably was not much to compute at all at the time.
+    Nowadays, you could more easily find the date of Easter with loops and conditions,
+    but this is the *Arcane* Algorithm Archive, and this is definitely an arcane algorithm,
+    so let's go!
+  id: totrans-32
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如高斯上述引言中所述，复活节算法更接近于一套公式，而不是用于在现代计算机上计算任何东西的方法。这部分是因为高斯在软件工程上的不足，部分是因为当时计算机实际上并不存在。考虑到这种方法实际上被称为*计算法*，当时可能根本没有什么需要计算的。如今，你可以通过循环和条件更容易地找到复活节的日期，但这是*神秘算法档案*，这绝对是一个神秘的算法，所以让我们开始吧！
+- en: For this section, we will be following similar notation to Gauss's original
+    1800 work, which is a bit terse and hard to follow; however, each term is significantly
+    meaningful. If you are reading this and think you have a better way to present
+    anything, please let us know (with an issue or pull request on github) and we
+    can correct the text!
+  id: totrans-33
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在本节中，我们将遵循高斯1800年原始工作的类似符号，这有点简略且难以理解；然而，每个项都非常有意义。如果你在阅读此内容并认为有更好的方式来展示任何内容，请告诉我们（通过github上的问题或拉取请求），我们可以纠正文本！
+- en: 'This method can be split into 2 parts:'
+  id: totrans-34
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 此方法可以分为两部分：
+- en: Calculating the days from March 21st to the next full moon
+  id: totrans-35
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 计算从3月21日到下一个满月的天数
+- en: Calculating the days from the full moon to the next Sunday
+  id: totrans-36
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 计算从满月到下一个星期日的天数
+- en: In the following sections, we will discuss both individually.
+  id: totrans-37
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在接下来的章节中，我们将分别讨论。
+- en: Calculating the date of the next full moon
+  id: totrans-38
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: 计算下一个满月的日期
+- en: To start, we will be calculating , which is the number of days until the next
+    full moon from March 21st (the first day of spring according to the pope). To
+    calculate this, we need to first calculate a number of auxiliary variables, starting
+    with the current year's location on the Metonic calendar,  where  is the modulo
+    operator and 19 is the length of the Metonic calendar in years. From here, we
+    also need to calculate an offset to , and for this we need the century index,  where  is
+    the flooring operation of rounding the value down to the nearest integer. With
+    this, we can calculate the shift in the Metonic cycle to be,
+  id: totrans-39
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 首先，我们将计算从3月21日（教皇根据的春季第一天）到下一个满月的日期，即。为了计算这个，我们首先需要计算一些辅助变量，从当前年份在梅冬历上的位置开始，其中是取模运算符，19是梅冬历的年数。从这里，我们还需要计算一个偏移量，为此我们需要世纪索引，其中是向下取整运算，即向下取最接近的整数。有了这个，我们可以计算出梅冬历的位移，
+- en: This expression represents the fact that the Metonic cycle will be 8 days off
+    every 2500 years and adds an additional offset of 13 to ensure the Metonic cycle
+    aligns with empirical observation.
+  id: totrans-40
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这个表达式表示梅冬历每2500年将偏离8天，并额外增加13天的偏移量，以确保梅冬历与经验观察相吻合。
+- en: At this point, we know what year we are at on the Metonic calendar and have
+    calculated an offset accordingly; however, we have yet to take into account leap
+    years. As stated above, there are 97 leap days every 400 years, and the calculation
+    of  above requires correction for the 3 leap days missed. If one adds 25 leap
+    days per century and subtracts , they will find 96 leap days every 400 years instead,
+    which is a close approximation, but off by one. This accounts for the fact that
+    leap days are not celebrated on years that are multiples of 100. There is, however,
+    an exception made for years that are multiples of 400, which is why Gauss calculated
+    an additional variable,
+  id: totrans-41
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 到目前为止，我们知道我们在梅冬历上的年份以及相应的偏移量；然而，我们还没有考虑到闰年。如上所述，每400年有97个闰日，上述的计算需要纠正3个未计算的闰日。如果每世纪增加25个闰日并减去，那么他们将会发现每400年有96个闰日，这是一个接近的近似值，但差了一个。这解释了为什么闰日不会在100的倍数年份庆祝。然而，对于400的倍数年份有一个例外，这就是高斯计算额外变量的原因，
+- en: This means that  will provide the appropriate number of leap days every 400
+    years. After this is found, we then calculate a sum of all offsets within a lunar
+    month.
+  id: totrans-42
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这意味着每400年，将提供适当的闰日数。找到这个之后，我们然后计算一个朔望月内所有偏移的总和。
+- en: where 15 is an offset indicating that the full moon on year 0 is 15 days from
+    March 21st,  is the number of days we are off from the Metonic cycle, and  are
+    non-observed leap days. The values of , , and  all provide *century* offsets,
+    which means that the value of  will provide the correct starting point for each
+    century. The  (modulo 30 arithmetic) constricts our calculation to be within a
+    single synodic lunar month of approximately 30 days.
+  id: totrans-43
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 其中15是一个偏移量，表示0年时的满月距离3月21日15天，是偏离梅冬周期的天数，而是非闰日。、和的值都提供*世纪*偏移量，这意味着的值将为每个世纪提供正确的起点。将（模30算术）将我们的计算限制在约30天的单次朔望月内。
+- en: With all this information, we can finally calculate the number of days from
+    March 21st until the first full moon, as
+  id: totrans-44
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 拥有所有这些信息，我们终于可以计算出从3月21日到第一个满月的总天数，如下所示
+- en: Again, the  operation makes sense here because there is no way the next full
+    moon could occur over 30 days (a synodic lunar month) from March 21st. At first
+    glance, this is simply a calculation of  (where we are on the Metonic cycle) with
+    some offset, . This is true, but there is an additional multiplicative factor
+    of 19. One might be tempted to wave this away by saying, "19 is the number of
+    years in the Metonic cycle, so this makes sense!" The truth is that that 19 is
+    a bit more complicated. This calculation is a calculation of *days*, not years.
+  id: totrans-45
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 再次，这里的操作是有意义的，因为没有下一个满月可能超过30天（一个朔望月）从3月21日开始。乍一看，这似乎只是一个加上一些偏移量（我们在梅冬周期中的位置）的计算。这是真的，但还有一个额外的乘法因子19。有人可能会试图忽略这个19，说，“19是梅冬周期的年数，所以这很合理！”但事实是，19要复杂得多。这个计算是*天数*的计算，而不是年数。
+- en: Every 12 lunar months is roughly 354 days, which is 11 days shorter than 365.
+    This means that every year in the Metonic cycle, the lunar phase will be 11 days
+    behind. It just so happens that . Thus,  is a combination of this 11 day offset
+    and the fact that we are using modulo 30 arithmetic. After 19 years, the lunar
+    calendar will be a full 365 days off in the solar calendar, but again, we only
+    care about *day* offsets in this calculation. No one really keeps track of lunar
+    years, just solar ones.
+  id: totrans-46
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 每12个朔望月大约是354天，比365天少11天。这意味着在梅冬周期中，每年月亮相位将落后11天。恰好，。因此，是11天偏移和我们在计算中使用模30算术的结合。经过19年后，月亮历将在太阳历中落后整整365天，但再次强调，我们只关心这个计算中的*日*偏移。没有人真正跟踪月亮年，只有太阳年。
+- en: 'Regardless, we now have , the number of days until the next full moon. Interestingly,
+    this is all the information necessary to replicate Servois''s table above. From
+    here, we simply need to create a two-dimensional array with the decade on the  axis
+    and year on the  axis and set within it the value of , where the 21 represents
+    the 21st of March, and the  comes from the fact that there are 31 days in March.
+    For example, if we were to do this computation for the years from 2000 to 2099,
+    we would find the following table:'
+  id: totrans-47
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 不论如何，我们现在有了，直到下一个满月的总天数。有趣的是，这些都是复制Servois表格所需的所有信息。从这里，我们只需要创建一个二维数组，以十年为x轴，以年份为y轴，并在其中设置值为，其中21代表3月21日，而31来自3月有31天的事实。例如，如果我们对2000年至2099年的年份进行此计算，我们会得到以下表格：
+- en: '![Servois'' 2000 table](../Images/ddbdfb06c6af3c4a022f388b25138a14.png)'
+  id: totrans-48
+  prefs: []
+  type: TYPE_IMG
+  zh: '![Servois的2000年表格](../Images/ddbdfb06c6af3c4a022f388b25138a14.png)'
+- en: Which shows that the date of the paschal full moon for 2020 is April 9th. Now
+    we can move on to finding the precise date of Easter, which should be the following
+    Sunday
+  id: totrans-49
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这表明2020年复活节满月的日期是4月9日。现在我们可以继续寻找复活节的精确日期，它应该是下一个星期日
+- en: Calculating the next Sunday
+  id: totrans-50
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: 计算下一个星期日
+- en: This calculation will take a few variables from the previous section, namely  (the
+    number of non-observed leap days), and  (the number of days since March 21st to
+    the next full moon). For the last calculation, we synchronized the number of days
+    in a lunar month with the Gregorian (solar) calendar. For this computation, we
+    do similar operations, but for the weekly calendar of 7 days, this value will
+    be stored in . The first step is calculating the correct offset each century based
+    on the fact that Jan 1st, in year 1 was a Friday and then accounting for all the
+    non-observed leap days (),
+  id: totrans-51
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 此计算将需要来自上一节的一些变量，即  （未观察到的闰日数量），和  （从3月21日到下一个满月的日数）。对于最后的计算，我们将一个月的日数与格里高利（太阳）历同步。对于这个计算，我们执行类似的操作，但针对7天的周历，这个值将存储在
+    . 第一步是根据1月1日在公元1年是星期五的事实来计算每个世纪的正确偏移量，并考虑到所有未观察到的闰日 （），
+- en: From here, things get a little tricky. There are 52 weeks in a year, but , meaning
+    we are essentially one day off every year, with exception of leap years where
+    we are two days off. As an example, look at the following table
+  id: totrans-52
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 从这里开始，事情变得有些棘手。一年中有52周，但 ，这意味着我们每年实际上会差一天，除了闰年，我们会差两天。作为一个例子，看看下面的表格
+- en: '| January 1st | Day of the week | Special considerations |'
+  id: totrans-53
+  prefs: []
+  type: TYPE_TB
+  zh: '| 1月1日 | 星期 | 特殊考虑 |'
+- en: '| --- | --- | --- |'
+  id: totrans-54
+  prefs: []
+  type: TYPE_TB
+  zh: '| --- | --- | --- |'
+- en: '| 2017 | Sunday | None |'
+  id: totrans-55
+  prefs: []
+  type: TYPE_TB
+  zh: '| 2017 | 星期日 | 无 |'
+- en: '| 2018 | Monday | None |'
+  id: totrans-56
+  prefs: []
+  type: TYPE_TB
+  zh: '| 2018 | 星期一 | 无 |'
+- en: '| 2019 | Tuesday | None |'
+  id: totrans-57
+  prefs: []
+  type: TYPE_TB
+  zh: '| 2019 | 星期二 | 无 |'
+- en: '| 2020 | Wednesday | Leap Year |'
+  id: totrans-58
+  prefs: []
+  type: TYPE_TB
+  zh: '| 2020 | 星期三 | 闰年 |'
+- en: '| 2021 | Friday | None |'
+  id: totrans-59
+  prefs: []
+  type: TYPE_TB
+  zh: '| 2021 | 星期五 | 无 |'
+- en: Simply put, every year we should subtract one day of the week, but on leap years,
+    we should subtract 2. To keep tabs on this, we need two separate counts,
+  id: totrans-60
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 简而言之，每年我们应该减去一周的一天，但在闰年，我们应该减去两天。为了跟踪这一点，我们需要两个单独的计数，
+- en: and  where  keeps track of leap years, and  simply increments by 1 every year.
+    Through a bit of mathematical magic, we can find the expression , which will be
+    -1 in modulo 7 arithmetic for every year, except leap years where it will be -2.
+  id: totrans-61
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 以及  其中  跟踪闰年，而  每年简单地增加1。通过一点数学魔法，我们可以找到表达式 ，在模7算术中对于每一年将是 -1，除了闰年，它将是 -2。
+- en: With all these terms put together, we can finally calculate the offset from
+    the full moon to Easter Sunday as
+  id: totrans-62
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 将所有这些项放在一起，我们最终可以计算出从满月到复活节星期天的偏移量为
+- en: Here, all terms are described as above and the multiplicative factor of 6 to  will
+    provide an offset to Sunday without correcting for leap days.
+  id: totrans-63
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这里，所有项都如上所述描述，而6到  的乘法因子将为星期日提供一个偏移量，而不需要校正闰日。
+- en: Wrapping up
+  id: totrans-64
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: 总结
+- en: At this point, we can calculate the days from March 21st to Easter Sunday to
+    be . In particular
+  id: totrans-65
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 到目前为止，我们可以计算出从3月21日到复活节星期天的天数是 . 特别地
+- en: 'Remember that March 22nd would be the first possible day to celebrate Easter
+    because March 21st would be the first possible full moon of spring. All said,
+    there are a few exceptions that are somewhat tricky to understand, namely:'
+  id: totrans-66
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 记住，3月22日将是庆祝复活节的第一可能日期，因为3月21日将是春季的第一个可能满月。总的来说，有几个例外相当难以理解，即：
+- en: These conditionals are placed on the output of  and correspond to when Easter
+    falls on April 26th (if ) or April 25th (if ). In both of these cases, we are
+    setting , which has the effect of removing a week from the date of Easter. For
+    example, an Easter that would be celebrated on the 26th would instead be celebrated
+    on the 19th.
+  id: totrans-67
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这些条件被放置在  的输出上，对应于复活节在4月26日（如果 ）或4月25日（如果 ）的情况。在这两种情况下，我们都在设置 ，这相当于从复活节日期中减去一周。例如，原本应该在26日庆祝的复活节将改为在19日庆祝。
+- en: Many say that these conditionals are placed on the output for historical reasons,
+    but between you and me, I feel there is a more mathematical reason that I do not
+    fully understand. After all, why is the correction for  only placed on the Easter
+    date output on the second half of the Metonic cycle (if )? If you think you might
+    have a better idea as to why these dates are corrected as such, please let us
+    know!
+  id: totrans-68
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 许多人说，这些条件被放置在输出上是为了历史原因，但据我所知，我认为有一个更数学的原因，我并不完全理解。毕竟，为什么对  的校正只放在梅森周期后半段的复活节日期输出上（如果
+    ）？如果你认为你对为什么这些日期以这种方式进行校正有更好的想法，请告诉我们！
+- en: As mentioned, this particular algorithm does not make use of any standard computational
+    techniques. There are no loops, conditionals, stacks, or queues. However, there
+    can be no doubt that Gauss was a master of his craft. The sheer complexity of
+    this calculation both baffles and astounds me -- especially because this was done
+    hundreds of years before computational thinking became common-place.
+  id: totrans-69
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如前所述，这个特定的算法并没有使用任何标准的计算技术。没有循环、条件、栈或队列。然而，毫无疑问，高斯是他的工艺大师。这种计算的纯粹复杂性既让我困惑又让我惊叹——尤其是在计算思维变得普遍之前数百年的情况下。
+- en: Sure, this can be done straightforwardly with a calculator, but it is no doubt
+    an algorithm worth discussing and celebrating for its ingenuity at the time of
+    creation.
+  id: totrans-70
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 当然，这可以用计算器直接完成，但毫无疑问，这是一个值得讨论和庆祝的算法，因为它在创造时的独创性。
+- en: Video Explanation
+  id: totrans-71
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 视频说明
+- en: 'Here is a video describing key elements of Gauss''s Easter Algorithm:'
+  id: totrans-72
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这里有一个视频描述高斯复活节算法的关键要素：
+- en: '[https://www.youtube-nocookie.com/embed/x6Yud882QKE](https://www.youtube-nocookie.com/embed/x6Yud882QKE)'
+  id: totrans-73
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[https://www.youtube-nocookie.com/embed/x6Yud882QKE](https://www.youtube-nocookie.com/embed/x6Yud882QKE)'
+- en: Example Code
+  id: totrans-74
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 示例代码
+- en: Unlike many other chapters in the Algorithm Archive, this particular method
+    can be described almost entirely by mathematical expressions. As such, it should
+    be relatively straightforward to implement in a number of different languages,
+    and I heartily encourage you to do so! For now, we have the code outputting a
+    tuple of  and , so users can use this to calculate either the date of Easter or
+    Servois's table, depending on their use-case; however, please modify the code
+    however you wish!
+  id: totrans-75
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 与算法档案中的许多其他章节不同，这个特定的方法几乎完全可以用数学表达式来描述。因此，它应该相对容易地在多种不同的语言中实现，我强烈鼓励你们这样做！目前，我们有代码输出一个元组，用户可以使用它来计算复活节的日期或Servois的表格，具体取决于他们的用例；然而，请随意修改代码！
+- en: '[PRE0]'
+  id: totrans-76
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE0]'
+- en: '[PRE1]'
+  id: totrans-77
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE1]'
+- en: '[PRE2]'
+  id: totrans-78
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE2]'
+- en: '[PRE3]'
+  id: totrans-79
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE3]'
+- en: '[PRE4]'
+  id: totrans-80
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE4]'
+- en: '[PRE5]'
+  id: totrans-81
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE5]'
+- en: '[PRE6]'
+  id: totrans-82
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE6]'
+- en: '[PRE7]'
+  id: totrans-83
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE7]'
+- en: '[PRE8]'
+  id: totrans-84
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE8]'
+- en: '[PRE9]'
+  id: totrans-85
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE9]'
+- en: '[PRE10]'
+  id: totrans-86
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE10]'
+- en: '[PRE11]'
+  id: totrans-87
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE11]'
+- en: '[PRE12]'
+  id: totrans-88
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE12]'
+- en: '[PRE13]'
+  id: totrans-89
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE13]'
+- en: Bibliography
+  id: totrans-90
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: 参考文献列表
+- en: '1.Venerabilis, Beda and others, Bede, the Reckoning of Time, *Liverpool University
+    Press*, 1999.2.[Dictionary.com definition of computus](https://www.merriam-webster.com/dictionary/computus),
+    2020.3.Bien, Reinhold, Gauss and beyond: The making of Easter algorithms, *Springer*,
+    2004.4.unknown, To find Easter: a new York correspondent sends us the following,
+    1876.5.Servois, M, 84 Calendrier, *Annales de Mathématiques pures et appliquées*.6.Standish,
+    EM, The astronomical unit now, *Cambridge University Press*, 2004.7.[Wikipedia:
+    Lunar Month](https://en.wikipedia.org/wiki/Lunar_month), 2020.'
+  id: totrans-91
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 1. Venerabilis, Beda和其他人，贝达，《时间的计算》，*利物浦大学出版社*，1999年。2.[Dictionary.com对计算的定义](https://www.merriam-webster.com/dictionary/computus)，2020年。3.Bien,
+    Reinhold，高斯及其之后：复活节算法的创造，*斯普林格出版社*，2004年。4.未知，寻找复活节：一位纽约记者发来以下内容，1876年。5.Servois，M，84
+    Calendrier，*纯与应用数学年鉴*。6.Standish，EM，《现在的天文单位》，*剑桥大学出版社*，2004年。7.[维基百科：月相](https://en.wikipedia.org/wiki/Lunar_month)，2020年。
+- en: License
+  id: totrans-92
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 许可证
+- en: Code Examples
+  id: totrans-93
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 代码示例
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-94
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 代码示例许可在MIT许可下（可在[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)中找到）。
+- en: Text
+  id: totrans-95
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 文本
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-96
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 本章的文本由[James Schloss](https://github.com/leios)编写，并许可在[Creative Commons Attribution-ShareAlike
+    4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)下。
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-97
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-98
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '![图片](../Images/c7782818305d7cc32e33f74558a972b7.png)(https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: Images/Graphics
+  id: totrans-99
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 图片/图形
+- en: The image "[Servois 1800 Colored Table](res/servois_1800.png)" was created by
+    [James Schloss](https://github.com/leios) and is licensed under the [Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-100
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 图片"[Servois 1800彩色表格](res/servois_1800.png)"由[James Schloss](https://github.com/leios)创建，并许可在[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)下。
+- en: The image "[Relative Orbits](res/orbit.svg)" was created by [Xadisten](https://github.com/lockcmpxchg8beax)
+    and was provided during a discussion on Twitch. It is licensed under the [Creative
+    Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/legalcode).
+  id: totrans-101
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 图片“[相对轨道](res/orbit.svg)”由[Xadisten](https://github.com/lockcmpxchg8beax)创作，并在Twitch上的讨论中提供。它授权于[Creative
+    Commons Attribution 4.0 国际许可协议](https://creativecommons.org/licenses/by/4.0/legalcode)。
+- en: The image "[Synodic Half Year](res/synodic_half_year.png)" was created by [James
+    Schloss](https://github.com/leios) and is licensed under the [Creative Commons
+    Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-102
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 图片“[太阴半年的周期](res/synodic_half_year.png)”由[James Schloss](https://github.com/leios)创作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The image "[Metonic shadows](res/metonic.png)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-103
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 图片“[梅冬阴影](res/metonic.png)”由[James Schloss](https://github.com/leios)创作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The image "[Full Year Orbit](res/orbit.png)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-104
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 图片“[全年轨道](res/orbit.png)”由[James Schloss](https://github.com/leios)创作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The image "[Servois 2000 Colored Table](res/servois_2000.png)" was created by
+    [James Schloss](https://github.com/leios) and is licensed under the [Creative
+    Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-105
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 图片“[Servois 2000 彩色表格](res/servois_2000.png)”由[James Schloss](https://github.com/leios)创作，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。

@@ -1,0 +1,89 @@
+- en: Gift Wrapping
+  id: totrans-0
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: 礼包包装
+- en: 原文：[https://www.algorithm-archive.org/contents/gift_wrapping/gift_wrapping.html](https://www.algorithm-archive.org/contents/gift_wrapping/gift_wrapping.html)
+  id: totrans-1
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/gift_wrapping/gift_wrapping.html](https://www.algorithm-archive.org/contents/gift_wrapping/gift_wrapping.html)
+- en: If given a "gift", here defined as a random distribution of points in two or
+    three dimensions, gift-wrapping algorithms allow programmers to find its convex
+    hull -- the smallest convex shape that holds all interior points. This is one
+    of the many cases where the leap from two to three dimensions leads to an incredibly
+    more complicated code. That said, there is a rich history of algorithms to solve
+    this problem.
+  id: totrans-2
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如果给定一个“礼包”，这里定义为二维或三维中的随机点分布，礼包包装算法允许程序员找到其凸包——包含所有内部点的最小凸形状。这是从二维到三维跳跃导致代码变得极其复杂的情况之一。尽管如此，解决此问题的算法有着丰富的历史。
+- en: To be fair, only the Jarvis March is classified as *the* gift wrapping algorithm;
+    however, it's a neat name to give algorithms that solve for the convex hull of
+    a distribution of points. Strictly speaking, though, the term is not entirely
+    accurate for all convex hull methods.
+  id: totrans-3
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 公平地说，只有Jarvis March被归类为**礼包包装算法**；然而，这个名字非常适合用于解决点分布凸包的算法。严格来说，这个术语并不完全准确适用于所有凸包方法。
+- en: License
+  id: totrans-4
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 许可证
+- en: Code Examples
+  id: totrans-5
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 代码示例
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-6
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 代码示例受MIT许可证（见[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)）许可。
+- en: Text
+  id: totrans-7
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 文本
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-8
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 本章的文本由[James Schloss](https://github.com/leios)编写，并受[Creative Commons Attribution-ShareAlike
+    4.0国际许可证](https://creativecommons.org/licenses/by-sa/4.0/legalcode)许可。
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-9
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-10
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '![图片](../Images/c7782818305d7cc32e33f74558a972b7.png)[(https://creativecommons.org/licenses/by-sa/4.0/)]'
+- en: Pull Requests
+  id: totrans-11
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 提交请求
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-12
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在初始许可后（[#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)），以下提交请求已修改本章的文本或图形：
+- en: none
+  id: totrans-13
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: none

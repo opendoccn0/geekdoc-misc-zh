@@ -1,0 +1,1249 @@
+- en: 🛠️Layout
+  id: totrans-0
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: 🛠️布局
+- en: 原文：[https://book.leveldesignbook.com/process/layout](https://book.leveldesignbook.com/process/layout)
+  id: totrans-1
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 原文：[https://book.leveldesignbook.com/process/layout](https://book.leveldesignbook.com/process/layout)
+- en: Why design a layout?
+  id: totrans-2
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 为什么要设计布局？
+- en: '**Layout** has two similar meanings in level design:'
+  id: totrans-3
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**布局** 在关卡设计中有两个类似的意义：'
+- en: '**the level''s overall structure**; *"the layout was so confusing I didn''t
+    know where to go"*'
+  id: totrans-4
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: '**关卡的整体结构**；*"布局如此混乱，我不知道该去哪里"*'
+- en: '**overview drawing used for planning**, sometimes called a "topdown" because
+    it''s drawn from a top-down perspective; *"have you finished drawing the layout?
+    we need to blockout soon"*'
+  id: totrans-5
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: '**概述图用于规划**，有时被称为“俯视图”，因为它是从俯视角度绘制的；*"你完成布局图了吗？我们很快就要blockout了"*'
+- en: Layout drawings can be simple or complex, symbolic or representational, abstract
+    or concrete. It can be a napkin scribble or a detailed floor plan, it all depends!
+  id: totrans-6
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 布局图可以是简单的或复杂的，象征性的或具象的，抽象的或具体的。它可以是一个纸巾上的涂鸦，也可以是一个详细的平面图，这完全取决于！
+- en: '**A "good layout drawing" is any image that effectively communicates the core
+    design.**'
+  id: totrans-7
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**“好的布局图”是任何能够有效传达核心设计的图像。**'
+- en: <picture class="relative">![](../Images/e48d94aa52a03e68abef1cf4738e93fe.png)
+  id: totrans-8
+  prefs: []
+  type: TYPE_NORMAL
+  zh: <picture class="relative">![](../Images/e48d94aa52a03e68abef1cf4738e93fe.png)
+- en: which of these layout sketching styles is most effective for you? you have to
+    decide</picture>
+  id: totrans-9
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 哪种布局草图风格对你最有效？你必须做出决定</picture>
+- en: 'But remember: *plans aren''t magic.* **A layout drawing cannot tell you if
+    your level works**, only a [blockout](/process/blockout) and [playtest](/process/blockout/playtesting)
+    can begin answering that question. **A layout is NOT a level**, the player never
+    plays your drawing.'
+  id: totrans-10
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 但请记住：*计划并非魔法。* **布局图不能告诉你你的关卡是否有效**，只有 [blockout](/process/blockout) 和 [playtest](/process/blockout/playtesting)
+    才能开始回答这个问题。**布局不是关卡**，玩家永远不会玩你的图纸。
+- en: <picture class="relative">![](../Images/ce345cb201fe879938876f2dbed1723e.png)
+  id: totrans-11
+  prefs: []
+  type: TYPE_NORMAL
+  zh: <picture class="relative">![](../Images/ce345cb201fe879938876f2dbed1723e.png)
+- en: a dev consulting a paper world map layout for Grand Theft Auto 1 (1996) by DMA
+    Design, photo from Steve Hammond [(via Twitter)](https://twitter.com/snap2grid/status/1597157105726853121)</picture>
+  id: totrans-12
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 一位开发者正在咨询 Grand Theft Auto 1 (1996) 由 DMA Design 设计的世界地图布局，照片来自 Steve Hammond
+    [(via Twitter)](https://twitter.com/snap2grid/status/1597157105726853121)</picture>
+- en: Layout concepts
+  id: totrans-13
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 布局概念
+- en: 'When designing a layout, utilize these design concepts:'
+  id: totrans-14
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 设计布局时，利用以下设计概念：
+- en: '[**Flow**](/process/layout/flow) **is how it feels to move around the level.**'
+  id: totrans-15
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '[**Flow**](/process/layout/flow) **是移动关卡的感觉。**'
+- en: Does the player move quickly or slowly, smoothly or abruptly?
+  id: totrans-16
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 玩家移动得快还是慢，流畅还是突然？
+- en: Desired flow depends on the [experience goals](/process/preproduction#experience-goals).
+    Abrupt flow isn't bad.
+  id: totrans-17
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 所需的流动取决于 [体验目标](/process/preproduction#experience-goals)。突然的流动并不坏。
+- en: '**[**Critical path**](/process/layout/criticalpath) is the ideal path to complete
+    a level.**'
+  id: totrans-18
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**[**Critical path**](/process/layout/criticalpath) 是完成关卡的理想路径。**'
+- en: '****[**Circulation**](/process/layout/flow/circulation) is how real world architects
+    think about flow.****'
+  id: totrans-19
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '****[**Circulation**](/process/layout/flow/circulation) 是现实世界建筑师思考流动的方式。****'
+- en: '******[**Verticality**](/process/layout/flow/verticality) is about supporting
+    vertical flow.******'
+  id: totrans-20
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '******[**Verticality**](/process/layout/flow/verticality) 是关于支持垂直流动。******'
+- en: '******[**Parti**](/process/layout/parti) **is the core structure / main idea
+    of the layout.********'
+  id: totrans-21
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '******[**Parti**](/process/layout/parti) **是布局的核心结构/主要思想。********'
+- en: '****What is the overall concept that binds the entire layout together?****'
+  id: totrans-22
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '****将整个布局联系在一起的整体概念是什么？****'
+- en: '****A clear parti helps you focus on the most important parts of the design.****'
+  id: totrans-23
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '****清晰的 parti 有助于你专注于设计最重要的部分。****'
+- en: '******[**Typology**](/process/layout/typology) **is about common layout patterns
+    and functions.********'
+  id: totrans-24
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '******[**Typology**](/process/layout/typology) **是关于常见的布局模式和功能。********'
+- en: '****Simplify the way you think about the layout****'
+  id: totrans-25
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '****简化你对布局的思考方式****'
+- en: '****Shared design vocabulary helps you study other levels and communicate.****'
+  id: totrans-26
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '****共享设计词汇有助于你研究其他关卡并沟通。****'
+- en: '****![](../Images/b03b97372ba322096901fac92b7a343e.png)****'
+  id: totrans-27
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****![](../Images/b03b97372ba322096901fac92b7a343e.png)****'
+- en: '****How to design a layout****'
+  id: totrans-28
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: '****如何设计布局****'
+- en: '****There''s no single best way to design a layout. Every person (and project)
+    can make layouts in a different way. But if you feel lost, try doing everything:****'
+  id: totrans-29
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****设计布局没有唯一最佳的方法。每个人（和项目）都可以以不同的方式设计布局。但如果你感到迷茫，尝试做所有的事情：****'
+- en: '****[**Pre-production**](/process/preproduction): define design goals****'
+  id: totrans-30
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: '****[**Pre-production**](/process/preproduction): 定义设计目标****'
+- en: '******Parti thumbnails**: brainstorm the core shapes****'
+  id: totrans-31
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: '******Parti 缩略图**：头脑风暴核心形状****'
+- en: '******Bubble diagrams**: visualize size / flow between areas****'
+  id: totrans-32
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: '******气泡图**: 可视化区域之间的大小/流动****'
+- en: '******Floor plan**: draft specific room shapes in more detail****'
+  id: totrans-33
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: '******楼层平面图**: 更详细地绘制特定房间的形状****'
+- en: '******Gameplay markup**: add labels and design notes****'
+  id: totrans-34
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: '******游戏玩法标记**: 添加标签和设计备注****'
+- en: '****For small solo jam projects, do as much (or as little) layout planning
+    as you like.****'
+  id: totrans-35
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****对于小型单人即兴项目，你可以喜欢（或不喜欢）做多少（或多少）布局规划。****'
+- en: '****For big group projects, try doing all these steps together on a shared
+    whiteboard.****'
+  id: totrans-36
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****对于大型团队项目，尝试在共享的白板上一起完成所有这些步骤。****'
+- en: '****<picture class="relative">![](../Images/36a404ba74316e952514ecd7106fa422.png)'
+  id: totrans-37
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****<picture class="relative">![](../Images/36a404ba74316e952514ecd7106fa422.png)'
+- en: drawing iterations from abstract grid (left) to floor plan (right) from "Architectural
+    Graphics" by Francis Ching</picture>****
+  id: totrans-38
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 从“建筑图形”中弗朗西斯·金（Francis Ching）的抽象网格（左）到楼层平面图（右）的迭代绘图</picture>****
+- en: '****[](#id-1.-pre-production-plan)********1\. Pre-production plan****'
+  id: totrans-39
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '****[](#id-1.-pre-production-plan)********1. 制作前阶段计划****'
+- en: '****It is difficult to design something without any purpose. In a [**pre-production**](/process/preproduction)
+    phase, we try to define and plan out what we want to make *before* we try making
+    it.****'
+  id: totrans-40
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****没有目的设计某物是困难的。在[**制作前阶段**](/process/preproduction)中，我们试图在尝试制作之前定义和规划我们想要制作的内容。****'
+- en: '****So before drawing a layout, define at least one player **experience goal***.*
+    What should the player learn, feel, or do, in this level?****'
+  id: totrans-41
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****因此，在绘制布局之前，至少定义一个玩家的**体验目标**。在这个关卡中，玩家应该学习什么，感受什么，或做什么？****'
+- en: '****You can write specific experience goals *("teach the player how to double-jump
+    in a sci-fi sewer for 5 minutes")* or be more abstract *("feel one with nature").*
+    But more specific = easier to design.****'
+  id: totrans-42
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****你可以写具体的体验目标*（“教玩家如何在科幻下水道中双跳5分钟”）*或者更抽象*（“与自然融为一体”）。但越具体越容易设计。****'
+- en: '****<picture class="relative">![](../Images/c46bf6bdf4b68fb3417a532e0b239461.png)'
+  id: totrans-43
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****<picture class="relative">![](../Images/c46bf6bdf4b68fb3417a532e0b239461.png)'
+- en: beat board for planning The Last Of Us (2012) by Naughty Dog; from "Videogames"
+    at Victoria & Albert Museum in London</picture>****
+  id: totrans-44
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 由Naughty Dog制作的《最后一人》（2012年）的节奏板；来自伦敦维多利亚和阿尔伯特博物馆的“电子游戏”展览</picture>****
+- en: '****Once you have some goals, you can plan [**pacing**](/process/preproduction/pacing)**,**
+    the sequence of specific events and activities that will help make the experience
+    goal happen.****'
+  id: totrans-45
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****一旦你有一些目标，你就可以规划[**节奏**](/process/preproduction/pacing)，即特定事件和活动的顺序，这将有助于实现体验目标。****'
+- en: '****For example if your experience goal is *"run away from scary monster"*
+    then you need to break down that experience into smaller specific **beats** --
+    like *"(1) hear baby crying behind door, (2) reveal zombie bear making baby crying
+    sound, (3) jump out window to escape monster."* (This simple plan already helps
+    a lot, now we know we''ll need a door, a window, a bear...)****'
+  id: totrans-46
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****例如，如果你的体验目标是“逃离可怕的怪物”，那么你需要将这个体验分解成更小的具体**节奏**--比如*“(1)听到门后婴儿哭泣，(2)揭示僵尸熊制造婴儿哭泣的声音，(3)跳出窗户逃离怪物。”*（这个简单的计划已经很有帮助了，现在我们知道我们需要一扇门、一扇窗户、一只熊...）****'
+- en: '*****For more on planning experience goals, see* [*Pre-production*](/process/preproduction)*.*****'
+  id: totrans-47
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '*****关于规划体验目标，请参阅[*制作前阶段*](/process/preproduction)。*****'
+- en: '*****For more on planning activities and beats, see* [*Pacing*](/process/preproduction/pacing)*.*****'
+  id: totrans-48
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '*****关于规划活动和节奏的更多信息，请参阅[*节奏*](/process/preproduction/pacing)。*****'
+- en: '****[](#id-2.-parti-thumbnails)********2\. Parti thumbnails****'
+  id: totrans-49
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '****[](#id-2.-parti-thumbnails)********2. 设计草图缩略图****'
+- en: '****In architecture, the [**parti**](/process/layout/parti) is the basic shape
+    / idea of the entire building.****'
+  id: totrans-50
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****在建筑中，[**设计**](/process/layout/parti)是整个建筑的基本形状/想法。****'
+- en: '****a. sketch a *small simple diagram* (**thumbnail**) b. label it with a short
+    phrase****'
+  id: totrans-51
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****a. 绘制一个*小简单的图表*（**缩略图**） b. 用短语标注它****'
+- en: '****What type of basic shape fits with your experience goal / pacing plan?****'
+  id: totrans-52
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****哪种基本形状适合你的体验目标/节奏计划？****'
+- en: '****The parti can be symbolic ("upside-down boat") or abstract ("box subtracted")
+    or it can focus on how people will use the building ("core segregates public-private")
+    or a relationship with the surrounding environment ("finger poking into the woods").****'
+  id: totrans-53
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****设计可以象征性的（“颠倒的船”）或抽象的（“减去的盒子”）或可以关注人们如何使用建筑（“核心区分公共和私人”）或与周围环境的关联（“手指戳进树林中”）。****'
+- en: '****Or you can just **vibe** with some shapes and sort it out later. The point
+    is to start thinking visually with no pressure. If you don''t like a parti, no
+    problem, you can just scribble another one.****'
+  id: totrans-54
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****或者，你只需**感受**一些形状，稍后再整理。重点是开始无压力地视觉思考。如果你不喜欢某个设计，没问题，你可以简单地再画一个。****'
+- en: '****<picture class="relative">![](../Images/4eaf0f5efa6f5bcea90a70e8cbe350bb.png)'
+  id: totrans-55
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****<picture class="relative">![](../Images/4eaf0f5efa6f5bcea90a70e8cbe350bb.png)'
+- en: parti diagrams from "101 Things I Learned in Architecture School" by Matthew
+    Frederic</picture>****
+  id: totrans-56
+  prefs: []
+  type: TYPE_NORMAL
+  zh: parti diagrams from "101 Things I Learned in Architecture School" by Matthew
+    Frederic</picture>****
+- en: '****[](#advice-for-parti-thumbnails)**********ADVICE FOR PARTI THUMBNAILS******'
+  id: totrans-57
+  prefs:
+  - PREF_H4
+  type: TYPE_NORMAL
+  zh: '****[](#advice-for-parti-thumbnails)**********分区缩略图的建议******'
+- en: '******Draw at least 5-10 thumbnails** to generate multiple approaches. If you
+    draw 100 partis, then at least one of those *will* be good, because it''s impossible
+    to design 100 terrible buildings. The more you draw, the more probability is on
+    your side.****'
+  id: totrans-58
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '******至少绘制5-10个缩略图**以生成多种方法。如果你绘制了100个分区图，那么其中至少有一个是好的，因为不可能设计出100个糟糕的建筑。你画得越多，对你越有利。****'
+- en: '******Don''t spend too long on each one.** Sometimes you only need 30 seconds
+    to scribble some lines, and that''ll be enough to express the core idea.****'
+  id: totrans-59
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '******不要在每个图上花费太多时间。**有时候你只需要30秒来画几条线，这已经足够表达核心思想了。****'
+- en: '******If you can''t name it then maybe it''s too raw**. Try drawing it again
+    in a different way, or try rotating the paper 180 degrees to imagine it from another
+    angle.****'
+  id: totrans-60
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '******如果你不能命名它，那么可能它还不够成熟**。尝试以不同的方式再次绘制它，或者尝试将纸张旋转180度，从另一个角度想象它。****'
+- en: '****[](#id-3.-bubble-diagrams)********3\. Bubble diagrams****'
+  id: totrans-61
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '****[](#id-3.-bubble-diagrams)********3. 气泡图****'
+- en: '****Expand the most promising parti into a **bubble diagram:** a cluster of
+    different ovals that each symbolize different rooms.****'
+  id: totrans-62
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****将最有希望的分区图扩展为**气泡图**：一组不同的椭圆形，每个椭圆形代表不同的房间。****'
+- en: '****a. draw a **bubble** for each part of the parti b. label each bubble c.
+    draw arrows to emphasize certain connections or directions****'
+  id: totrans-63
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****a. 为分区的每个部分绘制一个**气泡** b. 标记每个气泡 c. 绘制箭头以强调某些连接或方向****'
+- en: '****The goal of the bubble diagram is to establish **proportions** and **relationships**
+    in your level. What needs to be big? What needs to connect to each other?****'
+  id: totrans-64
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****气泡图的目标是在你的层面上建立**比例**和**关系**。什么需要大？什么需要相互连接？****'
+- en: '****Don''t worry about details yet. This is about the logic of your spaces.****'
+  id: totrans-65
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****暂时不要担心细节。这是关于你空间逻辑的问题。****'
+- en: '****Look at the example bubble diagram below. Which spaces connect to the living
+    room and why? Why is the bathroom there? Where are the bedrooms? What if someone
+    couldn''t use stairs, how would they live in this house?****'
+  id: totrans-66
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****看看下面的示例气泡图。哪些空间连接到客厅？为什么？浴室为什么在那里？卧室在哪里？如果有人不能使用楼梯，他们将如何在这个房子里生活？****'
+- en: '****<picture class="relative">![](../Images/e5d9e2457962455756eb7d72fe2fbecf.png)'
+  id: totrans-67
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****<picture class="relative">![](../Images/e5d9e2457962455756eb7d72fe2fbecf.png)'
+- en: 'example bubble diagram of F10 House in Chicago, from The Architecture Handbook:
+    A Student Guide to Understanding Buildings by Masengarb et al.</picture>****'
+  id: totrans-68
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 'example bubble diagram of F10 House in Chicago, from The Architecture Handbook:
+    A Student Guide to Understanding Buildings by Masengarb et al.</picture>****'
+- en: '****[](#advice-for-bubble-diagrams)********ADVICE FOR BUBBLE DIAGRAMS****'
+  id: totrans-69
+  prefs:
+  - PREF_H4
+  type: TYPE_NORMAL
+  zh: '****[](#advice-for-bubble-diagrams)********气泡图的建议****'
+- en: '****Your first few bubble diagrams will have problems and pose new questions.
+    Some bubbles will be too big or too small, or they might touch the wrong bubbles.
+    Maybe there are some bubbles you forgot to add? Or maybe there are too many bubbles.****'
+  id: totrans-70
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****你的前几个气泡图可能会有问题并提出新的问题。有些气泡可能太大或太小，或者它们可能触碰到错误的气泡。也许你忘记添加某些气泡？或者气泡可能太多。****'
+- en: '******A bad bubble diagram is good.** That means you found the design problem
+    early, and you can draw another one to try another arrangement.****'
+  id: totrans-71
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '******一个糟糕的气泡图是好的。**这意味着你早期就发现了设计问题，你可以再画一个来尝试另一种布局。****'
+- en: '******Draw at least 3 bubble diagrams** to imagine multiple arrangements and
+    sizes.****'
+  id: totrans-72
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '******至少绘制3个气泡图**以想象多种布局和尺寸。****'
+- en: '******You can deviate from the parti.** The purpose of the parti was to help
+    you start drawing bubbles. If it''s not helping you anymore, then don''t use it.****'
+  id: totrans-73
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '******你可以偏离分区图。**分区图的目的帮助你开始绘制气泡图。如果它不再帮助你，那么就别用它了。****'
+- en: '****[](#id-4.-floor-plan)********4\. Floor plan****'
+  id: totrans-74
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '****[](#id-4.-floor-plan)********4. 平面图****'
+- en: '****In architecture, a top-down layout drawing is called a **floor plan**.****'
+  id: totrans-75
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****在建筑学中，自上而下的布局图被称为**平面图**。****'
+- en: '****a. imagine a **plan cut**, an imaginary horizontal slice through a building
+    b. draw the structural shapes *below* this plan cut -- wall segments, doorways,
+    windows, and significant furniture or fixtures c. to draw relevant objects *above*
+    the plan cut, use dashed or dotted lines****'
+  id: totrans-76
+  prefs: []
+  type: TYPE_NORMAL
+  zh: a. 想象一个**平面切割**，即通过建筑的想象水平切割
+- en: '****In the diagram below, notice how Ching uses various line types, line weights,
+    shading, and tonal patterns to differentiate parts of the floor plan. Ching thickens
+    and darkens walls, but uses thinner lines to mark stairs or to denote areas of
+    the house, and fainter lines for the arc of a rotating door.****'
+  id: totrans-77
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**在下面的图中，注意Ching如何使用各种线型、线粗、阴影和色调图案来区分楼层平面图的各个部分。Ching使墙壁加粗并变暗，但使用较细的线条来标记楼梯或表示房屋的特定区域，以及使用较淡的线条表示旋转门的弧线**。'
+- en: '****<picture class="relative">![](../Images/a39d8a044008c3818e38ccb3c6d45466.png)'
+  id: totrans-78
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**<picture class="relative">![](../Images/a39d8a044008c3818e38ccb3c6d45466.png)'
+- en: various floor plan drawing techniques from "Architectural Graphics" (6th ed.)
+    by Francis D. K. Ching</picture>****
+  id: totrans-79
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 来自Francis D. K. Ching所著《建筑图形》（第6版）的多种楼层平面图绘制技巧</picture>**
+- en: '****[](#advice-for-drawing-floor-plans)********ADVICE FOR DRAWING FLOOR PLANS****'
+  id: totrans-80
+  prefs:
+  - PREF_H4
+  type: TYPE_NORMAL
+  zh: '**[](#advice-for-drawing-floor-plans)**  **绘制楼层平面图的建议**'
+- en: '******START BIG**. Use the entire page. Start with big main shapes and gradually
+    work down to smaller features like doors and windows. Don''t draw at 100% detail.****'
+  id: totrans-81
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**开始大**。使用整个页面。从大主形状开始，逐渐细化到门和窗户等较小特征。不要绘制100%的细节。'
+- en: '******BE BOXY**. Rectangles are easier to build than odd angles or curved walls.
+    ~90%+ of your corners should be 90 degrees and aligned to the grid.****'
+  id: totrans-82
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**保持矩形**。矩形比奇角或曲线墙壁更容易建造。~90%以上的角落应该是90度，并且与网格对齐。'
+- en: '******USE 2+ LINE THICKNESSES**. Use different line weights for different types
+    of walls.****'
+  id: totrans-83
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**使用2+线条粗细**。对不同类型的墙壁使用不同的线粗。'
+- en: '******THE PEN IS MIGHTIER.** For quick layouts, use a pen or pencil.****'
+  id: totrans-84
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**笔比刀更锋利**。对于快速布局，使用钢笔或铅笔。'
+- en: '******WE''RE NOT ARCHITECTS.** Draw the minimum needed to imagine the player
+    experience.****'
+  id: totrans-85
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**我们不是建筑师**。绘制想象玩家体验所需的最少内容。'
+- en: '****[](#id-5.-gameplay-markup)********5\. Gameplay markup****'
+  id: totrans-86
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '**[](#id-5.-gameplay-markup)** 5. 游戏玩法标记'
+- en: '******Markup** and label important parts of the layout drawing.****'
+  id: totrans-87
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**标记**和**标注**布局图的**重要部分**。'
+- en: '******[**Flow**](/process/layout/flow)**.** For single player levels, draw
+    or mark the [critical path](/process/layout/criticalpath). For multiplayer maps,
+    lightly shade or highlight team spawn areas and primary [circulation](/process/layout/flow/circulation).******'
+  id: totrans-88
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**[**流程**](/process/layout/flow)**。**对于单人关卡，绘制或标注**[关键路径](/process/layout/criticalpath)**。对于多人地图，轻轻着色或突出团队出生区域和主要**[流通](/process/layout/flow/circulation)**区域。'
+- en: '******Areas.** Label major areas and landmarks. For competitive multiplayer
+    maps, start thinking about the possible ["callouts"](https://steamcommunity.com/sharedfiles/filedetails/?id=157442340).****'
+  id: totrans-89
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**区域**。标注主要区域和地标。对于竞技型多人地图，开始考虑可能的**[呼叫](https://steamcommunity.com/sharedfiles/filedetails/?id=157442340)**。'
+- en: '******Game Objects.** Mark important objectives, NPCs, items, traps, etc. that
+    are vital for understanding the player experience.But don''t clutter the drawing
+    with too much stuff.****'
+  id: totrans-90
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**游戏对象**。标注对理解玩家体验至关重要的**重要目标、NPC、物品、陷阱等**。但不要让图中充斥太多内容。'
+- en: '****<picture class="relative">![](../Images/93cd6a8b017cae8c4488700026eb743e.png)'
+  id: totrans-91
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**<picture class="relative">![](../Images/93cd6a8b017cae8c4488700026eb743e.png)'
+- en: 'note the copious gameplay markup in this isometric layout drawing for "Nova
+    Prospekt" in Half-Life 2 by Eric Kirchmer, from the art book Half-Life 2: Raising
+    The Bar</picture>**** ****<picture class="relative">![](../Images/8a6c15b8dd6834460ee4cb21e9bbc390.png)'
+  id: totrans-92
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**注意**：在Eric Kirchmer为《半条命2》中的“Nova Prospekt”制作的等距布局图中，有大量的游戏玩法标记，来自艺术书籍《半条命2：提升标准</picture>**
+    ****<picture class="relative">![](../Images/8a6c15b8dd6834460ee4cb21e9bbc390.png)'
+- en: note the player flow arrows in this isometric layout drawing for a puzzle in
+    Portal 2, from Game Informer, March 2010</picture>**** ****<picture class="relative">![](../Images/73a4ddb28bbdb4b201fa169477ff4bb0.png)
+  id: totrans-93
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**注意**：在《传送门2》中的这个谜题的等距布局图中，玩家流动箭头来自《游戏情报》2010年3月</picture>** ****<picture
+    class="relative">![](../Images/73a4ddb28bbdb4b201fa169477ff4bb0.png)'
+- en: 'actual Valve whiteboard with isometric layout drawing + pacing outline, used
+    for planning Half-Life 2: Episode Two... however, note that this drawing differs
+    a bit from the final game; photo by Phil Co ([via Interlopers.net](https://www.interlopers.net/articles/phil-co-interview))</picture>****'
+  id: totrans-94
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 实际的Valve白板，带有等距布局图和节奏轮廓，用于规划《半条命2：第二章》... 然而，请注意，这张图与最终游戏略有不同；照片由Phil Co拍摄 ([via
+    Interlopers.net](https://www.interlopers.net/articles/phil-co-interview))</picture>****
+- en: '****Example layout drawings****'
+  id: totrans-95
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: '****示例布局图****'
+- en: '****[](#nova-prospekt-for-half-life-2-valve-by-eric-kirchmer-and-david-sawyer)********"Nova
+    Prospekt" for Half-Life 2 (Valve), by Eric Kirchmer and David Sawyer****'
+  id: totrans-96
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '****[](#nova-prospekt-for-half-life-2-valve-by-eric-kirchmer-and-david-sawyer)********"Nova
+    Prospekt" for Half-Life 2 (Valve), by Eric Kirchmer and David Sawyer****'
+- en: '****About 2/3 of the way through the single player FPS game Half-Life 2 (2004),
+    the player must fight through a ruined prison complex called Nova Prospekt. It
+    is a long chapter filled with many multi-floor close quarter combat encounters
+    against fast moving squad enemies, designed to make heavy use of the player''s
+    "bugbait" weapon that can command flying "antlion" monsters to attack hostile
+    soldiers.****'
+  id: totrans-97
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****在单人FPS游戏《半条命2》（2004年）大约2/3处，玩家必须穿过一个名为Nova Prospekt的废墟监狱。这是一个充满许多多层近距离战斗遭遇战的长章节，对抗快速移动的小队敌人，旨在充分利用玩家的“诱饵”武器，该武器可以指挥飞行的“蚂蚁狮”怪物攻击敌军士兵。****'
+- en: '****[Research](/process/preproduction/research): heavily inspired by Alcatraz
+    State Penitentiary in San Francisco, California****'
+  id: totrans-98
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '****[研究](/process/preproduction/research): 受加利福尼亚州旧金山的阿尔卡特拉斯州立监狱的强烈启发****'
+- en: '****[Typology](/process/layout/typology): ground-level arenas flanked with
+    narrow catwalks and prison cells, frequently gated****'
+  id: totrans-99
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '****[类型学](/process/layout/typology): 地面层竞技场两侧有狭窄的通道和牢房，通常设有栅栏****'
+- en: '****[Encounters](/process/combat/encounter): designed block-by-block, room-by-room,
+    each section offers a central conceit that adds a new twist to the Antlion vs.
+    Combine encounter space throughout the whole chapter****'
+  id: totrans-100
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '****[遭遇战](/process/combat/encounter): 按块、按房间设计，每个部分都提供了一个中心概念，在整个章节中为蚂蚁狮与联合体遭遇空间增添了新的转折****'
+- en: '****<picture class="relative">![](../Images/28314446e5b21e022815af79d26e9341.png)'
+  id: totrans-101
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****<picture class="relative">![](../Images/28314446e5b21e022815af79d26e9341.png)'
+- en: 'map of Alcatraz (left) and Nova Prospekt cell block bubble diagram (right)
+    from art book "Half-Life 2: Raising The Bar"</picture>****'
+  id: totrans-102
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 来自艺术书籍《半条命2：提高标准》的阿尔卡特拉斯地图（左）和Nova Prospekt牢房区域气泡图（右）</picture>****
+- en: '****Notice how the Nova Prospekt plan (above, right) is a relatively simple
+    layout drawing, marking out areas and how the player might progress through them.
+    It omits the individual rooms and hallways inside each building. This is a layout
+    image for a group of levels, not just one level. It is basically a bubble diagram,
+    focusing on the footprint of each area and its connectivity.****'
+  id: totrans-103
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****注意Nova Prospekt计划（上图右）是一个相对简单的布局图，标出了区域和玩家可能如何通过它们。它省略了每个建筑内部的个别房间和走廊。这是一组关卡的设计图，而不仅仅是单个关卡。它基本上是一个气泡图，专注于每个区域的足迹及其连通性。****'
+- en: '****For the individual cell blocks and encounters, Valve concept artist Eric
+    Kirchmer incorporated level design and gameplay markup directly into the concept
+    art sketches, which were likely the result of collaborative group whiteboard design
+    sessions. These combat encounters have intended flows with idealized critical
+    path "solutions", which treat each battle like a puzzle to be solved. These sketches
+    provided valuable design documentation for level designer David Sawyer to blockout
+    and prototype from.****'
+  id: totrans-104
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****对于单个牢房区域和遭遇战，Valve概念艺术家Eric Kirchmer将关卡设计和游戏玩法标记直接融入概念艺术草图，这些草图可能是协作小组白板设计会议的结果。这些战斗遭遇战具有预期的流程和理想化的关键路径“解决方案”，将每场战斗都视为一个需要解决的谜题。这些草图为关卡设计师David
+    Sawyer提供了宝贵的设计文档，用于布局和原型设计。****'
+- en: '****In all the isometric layout drawings, note the heavy gameplay markup: player
+    start location, critical path arrows, and heavy use of text labels to help us
+    imagine the player experience.****'
+  id: totrans-105
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****在所有等距布局图中，请注意大量的游戏玩法标记：玩家起始位置、关键路径箭头和大量使用文本标签来帮助我们想象玩家体验。****'
+- en: '****<picture class="relative">![](../Images/89a16786a1d0be8cdf027dc29a1aebc2.png)'
+  id: totrans-106
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****<picture class="relative">![](../Images/89a16786a1d0be8cdf027dc29a1aebc2.png)'
+- en: 'isometric layout drawings for various Nova Prospekt encounters, from art book
+    "Half-Life 2: Raising The Bar"</picture>****'
+  id: totrans-107
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 来自艺术书籍《半条命2：提高标准》的Nova Prospekt遭遇战的等距布局图</picture>****
+- en: '****[](#untitled-for-quake-1-by-andrew-yoder)********"Untitled" for Quake 1,
+    by Andrew Yoder****'
+  id: totrans-108
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '****[](#untitled-for-quake-1-by-andrew-yoder)********"Untitled" for Quake 1,
+    by Andrew Yoder****'
+- en: '****For his single player Quake level, designer Andrew Yoder iterated on a
+    setpiece encounter involving suspended cages in the middle of the room. Here,
+    Yoder fluidly switches between layout and [blockout](/process/blockout) repeatedly,
+    sometimes discarding entire rooms and revisiting the design with layout sketches.
+    Here''s [some of his notes](https://twitter.com/Mclogenog/status/1248992822725926912):****'
+  id: totrans-109
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**对于他的单人Quake关卡，设计师Andrew Yoder对一个涉及房间中间悬挂笼子的场景进行了迭代。在这里，Yoder在布局和[blockout](/process/blockout)之间流畅地切换，有时会丢弃整个房间，并使用布局草图重新审视设计。以下是他的[一些笔记](https://twitter.com/Mclogenog/status/1248992822725926912)**：'
+- en: '****<picture class="relative">![](../Images/21718b1e3bbc5730d39d678ba43ee8ac.png)'
+  id: totrans-110
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**<picture class="relative">![](../Images/21718b1e3bbc5730d39d678ba43ee8ac.png)'
+- en: level layout sketches with perspective views (ink on paper), courtesy of Andrew
+    Yoder</picture>****
+  id: totrans-111
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 拥有透视视图的水平布局草图（纸上墨迹），由Andrew Yoder提供</picture>****
+- en: '****"My process is about iteration, which sometimes means stepping back to
+    planning stages. [...] Sometimes I spend an hour iterating on an area and it *clicks.*
+    Other times I spend that same hour, and eh, maybe best to set it aside and try
+    something else. [...] How do I tell? There''s a gut feeling from experience building
+    similar levels in the past. There are also a bunch of heuristics and patterns
+    to check against. Does the player know the goal? Can they anticipate a solution
+    and plan for it?"****'
+  id: totrans-112
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '**“我的过程是关于迭代，有时这意味着回到规划阶段。[...]有时我花一个小时在一个区域迭代，然后它就*成功了*。其他时候，我花同样的一个小时，嗯，也许最好把它放一边，试试别的。[...]我如何判断？有过去构建类似关卡的经验带来的直觉。还有一些启发式和模式可以对照检查。玩家是否知道目标？他们能否预测解决方案并为此做准备？”**'
+- en: '****Note the numbering, ample use of notes, labeling different parts of the
+    sketch, and use of occasional perspective thumbnails to clarify the overall structure.
+    Perspective thumbnails are especially useful when the level layout involves height
+    changes, which are difficult to draw from a top down perspective.****'
+  id: totrans-113
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**注意编号、充分使用注释、标注草图的不同部分，以及偶尔使用透视缩略图来澄清整体结构**。透视缩略图在涉及高度变化的水平布局中特别有用，因为这些高度变化从俯视角度很难绘制。'
+- en: '****The variety of sketches and copious markup helps Yoder communicate the
+    intent of his design. The layout process helps Yoder verbalize and articulate
+    the design problems.****'
+  id: totrans-114
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**多样的草图和丰富的标注帮助Yoder传达其设计意图。布局过程帮助Yoder用语言表达和阐述设计问题**。'
+- en: '****<picture class="relative">![](../Images/d818713d8788fdd9bd76d17a02d9698d.png)'
+  id: totrans-115
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**<picture class="relative">![](../Images/d818713d8788fdd9bd76d17a02d9698d.png)'
+- en: screenshot of the resulting suspended cage area blockout in Quake 1, courtesy
+    of Andrew Yoder</picture>****
+  id: totrans-116
+  prefs: []
+  type: TYPE_NORMAL
+  zh: Quake 1中产生的悬挂笼子区域blockout的截图，由Andrew Yoder提供</picture>****
+- en: '****[](#automata-tv-station-for-watch-dogs-2-ubisoft-by-iuliu-cosmin-oniscu)********"Automata
+    - TV Station" for Watch Dogs 2 (Ubisoft), by Iuliu-Cosmin Oniscu****'
+  id: totrans-117
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '**[](#automata-tv-station-for-watch-dogs-2-ubisoft-by-iuliu-cosmin-oniscu)***"Automata
+    - TV Station" for Watch Dogs 2 (Ubisoft)，由Iuliu-Cosmin Oniscu设计****'
+- en: '****For the open world hacking game Watch Dogs 2, designer Iuliu-Cosmin Oniscu
+    built a mission with multiple objectives, entrances, and critical paths.****'
+  id: totrans-118
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**对于开放世界黑客游戏《Watch Dogs 2》，设计师Iuliu-Cosmin Oniscu构建了一个包含多个目标、入口和关键路径的任务**。'
+- en: '****In his post ["Watch Dogs 2 — Automata - a level design retrospective"](https://medium.com/@iuliu.cosmin.oniscu/watch-dogs-2-automata-a-level-design-retrospective-dcb82040e454),
+    he includes layout drawings with heavy gameplay markup and minimal architecture:****'
+  id: totrans-119
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**在他的帖子["Watch Dogs 2 — Automata - 一个关卡设计回顾"](https://medium.com/@iuliu.cosmin.oniscu/watch-dogs-2-automata-a-level-design-retrospective-dcb82040e454)中，他包括了带有大量游戏标注和最少架构的布局图**：'
+- en: '****<picture class="relative">![](../Images/7b2822421f61131b4ddceb87ba8eda5c.png)'
+  id: totrans-120
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**<picture class="relative">![](../Images/7b2822421f61131b4ddceb87ba8eda5c.png)'
+- en: layout of WKZ Station in "Automata" for Watch Dogs 2, as drawn by the designer
+    Iuliu-Cosmin Oniscu</picture>****
+  id: totrans-121
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 由设计师Iuliu-Cosmin Oniscu绘制的“Automata”中WKZ站的布局，如上图所示</picture>****
+- en: '****Some of the designer''s notes and intentions:****'
+  id: totrans-122
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**设计师的一些笔记和意图：**'
+- en: '*****In this particular scenario the trick was that the player could go through
+    the lasers and trigger an alarm but he could also:*****'
+  id: totrans-123
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '**在这个特定场景中，技巧是玩家可以通过激光并触发警报，但他也可以：**'
+- en: ''
+  id: totrans-124
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: '*****Disable the lasers when the guard was patrolling away from them and then
+    go into the red zone and silently take the AI down.*****'
+  id: totrans-125
+  prefs:
+  - PREF_BQ
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**当守卫在远离激光巡逻时禁用激光，然后进入红色区域并悄悄地消灭AI。**'
+- en: ''
+  id: totrans-126
+  prefs:
+  - PREF_BQ
+  - PREF_IND
+  type: TYPE_NORMAL
+- en: ''
+  id: totrans-127
+  prefs:
+  - PREF_BQ
+  - PREF_IND
+  type: TYPE_NORMAL
+- en: '*****Use the Camera attached to the walls to scout the location by traveling
+    from camera angle to camera angle. At this point in the game this is an already
+    well established way of scouting interior locations.*****'
+  id: totrans-128
+  prefs:
+  - PREF_BQ
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '*****使用墙壁上的摄像头通过移动到摄像头角度到摄像头角度来侦察地点。在游戏中的这个阶段，这是一种已经确立的侦察室内地点的方法。*****'
+- en: ''
+  id: totrans-129
+  prefs:
+  - PREF_BQ
+  - PREF_IND
+  type: TYPE_NORMAL
+- en: ''
+  id: totrans-130
+  prefs:
+  - PREF_BQ
+  - PREF_IND
+  type: TYPE_NORMAL
+- en: '*****Use the drone to explore the hallway and incapacitate guards.*****'
+  id: totrans-131
+  prefs:
+  - PREF_BQ
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '*****使用无人机探索走廊并使警卫失去行动能力。*****'
+- en: ''
+  id: totrans-132
+  prefs:
+  - PREF_BQ
+  - PREF_IND
+  type: TYPE_NORMAL
+- en: ''
+  id: totrans-133
+  prefs:
+  - PREF_BQ
+  - PREF_IND
+  type: TYPE_NORMAL
+- en: ''
+  id: totrans-134
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: '*****The corridor beyond also has a bunch of strategically placed junction
+    boxes that can be hacked to incapacitate to incapacitate two guards at the same
+    time.*****'
+  id: totrans-135
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '*****走廊尽头也有一堆战略性地放置的接线盒，可以黑客攻击以同时使两名警卫失去行动能力。*****'
+- en: '****Note how the level designer''s drawing (pictured above) is much simpler
+    than the actual in-game implementation (pictured below). Architectural details,
+    furniture, and even some gameplay elements like neutral NPCs and wall-mounted
+    cameras, aren''t represented in the layout drawing. None of that is relevant to
+    planning the core experience goal of bypassing security by knocking-out the guard
+    NPCs.****'
+  id: totrans-136
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****注意关卡设计师的草图（上图所示）比实际游戏实现（下图所示）要简单得多。建筑细节、家具，甚至一些游戏元素，如中立NPC和墙上的摄像头，在布局图中都没有表示。这些都无关紧要，因为它们与规划绕过安全系统、击倒警卫NPC的核心体验目标无关。****'
+- en: '****The lesson here is: **don''t clutter your layout drawing with unnecessary
+    design features.******'
+  id: totrans-137
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****这里的教训是：**不要在布局图中添加不必要的设计功能。******'
+- en: '****<picture class="relative">![](../Images/b06793c303ea9a620e517103db4b0ee9.png)'
+  id: totrans-138
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****<picture class="relative">![](../Images/b06793c303ea9a620e517103db4b0ee9.png)'
+- en: player view of finished WKZ Station lobby in "Automata" for Watch Dogs 2, by
+    Iuliu-Cosmin Oniscu</picture>****
+  id: totrans-139
+  prefs: []
+  type: TYPE_NORMAL
+  zh: “自动人形”中完成后的WKZ车站大堂的玩家视角，来自Iuliu-Cosmin Oniscu</picture>****
+- en: '****[](#warpath-for-team-fortress-classic-valve-by-robin-walker-et-al)********"Warpath"
+    for Team Fortress Classic (Valve), by Robin Walker et al****'
+  id: totrans-140
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '****[](#warpath-for-team-fortress-classic-valve-by-robin-walker-et-al)********"战道"（《反恐精英经典》Valve），由罗宾·沃克等人创作****'
+- en: '****In the class-based multiplayer shooter Team Fortress Classic (1999), "Warpath"
+    was a control point ("CP") map designed collaboratively by Robin Walker and his
+    team at Valve. TFC''s CP game mode was similar to the modern CP modes in Team
+    Fortress 2 or Overwatch, where two teams compete to capture all the control points
+    along a central lane.****'
+  id: totrans-141
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****在基于阶级的多玩家射击游戏《反恐精英经典》（1999）中，“战道”是由Valve的罗宾·沃克及其团队协作设计的控制点（CP）地图。TFC的CP游戏模式与现代《反恐精英2》或《守望先锋》中的CP模式相似，其中两个队伍竞争以占领中央通道上的所有控制点。****'
+- en: '****[Flow](/process/layout/flow): one central lane with side paths, 5 control
+    points total with dynamic spawn rooms****'
+  id: totrans-142
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '****[流程](/process/layout/flow)：一条中央通道和侧通道，总共5个控制点，带有动态出生房间****'
+- en: '****[Balance](/process/combat/balance): symmetrical map, all 9 classes must
+    be viable, attack / defense viable at each CP****'
+  id: totrans-143
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '****[平衡](/process/combat/balance)：对称地图，所有9个阶级都必须可行，攻击/防御在每个CP都可行****'
+- en: '****[Typology](/process/layout/typology): beaded necklace, a long coiled corridor
+    dotted with arenas for each CP****'
+  id: totrans-144
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '****[类型学](/process/layout/typology)：带珠子的项链，一条长卷走廊，每个CP都点缀着竞技场****'
+- en: '****<picture class="relative">![](../Images/3056e6c0ddb21ed838ff96767552e04d.png)'
+  id: totrans-145
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****<picture class="relative">![](../Images/3056e6c0ddb21ed838ff96767552e04d.png)'
+- en: compare the original plan vs the final level layout; image of "Warpath" from
+    Team Fortress Classic</picture>****
+  id: totrans-146
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 比较原始计划和最终关卡布局；来自《反恐精英经典》的“战道”地图的图片</picture>****
+- en: '****In the Half-Life 2 artbook "Raising The Bar", Walker details their process
+    and how drawing layouts factor into their collaborative multiplayer level design
+    workflow:****'
+  id: totrans-147
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****在《半条命2》的艺术手册《提升标准》中，沃克详细介绍了他们的流程以及绘制布局如何影响他们的协作多人关卡设计工作流程：****'
+- en: '*****"After the initial design discussions, maps were sketched out by the design
+    group, and then built by the level designers. Once the initial version was complete,
+    regular playtesting began. Many changes were made throughout the playtesting cycle,*
+    ***often resulting in drastic changes to original plans for the map.*** *[...]
+    [Warpath] was the first TF map in which teams respawned in different locations
+    based upon which control zones their team controlled, and this led to a long test
+    cycle where respawn points were moved many times."* -- Robin Walker, from "Half-Life
+    2: Raising The Bar", pg. 48 (emphasis ours)****'
+  id: totrans-148
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '*****"在初步设计讨论之后，设计组绘制了地图草图，然后由关卡设计师构建。一旦初步版本完成，就开始了常规的测试。在整个测试周期中，进行了许多修改，*
+    ***通常会导致对地图原始计划的重大改变。*** *[...] [战道]是第一个根据控制区域的不同，让队伍在不同位置复活的第一张《反恐精英》地图，这导致了一个漫长的测试周期，复活点被移动了多次。"*
+    -- 罗宾·沃克，来自《半条命2：提高标准》，第48页（强调为原文所有）****'
+- en: '****In the drawing above, note the numbered control points and labeled call
+    outs. Each control point area is like a mini arena / parti, with specific landmark
+    labels: sniper ledge, tunnel, stone arch, barracks, etc. **Name and theme map
+    areas from the beginning.** Labels also highlight the most important parts key
+    to the map''s experience goals.****'
+  id: totrans-149
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****在上面的图中，注意编号的控制点和标注。每个控制点区域就像一个迷你竞技场/部分，有特定的地标标签：狙击台、隧道、石拱、兵营等。**从一开始就命名和主题地图区域。**标签还突出了对地图体验目标至关重要的最重要的部分。****'
+- en: '****Also note the drawing only shows half of the map, where the mirrored symmetry
+    splits at the central bridge. Because they already decided the map layout would
+    be symmetrical, drawing the entire map was unnecessary. **Thus, design constraints
+    affect how you draw your layout.******'
+  id: totrans-150
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****此外，请注意这幅图只显示了地图的一半，其中镜像对称性在中央桥梁处分开。因为他们已经决定地图布局将是对称的，绘制整个地图是不必要的。**因此，设计限制会影响你绘制布局的方式。******'
+- en: '****<picture class="relative">![](../Images/fc7c45c34a728f7e1c91a5bb05ba75cd.png)'
+  id: totrans-151
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****<picture class="relative">![](../Images/fc7c45c34a728f7e1c91a5bb05ba75cd.png)'
+- en: the central bridge arena, facing south from the Blue team's sniper ledge; "Warpath"
+    from Team Fortress Classic</picture>****
+  id: totrans-152
+  prefs: []
+  type: TYPE_NORMAL
+  zh: the central bridge arena, facing south from the Blue team's sniper ledge; "Warpath"
+    from Team Fortress Classic</picture>****
+- en: '****Against layouts?****'
+  id: totrans-153
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: '****反对布局？****'
+- en: '****While layouts may seem vital for level design, many level designers do
+    not draw layouts, and often jump from pre-production to blockout. Some arguments
+    against making layout drawings:****'
+  id: totrans-154
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****虽然布局对于关卡设计似乎至关重要，但许多关卡设计师并不绘制布局，通常直接从预生产跳到块状设计。一些反对制作布局图的论点：****'
+- en: '****You can''t playtest a layout drawing.****'
+  id: totrans-155
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '****你不能测试布局图。****'
+- en: '****Drawings are visual documentation that quickly become obsolete and out
+    of date.****'
+  id: totrans-156
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '****图纸是视觉文档，很快就会过时和过时。****'
+- en: '****Real world architects do layouts because they have to; we shouldn''t copy
+    them mindlessly.****'
+  id: totrans-157
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '****现实世界的建筑师进行布局是因为他们必须这样做；我们不应该盲目地效仿他们。****'
+- en: '****3D game movement relies more on intuition rather than calculation.****'
+  id: totrans-158
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '****3D游戏动作更依赖于直觉而不是计算。****'
+- en: '****For the influential 3D platformer game Super Mario 64 (1996), Miyamoto''s
+    team made only minimal concept art / layout sketches to plan major pacing beats:****'
+  id: totrans-159
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****对于有影响力的3D平台游戏《超级马里奥64》（1996年），宫本茂的团队只制作了最少量的概念艺术/布局草图来规划主要节奏点：****'
+- en: '****[](#when-you-created-the-level-maps-did-you-draw-out-models-blueprints-beforehand)*********...
+    When you created the level maps, did you draw out models/blueprints beforehand?*****'
+  id: totrans-160
+  prefs:
+  - PREF_BQ
+  - PREF_H4
+  type: TYPE_NORMAL
+  zh: '****[](#当你创建关卡地图时，你是否事先绘制了模型/蓝图？)*********... 当你创建关卡地图时，你是否事先绘制了模型/蓝图？*****'
+- en: ''
+  id: totrans-161
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: '*******Miyamoto:*** *Actually, no, not at all. There would only be some concept
+    art sketches, and brief notes/memos. For example, I’d talk with course director
+    Yoichi Yamada about an idea for a level, then he’d make some quick sketches of
+    it. Yamada isn’t an artist, but he draws weird stuff. (laughs) Then we’d look
+    over those and talk more (“oh, there should be a snowman here!”), and those key
+    elements of the level would be written down. Yamada and the other level designers
+    then would refer back to those notes while designing the levels with our software
+    development tools.*****'
+  id: totrans-162
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '*******宫本茂：*** *实际上，不是的，一点也不。只有一些概念艺术草图和一些简短的笔记/备忘录。例如，我会和课程总监山田洋一讨论关卡的想法，然后他会快速地画一些草图。山田洋一不是艺术家，但他画的东西很奇怪。（笑）然后我们会看看那些草图，再讨论一下（“哦，这里应该有一个雪人！”），然后那些关卡的关键元素就会被记录下来。山田洋一和其他关卡设计师在设计关卡时，会参考这些笔记，并使用我们的软件开发工具。*****'
+- en: ''
+  id: totrans-163
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+- en: '****-- interview from the Super Mario 64 Strategy Guide (via [shmuplations.com](https://shmuplations.com/mario64/))****'
+  id: totrans-164
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '****-- 来自《超级马里奥64策略指南》的访谈（via [shmuplations.com](https://shmuplations.com/mario64/))****'
+- en: '****<picture class="relative">![](../Images/c01c664e61d0228f567a72834eafda37.png)'
+  id: totrans-165
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****<picture class="relative">![](../Images/c01c664e61d0228f567a72834eafda37.png)'
+- en: scan of a magazine spread featuring a clay diorama of Super Mario 64's ["Bob-omb
+    Battlefield"](https://www.mariowiki.com/Bob-omb_Battlefield) level; does it feel
+    pre-planned? because it wasn't!... from "Super Mario 64 Complete Clear Guide Book"
+    (via [shmuplations.com](https://shmuplations.com/mario64/))</picture>****
+  id: totrans-166
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 杂志版面的扫描，展示了一个超级马里奥64的["炸弹战场"](https://www.mariowiki.com/Bob-omb_Battlefield)关卡的粘土场景；它感觉是预先计划的吗？因为它不是！...来自《超级马里奥64完全攻略指南》一书（via
+    [shmuplations.com](https://shmuplations.com/mario64/))</picture>****
+- en: '****[](#against-against-layouts)********Against against-layouts?****'
+  id: totrans-167
+  prefs:
+  - PREF_H4
+  type: TYPE_NORMAL
+  zh: '****[](#against-against-layouts)********反对布局？****'
+- en: '****You could also argue Miyamoto''s methods are less applicable to other genres,
+    situations, or teams. They were a dozen veteran pro developers who knew and trusted
+    each other, of course they could improvise small low poly single player levels
+    with no planning.****'
+  id: totrans-168
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****你也可以争论宫本的方法对其他类型、情况或团队不太适用。他们是一群经验丰富的专业开发者，当然他们可以即兴创作小型低多边形单人关卡而不需要计划。****'
+- en: '****To review...****'
+  id: totrans-169
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: '****要复习...****'
+- en: '****A **layout drawing** (or a "layout") is an initial visual plan of the level''s
+    structure and key pacing beats. You should expect your final level to diverge
+    significantly.****'
+  id: totrans-170
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '******布局图**（或“布局”）是关卡结构和关键节奏点的初始视觉计划。你应该预期你的最终关卡会有很大的不同。****'
+- en: '****Start with a basic [**pre-production plan**](/process/preproduction), define
+    desired [experience goals](/process/preproduction#experience-goals) and [pacing](/process/preproduction/pacing).****'
+  id: totrans-171
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: '****从基本的[**前期制作计划**](/process/preproduction)开始，定义期望的[体验目标](/process/preproduction#experience-goals)和[节奏](/process/preproduction/pacing)。****'
+- en: '****Sketch and label [**partis**](/process/layout/parti)**,** simple thumbnail
+    sketches of core shapes.****'
+  id: totrans-172
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: '****绘制并标注[**部分**](/process/layout/parti)**，核心形状的简单缩略图。****'
+- en: '****Arrange the space with **bubble diagrams**, sketches that emphasize overall
+    proportion and relation.****'
+  id: totrans-173
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: '****使用**气泡图**来安排空间，这些草图强调整体比例和关系。****'
+- en: '****Draw a **floor plan**, a top-down drawing with walls and floors**.******'
+  id: totrans-174
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: '****绘制**平面图**，一个从上到下的带有墙壁和地板的图。******'
+- en: '****Start with big simple shapes, omit details. Use multiple line weights and
+    shade floor areas.****'
+  id: totrans-175
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '****从大而简单的形状开始，省略细节。使用多种线宽并着色地板区域。****'
+- en: '****For rooms with multiple floors, draw an isometric view, with attention
+    to the floor planes.****'
+  id: totrans-176
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '****对于有多层楼的房间，绘制一个等距视图，注意地板平面。****'
+- en: '****For important or complex set piece rooms, maybe sketch a perspective view
+    and label it.****'
+  id: totrans-177
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '****对于重要或复杂的场景房间，也许可以画一个透视图并标注它。****'
+- en: '******Markup** the plan with player flow and gameplay notes. Help others imagine
+    the experience, especially if you are collaborating with others.****'
+  id: totrans-178
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: '******用玩家流动和游戏玩法笔记**标记计划，帮助其他人想象体验，尤其是如果你与他人合作。****'
+- en: '****Name and label areas. Think of each chunk of the level as its own parti.****'
+  id: totrans-179
+  prefs:
+  - PREF_IND
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '****命名并标注区域。将每个关卡部分视为一个独立的“部分”。****'
+- en: '****That said, **many level designers don''t make layout drawings**. Try it,
+    and keep doing it if it helps you think, or if it helps your team communicate.
+    However, don''t feel obligated.****'
+  id: totrans-180
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '****尽管如此，**许多关卡设计师不制作布局图**。试试看，如果它有助于你思考，或者有助于你的团队沟通，就继续这样做。然而，不要感到有义务。****'
+- en: '****Now what?****'
+  id: totrans-181
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: '****接下来是什么？****'
+- en: '****Read more about important [**layout design concepts**](/process/layout#layout-concepts).****'
+  id: totrans-182
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '****了解更多关于重要的[**布局设计概念**](/process/layout#layout-concepts)。****'
+- en: '****Continue to the [**Blockout**](/process/blockout) phase.****'
+  id: totrans-183
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '****继续到[**块状阶段**](/process/blockout)。****'
+- en: '****[](#further-reading-on-layouts)********Further reading on layouts****'
+  id: totrans-184
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: '****[](#further-reading-on-layouts)********关于布局的进一步阅读****'
+- en: '****["Warowl and FMPone - Mapping for Fun"](https://www.youtube.com/watch?v=5hq4QSttI2k)
+    by 3kliksphilip****'
+  id: totrans-185
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '****[3kliksphilip - "Warowl and FMPone - Mapping for Fun"](https://www.youtube.com/watch?v=5hq4QSttI2k)****'

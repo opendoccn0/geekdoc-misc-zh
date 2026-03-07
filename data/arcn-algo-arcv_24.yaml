@@ -1,0 +1,1023 @@
+- en: Tree Traversal
+  id: totrans-0
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: 树遍历
+- en: 原文：[https://www.algorithm-archive.org/contents/tree_traversal/tree_traversal.html](https://www.algorithm-archive.org/contents/tree_traversal/tree_traversal.html)
+  id: totrans-1
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: '[原文链接](https://www.algorithm-archive.org/contents/tree_traversal/tree_traversal.html)'
+- en: 'Trees are naturally recursive data structures, and because of this, we cannot
+    access their elements like we might access the elements of a vector or array.
+    Instead, we need to use more interesting methods to work through each element.
+    This is often called *Tree Traversal*, and there are many different ways to do
+    this. For now, we will restrict the discussion to two common and related methods
+    of tree traversal: *Depth-First* and *Breadth-First Search*. Note that trees vary
+    greatly in shape and size depending on how they are used; however, they are composed
+    primarily of nodes that house other, children nodes, like so:'
+  id: totrans-2
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 树是自然递归数据结构，正因为如此，我们无法像访问向量或数组元素那样访问它们的元素。相反，我们需要使用更有趣的方法来处理每个元素。这通常被称为*树遍历*，并且有多种不同的方法可以实现。目前，我们将讨论两种常见的树遍历方法：*深度优先*和*广度优先搜索*。请注意，树的外观和大小因使用方式而异；然而，它们主要由包含其他子节点的节点组成，如下所示：
+- en: '[PRE0]'
+  id: totrans-3
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE0]'
+- en: '[PRE1]'
+  id: totrans-4
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE1]'
+- en: '[PRE2]'
+  id: totrans-5
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE2]'
+- en: '[PRE3]'
+  id: totrans-6
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE3]'
+- en: '[PRE4]'
+  id: totrans-7
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE4]'
+- en: '[PRE5]'
+  id: totrans-8
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE5]'
+- en: As a note, a `node` struct is not necessary in javascript, so this is an example
+    of how a tree might be constructed.
+  id: totrans-9
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 作为备注，在JavaScript中不需要`node`结构体，所以这是一个树可能构建的例子。
+- en: '[PRE6]'
+  id: totrans-10
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE6]'
+- en: '![](../Images/9a703e635fac6479c6e3f8cc9e4d621a.png)'
+  id: totrans-11
+  prefs: []
+  type: TYPE_IMG
+  zh: '![图片](../Images/9a703e635fac6479c6e3f8cc9e4d621a.png)'
+- en: '[PRE7]'
+  id: totrans-12
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE7]'
+- en: '[PRE8]'
+  id: totrans-13
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE8]'
+- en: '[PRE9]'
+  id: totrans-14
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE9]'
+- en: '[PRE10]'
+  id: totrans-15
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE10]'
+- en: '[PRE11]'
+  id: totrans-16
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE11]'
+- en: '[PRE12]'
+  id: totrans-17
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE12]'
+- en: '[PRE13]'
+  id: totrans-18
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE13]'
+- en: '[PRE14]'
+  id: totrans-19
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE14]'
+- en: '[PRE15]'
+  id: totrans-20
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE15]'
+- en: '[PRE16]'
+  id: totrans-21
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE16]'
+- en: '[PRE17]'
+  id: totrans-22
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE17]'
+- en: '[PRE18]'
+  id: totrans-23
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE18]'
+- en: 'Because of this, the most straightforward way to traverse the tree might be
+    recursive. This naturally leads us to the Depth-First Search (DFS) method:'
+  id: totrans-24
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 由于这个原因，遍历树最直接的方式可能是递归。这自然引导我们到深度优先搜索（DFS）方法：
+- en: '[PRE19]'
+  id: totrans-25
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE19]'
+- en: '[PRE20]'
+  id: totrans-26
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE20]'
+- en: '[PRE21]'
+  id: totrans-27
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE21]'
+- en: '[PRE22]'
+  id: totrans-28
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE22]'
+- en: '[PRE23]'
+  id: totrans-29
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE23]'
+- en: '[PRE24]'
+  id: totrans-30
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE24]'
+- en: '[PRE25]'
+  id: totrans-31
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE25]'
+- en: '![](../Images/afec8fe8a930f26bf238e92b1ddd45c5.png)'
+  id: totrans-32
+  prefs: []
+  type: TYPE_IMG
+  zh: '![图片](../Images/afec8fe8a930f26bf238e92b1ddd45c5.png)'
+- en: '[PRE26]'
+  id: totrans-33
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE26]'
+- en: '[PRE27]'
+  id: totrans-34
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE27]'
+- en: '[PRE28]'
+  id: totrans-35
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE28]'
+- en: '[PRE29]'
+  id: totrans-36
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE29]'
+- en: '[PRE30]'
+  id: totrans-37
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE30]'
+- en: '[PRE31]'
+  id: totrans-38
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE31]'
+- en: '[PRE32]'
+  id: totrans-39
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE32]'
+- en: '[PRE33]'
+  id: totrans-40
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE33]'
+- en: '[PRE34]'
+  id: totrans-41
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE34]'
+- en: '[PRE35]'
+  id: totrans-42
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE35]'
+- en: '[PRE36]'
+  id: totrans-43
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE36]'
+- en: '[PRE37]'
+  id: totrans-44
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE37]'
+- en: 'At least to me, this makes a lot of sense. We fight recursion with recursion!
+    First, we first output the node we are on and then we call `DFS_recursive(...)`
+    on each of its children nodes. This method of tree traversal does what its name
+    implies: it goes to the depths of the tree first before going through the rest
+    of the branches. In this case, the ordering looks like:'
+  id: totrans-45
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 至少对我来说，这很有道理。我们用递归对抗递归！首先，我们首先输出我们所在的节点，然后对每个子节点调用`DFS_recursive(...)`。这种树遍历方法正如其名所暗示的那样：它首先深入树的深度，然后再通过其他分支。在这种情况下，顺序看起来像这样：
+- en: '![](../Images/b7c796fcfcf3e677cf117ee811bd9041.png)'
+  id: totrans-46
+  prefs: []
+  type: TYPE_IMG
+  zh: '![图片](../Images/b7c796fcfcf3e677cf117ee811bd9041.png)'
+- en: 'Note that the in the code above, we are missing a crucial step: *checking to
+    see if the node we are using actually exists!* Because we are using a vector to
+    store all the nodes, we will be careful not to run into a case where we call `DFS_recursive(...)`
+    on a node that has yet to be initialized; however, depending on the language we
+    are using, we might need to be careful of this to avoid recursion errors!'
+  id: totrans-47
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 注意，在上面的代码中，我们遗漏了一个关键步骤：*检查我们使用的节点是否实际存在!*因为我们使用向量存储所有节点，我们将小心避免在尚未初始化的节点上调用`DFS_recursive(...)`；然而，根据我们使用的语言，我们可能需要小心这一点，以避免递归错误！
+- en: 'Now, in this case the first element searched through is still the root of the
+    tree. This type of tree traversal is known as *pre-order* DFS. We perform an action
+    (output the ID) *before* searching through the children. If we shift the function
+    around and place the data output at the end of the function, we can modify the
+    order in which we search through the tree to be *post-order* and look something
+    like this:'
+  id: totrans-48
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 现在，在这种情况下，首先搜索的元素仍然是树的根。这种类型的树遍历被称为*前序*DFS。我们在搜索子节点之前执行一个操作（输出ID）。如果我们调整函数并将数据输出放在函数的末尾，我们可以修改搜索树的顺序，使其成为*后序*，看起来像这样：
+- en: '[PRE38]'
+  id: totrans-49
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE38]'
+- en: '[PRE39]'
+  id: totrans-50
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE39]'
+- en: '[PRE40]'
+  id: totrans-51
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE40]'
+- en: '[PRE41]'
+  id: totrans-52
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE41]'
+- en: '[PRE42]'
+  id: totrans-53
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE42]'
+- en: '[PRE43]'
+  id: totrans-54
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE43]'
+- en: '[PRE44]'
+  id: totrans-55
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE44]'
+- en: '![](../Images/f8aae1e921e57e70c27cf99e925c934f.png)'
+  id: totrans-56
+  prefs: []
+  type: TYPE_IMG
+  zh: '![图片](../Images/f8aae1e921e57e70c27cf99e925c934f.png)'
+- en: '[PRE45]'
+  id: totrans-57
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE45]'
+- en: '[PRE46]'
+  id: totrans-58
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE46]'
+- en: '[PRE47]'
+  id: totrans-59
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE47]'
+- en: '[PRE48]'
+  id: totrans-60
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE48]'
+- en: '[PRE49]'
+  id: totrans-61
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE49]'
+- en: '[PRE50]'
+  id: totrans-62
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE50]'
+- en: '[PRE51]'
+  id: totrans-63
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE51]'
+- en: '[PRE52]'
+  id: totrans-64
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE52]'
+- en: '[PRE53]'
+  id: totrans-65
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE53]'
+- en: '[PRE54]'
+  id: totrans-66
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE54]'
+- en: '[PRE55]'
+  id: totrans-67
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE55]'
+- en: '[PRE56]'
+  id: totrans-68
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE56]'
+- en: '![](../Images/601bd3f8d43e656ea1425311d8904678.png)'
+  id: totrans-69
+  prefs: []
+  type: TYPE_IMG
+  zh: '![图片](../Images/601bd3f8d43e656ea1425311d8904678.png)'
+- en: 'In this case, the first node visited is at the bottom of the tree and moves
+    up the tree branch by branch. In addition to these two types, binary trees have
+    an *in-order* traversal scheme that looks something like this:'
+  id: totrans-70
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在这种情况下，第一个访问的节点位于树的底部，并逐分支向上移动。除了这两种类型之外，二叉树还有一个*中序*遍历方案，看起来像这样：
+- en: '[PRE57]'
+  id: totrans-71
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE57]'
+- en: '[PRE58]'
+  id: totrans-72
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE58]'
+- en: '[PRE59]'
+  id: totrans-73
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE59]'
+- en: '[PRE60]'
+  id: totrans-74
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE60]'
+- en: '[PRE61]'
+  id: totrans-75
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE61]'
+- en: '[PRE62]'
+  id: totrans-76
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE62]'
+- en: '[PRE63]'
+  id: totrans-77
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE63]'
+- en: '![](../Images/631549fea864d3765a5ade671b0b5027.png)'
+  id: totrans-78
+  prefs: []
+  type: TYPE_IMG
+  zh: '![图片](../Images/631549fea864d3765a5ade671b0b5027.png)'
+- en: '[PRE64]'
+  id: totrans-79
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE64]'
+- en: '[PRE65]'
+  id: totrans-80
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE65]'
+- en: '[PRE66]'
+  id: totrans-81
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE66]'
+- en: '[PRE67]'
+  id: totrans-82
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE67]'
+- en: '[PRE68]'
+  id: totrans-83
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE68]'
+- en: '[PRE69]'
+  id: totrans-84
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE69]'
+- en: '[PRE70]'
+  id: totrans-85
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE70]'
+- en: '[PRE71]'
+  id: totrans-86
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE71]'
+- en: '[PRE72]'
+  id: totrans-87
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE72]'
+- en: '[PRE73]'
+  id: totrans-88
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE73]'
+- en: '[PRE74]'
+  id: totrans-89
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE74]'
+- en: '[PRE75]'
+  id: totrans-90
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE75]'
+- en: '![](../Images/419d7d308b123d9520ebc2dacd2e4d8c.png)'
+  id: totrans-91
+  prefs: []
+  type: TYPE_IMG
+  zh: '![图片](../Images/419d7d308b123d9520ebc2dacd2e4d8c.png)'
+- en: The order here seems to be some mix of the other 2 methods and works through
+    the binary tree from left to right.
+  id: totrans-92
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这里的顺序似乎是其他两种方法的混合，并通过二叉树从左到右进行操作。
+- en: 'Now, at this point, it might seem that the only way to search through a recursive
+    data structure is with recursion, but this is not necessarily the case! Rather
+    surprisingly, we can perform a DFS non-recursively by using a stack, which are
+    data structures that hold multiple elements, but only allow you to interact with
+    the very last element you put in. The idea here is simple:'
+  id: totrans-93
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 现在，在这个时候，可能看起来搜索递归数据结构的唯一方法就是递归，但这并不一定是这样！令人惊讶的是，我们可以通过使用栈来非递归地执行DFS，栈是只允许你与最后放入的元素交互的多个元素的数据结构。这里的想法很简单：
+- en: Put the root node in the stack
+  id: totrans-94
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 将根节点放入栈中
+- en: Take it out and put in its children
+  id: totrans-95
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 将其移出并放入其子节点
+- en: Pop the top of the stack and put its children in
+  id: totrans-96
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 弹出栈顶并放入其子节点
+- en: Repeat 3 until the stack is empty
+  id: totrans-97
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 重复3，直到栈为空
+- en: 'In code, it looks like this:'
+  id: totrans-98
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在代码中，它看起来像这样：
+- en: '[PRE76]'
+  id: totrans-99
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE76]'
+- en: '[PRE77]'
+  id: totrans-100
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE77]'
+- en: '[PRE78]'
+  id: totrans-101
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE78]'
+- en: '[PRE79]'
+  id: totrans-102
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE79]'
+- en: '[PRE80]'
+  id: totrans-103
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE80]'
+- en: '[PRE81]'
+  id: totrans-104
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE81]'
+- en: '[PRE82]'
+  id: totrans-105
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE82]'
+- en: '![](../Images/30363fcbdf2fe20343660af3a06338d3.png)'
+  id: totrans-106
+  prefs: []
+  type: TYPE_IMG
+  zh: '![](../Images/30363fcbdf2fe20343660af3a06338d3.png)'
+- en: '[PRE83]'
+  id: totrans-107
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE83]'
+- en: '[PRE84]'
+  id: totrans-108
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE84]'
+- en: '[PRE85]'
+  id: totrans-109
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE85]'
+- en: '[PRE86]'
+  id: totrans-110
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE86]'
+- en: '[PRE87]'
+  id: totrans-111
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE87]'
+- en: '[PRE88]'
+  id: totrans-112
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE88]'
+- en: '[PRE89]'
+  id: totrans-113
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE89]'
+- en: '[PRE90]'
+  id: totrans-114
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE90]'
+- en: '[PRE91]'
+  id: totrans-115
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE91]'
+- en: '[PRE92]'
+  id: totrans-116
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE92]'
+- en: '[PRE93]'
+  id: totrans-117
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE93]'
+- en: '[PRE94]'
+  id: totrans-118
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE94]'
+- en: 'All this said, there are a few details about DFS that might not be ideal, depending
+    on the situation. For example, if we use DFS on an incredibly long tree, we will
+    spend a lot of time going further and further down a single branch without searching
+    the rest of the data structure. In addition, it is not the natural way humans
+    would order a tree if asked to number all the nodes from top to bottom. I would
+    argue a more natural traversal order would look something like this:'
+  id: totrans-119
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 说了这么多，关于深度优先搜索（DFS）还有一些细节可能并不理想，这取决于具体情况。例如，如果我们在一个非常长的树上使用DFS，我们将花费大量时间沿着一条分支不断深入，而不会搜索数据结构的其余部分。此外，如果要求从上到下编号所有节点，这并不是人类自然排序树的方式。我认为更自然的遍历顺序可能看起来像这样：
+- en: '![](../Images/5b0f939e52233097067ad971d1173cb3.png)'
+  id: totrans-120
+  prefs: []
+  type: TYPE_IMG
+  zh: '![](../Images/5b0f939e52233097067ad971d1173cb3.png)'
+- en: 'And this is exactly what Breadth-First Search (BFS) does! On top of that, it
+    can be implemented in the same way as the `DFS_stack(...)` function above, simply
+    by swapping the `stack` for a `queue`, which is similar to a stack, except that
+    it only allows you to interact with the very first element instead of the last.
+    In code, this looks something like:'
+  id: totrans-121
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这正是广度优先搜索（BFS）所做的事情！除此之外，它可以通过与上面的 `DFS_stack(...)` 函数相同的方式实现，只需将 `stack` 替换为
+    `queue`，它类似于栈，但只允许你与第一个元素而不是最后一个元素交互。在代码中，这看起来像这样：
+- en: '[PRE95]'
+  id: totrans-122
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE95]'
+- en: '[PRE96]'
+  id: totrans-123
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE96]'
+- en: '[PRE97]'
+  id: totrans-124
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE97]'
+- en: '[PRE98]'
+  id: totrans-125
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE98]'
+- en: '[PRE99]'
+  id: totrans-126
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE99]'
+- en: '[PRE100]'
+  id: totrans-127
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE100]'
+- en: '[PRE101]'
+  id: totrans-128
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE101]'
+- en: '![](../Images/03c785826e2844b0f674527e9b6bd5f5.png)'
+  id: totrans-129
+  prefs: []
+  type: TYPE_IMG
+  zh: '![](../Images/03c785826e2844b0f674527e9b6bd5f5.png)'
+- en: '[PRE102]'
+  id: totrans-130
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE102]'
+- en: '[PRE103]'
+  id: totrans-131
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE103]'
+- en: '[PRE104]'
+  id: totrans-132
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE104]'
+- en: '[PRE105]'
+  id: totrans-133
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE105]'
+- en: '[PRE106]'
+  id: totrans-134
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE106]'
+- en: '[PRE107]'
+  id: totrans-135
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE107]'
+- en: '[PRE108]'
+  id: totrans-136
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE108]'
+- en: '[PRE109]'
+  id: totrans-137
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE109]'
+- en: '[PRE110]'
+  id: totrans-138
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE110]'
+- en: '[PRE111]'
+  id: totrans-139
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE111]'
+- en: '[PRE112]'
+  id: totrans-140
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE112]'
+- en: '[PRE113]'
+  id: totrans-141
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE113]'
+- en: Video Explanation
+  id: totrans-142
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 视频解释
+- en: 'Here is a video describing tree traversal:'
+  id: totrans-143
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这里有一个描述树遍历的视频：
+- en: '[https://www.youtube-nocookie.com/embed/cZPXfl_tUkA](https://www.youtube-nocookie.com/embed/cZPXfl_tUkA)'
+  id: totrans-144
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[https://www.youtube-nocookie.com/embed/cZPXfl_tUkA](https://www.youtube-nocookie.com/embed/cZPXfl_tUkA)'
+- en: Example Code
+  id: totrans-145
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 示例代码
+- en: '[PRE114]'
+  id: totrans-146
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE114]'
+- en: '[PRE115]'
+  id: totrans-147
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE115]'
+- en: Tree.cs
+  id: totrans-148
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: Tree.cs
+- en: '[PRE116]'
+  id: totrans-149
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE116]'
+- en: Program.cs
+  id: totrans-150
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: Program.cs
+- en: '[PRE117]'
+  id: totrans-151
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE117]'
+- en: utility.h
+  id: totrans-152
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: utility.h
+- en: '[PRE118]'
+  id: totrans-153
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE118]'
+- en: tree_traversal.c
+  id: totrans-154
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: tree_traversal.c
+- en: '[PRE119]'
+  id: totrans-155
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE119]'
+- en: Tree.java
+  id: totrans-156
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: Tree.java
+- en: '[PRE120]'
+  id: totrans-157
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE120]'
+- en: '[PRE121]'
+  id: totrans-158
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE121]'
+- en: '[PRE122]'
+  id: totrans-159
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE122]'
+- en: The code snippets were taken from this [Scratch project](https://scratch.mit.edu/projects/174017753/)
+  id: totrans-160
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 代码片段取自这个 [Scratch 项目](https://scratch.mit.edu/projects/174017753/)
+- en: '![](../Images/6b6a2e1b777e1d6d819acb050fe94e16.png)'
+  id: totrans-161
+  prefs: []
+  type: TYPE_IMG
+  zh: '![](../Images/6b6a2e1b777e1d6d819acb050fe94e16.png)'
+- en: '[PRE123]'
+  id: totrans-162
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE123]'
+- en: '[PRE124]'
+  id: totrans-163
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE124]'
+- en: '[PRE125]'
+  id: totrans-164
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE125]'
+- en: '[PRE126]'
+  id: totrans-165
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE126]'
+- en: '[PRE127]'
+  id: totrans-166
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE127]'
+- en: '[PRE128]'
+  id: totrans-167
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE128]'
+- en: '[PRE129]'
+  id: totrans-168
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE129]'
+- en: '[PRE130]'
+  id: totrans-169
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE130]'
+- en: '[PRE131]'
+  id: totrans-170
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE131]'
+- en: '[PRE132]'
+  id: totrans-171
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE132]'
+- en: '[PRE133]'
+  id: totrans-172
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE133]'
+- en: '[PRE134]'
+  id: totrans-173
+  prefs: []
+  type: TYPE_PRE
+  zh: '[PRE134]'
+- en: License
+  id: totrans-174
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 许可证
+- en: Code Examples
+  id: totrans-175
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 代码示例
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)).
+  id: totrans-176
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 代码示例受 MIT 许可协议许可（见 [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/main/LICENSE.md)）。
+- en: Text
+  id: totrans-177
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 文本
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-178
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 本章文本由 [James Schloss](https://github.com/leios) 编写，并授权于 [Creative Commons Attribution-ShareAlike
+    4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-179
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-180
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: Images/Graphics
+  id: totrans-181
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 图片/图形
+- en: The image "[DFSpreorder](res/DFS_pre.png)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-182
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 图片 "[DFSpreorder](res/DFS_pre.png)" 由 [James Schloss](https://github.com/leios)
+    创建，并授权于 [Creative Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The image "[DFSpostorder](res/DFS_post.png)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-183
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 图片"[DFSpostorder](res/DFS_post.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The image "[DFSinorder](res/DFS_in.png)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-184
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 图片"[DFSinorder](res/DFS_in.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The image "[BFSsimple](res/BFS_simple.png)" was created by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-185
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 图片"[BFSsimple](res/BFS_simple.png)"由[James Schloss](https://github.com/leios)创建，并授权于[Creative
+    Commons Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: Pull Requests
+  id: totrans-186
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 拉取请求
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-187
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在初始许可([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560))之后，以下拉取请求已修改了本章的文本或图形：
+- en: none
+  id: totrans-188
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 无

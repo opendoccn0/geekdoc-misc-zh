@@ -1,0 +1,454 @@
+- en: Cryptography
+  id: totrans-0
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: 密码学
+- en: 原文：[https://www.algorithm-archive.org/contents/cryptography/cryptography.html](https://www.algorithm-archive.org/contents/cryptography/cryptography.html)
+  id: totrans-1
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/cryptography/cryptography.html](https://www.algorithm-archive.org/contents/cryptography/cryptography.html)
+- en: 'Humans have almost always been interested in sending secret messages that only
+    the sender and receiver understand. The reason for this is obvious: secret messages
+    should remain secret. The easiest way for this to happen is to talk behind closed
+    doors, but that simply doesn''t work if the sender and receiver are separated
+    by a significant distance. In this case, they need to rely on a messenger or mailman
+    to send the message.'
+  id: totrans-2
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 人类几乎总是对发送只有发送者和接收者才能理解的秘密信息感兴趣。原因很明显：秘密信息应该保持秘密。这种情况发生的最简单方式是在闭门谈话，但如果发送者和接收者相隔很远，那就行不通了。在这种情况下，他们需要依赖信使或邮差来发送信息。
+- en: For simplicity, let's assume they are sending a written letter for the purpose
+    of negotiating war tactics in ancient Greece or Rome. Obviously, the message can
+    remain secret if both the sender and receiver also trust the messenger; however,
+    what if the messenger is actually an evil spy? What if the messenger is killed
+    and the letter is stolen? What if (in an elaborate ruse), some third party slips
+    into the messenger's tent in the dead-of-night and replaces the letter with another
+    one entirely different?
+  id: totrans-3
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 为了简化，让我们假设他们是为了在古希腊或古罗马时期谈判战争策略而发送书面信件。显然，如果发送者和接收者都信任信使，信息可以保持秘密；然而，如果信使实际上是一个邪恶的间谍怎么办？如果信使被杀，信件被盗怎么办？如果（在精心策划的骗局中），某个第三方在深夜溜进信使的帐篷，用另一封完全不同的信件替换它怎么办？
+- en: These are all important questions cryptography addresses.
+  id: totrans-4
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这些都是密码学要解决的问题。
+- en: 'The idea is simple: we procedurally scramble the message we are sending and
+    only provide the unscrambling procedure to trusted parties. In this way, the message
+    would seem like utter gobbledygook to anyone other than the sender and receiver.
+    It doesn''t matter if the messenger is evil. They cannot read the message anyway.
+    It''s also fine if the message is replaced, because then the receiver won''t be
+    able to properly decode the message and can just ask for another message to be
+    sent (probably on another path with a different messenger). Unsurprisingly, a
+    very early method of encryption was supposedly developed by Julius Caeser and
+    called the "Caesar Cipher" [[1]](#cite-1). Here, every character in the message
+    is replaced by another character based on some pre-defined table or chart that
+    only the sender and receiver have. The table is created by simply rotating the
+    alphabet by  spaces, where  is chosen in a discussion between the sender and receiver
+    before-hand.'
+  id: totrans-5
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 策略很简单：我们按照程序打乱我们发送的信息，并且只向受信任的各方提供解密程序。这样，除了发送者和接收者之外，其他人看到的信息就像是一堆乱码。即使信使是邪恶的，他们也无法阅读信息。如果信息被替换，也没有关系，因为接收者将无法正确解码信息，他们可以要求发送另一条信息（可能是在另一条路径上，由不同的信使发送）。不出所料，一种非常早期的加密方法据说是由凯撒（Julius
+    Caesar）开发的，称为“凯撒密码”[[1]](#cite-1)。在这里，信息中的每个字符都根据发送者和接收者事先讨论的某个预定义的表格或图表替换为另一个字符。这个表格是通过简单地旋转字母表来创建的，其中  是在发送者和接收者之间的讨论中选择的。
+- en: '|  | 0 | 2 | 14 | 18 | 21 | 24 |'
+  id: totrans-6
+  prefs: []
+  type: TYPE_TB
+  zh: '|  | 0 | 2 | 14 | 18 | 21 | 24 |'
+- en: '| --- | --- | --- | --- | --- | --- | --- |'
+  id: totrans-7
+  prefs: []
+  type: TYPE_TB
+  zh: '| --- | --- | --- | --- | --- | --- | --- |'
+- en: '| a | a | c | o | s | v | y |'
+  id: totrans-8
+  prefs: []
+  type: TYPE_TB
+  zh: '| a | a | c | o | s | v | y |'
+- en: '| b | b | d | p | t | w | z |'
+  id: totrans-9
+  prefs: []
+  type: TYPE_TB
+  zh: '| b | b | d | p | t | w | z |'
+- en: '| c | c | e | q | u | x | a |'
+  id: totrans-10
+  prefs: []
+  type: TYPE_TB
+  zh: '| c | c | e | q | u | x | a |'
+- en: '| d | d | f | r | v | y | b |'
+  id: totrans-11
+  prefs: []
+  type: TYPE_TB
+  zh: '| d | d | f | r | v | y | b |'
+- en: '| e | e | g | s | w | z | c |'
+  id: totrans-12
+  prefs: []
+  type: TYPE_TB
+  zh: '| e | e | g | s | w | z | c |'
+- en: '| f | f | h | t | x | a | d |'
+  id: totrans-13
+  prefs: []
+  type: TYPE_TB
+  zh: '| f | f | h | t | x | a | d |'
+- en: '| g | g | i | u | y | b | e |'
+  id: totrans-14
+  prefs: []
+  type: TYPE_TB
+  zh: '| g | g | i | u | y | b | e |'
+- en: '| h | h | j | v | z | c | f |'
+  id: totrans-15
+  prefs: []
+  type: TYPE_TB
+  zh: '| h | h | j | v | z | c | f |'
+- en: '| i | i | k | w | a | d | g |'
+  id: totrans-16
+  prefs: []
+  type: TYPE_TB
+  zh: '| i | i | k | w | a | d | g |'
+- en: '| j | j | l | x | b | e | h |'
+  id: totrans-17
+  prefs: []
+  type: TYPE_TB
+  zh: '| j | j | l | x | b | e | h |'
+- en: '| k | k | m | y | c | f | i |'
+  id: totrans-18
+  prefs: []
+  type: TYPE_TB
+  zh: '| k | k | m | y | c | f | i |'
+- en: '| l | l | n | z | d | g | j |'
+  id: totrans-19
+  prefs: []
+  type: TYPE_TB
+  zh: '| l | l | n | z | d | g | j |'
+- en: '| m | m | o | a | e | h | k |'
+  id: totrans-20
+  prefs: []
+  type: TYPE_TB
+  zh: '| m | m | o | a | e | h | k |'
+- en: '| n | n | p | b | f | i | l |'
+  id: totrans-21
+  prefs: []
+  type: TYPE_TB
+  zh: '| n | n | p | b | f | i | l |'
+- en: '| o | o | q | c | g | j | m |'
+  id: totrans-22
+  prefs: []
+  type: TYPE_TB
+  zh: '| o | o | q | c | g | j | m |'
+- en: '| p | p | r | d | h | k | n |'
+  id: totrans-23
+  prefs: []
+  type: TYPE_TB
+  zh: '| p | p | r | d | h | k | n |'
+- en: '| q | q | s | e | i | l | o |'
+  id: totrans-24
+  prefs: []
+  type: TYPE_TB
+  zh: '| q | q | s | e | i | l | o |'
+- en: '| r | r | t | f | j | m | p |'
+  id: totrans-25
+  prefs: []
+  type: TYPE_TB
+  zh: '| r | r | t | f | j | m | p |'
+- en: '| s | s | u | g | k | n | q |'
+  id: totrans-26
+  prefs: []
+  type: TYPE_TB
+  zh: '| s | s | u | g | k | n | q |'
+- en: '| t | t | v | h | l | o | r |'
+  id: totrans-27
+  prefs: []
+  type: TYPE_TB
+  zh: '| t | t | v | h | l | o | r |'
+- en: '| u | u | w | i | m | p | s |'
+  id: totrans-28
+  prefs: []
+  type: TYPE_TB
+  zh: '| u | u | w | i | m | p | s |'
+- en: '| v | v | x | j | n | q | t |'
+  id: totrans-29
+  prefs: []
+  type: TYPE_TB
+  zh: '| v | v | x | j | n | q | t |'
+- en: '| w | w | y | k | o | r | u |'
+  id: totrans-30
+  prefs: []
+  type: TYPE_TB
+  zh: '| w | w | y | k | o | r | u |'
+- en: '| x | x | z | l | p | s | v |'
+  id: totrans-31
+  prefs: []
+  type: TYPE_TB
+  zh: '| x | x | z | l | p | s | v |'
+- en: '| y | y | a | m | q | t | w |'
+  id: totrans-32
+  prefs: []
+  type: TYPE_TB
+  zh: '| y | y | a | m | q | t | w |'
+- en: '| z | z | b | n | r | u | x |'
+  id: totrans-33
+  prefs: []
+  type: TYPE_TB
+  zh: '| z | z | b | n | r | u | x |'
+- en: It is certainly not the most complicated scheme out there, but it is generally
+    the first encryption scheme people come up with when trying to encode secret messages
+    to one another. Honestly, I remember sending messages back and forth to friends
+    in elementary school, but we would never provide the necessary table to decode
+    the message. Instead, we would provide enough text that they could find the table
+    themselves from context. If a bunch of elementary school kids can figure out how
+    to break this encryption scheme, it cannot be too robust. In fact, it's interesting
+    to see how the field of cryptography has grown since the Caesar cipher was developed.
+    In the cryptographic literature, there is always a sender, receiver, and eavesdropper.
+    For some reason beyond my own comprehension, the first two people are almost always
+    given the names Alice (sender) and Bob (receiver). Meanwhile, the attacker or
+    eavesdropper is usually called either Eve or Charlie These names are consistent
+    even with quantum cryptography, so they are here to stay.
+  id: totrans-34
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这当然不是最复杂的方案，但通常这是人们在尝试相互编码秘密信息时首先想到的加密方案。说实话，我记得我在小学时和朋友互相发送信息，但我们从不会提供解码信息的必要表格。相反，我们会提供足够的文本，让他们自己从上下文中找到表格。如果一群小学生都能想出如何破解这个加密方案，那么它就不能太健壮。事实上，从凯撒密码被开发以来，密码学领域的发展非常有趣。在密码学文献中，总是有一个发送者、接收者和窃听者。出于我无法理解的原因，前两个人几乎总是被命名为爱丽丝（发送者）和鲍勃（接收者）。同时，攻击者或窃听者通常被称为伊芙或查理。这些名字甚至与量子密码学保持一致，所以它们将一直存在。
+- en: 'In general, there are two different types of encryption: symmetric and asymmetric.
+    Both of which are described in the following sections.'
+  id: totrans-35
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 通常，有两种不同的加密类型：对称加密和非对称加密。这两种加密类型将在以下章节中描述。
+- en: 'Cryptographic systems are a cornerstone to modern information technology and
+    lie at the heart of everything from WiFi to online banking. If an attacker manages
+    to crack modern cryptographic algorithms, they could cause serious damage. For
+    this reason, it is important to keep a few things in mind:'
+  id: totrans-36
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 密码系统是现代信息技术的基石，是WiFi到在线银行等一切事物的核心。如果攻击者设法破解现代密码算法，他们可能会造成严重损害。因此，重要的是要记住以下几点：
+- en: Because cryptography has become such an advanced field cryptographic systems
+    should be analyzed by trained professionals and have undergo extensive testing
+    and vetting. This means that whenever possible, one should use a widely accepted
+    cryptography library instead of writing their own cypher.
+  id: totrans-37
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 由于密码学已经成为一个如此先进的领域，因此密码系统应由受过培训的专业人士进行分析，并经过广泛的测试和审查。这意味着，只要可能，就应该使用广泛接受的密码学库，而不是编写自己的密码。
+- en: Kerckhoffs's principle says that when determining the robustness of a cryptographic
+    system it should be assumed that the attacker knows the encryption and decryption
+    algorithm [[2]](#cite-2). This does not include any pre-shared or secret keys.
+  id: totrans-38
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 凯克霍夫原理指出，在确定密码系统的健壮性时，应假设攻击者知道加密和解密算法 [[2]](#cite-2)。这不包括任何预共享或秘密密钥。
+- en: With the advances in technology, cryptography often hits its limits. Many formerly
+    state-of-the-art hashing algorithms have become obsolete because the computers
+    used to crack them have gotten faster and better. Another field that cryptography
+    will have to face is [quantum computing](../quantum_information/quantum_information.html).
+    Quantum computers will have a big impact on cryptography and especially asymmetric
+    cryptography. This whole set of problems is summarized in the field of post-quantum
+    cryptography [[3]](#cite-3).
+  id: totrans-39
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 随着技术的进步，密码学往往达到其极限。许多曾经是最先进的哈希算法已经过时，因为用于破解它们的计算机变得更快、更好。密码学将不得不面对的另一个领域是[量子计算](../quantum_information/quantum_information.html)。量子计算机将对密码学产生重大影响，尤其是非对称密码学。这一系列问题在量子密码学领域得到了总结
+    [[3]](#cite-3)。
+- en: Symmetric Cryptography
+  id: totrans-40
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 对称密码学
+- en: 'Symmetric cryptography is called symmetric because the key that is used is
+    the same for encrypting and decrypting. For this to work Alice and Bob both need
+    the same key, which they have to share before communicating. Some examples for
+    symmetric cryptography are:'
+  id: totrans-41
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 对称密码学被称为对称密码学，因为用于加密和解密的密钥是相同的。为了实现这一点，爱丽丝和鲍勃都需要相同的密钥，他们必须在通信之前共享这个密钥。对称密码学的例子包括：
+- en: '**Ceasar Cipher**: Alice and Bob rotate the alphabet by  characters and use
+    that as a table to encode and decode their message [[1]](#cite-1).'
+  id: totrans-42
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**凯撒密码**：爱丽丝和鲍勃将字母表旋转了3个字符，并使用这个表格来编码和解码他们的信息 [[1]](#cite-1)。'
+- en: '**Rot13**: This is a special case of the Caeser Cipher where the alphabet is
+    rotated by 13, hence the name "Rot13" [[4]](#cite-4)'
+  id: totrans-43
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**Rot13**：这是凯撒密码的一个特殊情况，其中字母表旋转了13位，因此得名“Rot13” [[4]](#cite-4)。'
+- en: '**Permutation Cipher**: Here we choose a permutation  (i.e. ) and reorder the
+    the letters according to that  which is the key [[5]](#cite-5).'
+  id: totrans-44
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**置换密码**：在这里，我们选择一个置换（即）并根据该置换重新排列字母，这就是密钥 [[5]](#cite-5)。'
+- en: '**XOR encryption**: This method works on bit strings and combines the message
+    and a key of equal bit length with the XOR operator [[6]](#cite-6). To decrypt,
+    simply XOR again with the same key.'
+  id: totrans-45
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**XOR加密**：这种方法作用于位串，并用XOR运算符将消息和等长位的密钥结合起来 [[6]](#cite-6)。要解密，只需用相同的密钥再次进行XOR运算。'
+- en: '**DES or Data Encryption Standard**: This is a newer encryption algorithm which
+    was standardized in 1977 [[7]](#cite-7). It has since been deemed insecure and
+    is superseded by AES.'
+  id: totrans-46
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**DES或数据加密标准**：这是一个较新的加密算法，于1977年标准化 [[7]](#cite-7)。自那以后，它被认为是不安全的，并被AES取代。'
+- en: '**AES or Advanced Encryption Standard**: The actual algorithm is called "Rijndael"
+    [[8]](#cite-8). Like with XOR or DES we generate a bit string (depending on which
+    AES you use 128/192 or 256 bit long) which is your key.'
+  id: totrans-47
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**AES或高级加密标准**：实际的算法被称为“Rijndael” [[8]](#cite-8)。与XOR或DES类似，我们生成一个位串（取决于你使用哪种AES，长度为128/192或256位）作为你的密钥。'
+- en: '**Blowfish**: This algorithm was also a good contender for the AES but lost
+    to Rijndael [[9]](#cite-9).'
+  id: totrans-48
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**Blowfish**：这个算法也曾是AES的有力竞争者，但最终输给了Rijndael [[9]](#cite-9)。'
+- en: This section is currently a work-in-progress, and all of these methods will
+    have corresponding chapters in the near future.
+  id: totrans-49
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 本节目前还在进行中，所有这些方法也将在不久的将来有相应的章节。
+- en: Asymmetric Cryptography
+  id: totrans-50
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 非对称加密
+- en: 'Asymmetric cryptography is sometimes called "public key cryptography" (or PK
+    cryptography in short) because Bob and Alice both need a shared public key and
+    a private key they keep to themselves. These algorithms are called asymmetric
+    because what is encrypted with the public key can only be decrypted with the private
+    key and vice versa. This can be used for a number of different applications, like
+    digital signing, encrypted communication, or secretly sharing keys. For example,
+    if Alice wants to send a message to Bob and this message has to be kept private,
+    Alice will encrypt the message with Bob''s public key. Now only Bob can decrypt
+    the message again and read it. If Charlie were to alter Alice''s message, Bob
+    couldn''t decrypt it anymore. If Bob wants to make sure the message is actually
+    from Alice, Alice can encrypt the already encrypted message with her private key
+    again. This is to keep Charlie from sending forged or altered messages since Bob
+    couldn''t decrypt that layer with Alice''s public key. Some examples for public
+    key cryptography:'
+  id: totrans-51
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 非对称加密有时被称为“公钥加密”（或简称为PK加密）因为鲍勃和爱丽丝都需要一个共享的公钥和私钥，他们自己保留。这些算法被称为非对称的，因为用公钥加密的内容只能用私钥解密，反之亦然。这可以用于多种不同的应用，如数字签名、加密通信或秘密共享密钥。例如，如果爱丽丝想给鲍勃发一条消息，并且这条消息必须保密，爱丽丝会用鲍勃的公钥加密这条消息。现在只有鲍勃才能再次解密这条消息并阅读它。如果查理想要篡改爱丽丝的消息，鲍勃就再也不能解密了。如果鲍勃想要确保这条消息确实是来自爱丽丝的，爱丽丝可以用她的私钥再次加密已经加密的消息。这是为了防止查理发送伪造或篡改的消息，因为鲍勃无法用爱丽丝的公钥解密那一层。公钥加密的一些例子：
+- en: '**RSA**: This algorithm calculates a public and a private key from two very
+    large primes [[10]](#cite-10). It is (hopefully) near impossible to factor the
+    product of two such primes in a feasible amount of time.'
+  id: totrans-52
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**RSA**：这个算法从两个非常大的质数中计算出公钥和私钥 [[10]](#cite-10)。在可行的时间内，几乎不可能分解这两个质数的乘积。'
+- en: '**ECC or Elliptic-curve cryptography**: Here you calculate the private and
+    public key from two points on an elliptic curve [[11]](#cite-11). This has the
+    positive side effect that you need smaller numbers than non-ECC algorithms like
+    RSA to achieve the same level of security.'
+  id: totrans-53
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: '**ECC或椭圆曲线加密**：在这里，你从椭圆曲线上的两个点计算出私钥和公钥 [[11]](#cite-11)。这个正面的副作用是，与RSA等非ECC算法相比，你需要的数字更小，就能达到相同的安全级别。'
+- en: This section is currently a work-in-progress. These methods will also have corresponding
+    chapters in the near future.
+  id: totrans-54
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 本节目前还在进行中。这些方法也将在不久的将来有相应的章节。
+- en: Bibliography
+  id: totrans-55
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: 参考文献列表
+- en: '1.[Wikipedia: Ceasar Cipher](https://en.wikipedia.org/wiki/Caesar_cipher),
+    2022.2.[Wikipedia: Kerckhoffs''s principle](https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle),
+    2022.3.[Wikipedia: Post-quantum Cryptography](https://en.wikipedia.org/wiki/Post-quantum_cryptography),
+    2022.4.[Wikipedia: ROT13](https://en.wikipedia.org/wiki/ROT13), 2022.5.[Crypto
+    Corner: Permutation Cipher](https://crypto.interactive-maths.com/permutation-cipher.html),
+    2022.6.[Wikipedia: XOR cipher](https://en.wikipedia.org/wiki/XOR_cipher), 2022.7.[Wikipedia:
+    Data Encryption Standard](https://en.wikipedia.org/wiki/Data_Encryption_Standard),
+    2022.8.[Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard),
+    2022.9.[Wikipedia: Blowfish (cipher)](https://en.wikipedia.org/wiki/Blowfish_(cipher)),
+    2022.10.[Wikipedia: RSA (cryptosystem)](https://en.wikipedia.org/wiki/RSA_(cryptosystem)),
+    2022.11.[Wikipedia: Elliptic-curve cryptography](https://en.wikipedia.org/wiki/Elliptic-curve_cryptography),
+    2022.'
+  id: totrans-56
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 1.[维基百科：凯撒密码](https://zh.wikipedia.org/wiki/凯撒密码), 2022.2.[维基百科：赫尔克霍夫斯原理](https://zh.wikipedia.org/wiki/赫尔克霍夫斯原理),
+    2022.3.[维基百科：后量子密码学](https://zh.wikipedia.org/wiki/后量子密码学), 2022.4.[维基百科：ROT13](https://zh.wikipedia.org/wiki/ROT13),
+    2022.5.[密码角：排列密码](https://crypto.interactive-maths.com/permutation-cipher.html),
+    2022.6.[维基百科：XOR密码](https://zh.wikipedia.org/wiki/XOR密码), 2022.7.[维基百科：数据加密标准](https://zh.wikipedia.org/wiki/数据加密标准),
+    2022.8.[维基百科：高级加密标准](https://zh.wikipedia.org/wiki/高级加密标准), 2022.9.[维基百科：Blowfish（密码）](https://zh.wikipedia.org/wiki/Blowfish_(cipher)),
+    2022.10.[维基百科：RSA（密码系统）](https://zh.wikipedia.org/wiki/RSA_(cryptosystem)), 2022.11.[维基百科：椭圆曲线密码学](https://zh.wikipedia.org/wiki/椭圆曲线密码学),
+    2022.
+- en: License
+  id: totrans-57
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 许可证
+- en: The text of this chapter was written by [Liikt](https://github.com/Liikt) and
+    is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode). The code examples
+    are licensed under the MIT license (found in LICENSE.md).
+  id: totrans-58
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 本章文本由[Liikt](https://github.com/Liikt)编写，并授权于[Creative Commons Attribution-ShareAlike
+    4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。代码示例遵循MIT许可协议（见LICENSE.md文件）。
+- en: Code Examples
+  id: totrans-59
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 代码示例
+- en: The code examples are licensed under the MIT license (found in [LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/master/LICENSE.md)).
+  id: totrans-60
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 代码示例遵循MIT许可协议（见[LICENSE.md](https://github.com/algorithm-archivists/algorithm-archive/blob/master/LICENSE.md)）。
+- en: Text
+  id: totrans-61
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 文本
+- en: The text of this chapter was written by [Liikt](https://github.com/Liikt) and
+    is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-62
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 本章文本由[Liikt](https://github.com/Liikt)编写，并授权于[Creative Commons Attribution-ShareAlike
+    4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-63
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-64
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'

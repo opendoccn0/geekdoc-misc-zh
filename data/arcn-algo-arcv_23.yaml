@@ -1,0 +1,367 @@
+- en: What's a probability distribution?
+  id: totrans-0
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: 什么是概率分布？
+- en: 原文：[https://www.algorithm-archive.org/contents/probability_distributions/distributions.html](https://www.algorithm-archive.org/contents/probability_distributions/distributions.html)
+  id: totrans-1
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/probability_distributions/distributions.html](https://www.algorithm-archive.org/contents/probability_distributions/distributions.html)
+- en: Probability distributions are mathematical functions that give the probabilities
+    of a range or set of outcomes. These outcomes can be the result of an experiment
+    or procedure, such as tossing a coin or rolling dice. They can also be the result
+    of a physical measurement, such as measuring the temperature of an object, counting
+    how many electrons are spin up, etc. Broadly speaking, we can classify probability
+    distributions into two categories - **discrete probability distributions** and
+    **continuous probability distributions**.
+  id: totrans-2
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 概率分布是数学函数，它给出了范围或一组结果的概率。这些结果可以是实验或程序的结果，例如抛硬币或掷骰子。它们也可以是物理测量的结果，例如测量物体的温度，计算自旋向上的电子数量等。广义上，我们可以将概率分布分为两类
+    - **离散概率分布**和**连续概率分布**。
+- en: Discrete Probability Distributions
+  id: totrans-3
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 离散概率分布
+- en: It's intuitive for us to understand what a **discrete** probability distribution
+    is. For example, we understand the outcomes of a coin toss very well, and also
+    that of a dice roll. For a single coin toss, we know that the probability of getting
+    heads  is half, or . Similarly, the probability of getting tails  is . Formally,
+    we can write the probability distribution for such a coin toss as,
+  id: totrans-4
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 对于我们来说，理解什么是**离散**概率分布是很直观的。例如，我们非常了解抛硬币的结果，以及掷骰子的结果。对于单次抛硬币，我们知道得到正面  的概率是二分之一，或者说
+    。同样，得到反面  的概率也是 。正式来说，我们可以将此类抛硬币的概率分布写成，
+- en: Here,  denotes the outcome, and we used the "set notation", , which means "
+    belongs to a set containing  and ". From the above equation, we can also assume
+    that any other outcome for  (such as landing on an edge) is incredibly unlikely,
+    impossible, or simply "not allowed" (for example, just toss again if it *does*
+    land on its edge!).
+  id: totrans-5
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在这里，  表示结果，我们使用了“集合表示法”， ，意味着“  属于包含  和  的集合”。从上述方程中，我们也可以假设  的任何其他结果（例如落在边缘上）都是极其不可能的，或者是不可能的，或者简单地“不允许”（例如，如果它真的落在边缘上，就再抛一次！）。
+- en: For a probability distribution, it's important to take note of the set of possibilities,
+    or the **domain** of the distribution. Here,  is the domain of , telling us that  can
+    only be either  or .
+  id: totrans-6
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 对于概率分布，注意可能性的集合，或者分布的**定义域**是很重要的。在这里，  是  的定义域，告诉我们  只能是  或 。
+- en: If we use a different system, the outcome  could mean other things. For example,
+    it could be a number like the outcome of a **die roll** which has the probability
+    distribution,
+  id: totrans-7
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如果我们使用不同的系统，结果  可能意味着其他事情。例如，它可能是一个像掷骰子结果那样的数字，其概率分布为，
+- en: This is saying that the probability of  being a whole number between  and  is
+    , and we assume that the probability of getting any other  is . This is a discrete
+    probability function because  is an integer, and thus only takes discrete values.
+  id: totrans-8
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这意味着在  和  之间取整数的概率是 ，并且我们假设得到任何其他  的概率是 。这是一个离散概率函数，因为  是一个整数，因此只取离散值。
+- en: Both of the above examples are rather boring, because the value of  is the same
+    for all . An example of a discrete probability function where the probability
+    actually depends on , is when  is the sum of numbers on a **roll of two dice**.
+    In this case,  is different for each  as some possibilities like  can happen in
+    only one possible way (by getting a  on both dice), whereas  can happen in  ways
+    ( and ; or  and ; or  and ).
+  id: totrans-9
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 上述两个例子都相当无聊，因为对于所有  的值，  的值都是相同的。一个概率函数的例子，其中概率实际上依赖于  的，是当  是两个骰子点数之和时。在这种情况下，对于每个  的值，  是不同的，因为某些可能性（例如  ）只能以一种可能的方式发生（两个骰子都是
+    ），而  可以以  种方式发生（  和 ；或者  和 ；或者  和 ）。
+- en: The example of rolling two dice is a great case study for how we can construct
+    a probability distribution, since the probability varies and it is not immediately
+    obvious how it varies. So let's go ahead and construct it!
+  id: totrans-10
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 掷两个骰子的例子是研究我们如何构建概率分布的一个很好的案例研究，因为概率是变化的，并且它如何变化并不立即明显。所以，让我们继续构建它！
+- en: Let's first define the domain of our target . We know that the lowest sum of
+    two dice is  (a  on both dice), so  for sure. Similarly, the maximum is the sum
+    of two sixes, or , so  also.
+  id: totrans-11
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 让我们首先定义我们的目标  的定义域。我们知道两个骰子最低的和是  （两个骰子都是 ），所以  是确定的。同样，最大值是两个六的和，即 ，所以  也是。
+- en: 'So now we know the domain of possibilities, i.e., . Next, we take a very common
+    approach - for each outcome , we count up the number of different ways it can
+    occur. Let''s call this number the **frequency of** , . We already mentioned that
+    there is only one way to get , by getting a pair of s. By our definition of the
+    function , this means that . For , we see that there are two possible ways of
+    getting this outcome: the first die shows a  and the second a , or the first die
+    shows a  and the second a . Thus, . If you continue doing this for all , you may
+    see a pattern (homework for the reader!). Once you have all the , we can visualize
+    it by plotting  vs , as shown below.'
+  id: totrans-12
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 因此，现在我们知道了可能性的范围，即， 。接下来，我们采取一个非常常见的方法——对于每个结果 ，我们计算它可能出现的不同方式的数量。让我们称这个数字为
+    的**频率**， 。我们已经提到，只有一种方式可以得到 ，即通过得到一对 。根据函数的定义，这意味着 。对于 ，我们看到有两种可能的方式得到这个结果：第一个骰子显示一个
+    ，第二个骰子显示一个 ，或者第一个骰子显示一个 ，第二个骰子显示一个 。因此， 。如果你继续对所有 进行这样的操作，你可能会看到一种模式（留给读者作为作业！）。一旦你有了所有的
+    ，我们就可以通过绘制  与  的图来可视化它，如下所示。
+- en: '![<FIG> Die Roll](../Images/83499473bbc6502cf70f678d932d6e23.png)'
+  id: totrans-13
+  prefs: []
+  type: TYPE_IMG
+  zh: '![<FIG> Die Roll](../Images/83499473bbc6502cf70f678d932d6e23.png)'
+- en: We can see from the plot that the most common outcome for the sum of two dice
+    is a , and the further away from  you get, the less likely the outcome. Good to
+    know, for a prospective gambler!
+  id: totrans-14
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 从图中我们可以看出，两个骰子之和最常见的值是 ，而且离  越远，结果就越不可能。这对于潜在的赌徒来说是个好消息！
+- en: Normalization
+  id: totrans-15
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: 归一化
+- en: The  plotted above is technically NOT the probability  – because we know that
+    the sum of all probabilities should be , which clearly isn't the case for . But
+    we can get the probability by dividing  by the *total* number of possibilities,
+    . For two dice, that is , but we could also express it as the *sum of all frequencies*,
+  id: totrans-16
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 上图中绘制的  技术上不是概率  ——因为我们知道所有概率的总和应该是 ，这显然不是 的情况。但我们可以通过将其除以可能性的总数来得到概率， 。对于两个骰子，这是
+    ，但我们也可以将其表达为所有频率的总和，
+- en: which would also equal to  in this case. So, by dividing  by  we get our target
+    probability distribution, . This process is called **normalization** and is crucial
+    for determining almost any probability distribution. So in general, if we have
+    the function , we can get the probability as
+  id: totrans-17
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在这种情况下，这也等于 。因此，通过将除以 ，我们得到我们的目标概率分布， 。这个过程被称为**归一化**，对于确定几乎任何概率分布都是至关重要的。所以一般来说，如果我们有函数
+    ，我们可以得到概率，如下所示：
+- en: Note that  does not necessarily have to be the frequency of  – it could be any
+    function which is *proportional* to , and the above definition of  would still
+    hold. It's easy to check that the sum is now equal to , since
+  id: totrans-18
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 注意， 不一定是 的频率——它可以是任何与 成正比的函数，并且上述对 的定义仍然成立。很容易检查，现在总和等于 ，因为
+- en: Once we have the probability function , we can calculate all sorts of probabilites.
+    For example, let's say we want to find the probability that  will be between two
+    integers  and , inclusively (also including  and ). For brevity, we will use the
+    notation  to denote this probability. And to calculate it, we simply have to sum
+    up all the probabilities for each value of  in that range, i.e.,
+  id: totrans-19
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 一旦我们有了概率函数 ，我们就可以计算各种概率。例如，假设我们想找到  在两个整数  和  之间（包括  和 ）的概率。为了简洁起见，我们将使用符号  来表示这个概率。为了计算它，我们只需要将那个范围内每个  值的概率相加，即，
+- en: Probability Density Functions
+  id: totrans-20
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 概率密度函数
+- en: What if instead of a discrete variable , we had a continuous variable , like
+    temperature or weight? In that case, it doesn't make sense to ask what the probability
+    is of  being *exactly* a particular number – there are infinite possible real
+    numbers, after all, so the probability of  being exactly any one of them is essentially
+    zero! But it *does* make sense to ask what the probability is that  will be *between*
+    a certain range of values. For example, one might say that there is  chance that
+    the temperature tomorrow at noon will be between  and , or  chance that it will
+    be between  and . But how do we put all that information, for every possible range,
+    in a single function? The answer is to use a **probability density function**.
+  id: totrans-21
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 如果我们不是有一个离散变量 ，而是一个连续变量 ，比如温度或重量呢？在这种情况下，询问某个特定的数值的概率是没有意义的——毕竟，有无限多的实数，所以某个特定数值的概率几乎为零！但是，询问某个数值在某个范围内的概率是有意义的。例如，有人可能会说，明天中午的温度在
+    和 之间的概率是 ，或者它将在 和 之间的概率是 。但是，我们如何将所有这些信息，对于每个可能的范围，放入一个单一函数中呢？答案是使用**概率密度函数**。
+- en: What does that mean? Well, suppose  is a continous quantity, and we have a probability
+    density function,  which looks like
+  id: totrans-22
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这意味着什么？好吧，假设 \( X \) 是一个连续量，并且我们有一个概率密度函数 \( f \)，它看起来像
+- en: '![<FIG> probability density](../Images/7d35cde6806e47bd78cf3de9a6f78648.png)'
+  id: totrans-23
+  prefs: []
+  type: TYPE_IMG
+  zh: '![<FIG> 概率密度](../Images/7d35cde6806e47bd78cf3de9a6f78648.png)'
+- en: 'Now, if we are interested in the probability of the range of values that lie
+    between  and , all we have to do is calculate the *area* of the green sliver above.
+    This is the defining feature of a probability density function:'
+  id: totrans-24
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 现在，如果我们对介于 \( a \) 和 \( b \) 之间的值域的概率感兴趣，我们只需计算绿色条块的面积。这是概率密度函数的一个定义特征：
+- en: '**the probability of a range of values is the *area* of the region under the
+    probability density curve which is within that range.**'
+  id: totrans-25
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '**一个值域的概率是该值域下概率密度曲线下的面积**。'
+- en: So if  is infinitesimally small, then the area of the green sliver becomes ,
+    and hence,
+  id: totrans-26
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 所以如果 \( \Delta x \) 无限小，那么绿色条块的面积变为 \( f(a) \Delta x \)，因此，
+- en: So strictly speaking,  itself is NOT a probability, but rather the probability
+    is the quantity , or any area under the curve. That is why we call  the probability
+    *density* at , while the actual probability is only defined for ranges of .
+  id: totrans-27
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 所以严格来说，\( f \) 本身不是概率，而是概率是量 \( \int_A f(x) \, dx \)，或者曲线下的任何面积。这就是为什么我们称 \(
+    f \) 为在 \( x \) 处的概率密度，而实际的概率只定义在值域的范围内。
+- en: Thus, to obtain the probability of  lying within a range, we simply integrate  between
+    that range, i.e.,
+  id: totrans-28
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 因此，要获得某个范围的概率，我们只需在该范围内对函数进行积分，即，
+- en: 'This is analagous to finding the probability of a range of discrete values
+    from the previous section:'
+  id: totrans-29
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这与从上一节中找到离散值范围的概率类似：
+- en: The fact that all probabilities must sum to  translates to
+  id: totrans-30
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 所有概率之和必须等于 1 转换为
+- en: where  denotes the **domain** of , i.e., the entire range of possible values
+    of  for which  is defined.
+  id: totrans-31
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 其中 \( \Omega \) 表示 \( f \) 的 **定义域**，即 \( f \) 定义的所有可能值的整个范围。
+- en: Normalization of a Density Function
+  id: totrans-32
+  prefs:
+  - PREF_H3
+  type: TYPE_NORMAL
+  zh: 密度函数的归一化
+- en: 'Just like in the discrete case, we often first calculate some density or frequency
+    function , which is NOT , but proportional to it. We can get the probability density
+    function by normalizing it in a similar way, except that we integrate instead
+    of sum:'
+  id: totrans-33
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 就像在离散情况中一样，我们通常首先计算一些密度或频率函数 \( f \)，它不是概率，但与概率成正比。我们可以通过类似的方式进行归一化来得到概率密度函数，只是我们进行积分而不是求和：
+- en: For example, consider the following **Gaussian function** (popularly used in
+    **normal distributions**),
+  id: totrans-34
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 例如，考虑以下 **高斯函数**（在 **正态分布**中广泛使用），
+- en: which is defined for all real numbers . We first integrate it (or do a quick
+    google search, as it is rather tricky) to get
+  id: totrans-35
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 该函数对所有实数都有定义。我们首先对其进行积分（或者快速进行谷歌搜索，因为它相当复杂），得到
+- en: Now we have a Gaussian probability distribution,
+  id: totrans-36
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 现在我们有一个高斯概率分布，
+- en: 'In general, normalization can allow us to create a probability distribution
+    out of almost any function . There are really only two rules that  must satisfy
+    to be a candidate for a probability density distribution:'
+  id: totrans-37
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 通常，归一化可以让我们从几乎任何函数中创建一个概率分布。要成为概率密度分布的候选者，必须满足以下两条规则：
+- en: 'The integral of  over any subset of  (denoted by ) has to be non-negative (it
+    can be zero):'
+  id: totrans-38
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 对 \( \mathbb{R} \) 的任何子集（用 \( A \) 表示）的积分必须是非负的（它可以为零）：
+- en: 'The following integral must be finite:'
+  id: totrans-39
+  prefs:
+  - PREF_OL
+  type: TYPE_NORMAL
+  zh: 以下积分必须是有限的：
+- en: License
+  id: totrans-40
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 许可证
+- en: Images/Graphics
+  id: totrans-41
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 图像/图形
+- en: The image "[Frequency distribution of a double die roll](res/double_die_frequencies.png)"
+    was created by [K. Shudipto Amin](https://github.com/shudipto-amin) and is licensed
+    under the [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-42
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 图片 "[双骰子频率分布](res/double_die_frequencies.png)" 由 [K. Shudipto Amin](https://github.com/shudipto-amin)
+    创建，并授权于 [Creative Commons Attribution-ShareAlike 4.0 国际许可](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: The image "[Probability Density](res/normal_distribution.png)" was created by
+    [K. Shudipto Amin](https://github.com/shudipto-amin) and is licensed under the
+    [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-43
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 图片 "[概率密度](res/normal_distribution.png)" 由 [K. Shudipto Amin](https://github.com/shudipto-amin)
+    创建，并授权于 [Creative Commons Attribution-ShareAlike 4.0 国际许可](https://creativecommons.org/licenses/by-sa/4.0/legalcode)。
+- en: Text
+  id: totrans-44
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 文本
+- en: The text of this chapter was written by [K. Shudipto Amin](https://github.com/shudipto-amin)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-45
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 本章的文本由[K. Shudipto Amin](https://github.com/shudipto-amin)编写，并许可在[Creative Commons
+    Attribution-ShareAlike 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/legalcode)下。
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-46
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-47
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: Pull Requests
+  id: totrans-48
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 拉取请求
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-49
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在初始许可([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560))之后，以下拉取请求已修改了本章的文本或图形：
+- en: none
+  id: totrans-50
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 无

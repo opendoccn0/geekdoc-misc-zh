@@ -1,0 +1,108 @@
+- en: Multiplication as a convolution
+  id: totrans-0
+  prefs:
+  - PREF_H1
+  type: TYPE_NORMAL
+  zh: 乘法作为卷积
+- en: 原文：[https://www.algorithm-archive.org/contents/convolutions/multiplication/multiplication.html](https://www.algorithm-archive.org/contents/convolutions/multiplication/multiplication.html)
+  id: totrans-1
+  prefs:
+  - PREF_BQ
+  type: TYPE_NORMAL
+  zh: 原文：[https://www.algorithm-archive.org/contents/convolutions/multiplication/multiplication.html](https://www.algorithm-archive.org/contents/convolutions/multiplication/multiplication.html)
+- en: 'As a brief aside, we will touch on a rather interesting side topic: the relation
+    between integer multiplication and convolutions As an example, let us consider
+    the following multiplication: .'
+  id: totrans-2
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 作为简短的旁白，我们将触及一个相当有趣的话题：整数乘法和卷积之间的关系。作为一个例子，让我们考虑以下乘法：
+- en: 'In this case, we might line up the numbers, like so:'
+  id: totrans-3
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在这种情况下，我们可能会将数字排列成这样：
+- en: 'Here, each column represents another power of 10, such that in the number 123,
+    there is 1 100, 2 10s, and 3 1s. So let us use a similar notation to perform the
+    convolution, by reversing the second set of numbers and moving it to the right,
+    performing an element-wise multiplication at each step:'
+  id: totrans-4
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在这里，每一列代表10的另一个幂，例如在数字123中，有1个100，2个10，和3个1。因此，我们可以使用类似的符号来进行卷积，通过反转第二组数字并将其向右移动，在每一步进行逐元素乘法：
+- en: 'For these operations, any blank space should be considered a . In the end,
+    we will have a new set of numbers:'
+  id: totrans-5
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 对于这些操作，任何空白空间应被视为一个 . 最后，我们将得到一组新的数字：
+- en: Now all that is left is to perform the *carrying* operation by moving any number
+    in the 10s digit to its left-bound neighbor. For example, the numbers  or 58.
+    For these numbers,
+  id: totrans-6
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 现在剩下的只是执行*进位*操作，将10位上的任何数字移动到其左边的相邻数字。例如，数字58或58。对于这些数字，
+- en: 'Which give us , the correct answer for integer multiplication. I am not suggesting
+    that we teach elementary school students to learn convolutions, but I do feel
+    this is an interesting fact that most people do not know: integer multiplication
+    can be performed with a convolution.'
+  id: totrans-7
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 这将给我们，整数乘法的正确答案。我并不是建议我们教小学生学习卷积，但我确实觉得这是一个大多数人不知道的有趣事实：整数乘法可以用卷积来完成。
+- en: This will be discussed in further detail when we talk about the Schonhage-Strassen
+    algorithm, which uses this fact to perform multiplications for incredibly large
+    integers.
+  id: totrans-8
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 当我们讨论Schonhage-Strassen算法时，这将进一步详细讨论，该算法使用这一事实来执行极大整数的乘法。
+- en: License
+  id: totrans-9
+  prefs:
+  - PREF_H2
+  type: TYPE_NORMAL
+  zh: 许可
+- en: Text
+  id: totrans-10
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 文本
+- en: The text of this chapter was written by [James Schloss](https://github.com/leios)
+    and is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International
+    License](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
+  id: totrans-11
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 本章的文本由[James Schloss](https://github.com/leios)编写，并许可在[Creative Commons Attribution-ShareAlike
+    4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/legalcode)下。
+- en: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-12
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+  id: totrans-13
+  prefs: []
+  type: TYPE_NORMAL
+  zh: '[![](../Images/c7782818305d7cc32e33f74558a972b7.png)](https://creativecommons.org/licenses/by-sa/4.0/)'
+- en: Pull Requests
+  id: totrans-14
+  prefs:
+  - PREF_H5
+  type: TYPE_NORMAL
+  zh: 拉取请求
+- en: 'After initial licensing ([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560)),
+    the following pull requests have modified the text or graphics of this chapter:'
+  id: totrans-15
+  prefs: []
+  type: TYPE_NORMAL
+  zh: 在初始许可([#560](https://github.com/algorithm-archivists/algorithm-archive/pull/560))之后，以下拉取请求已修改了本章的文本或图形：
+- en: none
+  id: totrans-16
+  prefs:
+  - PREF_UL
+  type: TYPE_NORMAL
+  zh: 无
