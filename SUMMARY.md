@@ -21,6 +21,7 @@
 +   [Elm 入门指南](docs/intro-elm/README.md)
 +   [**物联网 101**](docs/iot-intel-edison/README.md)
 +   [面向团队的 Java 代码异味指南](docs/java-sml-tm/README.md)
++   [LearnX 中文系列教程](docs/lrnx/README.md)
 +   [ASP.NET Core 小型手册](docs/ltl-aspdn-core-bk/README.md)
 +   [关卡设计手册](docs/lvl-dsn-bk/README.md)
 +   [ImranNazar 博客中文翻译](docs/nazar-blog/README.md)
