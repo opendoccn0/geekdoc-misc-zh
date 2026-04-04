@@ -4,6 +4,7 @@
 +   [Android 101 实验](docs/andr-101lab/README.md)
 +   [从零开始构建一个 Node.js 项目](docs/bd-node-proj-scr/README.md)
 +   [编程与编程语言](docs/brown-prog-lang/README.md)
++   [CodeCracker 中文系列教程](docs/codecracker/README.md)
 +   [cpp 最佳实践](docs/cpp-bst-prac/README.md)
 +   [DOM 启示录](docs/dom-enlit/README.md)
 +   [Databricks 参考应用程序](docs/dtbr-spark-ref-app/README.md)
