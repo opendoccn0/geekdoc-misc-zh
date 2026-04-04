@@ -33,6 +33,7 @@
 +   [Sanic-For-Pythoneer](docs/sanic-engi/README.md)
 +   [Scheme 编程语言第四版](docs/schm-pl-4e/README.md)
 +   [SimpleProgrammer 博客中文翻译](docs/simprog/README.md)
++   [SparkFun 中文系列教程](docs/spkfun/README.md)
 +   [面向 Web 极客的 SQL](docs/sql-web-nerd/README.md)
 +   [Stxnext 博客中文翻译](docs/stxnext-blog/README.md)
 +   [机器学习模型托管指南](docs/sv-ml-mdl/README.md)
