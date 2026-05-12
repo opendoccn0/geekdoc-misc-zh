@@ -45,4 +45,5 @@
 +   [TypeScript 生存手册](docs/type-svvl-hb/README.md)
 +   [VisualModo 博客中文翻译](docs/visualmodo-blog/README.md)
 +   [XTutorial 中文系列教程](docs/xtut/README.md)
++   [数据库系统的架构](docs/数据库系统的架构/README.md)
 +   [泛型编程与伴随](docs/泛型编程与伴随/README.md)
