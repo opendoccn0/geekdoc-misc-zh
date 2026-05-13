@@ -49,5 +49,6 @@
 +   [数据库系统读本中文第五版](docs/数据库系统读本中文第五版/README.md)
 +   [泛型编程与伴随](docs/泛型编程与伴随/README.md)
 +   [竞赛程序员手册](docs/竞赛程序员手册/README.md)
++   [类型系统（Luca Cardelli）](docs/类型系统（Luca_Cardelli）/README.md)
 +   [计算机网络组织](docs/计算机网络组织/README.md)
 +   [静态程序分析](docs/静态程序分析/README.md)
