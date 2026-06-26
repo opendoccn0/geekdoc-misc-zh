@@ -1,6 +1,6 @@
 # Elixir 测试：Elixir 及其生态系统的有效与健壮测试
 
-> 原文：[Testing Elixir： Effective and Robust Testing for Elixir and its Ecosystem]()
+> 原文：[Testing Elixir ： effective and robust testing for Elixir and its ecosystem]()
 > 
 > 译者：[飞龙](https://github.com/wizardforcel)
 > 
