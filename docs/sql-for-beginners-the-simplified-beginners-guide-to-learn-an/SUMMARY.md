@@ -1,0 +1,2 @@
++   [SQL 初学者指南：简化入门，学习与理解 SQL 语言、计算机编程、数据分析、数据库设计与服务器。包含基础项目与练习。](README.md)
++   [SQL 初学者指南：简化入门，学习与理解 SQL 语言、计算机编程、数据分析、数据库设计与服务器。包含基础项目与练习。](sql-for-beginners-the-simplified-beginners-guide-to-learn-an_0.md)
